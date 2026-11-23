@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_care_tickets"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "64f7612a-a2ba-474b-afe7-8450bbd3f5df"
+  }
+}
