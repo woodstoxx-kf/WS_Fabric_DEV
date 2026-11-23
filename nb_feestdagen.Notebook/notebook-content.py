@@ -39,11 +39,11 @@
 
 from pyspark.sql import functions as F
 
-SOURCE_TABLE = "lh_bronze.bronze.xl_feestdagen"  # TODO: bronze-tabel bestaat nog niet; naam aanpassen zodra de load er is
+SOURCE_TABLE = "lh_bronze.bronze.xl_feestdagen"  # geladen door dataflow df_excel
 TARGET_TABLE = "lh_silver.silver.feestdagen"
 
 # Kolommen van het blad na 'Headers met verhoogd niveau' (M: Table.PromoteHeaders), veronderstelt bronze met die kolomnamen
-# TODO: controleren dat de bronze-load de koprij al als kolomnamen bevat (anders eerst PromoteHeaders nabootsen).
+# De bronze-load (df_excel) promoveert de koprij al: kolommen Feestdagen en Feestdagen verweerde kleuren bestaan.
 SOORTEN = {
     "Feestdagen": "standaard",
     "Feestdagen verweerde kleuren": "verweerde_kleuren",
