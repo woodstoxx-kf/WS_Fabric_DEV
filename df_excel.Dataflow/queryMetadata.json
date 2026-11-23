@@ -13,9 +13,9 @@
       "isHidden": true,
       "loadEnabled": false
     },
-    "LevertermijnenUrl": {
-      "queryId": "2d0c30c8-4afe-40d0-b27b-20c53e24ef9f",
-      "queryName": "LevertermijnenUrl",
+    "LevertermijnenWorkbook": {
+      "queryId": "3cd62d6a-2d9a-4de3-a379-13a13a8136c1",
+      "queryName": "LevertermijnenWorkbook",
       "loadEnabled": false
     },
     "TypeerRest": {
