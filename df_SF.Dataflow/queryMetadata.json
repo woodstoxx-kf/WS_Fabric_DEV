@@ -1,0 +1,54 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DF_SF",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Account": {
+      "queryId": "f12af85c-e4db-463c-a29e-e8cb8b750bb7",
+      "queryName": "Account",
+      "loadEnabled": false
+    },
+    "DefaultDestination": {
+      "queryId": "acdedd73-3746-41f4-9cad-587b5b58b8a9",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Klantentevredenheid Submission": {
+      "queryId": "ccb29bd7-a677-4eb9-81d3-ccf0ef4aabe3",
+      "queryName": "Klantentevredenheid Submission",
+      "loadEnabled": false
+    },
+    "Opportunity": {
+      "queryId": "bec56df0-edaa-4cdd-8def-aed3667a0515",
+      "queryName": "Opportunity",
+      "loadEnabled": false
+    },
+    "Opportunity Field History": {
+      "queryId": "d0e1ad21-a928-4c50-9602-106867ace364",
+      "queryName": "Opportunity Field History",
+      "loadEnabled": false
+    },
+    "Quote": {
+      "queryId": "1eb60cb6-9b75-47c0-aebf-7f25aaf25efd",
+      "queryName": "Quote",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://login.salesforce.com/",
+      "kind": "Salesforce",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"58192e85-9c15-4f0e-bb77-fffa2eee0e56\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"1a2aa6ba-6c81-4366-9184-d65f3812cb09\"}"
+    }
+  ]
+}

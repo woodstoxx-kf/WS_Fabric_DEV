@@ -1,0 +1,34 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DF_BC_OData",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Query_DataDestination": {
+      "queryId": "39b6b929-639f-4e3c-89be-9fc81afa6e8d",
+      "queryName": "Query_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "bc_users": {
+      "queryId": "b40e8d28-02ec-4979-a995-3a0bb7d6753d",
+      "queryName": "bc_users",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://api.businesscentral.dynamics.com/v2.0/7552929b-671b-48ac-9381-c04bd1f931e7/Woodstoxx_Live/ODataV4/Company('Belgiqa Sales')/PBI_Users",
+      "kind": "OData",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"fd274095-f2c2-491a-9b23-0417092cd523\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"1a2aa6ba-6c81-4366-9184-d65f3812cb09\"}"
+    }
+  ]
+}

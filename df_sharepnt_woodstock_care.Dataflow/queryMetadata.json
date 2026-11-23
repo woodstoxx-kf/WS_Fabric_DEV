@@ -1,0 +1,34 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Dataflow",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Woodstoxx Care": {
+      "queryId": "3ee9c86f-fb0a-4a39-9a8d-b361749c44e3",
+      "queryName": "Woodstoxx Care",
+      "loadEnabled": false
+    },
+    "Woodstoxx Care_DataDestination": {
+      "queryId": "79a6066e-17fa-4401-900b-aee523d7473b",
+      "queryName": "Woodstoxx Care_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://woodstoxx.sharepoint.com",
+      "kind": "SharePoint",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"1fa5bdb7-7450-4902-a5a2-5882470fee22\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"1a2aa6ba-6c81-4366-9184-d65f3812cb09\"}"
+    }
+  ]
+}

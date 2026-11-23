@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_create_calendar"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9778aca8-ff4c-aef0-4738-2909d1d97ae6"
+  }
+}

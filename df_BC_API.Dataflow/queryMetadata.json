@@ -1,0 +1,134 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Dataflow 1",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "382ad87a-8190-47ef-9e5d-535749808332",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "cmfrtAPICalcSaveReduced": {
+      "queryId": "c1694f55-9289-4c3d-a085-13387168ba97",
+      "queryName": "cmfrtAPICalcSaveReduced",
+      "loadEnabled": false
+    },
+    "cmfrtAPICustLedgerEntries": {
+      "queryId": "8d5823e3-8bae-4c0f-ab22-106f829cb473",
+      "queryName": "cmfrtAPICustLedgerEntries",
+      "loadEnabled": false
+    },
+    "cmfrtAPICustomers": {
+      "queryId": "f47ff6e5-f6c0-4b78-98a5-486b6b6a2a25",
+      "queryName": "cmfrtAPICustomers",
+      "loadEnabled": false
+    },
+    "cmfrtAPIItemLedgerEntries": {
+      "queryId": "06c80fb2-c90b-4bec-8f83-03e8b92ef9ae",
+      "queryName": "cmfrtAPIItemLedgerEntries",
+      "loadEnabled": false
+    },
+    "cmfrtAPIItems": {
+      "queryId": "422fbf3a-c06c-46f0-8ec3-2ac37570a51a",
+      "queryName": "cmfrtAPIItems",
+      "loadEnabled": false
+    },
+    "cmfrtAPIJobExtended": {
+      "queryId": "409a2542-80a3-4897-a2b6-876a91f5da97",
+      "queryName": "cmfrtAPIJobExtended",
+      "loadEnabled": false
+    },
+    "cmfrtAPIJobLedgerEntries": {
+      "queryId": "a3cf97c5-5da5-4e04-ae68-8815d2af4d85",
+      "queryName": "cmfrtAPIJobLedgerEntries",
+      "loadEnabled": false
+    },
+    "cmfrtAPIJobMeasureStates": {
+      "queryId": "f4822a33-2d5b-42d4-a54c-0439abf68fb7",
+      "queryName": "cmfrtAPIJobMeasureStates",
+      "loadEnabled": false
+    },
+    "cmfrtAPIJobPlanningLinesCalcExt": {
+      "queryId": "87a61fc7-5361-4c37-9c4b-f1a72817676b",
+      "queryName": "cmfrtAPIJobPlanningLinesCalcExt",
+      "loadEnabled": false
+    },
+    "cmfrtAPIJobTasks": {
+      "queryId": "2434e053-10bf-4543-95bd-9bf68d5a7e91",
+      "queryName": "cmfrtAPIJobTasks",
+      "loadEnabled": false
+    },
+    "cmfrtAPIProgressStateVersions": {
+      "queryId": "4a51ff7a-8892-4caa-b928-6b5d51cf49fe",
+      "queryName": "cmfrtAPIProgressStateVersions",
+      "loadEnabled": false
+    },
+    "cmfrtAPIPurchaseHeaders": {
+      "queryId": "0fa6d829-8eb9-4b10-8fe7-3e21263ca782",
+      "queryName": "cmfrtAPIPurchaseHeaders",
+      "loadEnabled": false
+    },
+    "cmfrtAPIPurchaseLines": {
+      "queryId": "ccd850b2-d8c8-4494-8c2c-8e32136d49a7",
+      "queryName": "cmfrtAPIPurchaseLines",
+      "loadEnabled": false
+    },
+    "cmfrtAPIResources": {
+      "queryId": "d9841778-aa2d-46a6-bdf6-c8e09aed4f24",
+      "queryName": "cmfrtAPIResources",
+      "loadEnabled": false
+    },
+    "cmfrtAPISalesCrMemoHeaders": {
+      "queryId": "822fd1d5-e8f4-439b-a85f-415bc7a65f9a",
+      "queryName": "cmfrtAPISalesCrMemoHeaders",
+      "loadEnabled": false
+    },
+    "cmfrtAPISalesInvoiceHeaders": {
+      "queryId": "c8cc2520-d66d-4a11-bb5d-6d1c90e6752f",
+      "queryName": "cmfrtAPISalesInvoiceHeaders",
+      "loadEnabled": false
+    },
+    "cmfrtWDSContacts": {
+      "queryId": "d9677ed0-6739-4ea9-bc01-24e6d01ae99a",
+      "queryName": "cmfrtWDSContacts",
+      "loadEnabled": false
+    },
+    "cmfrtWDSJobExtended": {
+      "queryId": "9b1619ff-dab4-483d-a97f-3feb76a86483",
+      "queryName": "cmfrtWDSJobExtended",
+      "loadEnabled": false
+    },
+    "cmfrtWDSJobPlanningLines": {
+      "queryId": "a4320108-0c82-4492-a3e1-52bdbe0dab8b",
+      "queryName": "cmfrtWDSJobPlanningLines",
+      "loadEnabled": false
+    },
+    "cmfrtWDSSalesHeaders": {
+      "queryId": "ed311531-6384-43df-b040-b82843aaedef",
+      "queryName": "cmfrtWDSSalesHeaders",
+      "loadEnabled": false
+    },
+    "cmfrtapiwdsApprovalEntrys": {
+      "queryId": "532a3331-d8f5-44b0-ba31-5a04b27d7502",
+      "queryName": "cmfrtapiwdsApprovalEntrys",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Dynamics365BusinessCentral",
+      "kind": "Dynamics365BusinessCentral",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"164ee818-66e6-483e-9a01-e839405a0e1b\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"1a2aa6ba-6c81-4366-9184-d65f3812cb09\"}"
+    }
+  ]
+}
