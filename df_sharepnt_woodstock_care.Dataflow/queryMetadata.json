@@ -17,6 +17,17 @@
       "queryName": "Woodstoxx Care_DataDestination",
       "isHidden": true,
       "loadEnabled": false
+    },
+    "Woodstoxx Onderhoud": {
+      "queryId": "ae162d1e-7770-4225-b714-f6698fc0d9a1",
+      "queryName": "Woodstoxx Onderhoud",
+      "loadEnabled": false
+    },
+    "Woodstoxx Onderhoud_DataDestination": {
+      "queryId": "997838b6-ad03-4e9d-931d-d88a330e4468",
+      "queryName": "Woodstoxx Onderhoud_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
     }
   },
   "connections": [

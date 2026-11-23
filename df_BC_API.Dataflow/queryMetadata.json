@@ -28,6 +28,16 @@
       "queryName": "cmfrtAPICustomers",
       "loadEnabled": false
     },
+    "cmfrtAPIDetailedCustLedgers": {
+      "queryId": "c27658c8-16c5-4d3d-b452-cc21b3092a23",
+      "queryName": "cmfrtAPIDetailedCustLedgers",
+      "loadEnabled": false
+    },
+    "cmfrtAPIItemCategories": {
+      "queryId": "ae7c5355-1b21-408c-a397-ba685d7bc4a8",
+      "queryName": "cmfrtAPIItemCategories",
+      "loadEnabled": false
+    },
     "cmfrtAPIItemLedgerEntries": {
       "queryId": "06c80fb2-c90b-4bec-8f83-03e8b92ef9ae",
       "queryName": "cmfrtAPIItemLedgerEntries",

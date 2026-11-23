@@ -31,6 +31,16 @@ shared cmfrtAPICustomers = let
 in
   #"Navigation 5";
 [BindToDefaultDestination = true]
+shared cmfrtAPIDetailedCustLedgers = let
+  Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, "v2.0", [UseReadOnlyReplica = null, AcceptLanguage = null, Timeout = null, ODataMaxPageSize = null]),
+  #"Navigation 1" = Source{[Name = "WOODSTOXX_LIVE"]}[Data],
+  #"Navigation 2" = #"Navigation 1"{[Name = "Woodstoxx"]}[Data],
+  #"Navigation 3" = #"Navigation 2"{[Name = "Advanced"]}[Data],
+  #"Navigation 4" = #"Navigation 3"{[Name = "astena/cmfrtAPI/v2.0"]}[Data],
+  #"Navigation 5" = #"Navigation 4"{[Name = "cmfrtAPIDetailedCustLedgers", Signature = "table"]}[Data]
+in
+  #"Navigation 5";
+[BindToDefaultDestination = true]
 shared cmfrtAPIItemLedgerEntries = let
   Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, "v2.0", [UseReadOnlyReplica = null, AcceptLanguage = null, Timeout = null, ODataMaxPageSize = null]),
   #"Navigation 1" = Source{[Name = "WOODSTOXX_LIVE"]}[Data],
@@ -38,6 +48,16 @@ shared cmfrtAPIItemLedgerEntries = let
   #"Navigation 3" = #"Navigation 2"{[Name = "Advanced"]}[Data],
   #"Navigation 4" = #"Navigation 3"{[Name = "astena/cmfrtAPI/v2.0"]}[Data],
   #"Navigation 5" = #"Navigation 4"{[Name = "cmfrtAPIItemLedgerEntries", Signature = "table"]}[Data]
+in
+  #"Navigation 5";
+[BindToDefaultDestination = true]
+shared cmfrtAPIItemCategories = let
+  Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, "v2.0", [UseReadOnlyReplica = null, AcceptLanguage = null, Timeout = null, ODataMaxPageSize = null]),
+  #"Navigation 1" = Source{[Name = "WOODSTOXX_LIVE"]}[Data],
+  #"Navigation 2" = #"Navigation 1"{[Name = "Woodstoxx"]}[Data],
+  #"Navigation 3" = #"Navigation 2"{[Name = "Advanced"]}[Data],
+  #"Navigation 4" = #"Navigation 3"{[Name = "astena/cmfrtAPI/v2.0"]}[Data],
+  #"Navigation 5" = #"Navigation 4"{[Name = "cmfrtAPIItemCategories", Signature = "table"]}[Data]
 in
   #"Navigation 5";
 [BindToDefaultDestination = true]
