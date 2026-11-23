@@ -23,14 +23,14 @@
       "queryName": "TypeerRest",
       "loadEnabled": false
     },
-    "xl_productietermijn": {
-      "queryId": "d16ccf2b-aaeb-448f-a80c-7910765033a1",
-      "queryName": "xl_productietermijn",
-      "loadEnabled": false
-    },
     "xl_feestdagen": {
       "queryId": "8c3e2a1d-5f4b-4e6a-b7d9-2c1a0e9f3b74",
       "queryName": "xl_feestdagen",
+      "loadEnabled": false
+    },
+    "xl_productietermijn": {
+      "queryId": "d16ccf2b-aaeb-448f-a80c-7910765033a1",
+      "queryName": "xl_productietermijn",
       "loadEnabled": false
     }
   },
