@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_opportunities_sf_kbg"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0e1508f8-5c3c-494b-87dd-f3a786ace354"
+  }
+}

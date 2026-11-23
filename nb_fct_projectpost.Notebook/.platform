@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_fct_projectpost"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8bc16c48-d38b-49a1-a0c7-f51556da7c30"
+  }
+}

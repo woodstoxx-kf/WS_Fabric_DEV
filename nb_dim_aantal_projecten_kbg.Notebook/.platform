@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_dim_aantal_projecten_kbg"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4cb26d46-a0f6-4f8d-9b1e-3386494bdea1"
+  }
+}

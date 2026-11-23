@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_dim_bewakingscode"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "81bcb5b2-0fb1-4894-b938-b2e65e2ac9b9"
+  }
+}
