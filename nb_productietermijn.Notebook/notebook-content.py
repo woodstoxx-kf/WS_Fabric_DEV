@@ -44,7 +44,7 @@
 
 from pyspark.sql import functions as F
 
-SOURCE_TABLE = "lh_bronze.bronze.xl_productietermijn"  # TODO: bronze-tabel bestaat nog niet; naam aanpassen zodra de load er is
+SOURCE_TABLE = "lh_bronze.bronze.xl_productietermijn"  # geladen door dataflow df_excel
 TARGET_TABLE = "lh_silver.silver.productietermijn"
 
 src = spark.read.table(SOURCE_TABLE)
