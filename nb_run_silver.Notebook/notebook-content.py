@@ -73,9 +73,15 @@ DAG = {
 try:
     resultaat = notebookutils.notebook.runMultiple(DAG, {"displayDAGViaGraphviz": False})
 except Exception as fout:
-    # De uitzondering bevat het resultaat per notebook; toon het en laat de run falen
-    print("Minstens één notebook faalde:")
-    print(fout)
+    # Overzicht per notebook (RunMultipleFailedException heeft .result), daarna de run laten falen
+    resultaat = getattr(fout, "result", None) or {}
+    gefaald = {n: i for n, i in resultaat.items() if i.get("exception")}
+    print(f"{len(gefaald)} van {len(resultaat)} notebooks faalden:")
+    for naam, info in sorted(gefaald.items()):
+        melding = str(info["exception"]).strip().splitlines()[0][:300]
+        print(f"  {naam}: {melding}")
+    geslaagd = sorted(n for n in resultaat if n not in gefaald)
+    print(f"Geslaagd ({len(geslaagd)}): {', '.join(geslaagd)}")
     raise
 
 print("Alle notebooks geslaagd:")
