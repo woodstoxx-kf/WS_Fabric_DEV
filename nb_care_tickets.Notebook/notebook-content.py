@@ -63,7 +63,7 @@
 #   App gemaakt door -> app_gemaakt_door              App gewijzigd door -> app_gewijzigd_door
 #   Plaatsingsdatum -> plaatsingsdatum                Taal -> taal
 #   Stuur Mail -> stuur_mail                          Adres -> adres
-#   Stad/Gemeente 2 (bronkolom 'Stad/Gemeente') -> stad_gemeente_2   Tel. nr -> tel_nr
+#   Stad/Gemeente 2 (bronkolom 'Stad/Gemeente' in Onderhoud, hernoemd) -> stad_gemeente_2   Tel. nr -> tel_nr
 #   Beplanting zwembad/vijver -> beplanting_zwembad_vijver
 #   Houtsoort + oppervlakte -> houtsoort_oppervlakte  Bijlagen -> bijlagen
 
@@ -134,18 +134,20 @@ COLUMNS = [
     ("Taal", "taal", "string"),
     ("Stuur Mail", "stuur_mail", "boolean"),
     ("Adres", "adres", "string"),
-    ("Stad/Gemeente", "stad_gemeente_2", "string"),
+    ("Stad/Gemeente 2", "stad_gemeente_2", "string"),
     ("Tel. nr", "tel_nr", "string"),
     ("Beplanting zwembad/vijver", "beplanting_zwembad_vijver", "boolean"),
     ("Houtsoort + oppervlakte", "houtsoort_oppervlakte", "string"),
     ("Bijlagen", "bijlagen", "string"),
 ]
 
-# 'stad/gemeente' en 'Stad/Gemeente' verschillen enkel in hoofdletters
-spark.conf.set("spark.sql.caseSensitive", "true")
-
 care = spark.read.table(SRC_CARE)
 onderhoud = spark.read.table(SRC_ONDERHOUD)
+
+# Care heeft 'stad/gemeente', Onderhoud 'Stad/Gemeente': in M twee aparte kolommen, Spark vergelijkt kolomnamen
+# echter zonder hoofdlettergevoeligheid (en spark.sql.caseSensitive aanzetten zou de gedeelde Spark-sessie van
+# nb_run_silver beïnvloeden). Daarom krijgt de Onderhoud-kolom vóór de union een eigen naam.
+onderhoud = onderhoud.toDF(*[("Stad/Gemeente 2" if c == "Stad/Gemeente" else c) for c in onderhoud.columns])
 
 # M: Table.ExpandListColumn(..., "Toegewezen aan") + Table.ExpandRecordColumn(..., {"title","email"})
 # + Table.RenameColumns(title -> "Toegewezen aan")
