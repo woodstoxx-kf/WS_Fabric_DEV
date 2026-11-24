@@ -4,21 +4,27 @@ section Section1;
 shared xl_productietermijn = let
   Source = Excel.Workbook(Web.Contents("https://woodstoxx.sharepoint.com/sites/Projectleiding/Data/Projectleiding%201.0%20-%20in%20opbouw/Interne%20projectleiding/Binnenwerken%20(specifiek)/Woodstoxx_levertermijnen_Afwerkingen_Parket_Versie4_04_11_2026.xlsm"), null, true),
   #"Navigation 1" = Source{[Item = "Productietermijn", Kind = "Table"]}[Data],
-  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Afwerking", type text}, {"Productietermijn in werkdagen", Int64.Type}, {"Datum levering WXX", type date}}),
-  #"Other columns" = List.Difference(Table.ColumnNames(#"Changed column type"), {"Afwerking", "Productietermijn in werkdagen", "Datum levering WXX"}),
-  #"Changed column type 1" = Table.TransformColumnTypes(#"Changed column type", List.Transform(#"Other columns", each {_, type text}))
+  #"Column names" = Table.ColumnNames(#"Navigation 1"),
+  #"Value to text" = (v as any) as nullable text => if v = null then null else if v is datetime then DateTime.ToText(v, [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]) else if v is date then Date.ToText(v, [Format = "yyyy-MM-dd", Culture = "en-US"]) else if v is time then Time.ToText(v, [Format = "HH:mm:ss", Culture = "en-US"]) else if v is logical then (if v then "true" else "false") else if v is number then Number.ToText(v, null, "en-US") else Text.From(v, "en-US"),
+  #"Error to text" = (e as record) as text => let m = e[Message], code = Text.BetweenDelimiters(m, "'", "'") in if code <> "" then code else m,
+  #"Rows as text" = Table.TransformRows(#"Navigation 1", (r) => Record.FromList(List.Transform(#"Column names", (c) => let x = try Record.Field(r, c) in if x[HasError] then #"Error to text"(x[Error]) else #"Value to text"(x[Value])), #"Column names")),
+  #"Table as text" = Table.FromRecords(#"Rows as text", Table.ColumnNames(#"Navigation 1"), MissingField.UseNull),
+  #"Changed column type" = Table.TransformColumnTypes(#"Table as text", List.Transform(#"Column names", each {_, type text}))
 in
-  #"Changed column type 1";
+  #"Changed column type";
 [BindToDefaultDestination = true]
 shared xl_feestdagen = let
   Source = Excel.Workbook(Web.Contents("https://woodstoxx.sharepoint.com/sites/Projectleiding/Data/Projectleiding%201.0%20-%20in%20opbouw/Interne%20projectleiding/Binnenwerken%20(specifiek)/Woodstoxx_levertermijnen_Afwerkingen_Parket_Versie4_04_11_2026.xlsm"), null, true),
   #"Navigation 1" = Source{[Item = "Feestdagen&verlof", Kind = "Sheet"]}[Data],
   #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
-  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Feestdagen", type date}, {"Feestdagen verweerde kleuren", type date}}),
-  #"Other columns" = List.Difference(Table.ColumnNames(#"Changed column type"), {"Feestdagen", "Feestdagen verweerde kleuren"}),
-  #"Changed column type 1" = Table.TransformColumnTypes(#"Changed column type", List.Transform(#"Other columns", each {_, type text}))
+  #"Column names" = Table.ColumnNames(#"Promoted headers"),
+  #"Value to text" = (v as any) as nullable text => if v = null then null else if v is datetime then DateTime.ToText(v, [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]) else if v is date then Date.ToText(v, [Format = "yyyy-MM-dd", Culture = "en-US"]) else if v is time then Time.ToText(v, [Format = "HH:mm:ss", Culture = "en-US"]) else if v is logical then (if v then "true" else "false") else if v is number then Number.ToText(v, null, "en-US") else Text.From(v, "en-US"),
+  #"Error to text" = (e as record) as text => let m = e[Message], code = Text.BetweenDelimiters(m, "'", "'") in if code <> "" then code else m,
+  #"Rows as text" = Table.TransformRows(#"Promoted headers", (r) => Record.FromList(List.Transform(#"Column names", (c) => let x = try Record.Field(r, c) in if x[HasError] then #"Error to text"(x[Error]) else #"Value to text"(x[Value])), #"Column names")),
+  #"Table as text" = Table.FromRecords(#"Rows as text", Table.ColumnNames(#"Promoted headers"), MissingField.UseNull),
+  #"Changed column type" = Table.TransformColumnTypes(#"Table as text", List.Transform(#"Column names", each {_, type text}))
 in
-  #"Changed column type 1";
+  #"Changed column type";
 shared DefaultDestination = let
   Source = Lakehouse.Contents([HierarchicalNavigation = true, EnableVorder = true, OutputMetadataRefresh = true, CreateNavigationProperties = false, EnableFolding = false]),
   #"Navigation 1" = Source{[workspaceId = "6b03991e-820c-4f8b-a8b3-2a5254e310a4"]}[Data],
