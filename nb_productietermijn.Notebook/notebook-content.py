@@ -47,13 +47,34 @@ from pyspark.sql import functions as F
 SOURCE_TABLE = "lh_bronze.bronze.xl_productietermijn"  # geladen door dataflow df_excel
 TARGET_TABLE = "lh_silver.silver.productietermijn"
 
+# Bronze bewaart alles als tekst (datums als 'yyyy-MM-dd HH:mm:ss', foutcellen als foutcode zoals '#NAME?').
+# try_cast geeft null bij een ongeldige waarde (ook met ANSI aan), zoals returnErrorValuesAsNull in het originele model.
+EXCEL_FOUT = r"^#(NAME\?|VALUE!|REF!|DIV/0!|N/A|NUM!|NULL!|SPILL!|CALC!|GETTING_DATA)$"
+
+
+def als_datum(kolom):
+    return F.to_date(F.expr(f"try_cast(`{kolom}` as timestamp)"))
+
+
+def als_geheel_getal(kolom):
+    # M Int64.Type rondt af (half naar even); bround doet hetzelfde
+    return F.bround(F.expr(f"try_cast(`{kolom}` as double)")).cast("long")
+
+
+def toon_excel_fouten(df, kolommen):
+    for k in kolommen:
+        n = df.filter(F.col(f"`{k}`").rlike(EXCEL_FOUT)).count()
+        if n:
+            print(f"Excel-foutcellen in '{k}': {n} (worden null)")
+
 src = spark.read.table(SOURCE_TABLE)
+toon_excel_fouten(src, src.columns)
 
 # M: Table.TransformColumnTypes(Afwerking text, Productietermijn in werkdagen Int64, Datum levering WXX date)
 silver = src.select(
     F.col("Afwerking").cast("string").alias("afwerking"),
-    F.col("`Productietermijn in werkdagen`").cast("long").alias("productietermijn_in_werkdagen"),
-    F.col("`Datum levering WXX`").cast("date").alias("datum_levering_wxx"),
+    als_geheel_getal("Productietermijn in werkdagen").alias("productietermijn_in_werkdagen"),
+    als_datum("Datum levering WXX").alias("datum_levering_wxx"),
     F.col("`Datum beschikbaar bij leverancier`").cast("string").alias("datum_beschikbaar_bij_leverancier"),
 )
 

@@ -49,14 +49,35 @@ SOORTEN = {
     "Feestdagen verweerde kleuren": "verweerde_kleuren",
 }
 
+# Bronze bewaart alles als tekst (datums als 'yyyy-MM-dd HH:mm:ss', foutcellen als foutcode zoals '#NAME?').
+# try_cast geeft null bij een ongeldige waarde (ook met ANSI aan), zoals returnErrorValuesAsNull in het originele model.
+EXCEL_FOUT = r"^#(NAME\?|VALUE!|REF!|DIV/0!|N/A|NUM!|NULL!|SPILL!|CALC!|GETTING_DATA)$"
+
+
+def als_datum(kolom):
+    return F.to_date(F.expr(f"try_cast(`{kolom}` as timestamp)"))
+
+
+def als_geheel_getal(kolom):
+    # M Int64.Type rondt af (half naar even); bround doet hetzelfde
+    return F.bround(F.expr(f"try_cast(`{kolom}` as double)")).cast("long")
+
+
+def toon_excel_fouten(df, kolommen):
+    for k in kolommen:
+        n = df.filter(F.col(f"`{k}`").rlike(EXCEL_FOUT)).count()
+        if n:
+            print(f"Excel-foutcellen in '{k}': {n} (worden null)")
+
 src = spark.read.table(SOURCE_TABLE)
+toon_excel_fouten(src, list(SOORTEN))
 
 parts = []
 for kolom, soort in SOORTEN.items():
     parts.append(
         src
         # M: Table.TransformColumnTypes(..., type date) + Table.SelectColumns({kolom})
-        .select(F.col(f"`{kolom}`").cast("date").alias("datum"))
+        .select(als_datum(kolom).alias("datum"))
         # M: Table.SelectRows(each [kolom] <> null)
         .filter(F.col("datum").isNotNull())
         .withColumn("soort", F.lit(soort))
