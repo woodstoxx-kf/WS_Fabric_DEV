@@ -29,6 +29,11 @@
       "path": "Lakehouse",
       "kind": "Lakehouse",
       "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"1a2aa6ba-6c81-4366-9184-d65f3812cb09\"}"
+    },
+    {
+      "path": "https://woodstoxx.sharepoint.com/sites/Projectleiding/Data/Projectleiding%201.0%20-%20in%20opbouw/Interne%20projectleiding/Binnenwerken%20(specifiek)/Woodstoxx_levertermijnen_Afwerkingen_Parket_Versie4_04_11_2026.xlsm",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"a11b68e3-2e37-42b0-a813-f526b2d14a6d\",\"DatasourceId\":\"d6a45a12-56d7-4a63-8c31-cb181c662637\"}"
     }
   ]
 }
