@@ -13,16 +13,6 @@
       "isHidden": true,
       "loadEnabled": false
     },
-    "LevertermijnenWorkbook": {
-      "queryId": "3cd62d6a-2d9a-4de3-a379-13a13a8136c1",
-      "queryName": "LevertermijnenWorkbook",
-      "loadEnabled": false
-    },
-    "TypeerRest": {
-      "queryId": "0b7f0c55-3d3e-4f7a-9a43-6a2b1f6c8e21",
-      "queryName": "TypeerRest",
-      "loadEnabled": false
-    },
     "xl_feestdagen": {
       "queryId": "8c3e2a1d-5f4b-4e6a-b7d9-2c1a0e9f3b74",
       "queryName": "xl_feestdagen",
