@@ -26,72 +26,75 @@
 # CELL ********************
 
 # Fabric notebook (PySpark): Bronze -> Silver voor 'Planning Werk' (Visual Planning Excel-export).
-# Bron : vp_planning_werk (ruwe kopie van Excel.Workbook: Column1..Column6 + Name/Item/Kind/Hidden, eerste rij = koprij)
-# Doel : planning_werk
+# Bron : lh_bronze.bronze.vp_planning_werk (dataflow df_visual_planning: eerste blad van de export, koprij gepromoveerd,
+#        alles als tekst)
+# Doel : lh_silver.silver.planning_werk
 #
 # Mapping modelnaam -> deltakolom
 #   Start date -> start_date          End date -> end_date
 #   PL -> pl                          Resource -> resource
 #   Taak -> taak                      Projectnr -> projectnr
-#   exportVP -> export_vp             (M-kolom 'Item' met koprijwaarde 'exportVP')
-#   Sheet -> sheet                    (M-kolom 'Kind' met koprijwaarde 'Sheet')
-#   false -> hidden                   (M-kolom 'Hidden', kopwaarde FALSE; een kolom genaamd 'false' is niet bruikbaar)
+# Niet overgenomen: exportVP / Sheet / false. Dat waren in het origineel de metadatakolommen van Excel.Workbook
+#   (Item, Kind, Hidden) die door PromoteHeaders een naam kregen; geen data.
 #
 # DAX-kolommen die nog moeten volgen: geen.
 
 from pyspark.sql import functions as F
-from pyspark.sql import Window
 
-SOURCE_TABLE = "lh_bronze.bronze.vp_planning_werk"  # TODO: bronze-tabel bestaat nog niet; naam aanpassen zodra de load er is
+SOURCE_TABLE = "lh_bronze.bronze.vp_planning_werk"  # geladen door dataflow df_visual_planning
 TARGET_TABLE = "lh_silver.silver.planning_werk"
 
-DATA_COLS = [f"Column{i}" for i in range(1, 7)]
+# Bronze bewaart alles als tekst. Datums uit Excel staan als 'yyyy-MM-dd HH:mm:ss'; datums uit de CSV-export staan
+# in het formaat van Visual Planning (in het origineel gelezen met Nederlandse/Belgische landinstelling: dag eerst).
+# Daarom worden enkele formaten geprobeerd; niet herkende datums worden null en worden gemeld.
+DATUM_FORMATEN = [
+    "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd",
+    "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "dd/MM/yyyy",
+    "d/M/yyyy H:mm:ss", "d/M/yyyy H:mm", "d/M/yyyy",
+    "dd-MM-yyyy HH:mm:ss", "dd-MM-yyyy HH:mm", "dd-MM-yyyy",
+]
+
+
+def als_tijdstip(kolom):
+    pogingen = [F.expr(f"try_to_timestamp(trim(`{kolom}`), '{fmt}')") for fmt in DATUM_FORMATEN]
+    return F.coalesce(*pogingen)
+
+
+def als_geheel_getal(kolom):
+    # M Int64.Type rondt af (half naar even); bround doet hetzelfde
+    return F.bround(F.expr(f"try_cast(trim(`{kolom}`) as double)")).cast("long")
+
+
+def meld_niet_herkend(df, bron_kolom, doel_kolom):
+    n = df.filter(F.col(bron_kolom).isNotNull() & (F.trim(F.col(bron_kolom)) != "") & F.col(doel_kolom).isNull()).count()
+    if n:
+        print(f"Niet herkend in '{bron_kolom}': {n} waarden (worden null). Voorbeeld:")
+        df.filter(F.col(bron_kolom).isNotNull() & F.col(doel_kolom).isNull()).select(bron_kolom).show(3, truncate=False)
 
 src = spark.read.table(SOURCE_TABLE)
 
-# M: Table.ExpandTableColumn(Bron, "Data", Column1..Column6) + Table.RemoveColumns({"Name"})
-# De bronze-load kan de kolommen al uitgeklapt hebben; 'Name' wordt hier genegeerd.
-# TODO: volgorde van rijen in de bronze-tabel is nodig voor PromoteHeaders; indien er geen volgorde is,
-#       een rijnummer (_rij) in de load meegeven.
-if "_rij" not in src.columns:
-    src = src.withColumn("_rij", F.monotonically_increasing_id())
-w = Window.orderBy("_rij")
-numbered = src.withColumn("_n", F.row_number().over(w))
-
-# M: Table.PromoteHeaders(..., [PromoteAllScalars=true]) -> eerste rij wordt kolomnamen
-header = numbered.filter(F.col("_n") == 1).first()
-names = {c: str(header[c]) for c in DATA_COLS}
-body = numbered.filter(F.col("_n") > 1)
-for old, new in names.items():
-    body = body.withColumnRenamed(old, new)
-# Koprijwaarden van Item/Kind/Hidden worden kolomnamen exportVP / Sheet / false
-body = (body
-    .withColumnRenamed("Item", "exportVP")
-    .withColumnRenamed("Kind", "Sheet")
-    .withColumnRenamed("Hidden", "false"))
-
 # M: Table.TransformColumnTypes(Start date datetime, End date datetime, Resource/Taak/PL/Projectnr text)
-# exportVP, Sheet blijven tekst; 'false' is boolean
-# TODO: bij niet-ISO tekstdatums in de bron een to_timestamp(kolom, formaat) gebruiken.
-silver = body.select(
-    F.col("`Start date`").cast("timestamp").alias("start_date"),
-    F.col("`End date`").cast("timestamp").alias("end_date"),
-    F.col("PL").cast("string").alias("pl"),
-    F.col("Resource").cast("string").alias("resource"),
-    F.col("Taak").cast("string").alias("taak"),
-    F.col("Projectnr").cast("string").alias("projectnr"),
-    F.col("exportVP").cast("string").alias("export_vp"),
-    F.col("Sheet").cast("string").alias("sheet"),
-    F.col("`false`").cast("boolean").alias("hidden"),
+silver = src.select(
+    als_tijdstip("Start date").alias("start_date"),
+    als_tijdstip("End date").alias("end_date"),
+    F.col("PL").alias("pl"),
+    F.col("Resource").alias("resource"),
+    F.col("Taak").alias("taak"),
+    F.col("Projectnr").alias("projectnr"),
+    F.col("`Start date`").alias("_start_tekst"),
+    F.col("`End date`").alias("_end_tekst"),
 )
+meld_niet_herkend(silver, "_start_tekst", "start_date")
+meld_niet_herkend(silver, "_end_tekst", "end_date")
+silver = silver.drop("_start_tekst", "_end_tekst")
 
 (silver.write.format("delta")
     .mode("overwrite")
     .option("overwriteSchema", "true")
     .saveAsTable(TARGET_TABLE))
 
-print("bron (incl. koprij):", spark.read.table(SOURCE_TABLE).count())
-print("planning_werk:      ", spark.read.table(TARGET_TABLE).count())
+print("bron:         ", src.count())
+print("planning_werk:", spark.read.table(TARGET_TABLE).count())
 
 # METADATA ********************
 

@@ -54,6 +54,8 @@ DAG = {
         {"name": "nb_opportunities_sf_kbg", "path": "nb_opportunities_sf_kbg", "timeoutPerCellInSeconds": 3600, "dependencies": []},
         {"name": "nb_productietermijn", "path": "nb_productietermijn", "timeoutPerCellInSeconds": 3600, "dependencies": []},
         {"name": "nb_statische_lijsten", "path": "nb_statische_lijsten", "timeoutPerCellInSeconds": 3600, "dependencies": []},
+        {"name": "nb_planning_werk", "path": "nb_planning_werk", "timeoutPerCellInSeconds": 3600, "dependencies": []},
+        {"name": "nb_visual_planning", "path": "nb_visual_planning", "timeoutPerCellInSeconds": 3600, "dependencies": []},
         {"name": "nb_verkoopfacturen", "path": "nb_verkoopfacturen", "timeoutPerCellInSeconds": 3600, "dependencies": []},
         {"name": "nb_dim_artikel", "path": "nb_dim_artikel", "timeoutPerCellInSeconds": 3600, "dependencies": ["nb_dim_user"]},
         {"name": "nb_dim_klant", "path": "nb_dim_klant", "timeoutPerCellInSeconds": 3600, "dependencies": ["nb_contacten"]},

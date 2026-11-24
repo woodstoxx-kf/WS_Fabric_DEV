@@ -26,8 +26,9 @@
 # CELL ********************
 
 # Fabric notebook (PySpark): Bronze -> Silver voor 'Visual Planning' (CSV-export).
-# Bron : vp_visual_planning (ruwe kopie van de CSV-export, ';'-gescheiden, 12 kolommen, kolomnamen = koprij)
-# Doel : visual_planning
+# Bron : lh_bronze.bronze.vp_visual_planning (dataflow df_visual_planning: CSV ';', codering 1252, koprij gepromoveerd,
+#        alles als tekst)
+# Doel : lh_silver.silver.visual_planning
 #
 # Mapping modelnaam -> deltakolom
 #   Start date -> start_date          End date -> end_date
@@ -41,33 +42,66 @@
 
 from pyspark.sql import functions as F
 
-SOURCE_TABLE = "lh_bronze.bronze.vp_visual_planning"  # TODO: bronze-tabel bestaat nog niet; naam aanpassen zodra de load er is
+SOURCE_TABLE = "lh_bronze.bronze.vp_visual_planning"  # geladen door dataflow df_visual_planning
 TARGET_TABLE = "lh_silver.silver.visual_planning"
+
+# Bronze bewaart alles als tekst. Datums uit Excel staan als 'yyyy-MM-dd HH:mm:ss'; datums uit de CSV-export staan
+# in het formaat van Visual Planning (in het origineel gelezen met Nederlandse/Belgische landinstelling: dag eerst).
+# Daarom worden enkele formaten geprobeerd; niet herkende datums worden null en worden gemeld.
+DATUM_FORMATEN = [
+    "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd",
+    "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "dd/MM/yyyy",
+    "d/M/yyyy H:mm:ss", "d/M/yyyy H:mm", "d/M/yyyy",
+    "dd-MM-yyyy HH:mm:ss", "dd-MM-yyyy HH:mm", "dd-MM-yyyy",
+]
+
+
+def als_tijdstip(kolom):
+    pogingen = [F.expr(f"try_to_timestamp(trim(`{kolom}`), '{fmt}')") for fmt in DATUM_FORMATEN]
+    return F.coalesce(*pogingen)
+
+
+def als_geheel_getal(kolom):
+    # M Int64.Type rondt af (half naar even); bround doet hetzelfde
+    return F.bround(F.expr(f"try_cast(trim(`{kolom}`) as double)")).cast("long")
+
+
+def meld_niet_herkend(df, bron_kolom, doel_kolom):
+    n = df.filter(F.col(bron_kolom).isNotNull() & (F.trim(F.col(bron_kolom)) != "") & F.col(doel_kolom).isNull()).count()
+    if n:
+        print(f"Niet herkend in '{bron_kolom}': {n} waarden (worden null). Voorbeeld:")
+        df.filter(F.col(bron_kolom).isNotNull() & F.col(doel_kolom).isNull()).select(bron_kolom).show(3, truncate=False)
 
 src = spark.read.table(SOURCE_TABLE)
 
 # M: Table.TransformColumnTypes (datetime, tekst, Projectnr Int64)
 typed = src.select(
-    F.col("`Start date`").cast("timestamp").alias("start_date"),
-    F.col("`End date`").cast("timestamp").alias("end_date"),
-    F.col("`Event type`").cast("string").alias("event_type"),
-    F.col("Taaknaam").cast("string").alias("taaknaam"),
-    F.col("Projectnr").cast("long").alias("projectnr"),
-    F.col("Projecttype").cast("string").alias("projecttype"),
-    F.col("Ref").cast("string").alias("ref"),
-    F.col("`PL(Naam)`").cast("string").alias("pl_naam"),
-    F.col("Resource").cast("string").alias("resource"),
-    F.col("`Resource Naam`").cast("string").alias("resource_naam"),
-    F.col("`Resource Group`").cast("string").alias("resource_group"),
-    F.col("Note").cast("string").alias("note"),
+    als_tijdstip("Start date").alias("start_date"),
+    als_tijdstip("End date").alias("end_date"),
+    F.col("`Event type`").alias("event_type"),
+    F.col("Taaknaam").alias("taaknaam"),
+    als_geheel_getal("Projectnr").alias("projectnr"),
+    F.col("Projecttype").alias("projecttype"),
+    F.col("Ref").alias("ref"),
+    F.col("`PL(Naam)`").alias("pl_naam"),
+    F.col("Resource").alias("resource"),
+    F.col("`Resource Naam`").alias("resource_naam"),
+    F.col("`Resource Group`").alias("resource_group"),
+    F.col("Note").alias("note"),
+    F.col("`Start date`").alias("_start_tekst"),
+    F.col("`End date`").alias("_end_tekst"),
 )
 
 # M: Table.SelectRows(each Text.Contains([Taaknaam], "TRAP") or Text.Contains([Taaknaam], "TREDE"))
 # Text.Contains is hoofdlettergevoelig; Column.contains ook. Rijen met Taaknaam = null vallen weg (in M geeft dat een fout).
 filtered = typed.filter(F.col("taaknaam").contains("TRAP") | F.col("taaknaam").contains("TREDE"))
+meld_niet_herkend(filtered, "_start_tekst", "start_date")
+meld_niet_herkend(filtered, "_end_tekst", "end_date")
 
 # M: Table.TransformColumnTypes(Projectnr type text), na de Int64-conversie (dus zonder voorloopnullen/decimalen)
-silver = filtered.withColumn("projectnr", F.col("projectnr").cast("string"))
+silver = (filtered
+    .withColumn("projectnr", F.col("projectnr").cast("string"))
+    .drop("_start_tekst", "_end_tekst"))
 
 (silver.write.format("delta")
     .mode("overwrite")
