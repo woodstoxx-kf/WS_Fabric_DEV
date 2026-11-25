@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_gold_fct_projectie"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "772104be-4c95-4da6-ba6f-a470c3a40997"
+  }
+}

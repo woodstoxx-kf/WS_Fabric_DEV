@@ -123,6 +123,13 @@ kp = spark.read.table(S + "fct_klantenpost")
 # Peildatum voor de TODAY()-kolommen (Spark rekent standaard in UTC)
 peildatum = F.to_date(F.from_utc_timestamp(F.current_timestamp(), "Europe/Brussels"))
 
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 # ---------------------------------------------------------------------------
@@ -163,6 +170,13 @@ hp_posten = (pp.filter(F.col("hoofdproject").isNotNull())
         # M 'Eerste datum project': vroegste boekingsdatum op 100/300 (alle boekingssoorten) per hoofdproject
         F.min(F.when(plaatsing_code, F.col("boekingsdatum"))).cast("date").alias("_eerste_boeking"),
     ))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 
@@ -207,6 +221,13 @@ saldo_klant = (kp.filter(F.col("open") == F.lit(True))
     .join(deelproject_nrs, F.col("project") == F.col("_deel_nr"), "left_anti")
     .groupBy(F.col("klantnummer").alias("_kl"))
     .agg(F.sum("resterend_bedrag").alias("_saldo_klant")))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 
@@ -335,6 +356,13 @@ g = (g
     .withColumn("is_workload_project", F.col("is_workload_project") & (F.col("optelling") != 0) & F.col("datum_opstart").isNotNull())
     .withColumn("is_projectie_project", F.col("is_projectie_project") & (F.col("optelling") != 0))
 )
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 
@@ -465,6 +493,13 @@ g = (g
     .withColumn("nominale_marge_verkoper", F.when(niveau0, F.col("omzet_sales") * F.col("marge_verkoper")).otherwise(F.lit(0.0)))
 )
 
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
 # 5. Wegschrijven
@@ -490,6 +525,13 @@ out = g.select(*p.columns, *NIEUWE_KOLOMMEN)
     .mode("overwrite")
     .option("overwriteSchema", "true")
     .saveAsTable(TARGET_TABLE))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 
