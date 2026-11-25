@@ -34,7 +34,7 @@
 #   Start date -> start_date          End date -> end_date
 #   Event type -> event_type          Taaknaam -> taaknaam
 #   Projectnr -> projectnr            Projecttype -> projecttype
-#   Ref -> ref                        PL(Naam) -> pl_naam
+#   Ref -> ref                        PL(Naam) (in bronze: PL_Naam_) -> pl_naam
 #   Resource -> resource              Resource Naam -> resource_naam
 #   Resource Group -> resource_group  Note -> note
 #
@@ -80,6 +80,9 @@ def meld_niet_herkend(df, bron_kolom, doel_kolom):
 
 src = spark.read.table(SOURCE_TABLE)
 
+# De dataflow vervangt tekens die Delta niet toelaat in kolomnamen: 'PL(Naam)' wordt 'PL_Naam_'
+PL_NAAM = next((c for c in ("PL(Naam)", "PL_Naam_") if c in src.columns), "PL(Naam)")
+
 # M: Table.TransformColumnTypes (datetime, tekst, Projectnr Int64)
 typed = src.select(
     als_tijdstip("Start date").alias("start_date"),
@@ -89,7 +92,7 @@ typed = src.select(
     als_geheel_getal("Projectnr").alias("projectnr"),
     F.col("Projecttype").alias("projecttype"),
     F.col("Ref").alias("ref"),
-    F.col("`PL(Naam)`").alias("pl_naam"),
+    F.col(f"`{PL_NAAM}`").alias("pl_naam"),
     F.col("Resource").alias("resource"),
     F.col("`Resource Naam`").alias("resource_naam"),
     F.col("`Resource Group`").alias("resource_group"),
