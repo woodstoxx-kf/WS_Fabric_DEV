@@ -30,9 +30,13 @@
 # Beslissing A1 (25/11/2026): één brede gold-tabel die ProjectenNAV, Projecten en Projecten (4) vervangt:
 #   = silver dim_project (alle rijlogica, vlaggen) + de kolommen die in het origineel over tabellen heen aggregeren
 #     (berekende DAX-kolommen van ProjectenNAV en de M-joins van Projecten / Projecten (4)).
+# Beslissing C1 (25/11/2026): ook de bonuskolommen van Bonusprojecten staan in deze tabel (cel 4); 'Bonusprojecten' is
+#   deze tabel met filter is_bonus_project. Beslissingen C2, C3 en B18: zie cel 4.
 #   Direct Lake ondersteunt geen berekende kolommen, daarom worden ze hier berekend.
 #
-# Bronnen : lh_silver.silver.dim_project, fct_budgetpost, fct_projectpost, fct_aankoop, fct_klantenpost
+# Bronnen : lh_silver.silver.dim_project, fct_budgetpost, fct_projectpost, fct_aankoop, fct_klantenpost,
+#           ref_bonus_persoon, ref_bonus_projecttype, ref_bonus_bum, ref_bonus_schijf, ref_bonus_parameter
+#           (referentietabellen voor de bonus, gemaakt door nb_statische_lijsten)
 # Doel    : lh_gold.projectstatus.dim_project   (één rij per BC-project, zelfde sleutel 'key' als silver)
 # Runvolgorde: na nb_run_silver (pl_silver_to_gold)
 #
@@ -59,7 +63,8 @@
 #       draait. In Import werden ze ook alleen bij een refresh herberekend, dus hetzelfde gedrag bij een dagelijkse run.
 #
 # Niet in deze tabel (bewust):
-#   - Bonus EPL/IPL, Extra EPL/IPL, Potentiële bonus -> volgen in fct_bonus (steunen op verschil_marge van deze tabel).
+#   - Potentiële bonus EPL/IPL, Staffel, Marge gecorrigeerd, Te gebruiken marge, Variabel loon Robbe Calculator (niet
+#     gebruikt in het rapport; zie cel 4 'Bonus').
 #   - Plaatsing-maandkolommen (Plaatsing 08/2023 ... 2025) -> volgen in fct_projectie_dag.
 #   - Projecten (4): Startdatum, Stopdatum, Backorder per dag, Resterende werkdagen per dag -> fct_projectie_dag.
 #   - ranking (RANKX) -> measure in het semantisch model; 'Marge' steunt op de What-if-parameter -> model.
@@ -317,6 +322,128 @@ g = (g
     .withColumn("is_projectie_project", F.col("is_projectie_project") & (F.col("optelling") != 0))
 )
 
+# CELL ********************
+
+# ---------------------------------------------------------------------------
+# 4. Bonus (vervangt de berekende kolommen van Bonusprojecten en de bonuskolommen van ProjectenNAV)
+#    C1: de bonuskolommen staan in deze tabel; 'Bonusprojecten' = deze tabel met filter is_bonus_project (incl. INTERN).
+#    C2: één set regels = die van Bonusprojecten (recentste versie), ook voor de bonusvelden die het rapport uit
+#        ProjectenNAV haalde. ProjectenNAV rekende Bonus IPL = Bonus EPL / 3 (zonder uitzondering per persoon) en
+#        Extra EPL zonder datumregel en zonder persoonsfactor; dat vervalt.
+#    C3: namen, schijven en vaste waarden komen uit de referentietabellen van nb_statische_lijsten (ref_bonus_*);
+#        namen en projecttypes worden hoofdletterongevoelig vergeleken na trim (zoals DAX).
+#    B18: 'Nominale Marge PL' en 'Nominale Marge Verkoper' deelden in Bonusprojecten de marge nog eens door 100 (M had al
+#        gedeeld), waardoor de measures 'Berekende marge PL2' / 'Berekende marge Verkoper2' ~0,33% toonden i.p.v. ~33%.
+#        Hier zonder die deling: nominale_marge_pl (hierboven, = ProjectenNAV-formule) en nominale_marge_verkoper.
+#    Niet overgenomen (niet gebruikt in het rapport): Staffel, Marge gecorrigeerd, Te gebruiken marge, Variabel loon Robbe
+#        Calculator, Potentiële Bonus EPL/IPL. Staffel was bovendien kapot: marges als breuk (0,35) werden vergeleken met
+#        33..47, waardoor 18.138 van de 18.205 projecten de minimumstaffel 0,2% kregen (origineel, 20/11).
+#    De measures van Bonusprojecten (Totaal gefactureerd 2, Totaal Kosten 2, huidige marge 2, Marge Nominaal 2) rekenden
+#        op 'ProjectPosten (2)' = dezelfde data als ProjectPosten; in het model worden het de gewone measures.
+# ---------------------------------------------------------------------------
+def sleutel(c):
+    """Vergelijkingssleutel voor namen/types: hoofdletterongevoelig en zonder spaties rond (zoals DAX-vergelijking)."""
+    return F.upper(F.trim(F.col(c)))
+
+
+ref_persoon = spark.read.table(S + "ref_bonus_persoon").withColumn("_naam", sleutel("naam"))
+ref_type = spark.read.table(S + "ref_bonus_projecttype").withColumn("_type", sleutel("project_type_hoofdproject"))
+ref_bum = spark.read.table(S + "ref_bonus_bum").withColumn("_bum", sleutel("bum"))
+schijven = spark.read.table(S + "ref_bonus_schijf").orderBy("volgorde").collect()
+par = {r["naam"]: r["waarde"] for r in spark.read.table(S + "ref_bonus_parameter").collect()}
+DATUM_NIEUWE_REGELING = par["datum_nieuwe_regeling"]
+IPL_DELER_STANDAARD = float(par["ipl_deler_standaard"])
+EXTRA_AANDEEL = float(par["extra_aandeel"])
+CALCULATOR_PREFIX = par["calculator_prefix"].strip().upper()
+CALCULATOR_AANDEEL_EPL = float(par["calculator_aandeel_epl"])
+
+epl_ref = ref_persoon.select(F.col("_naam").alias("_epl_naam"), F.col("geen_bonus_epl").alias("_epl_geen_bonus"),
+                             F.col("factor_epl").alias("_epl_factor"), F.col("geen_bum").alias("_epl_geen_bum"),
+                             F.col("bum_voor_epl").alias("_epl_bum"))
+ipl_ref = ref_persoon.select(F.col("_naam").alias("_ipl_naam"), F.col("ipl_deler").alias("_ipl_deler"),
+                             F.col("ipl_deler_vanaf_jaar").alias("_ipl_vanaf_jaar"), F.col("geen_extra_ipl").alias("_ipl_geen_extra"))
+type_ref = ref_type.select(F.col("_type").alias("_t_type"), F.col("geen_bum").alias("_type_geen_bum"), F.col("bum").alias("_type_bum"))
+
+# Marge PL hoofdproject volgens Bonusprojecten: LOOKUPVALUE binnen Bonusprojecten (incl. INTERN), terwijl silver
+# marge_pl_hoofdproject binnen ProjectenNAV (zonder INTERN) opzoekt. Verschil alleen voor rijen waarvan het hoofdproject
+# INTERN is. Daarom voor de bonus een eigen Verschil Marge (zelfde Marge NC: ProjectPosten (2) = ProjectPosten).
+mpl_bonus = g.filter("is_bonus_project").select(F.col("projectnummer").alias("_mplb_nr"),
+                                                F.col("marge_projectleider").alias("_marge_pl_hp_bonus"))
+
+g = (g
+    .join(mpl_bonus, F.col("hoofdproject") == F.col("_mplb_nr"), "left")
+    .join(epl_ref, sleutel("epl") == F.col("_epl_naam"), "left")
+    .join(ipl_ref, sleutel("ipl") == F.col("_ipl_naam"), "left")
+    .join(type_ref, sleutel("project_type_hoofdproject") == F.col("_t_type"), "left"))
+
+# Verschil Marge (Bonusprojecten) = IF(Niveau=0, Marge NC - Marge PL hoofdproject, 0); lege Marge PL telt als 0
+vm = (F.when(niveau0, F.col("marge_nc") - F.coalesce(F.col("_marge_pl_hp_bonus"), F.lit(0.0))).otherwise(F.lit(0.0)))
+# Nieuwe regeling: Datum CA hoofdproject > 31/08/2024. Lege datum -> oude regeling (BLANK > datum is onwaar in DAX).
+nieuw = F.coalesce(F.col("datum_ca_hoofdproject") >= F.lit(DATUM_NIEUWE_REGELING).cast("date"), F.lit(False))
+
+# Bonuspercentage: eerste schijf met verschil_marge >= ondergrens (ref_bonus_schijf). Lege Verschil Marge (Marge NC leeg
+# omdat er niets gefactureerd is) valt in de laagste schijf; de bonus wordt dan toch 0 of leeg (x leeg gefactureerd bedrag).
+pct = None
+for s_ in schijven:
+    waarde = F.when(nieuw, F.lit(s_["pct_nieuw"])).otherwise(F.lit(s_["pct_oud"]))
+    if s_["ondergrens"] is None:
+        pct = waarde if pct is None else pct.otherwise(waarde)
+    else:
+        voorwaarde = vm >= F.lit(s_["ondergrens"])
+        pct = F.when(voorwaarde, waarde) if pct is None else pct.when(voorwaarde, waarde)
+
+factor_epl = F.coalesce(F.col("_epl_factor"), F.lit(1.0))
+
+g = (g
+    .withColumn("verschil_marge_bonus", vm)
+    # Bonus EPL = 0 voor uitgesloten EPL; anders schijfpercentage x [Totaal gefactureerd] van het hoofdproject
+    #   (CALCULATE(..., FILTER(ALL(ProjectPosten (2)), [Hoofdproject] = [Projectnummer])) = omzet_gefactureerd, A2) x factor
+    .withColumn("bonus_epl",
+        F.when(F.coalesce(F.col("_epl_geen_bonus"), F.lit(False)), F.lit(0.0))
+         .otherwise(pct * F.col("omzet_gefactureerd") * factor_epl))
+    # Extra EPL = 0 in de nieuwe regeling; anders Bonus EPL / 1,2 x 0,2 als Verschil Marge >= 0, x factor EPL
+    #   (de factor zit ook al in Bonus EPL: zo overgenomen uit het origineel)
+    .withColumn("extra_epl",
+        F.when(nieuw, F.lit(0.0))
+         .when(F.coalesce(vm >= 0, F.lit(False)), F.col("bonus_epl") * EXTRA_AANDEEL)
+         .otherwise(F.lit(0.0)) * factor_epl)
+    # Bonus IPL = (Bonus EPL - Extra EPL) / ipl_deler voor de IPL met eigen deler vanaf het opgegeven jaar (Datum CA
+    #   hoofdproject), anders Bonus EPL / 3
+    .withColumn("bonus_ipl",
+        F.when(F.col("_ipl_deler").isNotNull() & F.coalesce(F.year("datum_ca_hoofdproject") >= F.col("_ipl_vanaf_jaar"), F.lit(False)),
+               (F.col("bonus_epl") - F.col("extra_epl")) / F.col("_ipl_deler"))
+         .otherwise(F.col("bonus_epl") / IPL_DELER_STANDAARD))
+    # Extra IPL = 0 in de nieuwe regeling of voor een IPL zonder extra; anders Bonus IPL / 1,2 x 0,2 als Verschil Marge >= 0
+    .withColumn("extra_ipl",
+        F.when(nieuw, F.lit(0.0))
+         .when(F.coalesce(F.col("_ipl_geen_extra"), F.lit(False)), F.lit(0.0))
+         .when(F.coalesce(vm >= 0, F.lit(False)), F.col("bonus_ipl") * EXTRA_AANDEEL)
+         .otherwise(F.lit(0.0)))
+    # BUM: voorrang zoals de IF-keten van het origineel (zie ref_bonus_projecttype); geen BUM = "" (zoals het origineel)
+    .withColumn("bum",
+        F.when(F.coalesce(F.col("_type_geen_bum"), F.lit(False)), F.lit(""))
+         .when(F.coalesce(F.col("_epl_geen_bum"), F.lit(False)), F.lit(""))
+         .when(F.col("_epl_bum").isNotNull(), F.col("_epl_bum"))
+         .when(F.col("_type_bum").isNotNull(), F.col("_type_bum"))
+         .otherwise(F.lit("")))
+)
+g = (g
+    .join(ref_bum.select(F.col("_bum").alias("_b_bum"), F.col("aandeel").alias("_bum_aandeel")),
+          sleutel("bum") == F.col("_b_bum"), "left")
+    # Bonus BUM = Bonus EPL x aandeel van de BUM (ref_bonus_bum), anders 0
+    .withColumn("bonus_bum", F.when(F.col("_bum_aandeel").isNotNull(), F.col("bonus_epl") * F.col("_bum_aandeel")).otherwise(F.lit(0.0)))
+    # Variabel loon Robbe Calculator - Deel EPL = Bonus EPL / 2 als de calculatorcode met RN begint, anders 0
+    .withColumn("variabel_loon_calculator_deel_epl",
+        F.when(F.upper(F.substring(F.coalesce(F.col("calculator"), F.lit("")), 1, len(CALCULATOR_PREFIX))) == CALCULATOR_PREFIX,
+               F.col("bonus_epl") * CALCULATOR_AANDEEL_EPL).otherwise(F.lit(0.0)))
+    # Nominale Marge Verkoper = IF(Niveau=0, Omzet Sales x Marge Verkoper, 0) (B18: zonder extra /100;
+    #   Marge Verkoper leeg = 0, zoals M van Bonusprojecten)
+    .withColumn("nominale_marge_verkoper", F.when(niveau0, F.col("omzet_sales") * F.col("marge_verkoper")).otherwise(F.lit(0.0)))
+)
+
+# CELL ********************
+
+# 5. Wegschrijven
 # A2: aggregaten per hoofdproject alleen op de rij van het hoofdproject. De join op projectnummer = hoofdproject zorgt daar
 # al voor; voor deelprojecten blijven budget/omzet/uren leeg en worden backorder/resterende uren/optelling 0 (zoals M bij
 # een ontbrekende join).
@@ -329,6 +456,9 @@ NIEUWE_KOLOMMEN = [
     "datum_opstart", "datum_einde", "maand_opstart", "maand_einde",
     "aantal_middellijsten", "openstaand_saldo_klant", "aandeel_eigen_plaatsing_pct", "aandeel_eigen_plaatsing", "gestart",
     "peildatum", "resterende_dagen", "resterende_aantal_dagen", "gepasseerde_dagen",
+    # bonus (cel 4)
+    "verschil_marge_bonus", "bonus_epl", "bonus_ipl", "extra_epl", "extra_ipl", "bum", "bonus_bum",
+    "variabel_loon_calculator_deel_epl", "nominale_marge_verkoper",
 ]
 out = g.select(*p.columns, *NIEUWE_KOLOMMEN)
 
@@ -352,6 +482,10 @@ r.select(*[F.round(F.sum(c), 2).alias(c) for c in ("budget", "omzet_gefactureerd
                                                    "resterende_uren", "nominale_marge_pl", "openstaand_saldo_klant")]).show(vertical=True)
 r.groupBy("gestart").count().orderBy("gestart").show(truncate=False)
 r.groupBy("aandeel_eigen_plaatsing").count().orderBy("aandeel_eigen_plaatsing").show(truncate=False)
+print("bonus binnen is_bonus_project per jaar Datum CA hoofdproject:")
+(res.filter("is_bonus_project").groupBy(F.year("datum_ca_hoofdproject").alias("jaar_ca"))
+    .agg(*[F.round(F.sum(c), 0).alias(c) for c in ("bonus_epl", "bonus_ipl", "extra_epl", "extra_ipl", "bonus_bum")])
+    .orderBy("jaar_ca").show(truncate=False))
 
 # METADATA ********************
 
