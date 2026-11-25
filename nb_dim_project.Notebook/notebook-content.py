@@ -44,6 +44,7 @@
 #
 # Logica uit M (Power Query) wordt exact nagebouwd (M vergelijkt tekst hoofdlettergevoelig), behalve de beslissingen:
 #   B6: 'Extra status' 12-VERLOREN hoofdletterongevoelig -> status '5. Verloren' (in BC staat het in hoofdletters)
+#   B14: Combinatie leest Binnenwerk/Buitenwerk hoofdletterongevoelig
 #   B7: verkoper_key = bedrijf-verkoper (het origineel verwees naar de niet-bestaande kolom 'Verkopercode')
 # Logica uit DAX (berekende kolommen) vergelijkt tekst hoofdletterongevoelig en behandelt "" gelijk aan BLANK, zoals DAX.
 #   B13 (nieuw): 'Email PL' zocht de EPL op in Resources[Name] (= bedrijfsnaam) en was daardoor altijd leeg;
@@ -51,6 +52,7 @@
 # Niet in silver (volgen in gold of het semantisch model): Budget, Marge NC, nominale marges, uren, bonus, Plaatsing-
 #   kolommen, TODAY()-kolommen, ranking, en 'Marge' (steunt op de What-if-parameter 'Marge').
 
+from pyspark.sql import Window
 from pyspark.sql import functions as F
 
 BEDRIJF = "Woodstoxx"  # M: parameter Bedrijf
@@ -203,9 +205,19 @@ afwerking = (spark.read.table(B + "cmfrtAPIJobPlanningLinesCalcExt")
     .filter(F.col("cmfrtJONo") == "AFWTEBEPALEN")
     .select(F.col("cmfrtJOJobNo").cast("string").alias("_a_project")).distinct()
     .withColumn("afwerking_te_bepalen", F.lit("AFWTEBEPALEN")))
+# Resources: rijen zonder naam tellen niet mee (in het origineel waren die null en koppelden ze niet aan een lege EPL).
+# Komt een naam meermaals voor (bv. Alexander Reynaert), dan wint de rij met de meeste ingevulde velden.
+# Lege e-mail -> null.
+def gevuld(c):
+    return F.when(F.trim(F.coalesce(F.col(c), F.lit(""))) != "", 1).otherwise(0)
+
 resource = (spark.read.table(S + "dim_resource")
-    .select(F.col("resource_naam").alias("_r_naam"), "binnenwerk", "buitenwerk", F.col("e_mail").alias("email_pl"))
-    .dropDuplicates(["_r_naam"]))
+    .filter(F.trim(F.coalesce(F.col("resource_naam"), F.lit(""))) != "")
+    .withColumn("_score", gevuld("e_mail") + gevuld("binnenwerk") + gevuld("buitenwerk"))
+    .withColumn("_rn", F.row_number().over(Window.partitionBy("resource_naam").orderBy(F.desc("_score"), "resource_key")))
+    .filter("_rn = 1")
+    .select(F.col("resource_naam").alias("_r_naam"), "binnenwerk", "buitenwerk",
+            F.when(F.trim("e_mail") != "", F.col("e_mail")).alias("email_pl")))
 kbg = spark.read.table(S + "dim_aantal_projecten_kbg").select(
     F.col("hoofdproject").alias("_k_hoofdproject"), F.col("aantal_subprojecten"))
 provincie_map = {r["prefix"]: r["provincie"] for r in spark.read.table(S + "ref_postcode_provincie").collect()}
@@ -229,11 +241,14 @@ p = p.withColumn("werf_provincie",
                            F.element_at(prov_expr, F.substring("werf_postcode", 1, 1)), F.lit(""))))
 
 # M: Combinatie (Binnenwerk/Buitenwerk van de EPL x projecttype)
+# B14: Binnenwerk/Buitenwerk hoofdletterongevoelig (in BC staan ook "Ja", "ja"); projecttype zoals M.
+binnen_ja = F.upper(F.trim("binnenwerk")) == "JA"
+buiten_ja = F.upper(F.trim("buitenwerk")) == "JA"
 p = p.withColumn("combinatie",
-    F.when((F.col("binnenwerk") == "JA") & (F.col("buitenwerk") == "JA"), "Nee")
+    F.when(binnen_ja & buiten_ja, "Nee")
      .when(F.col("project_type").isin("INTERN", "", "SAMPLE", "MARKETING", "R EN D"), "Nee")
-     .when((F.col("binnenwerk") == "JA") & ~F.col("project_type").contains("P"), "Ja")
-     .when((F.col("buitenwerk") == "JA") & F.col("project_type").contains("P"), "Ja")
+     .when(binnen_ja & ~F.col("project_type").contains("P"), "Ja")
+     .when(buiten_ja & F.col("project_type").contains("P"), "Ja")
      .otherwise("Nee"))
 
 # ---------------------------------------------------------------------------
