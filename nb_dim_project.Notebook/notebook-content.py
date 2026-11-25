@@ -96,7 +96,13 @@ def dax_leeg(c):
 
 
 def num(c):
-    return F.expr(f"try_cast(`{c}` as double)")
+    # Getal uit een BC-veld. De custom fields (bv. Marge Verkoper "38,75") staan als tekst met een DECIMALE KOMMA;
+    # M zette ze om met de Nederlandse landinstelling. Een gewone try_cast maakte er null van (fout ontdekt op 25/11/2026:
+    # 2/3 van de marges ontbrak). Aanname: bevat de tekst een komma, dan is die het decimaalteken en is een punt een
+    # duizendtalscheiding ("1.234,5" -> 1234.5); zonder komma is een punt het decimaalteken (API-getallen zoals "35.000000").
+    t = F.trim(F.col(c).cast("string"))
+    t = F.when(t.contains(","), F.regexp_replace(F.regexp_replace(t, r"\.", ""), ",", ".")).otherwise(t)
+    return t.try_cast("double")
 
 
 # ---------------------------------------------------------------------------
