@@ -26,8 +26,8 @@
 # CELL ********************
 
 # Fabric notebook (PySpark): Bronze -> Silver voor 'Planning Werk' (Visual Planning Excel-export).
-# Bron : lh_bronze.bronze.vp_planning_werk (dataflow df_visual_planning: eerste blad van de export, koprij gepromoveerd,
-#        alles als tekst)
+# Bron : lh_bronze.bronze.vp_planning_werk (notebook nb_bronze_planning_werk: eerste blad van de export, koprij als
+#        kolomnamen, alles als tekst)
 # Doel : lh_silver.silver.planning_werk
 #
 # Mapping modelnaam -> deltakolom
@@ -41,7 +41,7 @@
 
 from pyspark.sql import functions as F
 
-SOURCE_TABLE = "lh_bronze.bronze.vp_planning_werk"  # geladen door dataflow df_visual_planning
+SOURCE_TABLE = "lh_bronze.bronze.vp_planning_werk"  # geladen door notebook nb_bronze_planning_werk
 TARGET_TABLE = "lh_silver.silver.planning_werk"
 
 # Bronze bewaart alles als tekst. Datums uit Excel staan als 'yyyy-MM-dd HH:mm:ss'; datums uit de CSV-export staan
