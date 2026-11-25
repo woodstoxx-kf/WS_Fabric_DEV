@@ -125,6 +125,20 @@ df = (
     .drop("_key", "key")
     # M: NestedJoin Artikelen op Nummer (left outer) + expand Productgroep, Artikelcategorie
     .join(art, "nummer", "left")
+    # DAX 'Nog te verwerken' = Aantal - Aantal verwerkt (E2: rijlogica in silver). BLANK telt als 0, beide leeg -> leeg.
+    .withColumn("nog_te_verwerken",
+        F.when(F.col("aantal").isNull() & F.col("aantal_verwerkt").isNull(), F.lit(None).cast("double"))
+         .otherwise(F.coalesce(F.col("aantal"), F.lit(0.0)) - F.coalesce(F.col("aantal_verwerkt"), F.lit(0.0))))
+    # DAX 'Nog te verwerken kost - CA' = Kostprijs x Nog te verwerken ALS Nog te verwerken > 1 (zo in het origineel: > 1,
+    #   niet > 0) EN Extra status = "9-COMM. AFGESLOTEN" EN Status = "Approved" EN Productgroep niet Toebehoren/DIVERS/KIT;
+    #   anders 0. Vergelijkingen hoofdletterongevoelig zoals DAX; lege productgroep telt als 'niet uitgesloten' (BLANK <> x).
+    .withColumn("nog_te_verwerken_kost_ca",
+        F.when((F.col("nog_te_verwerken") > 1)
+               & (F.upper(F.coalesce(F.col("extra_status"), F.lit(""))) == "9-COMM. AFGESLOTEN")
+               & (F.upper(F.coalesce(F.col("status"), F.lit(""))) == "APPROVED")
+               & ~F.upper(F.coalesce(F.col("productgroep"), F.lit(""))).isin("TOEBEHOREN", "DIVERS", "KIT"),
+               F.col("kostprijs") * F.col("nog_te_verwerken"))
+         .otherwise(F.lit(0.0)))
 )
 
 COLUMNS = [
@@ -135,6 +149,7 @@ COLUMNS = [
     "te_verwerken_aantal_basis", "aantal_verwerkt", "aantal_basis", "identifier_1", "identifier_2",
     "leverancier", "type_verwerking", "status", "meetstaatcode", "meetstaatlijn", "uitvoerder",
     "productgroep", "artikelcategorie", "datum_goedgekeurd", "creatie",
+    "nog_te_verwerken", "nog_te_verwerken_kost_ca",
 ]
 df = df.select(*COLUMNS)
 

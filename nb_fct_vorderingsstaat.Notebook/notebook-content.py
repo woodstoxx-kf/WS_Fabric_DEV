@@ -43,7 +43,8 @@
 #   Project omschrijving -> project_omschrijving | Geboekte factuur -> geboekte_factuur (cmfrtMSPostedInvoices)
 #   PSKey -> ps_key | Boekingsdatum -> boekingsdatum | Opmerkingen -> opmerkingen (cmfrtMSCustomField1)
 #
-# DAX-kolommen die nog moeten volgen: Bewakingscode (constante "950"), Leeftijd, Doorlooptijd, Penaliteit VS (TODAY()-afhankelijk).
+# DAX-kolom Bewakingscode (constante "950", voor de relatie met Bewakingscodes): hier (beslissing E2).
+# Leeftijd, Doorlooptijd, Penaliteit VS (TODAY()-afhankelijk): in gold (nb_gold_feiten).
 # Klantnaam = kolom klant (billToName) uit dim_subproject_map; de controle op het bestaan van de kolom blijft als vangnet.
 # TODO: Text.From(getal, "nl-BE") wordt cast(long).cast(string); controleren dat de nummers in bronze gehele getallen zijn.
 
@@ -100,11 +101,13 @@ silver = (basis
     .join(sub, F.col("key") == F.col("sp_key"), "left").drop("sp_key")
     # M: NestedJoin Verkoopfacturen (2) (LeftOuter) op PSKey
     .join(vf2, F.col("ps_key") == F.col("vf_ps_key"), "left").drop("vf_ps_key")
+    # DAX Bewakingscode = "950" (constante: vorderingsstaten horen bij de bewakingscode omzet)
+    .withColumn("bewakingscode", F.lit("950"))
     .select(
         "vorderingsstaat", "bedrijf", "key", "klantnaam", "ipl", "epl", "hoofdproject", "creatie_datum", "project",
         "einde_periode", "volgnummer", "start_periode", "nummer", "status", "versie", "bedrag",
         "cmfrt_ms_credit_memos", "cmfrt_ms_invoices", "project_omschrijving", "geboekte_factuur", "ps_key",
-        "boekingsdatum", "opmerkingen",
+        "boekingsdatum", "opmerkingen", "bewakingscode",
     ))
 
 (silver.write.format("delta")

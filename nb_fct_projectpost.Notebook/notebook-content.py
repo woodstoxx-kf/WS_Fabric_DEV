@@ -51,8 +51,8 @@
 #   DocumentKey -> document_key
 #
 # DAX-kolommen die nog moeten volgen (NIET in dit notebook):
-#   - 'absoluut Aantal' = ABS(Aantal)
-#   - Plaatser = LOOKUPVALUE(Resources[Resource Naam], Resources[No], Nummer)  (join met dim_resource)
+#   - 'absoluut Aantal' = ABS(Aantal): vervalt (niet gebruikt in het rapport of in measures).
+#   - Plaatser = LOOKUPVALUE(Resources[Resource Naam], Resources[No], Nummer): hier berekend (beslissing E2), zie onderaan.
 #
 # Verwacht van andere notebooks:
 #   dim_subproject_map : key, hoofdproject, projecttype
@@ -69,6 +69,15 @@ BEDRIJF = "Woodstoxx"
 src = spark.read.table(SOURCE_TABLE)
 sub = spark.read.table("lh_silver.silver.dim_subproject_map").select("key", "hoofdproject", "projecttype")
 art = spark.read.table("lh_silver.silver.dim_artikel").select("nummer", "productgroep", "artikelcategorie")
+# Plaatser: LOOKUPVALUE(Resources[Resource Naam], Resources[No], ProjectPosten[Nummer]).
+#   Aannames: zoals LOOKUPVALUE op ALLE posten (ook artikelposten: valt een artikelnummer samen met een resourcenummer,
+#   dan krijgt die post ook een plaatser, zoals in het origineel). Heeft hetzelfde resourcenummer meerdere namen, dan gaf
+#   LOOKUPVALUE een fout (het model zet fouten om naar leeg) -> hier leeg. Runvolgorde: na nb_dim_resource.
+plaatser = (spark.read.table("lh_silver.silver.dim_resource")
+    .filter(F.col("no").isNotNull())
+    .groupBy(F.col("no").alias("_res_no"))
+    .agg(F.countDistinct("resource_naam").alias("_n"), F.first("resource_naam", ignorenulls=True).alias("_naam"))
+    .select("_res_no", F.when(F.col("_n") == 1, F.col("_naam")).alias("plaatser")))
 
 df = (
     src
@@ -106,6 +115,7 @@ df = (
     .withColumn("totale_omzet", F.col("totale_omzet") * F.lit(-1.0))
     .withColumn("budget_key", F.concat_ws("-", "bedrijf", "bewakingscode"))
     .withColumn("document_key", F.concat_ws("-", "bedrijf", "document_nr"))
+    .join(plaatser, F.col("nummer") == F.col("_res_no"), "left").drop("_res_no")
 )
 
 COLUMNS = [
@@ -113,7 +123,7 @@ COLUMNS = [
     "artikelcategorie", "projectnummer", "boekingsdatum", "document_nr", "type", "nummer",
     "omschrijving_1", "aantal", "kostprijs", "totale_kosten", "totale_omzet", "eenheid", "boekingssoort",
     "product_boekingsgroep", "bewakingscode", "omschrijving_2", "leveranciersnaam", "leverancier",
-    "item_key", "document_key",
+    "item_key", "document_key", "plaatser",
 ]
 df = df.select(*COLUMNS)
 

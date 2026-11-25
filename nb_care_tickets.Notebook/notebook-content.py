@@ -30,8 +30,8 @@
 #          lh_bronze.bronze.`Woodstoxx Onderhoud` (SharePoint-lijst 0eb51955..., ruwe kopie)
 # Doel   : care_tickets
 #
-# Nog te volgen als DAX (niet in dit notebook): Documenten, Link, Kleur
-#   (Link gebruikt Id en de C-prefix van c_nummer; Kleur gebruikt gemaakt + status + TODAY()).
+# DAX-kolommen Documenten en Link: hier berekend (beslissing E2, zie onderaan).
+# Kleur (gemaakt + status + TODAY()): in gold (nb_gold_feiten).
 #
 # Mapping modelnaam -> deltakolom
 #   C-nummer -> c_nummer                              Status -> status
@@ -176,6 +176,21 @@ silver = combined.select(*[
     (F.col(f"`{src}`").cast(dtype) if src in combined.columns else F.lit(None).cast(dtype)).alias(dst)
     for src, dst, dtype in COLUMNS
 ])
+
+# DAX Documenten = IF([Document Link] <> "", "https://woodstoxx.sharepoint.com" & [Document Link], "")
+#   (lege link -> lege tekst, zoals het origineel; null telt als leeg)
+# DAX Link = IF([C-nummer] <> "", IF(LEFT([C-nummer], 1) = "C", <lijst WXX Afstersales>, <lijst Care Onderhoud>) & Id, "")
+#   C-nummers beginnen met C (Care), O-nummers (Onderhoud) met O; LEFT-vergelijking hoofdletterongevoelig zoals DAX.
+SITE = "https://woodstoxx.sharepoint.com"
+doc = F.coalesce(F.col("document_link"), F.lit(""))
+cnr = F.coalesce(F.col("c_nummer"), F.lit(""))
+silver = (silver
+    .withColumn("documenten", F.when(doc != "", F.concat(F.lit(SITE), doc)).otherwise(F.lit("")))
+    .withColumn("link",
+        F.when(cnr == "", F.lit(""))
+         .when(F.upper(F.substring(cnr, 1, 1)) == "C",
+               F.concat(F.lit(SITE + "/Lists/WXX%20Afstersales/DispForm.aspx?ID="), F.col("id").cast("string")))
+         .otherwise(F.concat(F.lit(SITE + "/Lists/Care%20Onderhoud/DispForm.aspx?ID="), F.col("id").cast("string")))))
 
 (silver.write.format("delta")
     .mode("overwrite")
