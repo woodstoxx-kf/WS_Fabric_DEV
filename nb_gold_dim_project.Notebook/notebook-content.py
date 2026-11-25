@@ -172,11 +172,20 @@ eigen_aankoop = (ak
 eigen_budget = (bp.groupBy(F.col("key").alias("_k3"))
     .agg(F.sum(F.when(plaatsing_code, F.col("gecorrigeerd_bedrag"))).alias("_budget_kosten_plaatsing_eigen")))
 
-# Openstaand saldo klant: som(Resterend bedrag) van de OPEN klantenposten van de klant.
-# Aanname (gecontroleerd op het origineel, 20/11): de DAX-kolom geeft het saldo van de hele klant, niet van het project
-# (totaal over de rijen 94,8 mln tegenover 3,4 mln open klantenposten: het saldo herhaalt zich op elk project van de klant),
-# omdat de tabelfilter FILTER(Klantenposten, ...) de contexttransitie op het project opheft.
+# Openstaand saldo klant: som(Resterend bedrag) van de OPEN klantenposten van de klant van het project.
+# Gecontroleerd op het origineel (cache 20/11): de DAX-kolom
+#   CALCULATE(SUM(Klantenposten[Resterend bedrag]), FILTER(Klantenposten, ProjectenNAV[Klantnummer] = Klantenposten[Klantnummer]),
+#             Klantenposten[Open] = TRUE(), ProjectenNAV[Deelproject] = FALSE())
+# - geeft het saldo van de hele KLANT, herhaald op elk project van die klant (ook op deelprojecten: 39,0 mln op
+#   hoofdprojecten + 55,8 mln op deelprojecten), omdat de tabelfilter FILTER(Klantenposten, ...) de contexttransitie op
+#   het project opheft;
+# - de filter Deelproject = FALSE() werkt via de relatie Klantenposten[Project] -> ProjectenNAV[Projectnummer]: hij sluit
+#   de klantenposten van DEELPROJECTEN uit, niet de rij zelf. Posten zonder (bekend) project blijven meetellen
+#   (BLANK = FALSE is waar in DAX). ProjectenNAV bevat alleen rapportprojecten (is_rapport_project).
+deelproject_nrs = (p.filter(F.col("is_rapport_project") & (F.col("deelproject") == F.lit(True)))
+    .select(F.col("projectnummer").alias("_deel_nr")).distinct())
 saldo_klant = (kp.filter(F.col("open") == F.lit(True))
+    .join(deelproject_nrs, F.col("project") == F.col("_deel_nr"), "left_anti")
     .groupBy(F.col("klantnummer").alias("_kl"))
     .agg(F.sum("resterend_bedrag").alias("_saldo_klant")))
 
@@ -256,9 +265,8 @@ g = (g
     .withColumn("maand_einde", F.trunc("datum_einde", "month").cast("date"))
 
     # --- Overige -----------------------------------------------------------------------------------------------
-    # Openstaand saldo klant: alleen op projecten die geen deelproject zijn (CALCULATE-filter Deelproject = FALSE()).
-    #   Aanname: lege deelproject-vlag telt niet als FALSE (DAX: BLANK = FALSE is waar, maar silver vult deelproject altijd).
-    .withColumn("openstaand_saldo_klant", F.when(F.col("deelproject") == F.lit(False), F.col("_saldo_klant")))
+    # Openstaand saldo klant: op elke rij (ook deelprojecten), zie de toelichting bij saldo_klant hierboven
+    .withColumn("openstaand_saldo_klant", F.col("_saldo_klant"))
     # Aandeel Eigen plaatsing % = Totaal Uren / (Totaal Uren + Totaal Onderaanneming) op het eigen project;
     #   0 als er geen uren zijn maar wel onderaanneming. Geen van beide -> leeg (DAX: BLANK/BLANK) -> categorie 'Geen'.
     .withColumn("aandeel_eigen_plaatsing_pct",
