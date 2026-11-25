@@ -47,6 +47,7 @@ TARGET_TABLE = "lh_silver.silver.planning_werk"
 # Bronze bewaart alles als tekst. Datums uit Excel staan als 'yyyy-MM-dd HH:mm:ss'; datums uit de CSV-export staan
 # in het formaat van Visual Planning (in het origineel gelezen met Nederlandse/Belgische landinstelling: dag eerst).
 # Daarom worden enkele formaten geprobeerd; niet herkende datums worden null en worden gemeld.
+# De Excel-export bevat datums als Excel-serienummer (getal zonder datumopmaak); die worden eerst omgezet.
 DATUM_FORMATEN = [
     "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd",
     "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "dd/MM/yyyy",
@@ -56,8 +57,13 @@ DATUM_FORMATEN = [
 
 
 def als_tijdstip(kolom):
+    # Excel-serienummer (bv. 45159 = 21/08/2023, fractie = tijd): dagen sinds 30/12/1899.
+    # 25569 = aantal dagen tussen 30/12/1899 en 01/01/1970 (Unix-epoch).
+    serienummer = F.expr(
+        f"CASE WHEN trim(`{kolom}`) RLIKE '^[0-9]+([.][0-9]+)?$' "
+        f"THEN timestamp_seconds(cast(round((try_cast(trim(`{kolom}`) as double) - 25569) * 86400) as bigint)) END")
     pogingen = [F.expr(f"try_to_timestamp(trim(`{kolom}`), '{fmt}')") for fmt in DATUM_FORMATEN]
-    return F.coalesce(*pogingen)
+    return F.coalesce(serienummer, *pogingen)
 
 
 def als_geheel_getal(kolom):
