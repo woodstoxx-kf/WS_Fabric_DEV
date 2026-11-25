@@ -46,9 +46,9 @@
 #   Gecorrigeerd Bedrag -> gecorrigeerd_bedrag
 #   BudgetKey -> budget_key            Bedrag -> bedrag
 #
-# DAX-kolommen die nog moeten volgen (NIET in dit notebook):
-#   - Middellijst = DISTINCTCOUNT(Middellijst[Project]) voor Projectnummer = BudgetPosten[Projectnummer]
-#     (afhankelijk van fct_middellijst)
+# DAX-kolom Middellijst = CALCULATE(DISTINCTCOUNT(Middellijst[Project]), FILTER(Middellijst, [Project] = [Projectnummer])):
+#   hier berekend (beslissing E2): 1 als het project minstens één middellijstregel (fct_middellijst) heeft, anders leeg
+#   (DISTINCTCOUNT op een lege tabel = BLANK). Runvolgorde: na nb_fct_middellijst.
 #
 # Verwacht van andere notebooks:
 #   dim_subproject_map       : key, creatiedatum, deelproject, hoofdproject
@@ -115,6 +115,12 @@ COLUMNS = [
     "budget_kosten", "budget_omzet", "type", "omschrijving_2", "meetstaat_regel", "meetstaatpost",
     "boekingsdatum", "key", "bedrag", "deelproject", "cmfrtjono",
 ]
+middellijst = (spark.read.table("lh_silver.silver.fct_middellijst")
+    .filter(F.col("project").isNotNull())
+    .select(F.col("project").alias("_ml_project")).distinct()
+    .withColumn("middellijst", F.lit(1)))
+df = df.join(middellijst, F.col("projectnummer") == F.col("_ml_project"), "left").drop("_ml_project")
+COLUMNS.append("middellijst")
 df = df.select(*COLUMNS)
 
 (df.write.format("delta")

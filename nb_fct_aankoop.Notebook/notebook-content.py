@@ -52,7 +52,8 @@
 #   Aantal te ontvangen -> aantal_te_ontvangen | Aantal -> aantal | Bedrijf.1 -> bedrijf_1 (bedrijf van de regel)
 #   JobKey -> job_key | BudgetKey -> budget_key | Middellijst -> middellijst
 #
-# DAX-kolommen die nog moeten volgen: 'Openstaand Bedrag2', 'Nog te factureren'.
+# DAX-kolommen 'Openstaand Bedrag2' en 'Nog te factureren': hier berekend (beslissing E2, 25/11/2026: rijlogica zonder
+#   TODAY() in silver). BLANK-rekenen zoals DAX: een leeg aantal of lege kostprijs geeft een leeg resultaat.
 # De helper Purch-Regels is hier een tussenstap, geen aparte silver-tabel.
 
 from pyspark.sql import functions as F
@@ -125,6 +126,16 @@ silver = (koppen
     .filter(F.col("document_type") == "Order")
     # M: Middellijst = Project & "-" & Text.From(Middellijst Regelnr); nulls worden overgeslagen zoals in Text.Combine
     .withColumn("middellijst", F.concat_ws("-", F.col("project"), F.col("middellijst_regelnr").cast("string")))
+    # DAX 'Openstaand Bedrag2' = IF(Aantal - Aantal Ontvangen < 0, 0, (Aantal - Aantal Ontvangen) x Kostprijs)
+    .withColumn("openstaand_bedrag2",
+        F.when((F.col("aantal") - F.col("aantal_ontvangen")) < 0, F.lit(0.0))
+         .otherwise((F.col("aantal") - F.col("aantal_ontvangen")) * F.col("kostprijs")))
+    # DAX 'Nog te factureren' = IF(Aantal - Aantal Gefactureerd > 0, (Aantal - Aantal Gefactureerd) x Kostprijs, 0)
+    #   (gold dim_project rekent dit voor 'Voortgang % - Plaatsing' nog zelf uit fct_aankoop; zelfde formule)
+    .withColumn("nog_te_factureren",
+        F.when((F.col("aantal") - F.col("aantal_gefactureerd")) > 0,
+               (F.col("aantal") - F.col("aantal_gefactureerd")) * F.col("kostprijs"))
+         .otherwise(F.lit(0.0)))
     .select(
         "job_key", "budget_key", "middellijst", "bedrijf", "key", "document_type", "project", "bewakingscode",
         "nummer", "aantal", "eenheid", "kostprijs", "bedrag", "openstaand_bedrag", "aantal_ontvangen",
@@ -134,6 +145,7 @@ silver = (koppen
         "betalingsconditie", "laatste_ontvangst", "leverancier", "document_datum", "toegezegde_ontvangstdatum",
         "document_bedrag", "meerwerk", "vo_regel", "project_ref", "creatiedatum", "creatie_door", "omschrijving_1",
         "omschrijving_2", "document_nr", "aantal_te_ontvangen", "bedrijf_1",
+        "openstaand_bedrag2", "nog_te_factureren",
     ))
 
 (silver.write.format("delta")
