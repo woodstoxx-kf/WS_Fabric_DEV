@@ -61,6 +61,20 @@
 #   DAX deelt door BLANK/0 als oneindig (∞); hier geeft een deling door 0 of null altijd null.
 #   TODAY(): kolommen die in DAX TODAY() gebruiken, rekenen met 'peildatum' = de datum (Europe/Brussels) waarop dit notebook
 #       draait. In Import werden ze ook alleen bij een refresh herberekend, dus hetzelfde gedrag bij een dagelijkse run.
+#   Rijen: alle projecten uit silver, zonder filter. De rapportvarianten blijven vlaggen (is_rapport_project, is_bonus_project,
+#       is_workload_project, is_projectie_project). is_workload_project / is_projectie_project worden hier OVERSCHREVEN met
+#       de silver-vlag EN de M-filter 'Optelling <> 0' (Workload ook Datum Opstart niet leeg).
+#   69 projecten zijn in BC geen deelproject maar verwijzen naar een ander hoofdproject (projectnummer <> hoofdproject).
+#       Door A2 krijgen ze geen aggregaten per hoofdproject; in het origineel herhaalden ze de uren van dat hoofdproject
+#       (20.696 gepresteerde uren dubbel geteld op 20/11).
+#   omzet_gefactureerd = [Totaal gefactureerd] (projectposten Sale). De measure 'Omzet' telde er ook 'Facturen DBFACT'
+#       (Excel factuurdata 18-19) bij; die bron is geschrapt (niet meer relevant volgens de klant).
+#   Marge NC = (gefactureerd - kosten) / gefactureerd geeft extreme waarden bij een bijna-nul gefactureerd bedrag; zo ook in
+#       het origineel (daar overloopt de som zelfs). Niet afgevlakt.
+#   Gestart steunt op de silver-status, dus met B6 ('5. Verloren' blijft '5. Verloren').
+#   Validatie tegen het origineel (25/11/2026, cache 20/11): budget, te factureren, middellijsten, nominale marge PL/sales,
+#       gestart, aandeel eigen plaatsing, delta orderentry/budget en gepresteerde uren per boekingsjaar 2019-2025 gelijk;
+#       verschillen verklaard door B6/B15/A2/B16/B17 en nieuwe data.
 #
 # Niet in deze tabel (bewust):
 #   - Potentiële bonus EPL/IPL, Staffel, Marge gecorrigeerd, Te gebruiken marge, Variabel loon Robbe Calculator (niet
@@ -393,6 +407,16 @@ for s_ in schijven:
         pct = F.when(voorwaarde, waarde) if pct is None else pct.when(voorwaarde, waarde)
 
 factor_epl = F.coalesce(F.col("_epl_factor"), F.lit(1.0))
+
+# Aannames bonus:
+#   - De bonus rekent met het gefactureerde bedrag van het hoofdproject (omzet_gefactureerd), dat door A2 alleen op de rij
+#     van het hoofdproject staat. Deelprojecten krijgen daardoor een lege bonus (of 0 bij een uitgesloten EPL), zoals in het
+#     origineel (FILTER(ProjectPosten (2), [Hoofdproject] = [Projectnummer]) is leeg voor een deelproject).
+#   - Lege bonus blijft leeg in Extra/IPL/BUM (BLANK-rekenen zoals DAX); Bonus BUM en Variabel loon zijn 0 als de regel
+#     niet van toepassing is (zoals de IF(...; 0) in het origineel).
+#   - Factor EPL (Ludovic Baekeland 0,5) wordt op Bonus EPL EN nog eens op Extra EPL toegepast: zo in het origineel,
+#     niet beoordeeld of dat bedoeld is (speelt alleen bij Datum CA vóór 1/9/2024; nadien is Extra EPL 0).
+#   - Geen afronding (het origineel rondde de bonus ook niet af).
 
 g = (g
     .withColumn("verschil_marge_bonus", vm)
