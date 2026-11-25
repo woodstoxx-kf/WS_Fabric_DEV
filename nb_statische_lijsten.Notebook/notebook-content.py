@@ -26,7 +26,7 @@
 # CELL ********************
 
 # Fabric notebook (PySpark): statische lijsten ('Enter data' / Table.FromRows) -> Silver.
-# Doel : pagina_beveiliging, projectie_v2_index
+# Doel : pagina_beveiliging, projectie_v2_index, ref_postcode_provincie
 #
 # Mapping modelnaam -> deltakolom
 #   Pagina Beveiliging: Pagina -> pagina, Tonen -> tonen
@@ -61,12 +61,28 @@ projectie_v2_index = spark.createDataFrame(
     schema="index long, jaar long, maandnr long, maand string",
 )
 
-for naam, df in [("lh_silver.silver.pagina_beveiliging", pagina_beveiliging), ("lh_silver.silver.projectie_v2_index", projectie_v2_index)]:
+# Opzoektabel postcode -> provincie (vervangt de IF-keten 'Werf Provincie' in ProjectenNAV; enkel voor land BE).
+# prefix = eerste 1 of 2 tekens van de postcode. Prefixen van lengte 1 en 2 overlappen niet, dus de volgorde
+# van de oorspronkelijke IF-keten speelt geen rol.
+PROVINCIES = (
+    [("8", "West-Vlaanderen"), ("9", "Oost-Vlaanderen"), ("5", "Namen"), ("4", "Luik"), ("2", "Antwerpen"),
+     ("7", "Henegouwen")]
+    + [("10", "Brussel"), ("11", "Brussel"), ("12", "Brussel"), ("13", "Waals-Brabant"), ("14", "Waals-Brabant")]
+    + [(str(p), "Vlaams-Brabant") for p in (15, 16, 17, 18, 19, 30, 31, 32, 33, 34)]
+    + [(str(p), "Limburg") for p in (35, 36, 37, 38, 39)]
+    + [(str(p), "Luxemburg") for p in (66, 67, 68, 69)]
+    + [(str(p), "Henegouwen") for p in (60, 61, 62, 63, 64, 65)]
+)
+ref_postcode_provincie = spark.createDataFrame(PROVINCIES, schema="prefix string, provincie string")
+
+for naam, df in [("lh_silver.silver.pagina_beveiliging", pagina_beveiliging),
+                 ("lh_silver.silver.projectie_v2_index", projectie_v2_index),
+                 ("lh_silver.silver.ref_postcode_provincie", ref_postcode_provincie)]:
     (df.write.format("delta")
         .mode("overwrite")
         .option("overwriteSchema", "true")
         .saveAsTable(naam))
-    print(naam, spark.read.table(naam).count())  # verwacht 2 en 72
+    print(naam, spark.read.table(naam).count())  # verwacht 2, 72 en 36
 
 # METADATA ********************
 
