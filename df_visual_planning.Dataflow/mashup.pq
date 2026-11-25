@@ -2,7 +2,7 @@
 section Section1;
 [BindToDefaultDestination = true]
 shared vp_planning_werk = let
-  Source = Excel.Workbook(Value.ReplaceMetadata(Binary.Buffer(Web.Contents("https://fr02.visual-planning.com/woodstock/eventexport.do?PLANNING=WOODSTOXX_V0&EXPORT=4369-ADC5-6B4C-D95C-A1E7-9CAA-AFBC-032E")), []), null, true),
+  Source = Excel.Workbook(Web.Contents("https://fr02.visual-planning.com/woodstock/eventexport.do?PLANNING=WOODSTOXX_V0&EXPORT=4369-ADC5-6B4C-D95C-A1E7-9CAA-AFBC-032E"), null, true),
   #"Navigation 1" = Table.First(Table.SelectRows(Source, each [Kind] = "Sheet"))[Data],
   #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
   #"Column names" = Table.ColumnNames(#"Promoted headers"),
