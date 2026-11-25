@@ -37,7 +37,10 @@
 
 import io
 import math
+import ssl
+import tempfile
 from datetime import date, datetime, time
+from urllib.parse import urlparse
 
 import pandas as pd
 import requests
@@ -46,7 +49,52 @@ from pyspark.sql import types as T
 EXPORT_URL = "https://fr02.visual-planning.com/woodstock/eventexport.do?PLANNING=WOODSTOXX_V0&EXPORT=4369-ADC5-6B4C-D95C-A1E7-9CAA-AFBC-032E"
 TARGET_TABLE = "lh_bronze.bronze.vp_planning_werk"
 
-antwoord = requests.get(EXPORT_URL, timeout=300)
+
+
+def ca_bundel_met_ontbrekende_tussencertificaten(host, max_stappen=4):
+    """De server van Visual Planning stuurt enkel zijn eigen certificaat mee, zonder tussencertificaat(en)
+    (Let's Encrypt YR1 -> Root YR, kruisgecertificeerd door ISRG Root X1). Browsers en Windows halen die zelf op;
+    Python niet. Hier: de ontbrekende certificaten ophalen via 'Authority Information Access' (AIA) in het
+    certificaat zelf en ze toevoegen aan de standaard-CA-bundel. Veilig: de keten moet nog altijd eindigen bij een
+    vertrouwd basiscertificaat uit certifi (ISRG Root X1); een vervalst tussencertificaat wordt dus geweigerd.
+    Basiscertificaten (self-signed) worden nooit toegevoegd: die moeten al in certifi staan."""
+    import certifi
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+
+    cert = x509.load_pem_x509_certificate(ssl.get_server_certificate((host, 443)).encode())
+    extra = []
+    for _ in range(max_stappen):
+        if cert.issuer == cert.subject:
+            break
+        try:
+            aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        except x509.ExtensionNotFound:
+            break
+        urls = [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+        if not urls:
+            break
+        data = requests.get(urls[0], timeout=60).content
+        cert = (x509.load_pem_x509_certificate(data) if data.lstrip().startswith(b"-----BEGIN")
+                else x509.load_der_x509_certificate(data))
+        if cert.issuer == cert.subject:
+            # basiscertificaat: NOOIT toevoegen (via HTTP opgehaald); het moet al in certifi staan
+            break
+        print(f"  tussencertificaat toegevoegd: {cert.subject.rfc4514_string()} (uitgegeven door {cert.issuer.rfc4514_string()})")
+        extra.append(cert.public_bytes(Encoding.PEM))
+    bundel = tempfile.NamedTemporaryFile(delete=False, suffix=".pem")
+    bundel.write(open(certifi.where(), "rb").read() + b"\n" + b"\n".join(extra))
+    bundel.close()
+    return bundel.name
+
+
+try:
+    antwoord = requests.get(EXPORT_URL, timeout=300)
+except requests.exceptions.SSLError:
+    print("Certificaatketen van de server is onvolledig; ontbrekende tussencertificaten worden aangevuld.")
+    antwoord = requests.get(EXPORT_URL, timeout=300,
+                            verify=ca_bundel_met_ontbrekende_tussencertificaten(urlparse(EXPORT_URL).hostname))
 antwoord.raise_for_status()
 inhoud = antwoord.content
 if not inhoud.startswith(b"PK"):
