@@ -218,3 +218,71 @@ print("Aantal hoofdprojecten (dim_hoofdproject):", spark.read.table(S + "dim_hoo
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+# Controle dim_project: dezelfde tellingen als de DAX-query's op het originele model (ProjectenNAV = is_rapport_project).
+from pyspark.sql import functions as F
+d = spark.read.table("lh_silver.silver.dim_project")
+r = d.filter("is_rapport_project")
+print("ProjectenNAV (is_rapport_project):", r.count())
+print("Bonusprojecten (is_bonus_project):", d.filter("is_bonus_project").count())
+print("is_workload_project (voor Optelling<>0):", d.filter("is_workload_project").count())
+print("is_projectie_project (voor Optelling<>0):", d.filter("is_projectie_project").count())
+print("hoofdprojecten in rapport:", r.filter(F.col("deelproject") == False).count())
+print("met afwerking te bepalen:", r.filter("kleur_afwerking_te_bepalen = 1").count())
+print("met email_pl:", r.filter(F.col("email_pl").isNotNull()).count())
+for kol in ("status", "te_controleren", "werf_provincie", "combinatie", "status_h"):
+    print(f"--- {kol}")
+    r.groupBy(kol).count().orderBy(F.desc("count")).show(40, truncate=False)
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# Controle 2 voor dim_project: email_pl, combinatie per EPL, Prior-projecten en dubbele resources
+from pyspark.sql import functions as F
+
+p = spark.read.table("lh_silver.silver.dim_project").filter("is_rapport_project")
+res = spark.read.table("lh_silver.silver.dim_resource")
+
+print("--- email_pl / epl")
+p.select(
+    F.sum(F.when(F.col("epl").isNull() | (F.trim("epl") == ""), 1).otherwise(0)).alias("epl_leeg"),
+    F.sum(F.when(F.col("email_pl").isNull(), 1).otherwise(0)).alias("email_null"),
+    F.sum(F.when(F.trim("email_pl") == "", 1).otherwise(0)).alias("email_lege_tekst"),
+    F.sum(F.when(F.trim("email_pl") != "", 1).otherwise(0)).alias("email_gevuld"),
+).show()
+
+print("--- combinatie per EPL")
+(p.groupBy("epl", "binnenwerk", "buitenwerk", "combinatie").count()
+  .orderBy("epl", "combinatie").show(100, truncate=False))
+
+print("--- Prior-projecten")
+(p.filter(F.col("te_controleren") == "Prior")
+  .select("projectnummer", "hoofdproject", "deelproject", "status_hoofdproject", "overdracht", "extra_status", "leidraad_kbg")
+  .orderBy("projectnummer").show(50, truncate=False))
+print("--- overdracht = PRIOR (alle rapportprojecten) per status_hoofdproject / deelproject")
+(p.filter(F.upper(F.trim("overdracht")) == "PRIOR")
+  .groupBy("status_hoofdproject", "deelproject", "te_controleren").count().show(truncate=False))
+
+print("--- resources met dezelfde naam (lege naam inbegrepen)")
+(res.groupBy("resource_naam")
+    .agg(F.count("*").alias("n"), F.collect_set("binnenwerk").alias("binnenwerk"),
+         F.collect_set("buitenwerk").alias("buitenwerk"), F.collect_set("e_mail").alias("e_mail"))
+    .filter("n > 1 or resource_naam is null or trim(resource_naam) = ''")
+    .show(50, truncate=False))
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
