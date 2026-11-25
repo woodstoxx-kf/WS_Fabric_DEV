@@ -49,6 +49,14 @@
 # Logica uit DAX (berekende kolommen) vergelijkt tekst hoofdletterongevoelig en behandelt "" gelijk aan BLANK, zoals DAX.
 #   B13 (nieuw): 'Email PL' zocht de EPL op in Resources[Name] (= bedrijfsnaam) en was daardoor altijd leeg;
 #                hier de bedoelde koppeling op Resource Naam.
+# Overige aannames (gecontroleerd tegen het origineel op 25/11/2026):
+#   - Getallen uit BC-tekstvelden (Marge Verkoper, Marge Projectleider) staan met een decimale komma ("38,75"); M zette
+#     ze om met de Nederlandse landinstelling. Zie num(): komma = decimaalteken, punt = duizendtal; zonder komma is de
+#     punt het decimaalteken. (Een gewone try_cast maakte 2/3 van de marges leeg.)
+#   - Resources: rijen zonder naam koppelen niet aan een lege EPL (in het origineel waren die namen null); bij een dubbele
+#     resourcenaam wint de rij met de meeste ingevulde velden; een lege e-mail wordt null (zie de cel met 'resource').
+#   - Na deze aanpassingen: Combinatie 'Ja' 137 en de verdelingen Status H / Te controleren / Werfprovincie zoals het
+#     origineel; verschillen alleen door B6/B14 en door data die sinds de laatste refresh van het origineel wijzigde.
 # Niet in silver (volgen in gold of het semantisch model): Budget, Marge NC, nominale marges, uren, bonus, Plaatsing-
 #   kolommen, TODAY()-kolommen, ranking, en 'Marge' (steunt op de What-if-parameter 'Marge').
 
