@@ -51,6 +51,7 @@
 # Niet in silver (volgen in gold of het semantisch model): Budget, Marge NC, nominale marges, uren, bonus, Plaatsing-
 #   kolommen, TODAY()-kolommen, ranking, en 'Marge' (steunt op de What-if-parameter 'Marge').
 
+from pyspark.sql import Window
 from pyspark.sql import functions as F
 
 BEDRIJF = "Woodstoxx"  # M: parameter Bedrijf
@@ -203,9 +204,19 @@ afwerking = (spark.read.table(B + "cmfrtAPIJobPlanningLinesCalcExt")
     .filter(F.col("cmfrtJONo") == "AFWTEBEPALEN")
     .select(F.col("cmfrtJOJobNo").cast("string").alias("_a_project")).distinct()
     .withColumn("afwerking_te_bepalen", F.lit("AFWTEBEPALEN")))
+# Resources: rijen zonder naam tellen niet mee (in het origineel waren die null en koppelden ze niet aan een lege EPL).
+# Komt een naam meermaals voor (bv. Alexander Reynaert), dan wint de rij met de meeste ingevulde velden.
+# Lege e-mail -> null.
+def gevuld(c):
+    return F.when(F.trim(F.coalesce(F.col(c), F.lit(""))) != "", 1).otherwise(0)
+
 resource = (spark.read.table(S + "dim_resource")
-    .select(F.col("resource_naam").alias("_r_naam"), "binnenwerk", "buitenwerk", F.col("e_mail").alias("email_pl"))
-    .dropDuplicates(["_r_naam"]))
+    .filter(F.trim(F.coalesce(F.col("resource_naam"), F.lit(""))) != "")
+    .withColumn("_score", gevuld("e_mail") + gevuld("binnenwerk") + gevuld("buitenwerk"))
+    .withColumn("_rn", F.row_number().over(Window.partitionBy("resource_naam").orderBy(F.desc("_score"), "resource_key")))
+    .filter("_rn = 1")
+    .select(F.col("resource_naam").alias("_r_naam"), "binnenwerk", "buitenwerk",
+            F.when(F.trim("e_mail") != "", F.col("e_mail")).alias("email_pl")))
 kbg = spark.read.table(S + "dim_aantal_projecten_kbg").select(
     F.col("hoofdproject").alias("_k_hoofdproject"), F.col("aantal_subprojecten"))
 provincie_map = {r["prefix"]: r["provincie"] for r in spark.read.table(S + "ref_postcode_provincie").collect()}
