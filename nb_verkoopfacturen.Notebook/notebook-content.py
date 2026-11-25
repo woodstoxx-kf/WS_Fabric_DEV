@@ -63,13 +63,17 @@ def getal_tekst(c):
 def combineer(extra_bron, extra_doel, extra_type):
     # M: Table.Combine (creditnota's eerst) + SelectColumns
     def kies(df, volgorde):
+        # M: Table.Combine vult kolommen die in één van beide tabellen ontbreken aan met null;
+        # SelectColumns gebeurt pas daarna. Hier: ontbrekende kolom -> null (getypeerd).
+        def kol(naam, dtype):
+            return (F.col(naam) if naam in df.columns else F.lit(None)).cast(dtype)
         return df.select(
-            F.col("no").cast("string").alias("no"),
-            F.col(extra_bron).cast(extra_type).alias(extra_doel),
-            F.col("cmfrtBAJobNo").cast("string").alias("cmfrt_ba_job_no"),
-            F.col("cmfrtMSProgressStateNo").cast("long").alias("cmfrt_ms_progress_state_no"),
-            F.col("cmfrtMSPeriodEntryNo").cast("long").alias("cmfrt_ms_period_entry_no"),
-            F.col("cmfrtMSVersionNo").cast("long").alias("cmfrt_ms_version_no"),
+            kol("no", "string").alias("no"),
+            kol(extra_bron, extra_type).alias(extra_doel),
+            kol("cmfrtBAJobNo", "string").alias("cmfrt_ba_job_no"),
+            kol("cmfrtMSProgressStateNo", "long").alias("cmfrt_ms_progress_state_no"),
+            kol("cmfrtMSPeriodEntryNo", "long").alias("cmfrt_ms_period_entry_no"),
+            kol("cmfrtMSVersionNo", "long").alias("cmfrt_ms_version_no"),
             F.lit(volgorde).alias("bron_volgorde"),
         )
     return (kies(cr, 0).unionByName(kies(inv, 1))
@@ -109,6 +113,10 @@ for df, naam in ((vf, TARGET_VF), (vf2, TARGET_VF2)):
         .option("overwriteSchema", "true")
         .saveAsTable(naam))
 
+for naam, df in (("creditnota's", cr), ("facturen", inv)):
+    ontbreekt = [c for c in ("cmfrtBAJobNo", "cmfrtMSProgressStateNo", "cmfrtMSPeriodEntryNo", "cmfrtMSVersionNo") if c not in df.columns]
+    if ontbreekt:
+        print(f"Kolommen niet aanwezig in {naam} (leeg ingevuld, zoals Table.Combine): {ontbreekt}")
 print("bron creditnota's:        ", cr.count())
 print("bron facturen:            ", inv.count())
 print(TARGET_VF + ":", spark.read.table(TARGET_VF).count())
