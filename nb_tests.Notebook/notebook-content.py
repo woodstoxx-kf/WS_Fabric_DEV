@@ -286,3 +286,51 @@ print("--- resources met dezelfde naam (lege naam inbegrepen)")
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+# Controle gold dim_project: dezelfde uitsplitsingen als de referentiequeries op het origineel (cache 20/11)
+from pyspark.sql import functions as F
+
+g = spark.read.table("lh_gold.projectstatus.dim_project")
+r = g.filter("is_rapport_project")
+
+print("--- hoofdprojecten (deelproject = false) per status_hoofdproject")
+(r.filter(F.col("deelproject") == F.lit(False))
+  .groupBy("status_hoofdproject")
+  .agg(F.count("*").alias("n"),
+       F.round(F.sum("budget"), 0).alias("budget"),
+       F.round(F.sum("nominale_marge_pl"), 0).alias("nom_pl"),
+       F.round(F.sum("nominale_marge_sales"), 0).alias("nom_sales"),
+       F.round(F.sum("te_factureren"), 0).alias("te_fact"),
+       F.round(F.sum("voorziene_uren"), 0).alias("voorz"),
+       F.round(F.sum("gepresteerde_uren"), 0).alias("gepr"),
+       F.round(F.sum("resterende_uren"), 0).alias("rest"),
+       F.sum("aantal_middellijsten").alias("midl"),
+       F.round(F.avg("marge_nc"), 4).alias("marge_nc_gem"))
+  .orderBy("status_hoofdproject").show(truncate=False))
+
+print("--- gestart"); r.groupBy("gestart").count().orderBy("gestart").show(truncate=False)
+print("--- aandeel_eigen_plaatsing"); r.groupBy("aandeel_eigen_plaatsing").count().orderBy("aandeel_eigen_plaatsing").show()
+
+print("--- totalen")
+g.select(
+    F.sum(F.col("is_workload_project").cast("int")).alias("workload"),
+    F.sum(F.col("is_projectie_project").cast("int")).alias("projectie"),
+).show()
+r.select(
+    F.round(F.sum("delta_orderentry_budget"), 0).alias("delta_ob"),
+    F.round(F.sum("nominale_marge_uitvoering"), 0).alias("nom_uitv"),
+    F.round(F.sum("resterende_dagen2"), 0).alias("rest_d2"),
+    F.round(F.sum("niet_ingeplande_dagen"), 0).alias("niet_ingepland"),
+    F.round(F.sum("openstaand_saldo_klant"), 0).alias("saldo_klant"),
+    F.sum(F.when(F.col("gepasseerde_dagen") != 0, 1).otherwise(0)).alias("gepass_n"),
+).show()
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
