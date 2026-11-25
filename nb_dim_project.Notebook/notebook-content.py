@@ -44,6 +44,7 @@
 #
 # Logica uit M (Power Query) wordt exact nagebouwd (M vergelijkt tekst hoofdlettergevoelig), behalve de beslissingen:
 #   B6: 'Extra status' 12-VERLOREN hoofdletterongevoelig -> status '5. Verloren' (in BC staat het in hoofdletters)
+#   B14: Combinatie leest Binnenwerk/Buitenwerk hoofdletterongevoelig
 #   B7: verkoper_key = bedrijf-verkoper (het origineel verwees naar de niet-bestaande kolom 'Verkopercode')
 # Logica uit DAX (berekende kolommen) vergelijkt tekst hoofdletterongevoelig en behandelt "" gelijk aan BLANK, zoals DAX.
 #   B13 (nieuw): 'Email PL' zocht de EPL op in Resources[Name] (= bedrijfsnaam) en was daardoor altijd leeg;
@@ -240,11 +241,14 @@ p = p.withColumn("werf_provincie",
                            F.element_at(prov_expr, F.substring("werf_postcode", 1, 1)), F.lit(""))))
 
 # M: Combinatie (Binnenwerk/Buitenwerk van de EPL x projecttype)
+# B14: Binnenwerk/Buitenwerk hoofdletterongevoelig (in BC staan ook "Ja", "ja"); projecttype zoals M.
+binnen_ja = F.upper(F.trim("binnenwerk")) == "JA"
+buiten_ja = F.upper(F.trim("buitenwerk")) == "JA"
 p = p.withColumn("combinatie",
-    F.when((F.col("binnenwerk") == "JA") & (F.col("buitenwerk") == "JA"), "Nee")
+    F.when(binnen_ja & buiten_ja, "Nee")
      .when(F.col("project_type").isin("INTERN", "", "SAMPLE", "MARKETING", "R EN D"), "Nee")
-     .when((F.col("binnenwerk") == "JA") & ~F.col("project_type").contains("P"), "Ja")
-     .when((F.col("buitenwerk") == "JA") & F.col("project_type").contains("P"), "Ja")
+     .when(binnen_ja & ~F.col("project_type").contains("P"), "Ja")
+     .when(buiten_ja & F.col("project_type").contains("P"), "Ja")
      .otherwise("Nee"))
 
 # ---------------------------------------------------------------------------
