@@ -13,11 +13,6 @@
       "isHidden": true,
       "loadEnabled": false
     },
-    "vp_planning_werk": {
-      "queryId": "d1c49fda-311c-4c21-916e-c068478d430e",
-      "queryName": "vp_planning_werk",
-      "loadEnabled": false
-    },
     "vp_visual_planning": {
       "queryId": "a8a58692-8b83-424e-bcd8-b22d4b896a0a",
       "queryName": "vp_visual_planning",

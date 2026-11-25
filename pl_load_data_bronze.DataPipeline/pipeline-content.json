@@ -114,6 +114,22 @@
         },
         "name": "Dataflow Visual Planning",
         "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "76a4f9a0-a8ba-4c9a-ab04-bf3f560249b2",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook bronze planning werk",
+        "dependsOn": []
       }
     ]
   }
