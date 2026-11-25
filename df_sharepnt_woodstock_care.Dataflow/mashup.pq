@@ -12,9 +12,11 @@ shared #"Woodstoxx Care" = let
   #"Expanded Gewijzigd door" = Table.ExpandListColumn(#"Renamed columns 1", "Gewijzigd door"),
   #"Expanded Gewijzigd door 1" = Table.ExpandRecordColumn(#"Expanded Gewijzigd door", "Gewijzigd door", {"id"}, {"id.1"}),
   #"Renamed columns 2" = Table.RenameColumns(#"Expanded Gewijzigd door 1", {{"id.1", "id.Gewijzigd_door"}}),
-  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 2", {{"Probleem", type text}, {"id.Toegewezen_aan", Int64.Type}, {"Toegewezen aan", type text}, {"email", type text}, {"Afbeeldingen", type text}, {"Probleem geregistreerd door", type text}, {"Inhoudstype", type text}, {"id.Gemaakt_door", Int64.Type}, {"id.Gewijzigd_door", Int64.Type}, {"Bewerken", type text}, {"Type", type text}, {"Aantal onderliggende objecten", Int64.Type}, {"Aantal onderliggende mappen", Int64.Type}, {"Labelinstelling", type text}, {"Retentielabel", type text}, {"Retentielabel toegepast", type text}, {"Label is toegepast door", type text}, {"Item is een record", type text}, {"App gemaakt door", type text}, {"App gewijzigd door", type text}})
+  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 2", {{"Probleem", type text}, {"id.Toegewezen_aan", Int64.Type}, {"Toegewezen aan", type text}, {"email", type text}, {"Afbeeldingen", type text}, {"Probleem geregistreerd door", type text}, {"Inhoudstype", type text}, {"id.Gemaakt_door", Int64.Type}, {"id.Gewijzigd_door", Int64.Type}, {"Bewerken", type text}, {"Type", type text}, {"Aantal onderliggende objecten", Int64.Type}, {"Aantal onderliggende mappen", Int64.Type}, {"Labelinstelling", type text}, {"Retentielabel", type text}, {"Retentielabel toegepast", type text}, {"Label is toegepast door", type text}, {"Item is een record", type text}, {"App gemaakt door", type text}, {"App gewijzigd door", type text}}),
+  #"Datetimezone to UTC" = Table.TransformColumns(#"Changed column type", List.Transform(Table.SelectRows(Table.Schema(#"Changed column type"), each [Kind] = "datetimezone")[Name], (c) => {c, each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type nullable datetime})),
+  #"Any to text" = Table.TransformColumns(#"Datetimezone to UTC", List.Transform(Table.SelectRows(Table.Schema(#"Datetimezone to UTC"), each [Kind] = "any")[Name], (c) => {c, each if _ = null then null else try Text.From(_, "en-US") otherwise null, type nullable text}))
 in
-  #"Changed column type";
+  #"Any to text";
 shared #"Woodstoxx Care_DataDestination" = let
   Pattern = Lakehouse.Contents([HierarchicalNavigation = true, EnableVorder = true, OutputMetadataRefresh = true, CreateNavigationProperties = false, EnableFolding = false]),
   Navigation_1 = Pattern{[workspaceId = "6b03991e-820c-4f8b-a8b3-2a5254e310a4"]}[Data],
@@ -41,9 +43,11 @@ shared #"Woodstoxx Onderhoud" = let
       List.FirstN(Table.Column(#"Expanded Gewijzigd door 1", c), 1000),
       each _ is list or _ is record or _ is table))),
   #"Removed complex columns" = Table.RemoveColumns(#"Expanded Gewijzigd door 1", ComplexColumns),
-  #"Changed column type" = Table.TransformColumnTypes(#"Removed complex columns", {{"id.Gemaakt_door", Int64.Type}, {"id.Gewijzigd_door", Int64.Type}})
+  #"Changed column type" = Table.TransformColumnTypes(#"Removed complex columns", {{"id.Gemaakt_door", Int64.Type}, {"id.Gewijzigd_door", Int64.Type}}),
+  #"Datetimezone to UTC" = Table.TransformColumns(#"Changed column type", List.Transform(Table.SelectRows(Table.Schema(#"Changed column type"), each [Kind] = "datetimezone")[Name], (c) => {c, each if _ = null then null else DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type nullable datetime})),
+  #"Any to text" = Table.TransformColumns(#"Datetimezone to UTC", List.Transform(Table.SelectRows(Table.Schema(#"Datetimezone to UTC"), each [Kind] = "any")[Name], (c) => {c, each if _ = null then null else try Text.From(_, "en-US") otherwise null, type nullable text}))
 in
-  #"Changed column type";
+  #"Any to text";
 shared #"Woodstoxx Onderhoud_DataDestination" = let
   Pattern = Lakehouse.Contents([HierarchicalNavigation = true, EnableVorder = true, OutputMetadataRefresh = true, CreateNavigationProperties = false, EnableFolding = false]),
   Navigation_1 = Pattern{[workspaceId = "6b03991e-820c-4f8b-a8b3-2a5254e310a4"]}[Data],
