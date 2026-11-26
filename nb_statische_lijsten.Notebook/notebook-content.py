@@ -28,6 +28,7 @@
 # Fabric notebook (PySpark): statische lijsten ('Enter data' / Table.FromRows) -> Silver.
 # Doel : pagina_beveiliging, projectie_v2_index, ref_postcode_provincie,
 #        ref_bonus_persoon, ref_bonus_projecttype, ref_bonus_bum, ref_bonus_schijf, ref_bonus_parameter (C3)
+#        ref_security_persoon, ref_security_regel (beveiliging per gebruiker, F1-F5)
 #
 # Mapping modelnaam -> deltakolom
 #   Pagina Beveiliging: Pagina -> pagina, Tonen -> tonen
@@ -169,6 +170,208 @@ ref_bonus_parameter = spark.createDataFrame(
     schema="naam string, waarde string, toelichting string",
 )
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Referentietabellen voor de beveiliging per gebruiker (dynamische RLS), beslissingen F1-F5 van 26/11/2026
+# ---------------------------------------------------------------------------------------------------------------------
+# Origineel: 25 vaste RLS-rollen (één per persoon) in Projectstatus.SemanticModel/definition/roles, met namen, IPL-codes en
+#   projecttypes uitgeschreven in de DAX-filters op ProjectenNAV, Bonusprojecten, Woodstoxx Care en Pagina Beveiliging
+#   (plus BetaaldeBonus en Facturen DBFACT, die met de Excel-bronnen vervallen). Wie in welke rol zit, stond in de
+#   Power BI-service, niet in het model.
+# Nieuw: één dynamische rol in het semantisch model die op USERPRINCIPALNAME() (het e-mailadres van de aangemelde
+#   gebruiker) filtert. De rechten staan in twee lijsten:
+#   ref_security_persoon : één rij per persoon (de 25 rollen), met e-mailadres en de pagina-vlag
+#   ref_security_regel   : de filterregels per persoon; nb_gold_security zet ze om naar lh_gold.projectstatus.security_*.
+#
+# Beheer (F3): nu hier als code (onder Git, gecontroleerd per wijziging), net als de bonusregels.
+#   OPTIE VOOR LATER: deze twee lijsten verhuizen naar een SharePoint-lijst (bv. op de site Projectleiding) die HR of de
+#   directie zelf bijhoudt, met de kolommen van ref_security_persoon en ref_security_regel. Dan komt er een query in een
+#   dataflow (zoals df_sharepnt_woodstock_care) naar bronze en leest dit notebook bronze in plaats van de lijsten
+#   hieronder. Voordeel: geen ontwikkelaar nodig voor een nieuwe medewerker. Nadeel: wijzigingen zijn niet meer
+#   gecontroleerd en geversioneerd; wie de lijst kan bewerken, bepaalt wie wat ziet (toegang tot die lijst beperken).
+#
+# Bereiken (kolom 'bereik'):
+#   project : welke projecten iemand ziet in het rapport (origineel ProjectenNAV). Via de relaties volgen de
+#             projectposten, klantenposten, vorderingsstaten, middellijst, offertes, enz.
+#   bonus   : welke projecten iemand ziet op de bonuspagina's (origineel Bonusprojecten). Apart bereik (F2), omdat veel
+#             personen daar andere projecten zien dan in de rest van het rapport.
+#   care    : welke Care-tickets (origineel Woodstoxx Care[Toegewezen aan]). Wie GEEN care-regel heeft, ziet ALLE tickets
+#             (zo in het origineel: 12 van de 25 rollen hadden geen filter op Care).
+# Regeltypes (kolom 'regeltype'); meerdere regels binnen hetzelfde bereik tellen op (OF, zoals || in de originele rollen):
+#   epl         : Projectleider (EPL) = waarde
+#   ipl         : Interne projectleider (IPL-code) = waarde
+#   projecttype : Projecttype (van het project zelf, niet van het hoofdproject) = waarde
+#   toegewezen  : Care-ticket toegewezen aan = waarde
+#   alles       : geen filter binnen dat bereik
+# Vergelijkingen zijn hoofdletterongevoelig na trim, zoals DAX.
+#
+# Fouten en eigenaardigheden in de originele rollen (F4) - door de klant na te kijken:
+#   B23 VERBETERD: rol Robbe filterde ProjectenNAV op "Alexander Reaynaert" (typfout); Robbe zag de projecten van
+#       Alexander Reynaert daardoor niet in het rapport (wel op de bonuspagina's). Hier: "Alexander Reynaert".
+#   B24 VERBETERD: rol Doran filterde Bonusprojecten op EPL = "AR", "FVA", "RN", "PW" (codes), maar de kolom EPL bevat
+#       volledige namen; die delen vonden niets (Doran zag alleen de IPL's SS en DV). Hier vertaald naar de namen:
+#       AR = Alexander Reynaert, FVA = Frederic Van Asten, RN = Robbe Naudts, PW = Pieter Winne (aanname op basis van de
+#       codes in BetaaldeBonus/Facturen DBFACT van dezelfde rollen).
+#   LETTERLIJK OVERGENOMEN, maar na te kijken of het zo bedoeld is:
+#     - Anthony: ziet in het rapport ook IPL DV en RSE, op de bonuspagina's niet.
+#     - Dirk: ziet in het rapport ook EPL "Dirk en Samie", op de bonuspagina's alleen "Dirk Notebaert".
+#     - Samie: ziet in het rapport ook EPL "Dirk Notebaert" (maar niet "Dirk en Samie"), op de bonuspagina's alleen
+#       "Samie Boudry".
+#     - Robbe: ziet op de bonuspagina's ook EPL "Jef Driesen", in het rapport niet; in het rapport wel "Jurgen Lagrange"
+#       en "Pieter Winne", op de bonuspagina's niet.
+#     - Vincent L: geen projectfilter in het origineel -> ziet ALLE projecten (regel 'alles').
+#     - Alexander, Broos, Doran, Jurgen zien in het rapport een vaste lijst projecttypes (team buitenwerk); Ludovic een
+#       kortere lijst (zonder GT RH, WAND, PLAFOND); Pieter zijn eigen projecten + FLOORZ P / FLOORZ T / FLOORZ TEG.
+#     - Anke, Anthony, Camille, Celine, Dirk, Doran, Elya, Josefien, Mégane, Rafael, Robbe, Vincent L hebben geen
+#       Care-regel en zien dus alle Care-tickets.
+#     - Pagina's 'Totaal Projectleider' en 'Overzicht Bonus BUM': alleen Anthony, Robbe en Vincent L (geen filter op
+#       Pagina Beveiliging); alle andere rollen filterden Tonen = "Nee" (= niets zichtbaar).
+#   Tabellen zonder relatie met de projecten (o.a. Calculatie, Visual Planning, Planning) worden voor niemand gefilterd,
+#   zoals in het origineel.
+
+# ref_security_persoon: e-mailadres (Microsoft 365-aanmelding) nog door de klant aan te vullen (None = nog onbekend;
+#   een persoon zonder e-mailadres krijgt in het model niets te zien).
+#   mag_bum_paginas = True: ziet de pagina's 'Totaal Projectleider' en 'Overzicht Bonus BUM'.
+ref_security_persoon = spark.createDataFrame(
+    [
+        # (persoon = naam van de originele rol, volledige_naam, email, mag_bum_paginas)
+        ("Alexander", "Alexander Reynaert", None, False),
+        ("Anke", "Anke Mertens", None, False),
+        ("Anthony", "Anthony Verhamme", None, True),
+        ("Broos", "Broos Verlinde", None, False),
+        ("Camille", None, None, False),
+        ("Celine", None, None, False),
+        ("Dirk", "Dirk Notebaert", None, False),
+        ("Doran", "Doran Vancoillie", None, False),
+        ("Elya", "Elya Delanote", None, False),
+        ("Frederic", "Frederic Van Asten", None, False),
+        ("Guilian", "Guilian Herst", None, False),
+        ("Jef", "Jef Driesen", None, False),
+        ("Jens", "Jens Van Loon", None, False),
+        ("Josefien", None, None, False),
+        ("Jurgen", "Jurgen Lagrange", None, False),
+        ("Ludovic", "Ludovic Baekeland", None, False),
+        ("Mégane", None, None, False),
+        ("Patrik", "Patrik Perremans", None, False),
+        ("Pieter", "Pieter Winne", None, False),
+        ("Rafael", None, None, False),
+        ("Robbe", "Robbe Naudts", None, True),
+        ("Samie", "Samie Boudry", None, False),
+        ("Stijn", "Stijn Vanfleteren", None, False),
+        ("Timon", "Timon Rieberghs", None, False),
+        ("Vincent L", "Vincent Lanssens", None, True),
+    ],
+    schema="persoon string, volledige_naam string, email string, mag_bum_paginas boolean",
+)
+# Aanname: volledige naam afgeleid uit de EPL-/Care-filters van de rol; voor de rollen die alleen op IPL-codes filteren
+#   (Camille, Celine, Josefien, Mégane, Rafael) is de volledige naam onbekend -> door de klant aan te vullen.
+#   Vincent L = Vincent Lanssens: aanname (EPL "Vincent Lanssens" komt voor in BC; de rol zelf noemt geen achternaam).
+
+BUITENWERK = ["FLOORZ T", "GEVEL", "GT RH", "MIX GT", "WAND", "PLAFOND", "TERRAS", "TERRAS KL", "MIX"]
+
+
+def regels(persoon, bereik, regeltype, waarden, bron):
+    return [(persoon, bereik, regeltype, w, bron) for w in waarden]
+
+
+R = []
+# --- Alexander
+R += regels("Alexander", "project", "projecttype", BUITENWERK, "rol Alexander: ProjectenNAV op Project type")
+R += regels("Alexander", "bonus", "epl", ["Alexander Reynaert", "Alex en Broos"], "rol Alexander: Bonusprojecten")
+R += regels("Alexander", "care", "toegewezen", ["Alexander Reynaert"], "rol Alexander: Woodstoxx Care")
+# --- Anke
+R += regels("Anke", "project", "epl", ["Anke Mertens"], "rol Anke")
+R += regels("Anke", "bonus", "epl", ["Anke Mertens"], "rol Anke")
+# --- Anthony (ziet in het rapport ook IPL DV en RSE, op de bonuspagina's niet: letterlijk overgenomen)
+R += regels("Anthony", "project", "ipl", ["AV", "GH", "MM", "CD", "DV", "TT", "CR", "VL", "RSE", "JV"], "rol Anthony")
+R += regels("Anthony", "bonus", "ipl", ["AV", "GH", "MM", "CD", "TT", "CR", "VL", "JV"], "rol Anthony")
+# --- Broos
+R += regels("Broos", "project", "projecttype", BUITENWERK, "rol Broos: ProjectenNAV op Project type")
+R += regels("Broos", "bonus", "epl", ["Broos Verlinde", "Alex en Broos"], "rol Broos")
+R += regels("Broos", "care", "toegewezen", ["Broos Verlinde"], "rol Broos")
+# --- Camille
+R += regels("Camille", "project", "ipl", ["AV", "GH", "MM", "CD", "TT", "CR", "RSE", "JV"], "rol Camille")
+R += regels("Camille", "bonus", "ipl", ["CR"], "rol Camille")
+# --- Celine
+R += regels("Celine", "project", "ipl", ["AV", "GH", "MM", "CD", "CR", "RSE"], "rol Celine")
+R += regels("Celine", "bonus", "ipl", ["CD"], "rol Celine")
+# --- Dirk (rapport ook 'Dirk en Samie', bonus niet: letterlijk overgenomen)
+R += regels("Dirk", "project", "epl", ["Dirk Notebaert", "Dirk en Samie"], "rol Dirk")
+R += regels("Dirk", "bonus", "epl", ["Dirk Notebaert"], "rol Dirk")
+# --- Doran (B24: codes AR/FVA/RN/PW vertaald naar namen)
+R += regels("Doran", "project", "projecttype", BUITENWERK, "rol Doran: ProjectenNAV op Project type")
+R += regels("Doran", "bonus", "ipl", ["SS", "DV"], "rol Doran")
+R += regels("Doran", "bonus", "epl", ["Alexander Reynaert", "Frederic Van Asten", "Robbe Naudts", "Pieter Winne"],
+            "rol Doran, B24: origineel EPL = AR/FVA/RN/PW (vond niets)")
+# --- Elya
+R += regels("Elya", "project", "epl", ["Elya Delanote"], "rol Elya")
+R += regels("Elya", "bonus", "epl", ["Elya Delanote"], "rol Elya")
+# --- Frederic
+R += regels("Frederic", "project", "epl", ["Frederic Van Asten"], "rol Frederic")
+R += regels("Frederic", "bonus", "epl", ["Frederic Van Asten"], "rol Frederic")
+R += regels("Frederic", "care", "toegewezen", ["Frederic Van Asten"], "rol Frederic")
+# --- Guilian
+R += regels("Guilian", "project", "ipl", ["AV", "GH", "MM", "CD", "RSE", "VL"], "rol Guilian")
+R += regels("Guilian", "bonus", "ipl", ["GH"], "rol Guilian")
+R += regels("Guilian", "bonus", "epl", ["Guilian Herst"], "rol Guilian")
+R += regels("Guilian", "care", "toegewezen", ["Guilian Herst"], "rol Guilian")
+# --- Jef
+R += regels("Jef", "project", "epl", ["Jef Driesen"], "rol Jef")
+R += regels("Jef", "bonus", "epl", ["Jef Driesen"], "rol Jef")
+R += regels("Jef", "care", "toegewezen", ["Jef Driesen"], "rol Jef")
+# --- Jens
+R += regels("Jens", "project", "epl", ["Jens Van Loon"], "rol Jens")
+R += regels("Jens", "bonus", "epl", ["Jens Van Loon"], "rol Jens")
+R += regels("Jens", "care", "toegewezen", ["Jens Van Loon"], "rol Jens")
+# --- Josefien
+R += regels("Josefien", "project", "ipl", ["AV", "GH", "MM", "CD", "TT", "CR", "RSE", "JV", "VL"], "rol Josefien")
+R += regels("Josefien", "bonus", "ipl", ["JV"], "rol Josefien")
+# --- Jurgen
+R += regels("Jurgen", "project", "projecttype", BUITENWERK, "rol Jurgen: ProjectenNAV op Project type")
+R += regels("Jurgen", "bonus", "epl", ["Jurgen Lagrange"], "rol Jurgen")
+R += regels("Jurgen", "care", "toegewezen", ["Jurgen Lagrange"], "rol Jurgen")
+# --- Ludovic (kortere lijst projecttypes dan de andere buitenwerk-rollen)
+R += regels("Ludovic", "project", "projecttype", ["FLOORZ T", "GEVEL", "MIX GT", "TERRAS", "TERRAS KL", "MIX"], "rol Ludovic")
+R += regels("Ludovic", "bonus", "epl", ["Ludovic Baekeland"], "rol Ludovic")
+R += regels("Ludovic", "care", "toegewezen", ["Ludovic Baekeland"], "rol Ludovic")
+# --- Mégane
+R += regels("Mégane", "project", "ipl", ["AV", "GH", "MM", "CD", "CR", "RSE"], "rol Mégane")
+R += regels("Mégane", "bonus", "ipl", ["MM"], "rol Mégane")
+# --- Patrik
+R += regels("Patrik", "project", "epl", ["Patrik Perremans"], "rol Patrik")
+R += regels("Patrik", "bonus", "epl", ["Patrik Perremans"], "rol Patrik")
+R += regels("Patrik", "care", "toegewezen", ["Patrik Perremans"], "rol Patrik")
+# --- Pieter (eigen projecten + FLOORZ-types)
+R += regels("Pieter", "project", "epl", ["Pieter Winne"], "rol Pieter")
+R += regels("Pieter", "project", "projecttype", ["FLOORZ P", "FLOORZ T", "FLOORZ TEG"], "rol Pieter")
+R += regels("Pieter", "bonus", "epl", ["Pieter Winne"], "rol Pieter")
+R += regels("Pieter", "care", "toegewezen", ["Pieter Winne"], "rol Pieter")
+# --- Rafael
+R += regels("Rafael", "project", "ipl", ["AV", "GH", "MM", "CD", "CR", "RSE", "JV"], "rol Rafael")
+R += regels("Rafael", "bonus", "ipl", ["RSE"], "rol Rafael")
+# --- Robbe (B23: "Alexander Reaynaert" verbeterd; verschillen rapport/bonus letterlijk overgenomen)
+R += regels("Robbe", "project", "epl", ["Alexander Reynaert"], "rol Robbe, B23: origineel 'Alexander Reaynaert' (typfout)")
+R += regels("Robbe", "project", "epl", ["Frederic Van Asten", "Jurgen Lagrange", "Robbe Naudts", "Pieter Winne",
+                                        "Broos Verlinde", "Ludovic Baekeland", "Alex en Broos"], "rol Robbe")
+R += regels("Robbe", "bonus", "epl", ["Alexander Reynaert", "Frederic Van Asten", "Robbe Naudts", "Broos Verlinde",
+                                      "Ludovic Baekeland", "Alex en Broos", "Jef Driesen"], "rol Robbe")
+# --- Samie
+R += regels("Samie", "project", "epl", ["Samie Boudry", "Dirk Notebaert"], "rol Samie")
+R += regels("Samie", "bonus", "epl", ["Samie Boudry"], "rol Samie")
+R += regels("Samie", "care", "toegewezen", ["Samie Boudry"], "rol Samie")
+# --- Stijn
+R += regels("Stijn", "project", "epl", ["Stijn Vanfleteren"], "rol Stijn")
+R += regels("Stijn", "bonus", "epl", ["Stijn Vanfleteren"], "rol Stijn")
+R += regels("Stijn", "care", "toegewezen", ["Stijn Vanfleteren"], "rol Stijn")
+# --- Timon
+R += regels("Timon", "project", "epl", ["Timon Rieberghs"], "rol Timon")
+R += regels("Timon", "bonus", "epl", ["Timon Rieberghs"], "rol Timon")
+R += regels("Timon", "care", "toegewezen", ["Timon Rieberghs"], "rol Timon")
+# --- Vincent L (geen projectfilter in het origineel)
+R += regels("Vincent L", "project", "alles", [None], "rol Vincent L: geen filter op ProjectenNAV")
+R += regels("Vincent L", "bonus", "ipl", ["SS", "TT", "VL"], "rol Vincent L")
+
+ref_security_regel = spark.createDataFrame(R, schema="persoon string, bereik string, regeltype string, waarde string, bron string")
+
 for naam, df in [("lh_silver.silver.pagina_beveiliging", pagina_beveiliging),
                  ("lh_silver.silver.projectie_v2_index", projectie_v2_index),
                  ("lh_silver.silver.ref_postcode_provincie", ref_postcode_provincie),
@@ -176,12 +379,14 @@ for naam, df in [("lh_silver.silver.pagina_beveiliging", pagina_beveiliging),
                  ("lh_silver.silver.ref_bonus_projecttype", ref_bonus_projecttype),
                  ("lh_silver.silver.ref_bonus_bum", ref_bonus_bum),
                  ("lh_silver.silver.ref_bonus_schijf", ref_bonus_schijf),
-                 ("lh_silver.silver.ref_bonus_parameter", ref_bonus_parameter)]:
+                 ("lh_silver.silver.ref_bonus_parameter", ref_bonus_parameter),
+                 ("lh_silver.silver.ref_security_persoon", ref_security_persoon),
+                 ("lh_silver.silver.ref_security_regel", ref_security_regel)]:
     (df.write.format("delta")
         .mode("overwrite")
         .option("overwriteSchema", "true")
         .saveAsTable(naam))
-    print(naam, spark.read.table(naam).count())  # verwacht 2, 72, 36, 9, 10, 2, 10 en 5
+    print(naam, spark.read.table(naam).count())  # verwacht 2, 72, 36, 9, 10, 2, 10, 5, 25 en (aantal regels)
 
 # METADATA ********************
 
