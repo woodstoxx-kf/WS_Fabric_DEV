@@ -1,0 +1,388 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8dee2c6d6191a200d52a",
+  "displayName": "Care Projecten",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1800,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterabe29b19b32b0bc3b7b3",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Project type hoofdproject"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter4b96435a66cc07190bc3",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter1d083d1775724b6332d8",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Gepresteerde uren"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter15b6df61637d054d04e8",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Voortgang"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "fb666f5d21729e2e1935",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Werf Land"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "c676000ba5bcad2aec54",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Productgroep"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProjectenNAV",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "StartsWith": {
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "p"
+                        }
+                      },
+                      "Property": "Productgroep"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "'CARE'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "Filtere867cb23b6314746e204",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Herstelling"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter0f02af8dd5e6b1a35580",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filtercb227b2c0e0ced384534",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Datum Commercieel Afgesloten"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter99ce03c0b269e95a1caa",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Omschrijving"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter41e9dfaf22bc07699621",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter47e904d6881c2d1c7c06",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Datum Commercieel Afgesloten"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "transientFilter",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Datum Commercieel Afgesloten"
+          }
+        },
+        "type": "RelativeDate",
+        "howCreated": "Drillthrough"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "pageBinding": {
+    "name": "45334957650ac210728c",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filtercb227b2c0e0ced384534",
+        "boundFilter": "Filtercb227b2c0e0ced384534",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Datum Commercieel Afgesloten"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter0f02af8dd5e6b1a35580",
+        "boundFilter": "Filter0f02af8dd5e6b1a35580",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Status"
+          }
+        }
+      },
+      {
+        "name": "Param_Filtere867cb23b6314746e204",
+        "boundFilter": "Filtere867cb23b6314746e204",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Herstelling"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter15b6df61637d054d04e8",
+        "boundFilter": "Filter15b6df61637d054d04e8",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Voortgang"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter1d083d1775724b6332d8",
+        "boundFilter": "Filter1d083d1775724b6332d8",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Gepresteerde uren"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter4b96435a66cc07190bc3",
+        "boundFilter": "Filter4b96435a66cc07190bc3",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        }
+      },
+      {
+        "name": "Param_Filterabe29b19b32b0bc3b7b3",
+        "boundFilter": "Filterabe29b19b32b0bc3b7b3",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Project type hoofdproject"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "186L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

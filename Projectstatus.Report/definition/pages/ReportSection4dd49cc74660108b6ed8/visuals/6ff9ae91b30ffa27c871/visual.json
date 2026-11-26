@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6ff9ae91b30ffa27c871",
+  "position": {
+    "x": 0,
+    "y": 88.978562421185359,
+    "z": 6000,
+    "height": 631.02143757881458,
+    "width": 216.09079445145017,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Open goedkeuringsposten"
+                    }
+                  },
+                  "Property": "approverID"
+                }
+              },
+              "queryRef": "Open goedkeuringsposten.approverID",
+              "nativeQueryRef": "Goedkeurder",
+              "active": true,
+              "displayName": "Goedkeurder"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

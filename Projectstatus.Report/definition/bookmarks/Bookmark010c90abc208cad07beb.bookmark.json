@@ -1,0 +1,838 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Overzicht VS",
+  "name": "Bookmark010c90abc208cad07beb",
+  "options": {
+    "targetVisualNames": [
+      "e82b049a7569cad17110"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSectiond3a224cc582dd85280cd",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filter",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "ProjectenNAV"
+                }
+              },
+              "Property": "Bedrijf"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterdd62121d3baf84254d3d",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "ProjectenNAV"
+                }
+              },
+              "Property": "Projectnummer"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter12326cebfb93b5c0181d",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Bonusprojecten"
+                }
+              },
+              "Property": "Bedrijf"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter69cd5d3c9bf387f0a7c2",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "ProjectenNAV"
+                }
+              },
+              "Property": "IPL"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filteredb8bc2346c5198bc634",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Kalender"
+                }
+              },
+              "Property": "Year"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter1d767a0149535a6e5de9",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Vorderingsstaten"
+                }
+              },
+              "Property": "EPL"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtere65075fdc9d44adb6d20",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "ProjectenNAV"
+                }
+              },
+              "Property": "Extra_Status_Hoofdproject"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterc9902cb6cf7e02a30f74",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Bonusprojecten"
+                }
+              },
+              "Property": "Project type"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter6e46c9915cb7e772d830",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "ProjectenNAV"
+                }
+              },
+              "Property": "Project type hoofdproject"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "ReportSectiond3a224cc582dd85280cd": {
+        "visualContainers": {
+          "e82b049a7569cad17110": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "788f11e56784123a9b49": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "479b49bd35e52eab0096": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "63f4cb7acb3a2290516b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2d26cd47e4ee19ae6129",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Creatie datum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Creatie datum"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Creatie datum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "d34787b6e61087ee25dd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b2671cd29927276a6cbf",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Projectnummer"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c393c7dcc34ccd1e98d5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Omschrijving"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fe05e550b42d9140e993",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Vorderingsstaat"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0ed6f184e5f248a5c303",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Creatie datum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9fe507987bb790257dc1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Start Periode"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dbf59dd0d41b5eecc20e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Einde Periode"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8f44e3fe90e288e16a72",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Vorderingsstaten"
+                            }
+                          },
+                          "Property": "Bedrag"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c5f55931b13720df56c7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Leeftijd"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e384e70e0de43a5d57cd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Vorderingsstaten"
+                            }
+                          },
+                          "Property": "Doorlooptijd"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d0c5f8a6eb751cf1edc1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Vorderingsstaten"
+                            }
+                          },
+                          "Property": "Penaliteit VS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a4c47d0bcc6fdf37da18",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Klantnaam"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5e7c1f799eb744f80a16",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0065c666210cabfe31b4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "EPL"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d90b01192f4d62149b15",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Opmerkingen"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Creatie datum"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "59d607d077e473ce4741": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "625e4711aed8b89ee4d8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "v",
+                                "Entity": "Vorderingsstaten",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "Not": {
+                                    "Expression": {
+                                      "In": {
+                                        "Expressions": [
+                                          {
+                                            "Column": {
+                                              "Expression": {
+                                                "SourceRef": {
+                                                  "Source": "v"
+                                                }
+                                              },
+                                              "Property": "Status"
+                                            }
+                                          }
+                                        ],
+                                        "Values": [
+                                          [
+                                            {
+                                              "Literal": {
+                                                "Value": "'Posted Cr. Memo'"
+                                              }
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "Literal": {
+                                                "Value": "'Posted Invoice'"
+                                              }
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "Literal": {
+                                                "Value": "'Rejected'"
+                                              }
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        },
+                        "isInvertedSelectionMode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e6ed95b80d89bc857640": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b9fade8cc57c539c5efd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "EPL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "EPL"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e3b928843c7dccab5430": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d4b4dc46e56677f35c46",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "IPL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "IPL"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2780b4d3c39b861d9490": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "7b9037b37c37b39aae31": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "f64475377fb0872aadaa": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "06546eabc540abd83045",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Projectnummer"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "textFilter25A4896A83E0487089E2B90C9AE57C8A",
+              "objects": {}
+            }
+          },
+          "715deb400f5332480b53": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "25452e014c9cd9bfe653",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Omschrijving"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "textFilter25A4896A83E0487089E2B90C9AE57C8A",
+              "objects": {}
+            }
+          },
+          "83068cecb010279da3a6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "13a2f1d65cc172e8c5c1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vorderingsstaten"
+                        }
+                      },
+                      "Property": "Klantnaam"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "textFilter25A4896A83E0487089E2B90C9AE57C8A",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

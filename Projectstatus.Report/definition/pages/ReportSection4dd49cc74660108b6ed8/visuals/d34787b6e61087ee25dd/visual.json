@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d34787b6e61087ee25dd",
+  "position": {
+    "x": 216.270337922403,
+    "y": 88.31038798498122,
+    "z": 2000,
+    "height": 631.6896120150187,
+    "width": 760.5506883604505,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Open goedkeuringsposten"
+                    }
+                  },
+                  "Property": "documentNo"
+                }
+              },
+              "queryRef": "Open goedkeuringsposten.documentNo",
+              "nativeQueryRef": "documentNo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Open goedkeuringsposten"
+                    }
+                  },
+                  "Property": "Pay_to_Name"
+                }
+              },
+              "queryRef": "Open goedkeuringsposten.Pay_to_Name",
+              "displayName": "Leverancier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Open goedkeuringsposten"
+                    }
+                  },
+                  "Property": "Job_No"
+                }
+              },
+              "queryRef": "Open goedkeuringsposten.Job_No",
+              "displayName": "Project"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Open goedkeuringsposten"
+                    }
+                  },
+                  "Property": "approverID"
+                }
+              },
+              "queryRef": "Open goedkeuringsposten.approverID",
+              "displayName": "Goedkeurder"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Open goedkeuringsposten"
+                    }
+                  },
+                  "Property": "Vervaldatum Contantkorting"
+                }
+              },
+              "queryRef": "Open goedkeuringsposten.Pmt_Discount_Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Open goedkeuringsposten"
+                    }
+                  },
+                  "Property": "Vervaldatum Factuur"
+                }
+              },
+              "queryRef": "Open goedkeuringsposten.Due_Date"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Open goedkeuringsposten"
+                        }
+                      },
+                      "Property": "Amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Open goedkeuringsposten.Amount)",
+              "nativeQueryRef": "Bedrag",
+              "displayName": "Bedrag"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Open goedkeuringsposten"
+                  }
+                },
+                "Property": "approverID"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.44597934287094D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Vorderingsstaat versies.Status"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": []
+  }
+}

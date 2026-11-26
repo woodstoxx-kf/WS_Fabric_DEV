@@ -1,0 +1,237 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "7b4595c774a552367e91",
+  "position": {
+    "x": 182.92866082603254,
+    "y": 88.310387984981219,
+    "z": 11000,
+    "height": 631.68961201501872,
+    "width": 856.9712140175219
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Projectnummer"
+                }
+              },
+              "queryRef": "ProjectenNAV.Projectnummer",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Omschrijving"
+                }
+              },
+              "queryRef": "ProjectenNAV.Omschrijving",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bewakingscodes"
+                    }
+                  },
+                  "Property": "Name.1"
+                }
+              },
+              "queryRef": "Bewakingscodes.Name.1",
+              "active": true,
+              "displayName": "Bewakingscode"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BudgetPosten"
+                    }
+                  },
+                  "Property": "Omschrijving"
+                }
+              },
+              "queryRef": "BudgetPosten.Omschrijving",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BudgetPosten"
+                        }
+                      },
+                      "Property": "Aantal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BudgetPosten.Aantal)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BudgetPosten"
+                        }
+                      },
+                      "Property": "Budget Kosten"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BudgetPosten.Budget Kosten)",
+              "nativeQueryRef": "Budget Kosten"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BudgetPosten"
+                        }
+                      },
+                      "Property": "Budget Omzet"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BudgetPosten.Budget Omzet)",
+              "nativeQueryRef": "Budget Omzet"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "ProjectenNAV.Projectnummer"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectenNAV.Omschrijving"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Bewakingscodes.Name.1"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BudgetPosten.Omschrijving"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.44597934287094D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Vorderingsstaat versies.Status"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "perRowLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabular'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

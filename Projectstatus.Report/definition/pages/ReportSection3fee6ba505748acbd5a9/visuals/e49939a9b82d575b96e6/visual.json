@@ -1,0 +1,1673 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e49939a9b82d575b96e6",
+  "position": {
+    "x": 0,
+    "y": 88.50325379609545,
+    "z": 10000,
+    "height": 631.236442516269,
+    "width": 1784.3817787418654,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Hoofdproject",
+              "nativeQueryRef": "Hoofdproject"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Klant"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "ProjectenNAV.Klant",
+              "nativeQueryRef": "Klant",
+              "displayName": "Klant"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Omschrijving"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(ProjectenNAV.Omschrijving)",
+              "nativeQueryRef": "Omschrijving",
+              "displayName": "Omschrijving"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Verkoper"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "ProjectenNAV.Verkoper",
+              "nativeQueryRef": "Verkoper",
+              "displayName": "Verkoper"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "EPL"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "ProjectenNAV.EPL",
+              "nativeQueryRef": "EPL",
+              "displayName": "EPL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Totaal bestelbon"
+                }
+              },
+              "queryRef": "Measures 1.Totaal bestelbon",
+              "nativeQueryRef": "Totaal bestelbon"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Budget Marge PL Totaal"
+                }
+              },
+              "queryRef": "Measures 1.Budget Marge PL Totaal",
+              "nativeQueryRef": "Marge Calculatie",
+              "displayName": "Marge Calculatie"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Aangepaste Marge Hoofdproject"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Sum(ProjectenNAV.Aangepaste Marge Hoofdproject)",
+              "nativeQueryRef": "Aangepaste Marge Hoofdproject",
+              "displayName": "Aangepaste Marge Hoofdproject"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Gefactureerd + Open vorderingen"
+                }
+              },
+              "queryRef": "Measures 1.Gefactureerd + Open vorderingen",
+              "nativeQueryRef": "Gefactureerd + Open vorderingen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Totaal kosten + open inkoopbedrag"
+                }
+              },
+              "queryRef": "Measures 1.Totaal kosten + open inkoopbedrag",
+              "nativeQueryRef": "Totaal kosten + open inkoopbedrag"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Voortgang"
+                }
+              },
+              "queryRef": "Measures 1.Voortgang",
+              "nativeQueryRef": "Voortgang"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Verwachte Marge %"
+                }
+              },
+              "queryRef": "Measures 1.Verwachte Marge",
+              "nativeQueryRef": "Verwachte Marge %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Verwachte Marge"
+                }
+              },
+              "queryRef": "Measures 1.Verwachte Marge1",
+              "nativeQueryRef": "Verwachte Marge"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Budgetoverschrijding"
+                }
+              },
+              "queryRef": "Measures 1.Budgetoverschrijding",
+              "nativeQueryRef": "Budget overschrijding",
+              "displayName": "Budget overschrijding"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Extra factuur"
+                }
+              },
+              "queryRef": "Measures 1.Extra factuur",
+              "nativeQueryRef": "Te factureren/ Te vorderen",
+              "displayName": "Te factureren/ Te vorderen"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measures 1"
+                  }
+                },
+                "Property": "Verwachte Marge"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "73.87521448435005D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Bestelbon klant.b_totaalb)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75.79239390987036D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Uren.p_totaal)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.16638068753328D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.r_totaal)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100.13012440291848D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.totale_aankoop)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.71108155815507D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Analytisch.saldo)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.50683253722464D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Niet gefactureerde leveringen.aktotaal)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70.60332087978392D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Factuur.Meting winst per project"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(Factuur.voorschot)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.83361931246672D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.voorschot_verrekend)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.2386657711447D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag factuur na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "127.75093170962154D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Projecten.projectleider"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "111.27142932129547D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag factuur aankoopwaarde na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75.97959223359246D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag analytische kosten na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.93939214642133D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag niet gefactureerde leveringsbonnen na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67.84576849496085D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag uren na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "43.87378980112544D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.marge"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.56724327404734D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Facturatie voor"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71.09705540106108D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Facturatie na"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.14701750554035D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Extra factuur"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85.48903916177454D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.VOOR_VER)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69.42703855160602D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Analytisch.SALDO)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "125.90248505819437D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Projecten.PROJL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.63113719902587D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.R_TOTAAL)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "326.6484021793732D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(Projecten.P_OMSCHR)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.8681170060667D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag factuur na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96.95502144596006D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag analytische kosten na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68.6643224235867D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag uren na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104.53641949070678D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag niet gefactureerde leveringsbonnen na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.82755513500072D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Meting winst per project"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "63.611383747440016D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Facturatie voor"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66.20379458248D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Facturatie na"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81.59383776072107D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Extra factuur"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "61.96806848708103D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Meting"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "251.50388422220817D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectenNAV.Omschrijving"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "215.9700089323577D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectenNAV.Klantnaam"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "252.00594381472646D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(ProjectenNAV.Omschrijving)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112.89761689830817D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Totaal kosten + open inkoopbedrag"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81.23500438026375D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Budgetoverschrijding"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116.26255470654472D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectenNAV.Klant"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108.45174986431122D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Gefactureerd + Open vorderingen"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Bestelbon klant.b_totaalb)"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Measures 1"
+                            }
+                          },
+                          "Property": "Extra factuur"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'minColor'"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'midColor'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "0D"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'maxColor'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Measures 1.Extra factuur"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "roles": [
+                  "Values"
+                ]
+              }
+            ],
+            "metadata": "Measures 1.Meting winst per project"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Default'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtera37f24446ab894d7c868",
+        "ordinal": 0,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Aangepaste Marge"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterefc91a59c5350214650a",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Aangepaste Marge"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterf888cc9b70dc1069ae0c",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Budget Kosten"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter2394e89b01ee6a68a3a9",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Budgetoverschrijding"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Measures 1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 3,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "Budgetoverschrijding"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "-0.01D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "6eba5e22b82053b855ba",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Voortgang barometer"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter6390477194750c1ce91e",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Extra status"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filteredf217cacd8011e00319",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Gepresteerde uren"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterfa66f678842036c2c090",
+        "ordinal": 7,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "huidige marge"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter3f250da862408120c2e0",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Klant"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter4efecf4d11d808a61735",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Extra Status Hoofdproject"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filteraba1ac4556a8200707cb",
+        "ordinal": 10,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Budget Marge PL Totaal"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter0b0c69ab18a6933d43e6",
+        "ordinal": 11,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Marge Nominaal"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterdd13dcf60c97ec01e278",
+        "ordinal": 12,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Berekende marge PL"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter75c3e937d05e0c507dc4",
+        "ordinal": 13,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "berekende marge verkoper"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter112b83e029bb8963039e",
+        "ordinal": 14,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Omschrijving"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter67f5fc60e9b8e942d7db",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter12719e20480c16ce5e37",
+        "ordinal": 16,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Resterende uren"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter3bb4ea23809ac4b116c1",
+        "ordinal": 17,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Extra factuur"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter667107d8c6602d665de7",
+        "ordinal": 18,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Totaal bestelbon"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter1358b576566cd1504ccd",
+        "ordinal": 19,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Totaal gefactureerd"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter8e12de6390c67c10b071",
+        "ordinal": 20,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Totaal Kosten"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter2aca6e78acc5205d1ed5",
+        "ordinal": 21,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Totaal kosten + open inkoopbedrag"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter4adeb6880d0b47ce6c83",
+        "ordinal": 22,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Totaal Open vorderingsstaten"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterf2e9d104b90179035a21",
+        "ordinal": 24,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Voortgang"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filtera8e9b81823467e67d30c",
+        "ordinal": 25,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Voorziene Uren"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "827f2e7350703240c624",
+        "ordinal": 26,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Hoofdproject"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "da073733b0695665d160",
+        "ordinal": 27,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Klant"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2023d14664618b5e29bb",
+        "ordinal": 28,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Extra status"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "81810597fd801908223e",
+        "ordinal": 29,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Aangepaste marge v2"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "2cd19a141658ddc7e2c8",
+        "ordinal": 30,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Aangepaste Marge"
+              }
+            },
+            "Function": 4
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "5839280008510edba052",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Gefactureerd + Open vorderingen"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d80efa5e86b7e35eacc3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Verwachte Marge %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dde050a5d21ce01450ba",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Verwachte Marge"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "380e46aa8797755bd28a",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Aangepaste Marge Hoofdproject"
+              }
+            },
+            "Function": 4
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8341d662c50789d9a5d4",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Verkoper"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b8b96c2ca9920ac54c7b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "EPL"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

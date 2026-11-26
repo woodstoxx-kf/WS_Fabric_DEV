@@ -1,0 +1,442 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ac0df6e1e0d508a19c39",
+  "position": {
+    "x": 0,
+    "y": 88.6139389193422,
+    "z": 1000,
+    "height": 631.10415035238839,
+    "width": 1380,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Hoofdproject",
+              "nativeQueryRef": "Hoofdproject",
+              "displayName": "Hoofdproject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Omschrijving Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Omschrijving Hoofdproject",
+              "nativeQueryRef": "Omschrijving",
+              "displayName": "Omschrijving"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Begindatum Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Begindatum Hoofdproject",
+              "nativeQueryRef": "Begindatum",
+              "displayName": "Begindatum"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Status H"
+                }
+              },
+              "queryRef": "ProjectenNAV.Status H",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Extra Status Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Extra Status Hoofdproject",
+              "nativeQueryRef": "Extra Status",
+              "displayName": "Extra Status"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Commentaar VP"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "ProjectenNAV.Commentaar VP",
+              "nativeQueryRef": "Commentaar VP",
+              "displayName": "Commentaar VP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Voorziene Uren"
+                }
+              },
+              "queryRef": "Measures 1.Voorziene Uren",
+              "nativeQueryRef": "Voorziene Uren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Gepresteerde uren"
+                }
+              },
+              "queryRef": "Measures 1.Gepresteerde uren",
+              "nativeQueryRef": "Gepresteerde uren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Resterende uren"
+                }
+              },
+              "queryRef": "Measures 1.Resterende uren",
+              "nativeQueryRef": "Resterende uren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Totaal Uren"
+                }
+              },
+              "queryRef": "Measures 1.Totaal Uren",
+              "nativeQueryRef": "Totaal Uren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Totaal Onderaanneming"
+                }
+              },
+              "queryRef": "Measures 1.Totaal Onderaanneming",
+              "nativeQueryRef": "Totaal Onderaanneming"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Aandeel Eigen plaatsing %"
+                }
+              },
+              "queryRef": "Measures 1.Aandeel Eigen plaatsing",
+              "nativeQueryRef": "Aandeel Eigen plaatsing"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c5016e09598cb6bd2f63",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Aandeel Eigen plaatsing %"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Measures 1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "And": {
+                  "Left": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "m"
+                            }
+                          },
+                          "Property": "Aandeel Eigen plaatsing %"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "0L"
+                        }
+                      }
+                    }
+                  },
+                  "Right": {
+                    "Not": {
+                      "Expression": {
+                        "Comparison": {
+                          "ComparisonKind": 0,
+                          "Left": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "m"
+                                }
+                              },
+                              "Property": "Aandeel Eigen plaatsing %"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "a4227e8e7ecd7582239b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Hoofdproject"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b59c29153b856032a4ac",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Omschrijving Hoofdproject"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5fe75de2c15236756a89",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Begindatum Hoofdproject"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "01e2008b852bc494eed1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Status H"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c142fd455a113527015d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Extra Status Hoofdproject"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "28323b15c667a2410d73",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Commentaar VP"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9fbd5ad0beb9c09385cb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Voorziene Uren"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4a0f11ae94a04b54876c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Gepresteerde uren"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b3b0bae1bc05ba8009b1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Resterende uren"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7d3a3d03822c5d32701e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Totaal Uren"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bbb0e302d96abe0130d8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Totaal Onderaanneming"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection12652f40ae45cbc20005",
+  "displayName": "Overzicht Bonus",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "1ffc5b49a2256900ab07",
+      "target": "1a423b58c72e08088840",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1ffc5b49a2256900ab07",
+      "target": "39597d71643d2200b3c2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1ffc5b49a2256900ab07",
+      "target": "4f4c8de0ca0dea0084b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ddd114de570b927b72d7",
+      "target": "4f4c8de0ca0dea0084b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ddd114de570b927b72d7",
+      "target": "1a423b58c72e08088840",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ddd114de570b927b72d7",
+      "target": "39597d71643d2200b3c2",
+      "type": "NoFilter"
+    }
+  ]
+}

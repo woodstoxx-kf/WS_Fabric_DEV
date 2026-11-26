@@ -1,0 +1,364 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "9a617da8aad718e36c01",
+  "position": {
+    "x": 0,
+    "y": 88.51063829787235,
+    "z": 1000,
+    "height": 631.2462006079028,
+    "width": 1280,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Datum CA Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Datum CA Hoofdproject",
+              "nativeQueryRef": "Datum CA",
+              "active": true,
+              "displayName": "Datum CA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Hoofdproject",
+              "nativeQueryRef": "Project",
+              "active": true,
+              "displayName": "Project"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Omschrijving Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Omschrijving Hoofdproject",
+              "nativeQueryRef": "Omschrijving hoofdproject",
+              "active": true,
+              "displayName": "Omschrijving hoofdproject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Klant Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Klant Hoofdproject",
+              "nativeQueryRef": "Klant",
+              "active": true,
+              "displayName": "Klant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "IPL"
+                }
+              },
+              "queryRef": "ProjectenNAV.IPL",
+              "nativeQueryRef": "IPL",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "EPL"
+                }
+              },
+              "queryRef": "ProjectenNAV.EPL",
+              "nativeQueryRef": "EPL",
+              "active": true
+            }
+          ],
+          "showAll": true
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Berekende marge PL"
+                }
+              },
+              "queryRef": "Measures 1.Berekende marge PL",
+              "nativeQueryRef": "Marge PL",
+              "displayName": "Marge PL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "NC"
+                }
+              },
+              "queryRef": "Measures 1.NC",
+              "nativeQueryRef": "Behaalde Marge",
+              "displayName": "Behaalde Marge"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Totaal bestelbon"
+                }
+              },
+              "queryRef": "Measures 1.Totaal bestelbon",
+              "nativeQueryRef": "Budget Omzet",
+              "displayName": "Budget Omzet"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Budget Kosten"
+                }
+              },
+              "queryRef": "Measures 1.Budget Kosten",
+              "nativeQueryRef": "Budget Kosten"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Totaal gefactureerd"
+                }
+              },
+              "queryRef": "Measures 1.Totaal gefactureerd",
+              "nativeQueryRef": "Totaal gefactureerd"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Totaal Kosten"
+                }
+              },
+              "queryRef": "Measures 1.Totaal Kosten",
+              "nativeQueryRef": "Totaal Kosten"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Datum CA Hoofdproject"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "ProjectenNAV.Datum CA Hoofdproject"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectenNAV.Hoofdproject"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectenNAV.Omschrijving Hoofdproject"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectenNAV.Klant Hoofdproject"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectenNAV.IPL"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectenNAV.EPL"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabular'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67.30862207896857D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectenNAV.Datum CA Hoofdproject"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter122f4369dc7e03684139",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Project type"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "7b51a3c6309c6547a25d",
+  "displayName": "Overzicht Care",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1480,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b400d182e0726cd7e635",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Woodstoxx Care"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "e86d03100253a8a212e5",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "a109734094b322e862a0",
+        "boundFilter": "b400d182e0726cd7e635",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Woodstoxx Care"
+              }
+            },
+            "Property": "Status"
+          }
+        }
+      }
+    ]
+  }
+}

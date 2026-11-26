@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection1757dacf24441837c1ac",
+  "displayName": "Openstaande inkooporders",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1600,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter0dc8b7304ea1ca881bd3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter00b7604c287626b8d506",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Hoofdproject"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Pod8",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filter7b34cfcc4b86800c49aa",
+        "boundFilter": "Filter7b34cfcc4b86800c49aa",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Document Nr."
+          }
+        }
+      },
+      {
+        "name": "Param_Filter0dc8b7304ea1ca881bd3",
+        "boundFilter": "Filter0dc8b7304ea1ca881bd3",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter00b7604c287626b8d506",
+        "boundFilter": "Filter00b7604c287626b8d506",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Hoofdproject"
+          }
+        }
+      },
+      {
+        "name": "Param_Filterdcd99f6040bbe3975c50",
+        "boundFilter": "Filterdcd99f6040bbe3975c50",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Created_By"
+          }
+        }
+      }
+    ]
+  }
+}

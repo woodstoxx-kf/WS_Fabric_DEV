@@ -893,6 +893,57 @@ table ProjectenNAV
 		lineageTag: 14ed7824-1634-5dbb-9008-a70e34f00c21
 		sourceColumn: nominale_marge_verkoper
 
+	column jaar_ca_hoofdproject
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 75da798a-18ca-51ac-811d-2a831a0f6215
+		sourceColumn: jaar_ca_hoofdproject
+
+	column maandnr_ca_hoofdproject
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: fe25b4df-8712-52eb-b71d-a62453cf5848
+		sourceColumn: maandnr_ca_hoofdproject
+
+	column maand_ca_hoofdproject
+		sortByColumn: maandnr_ca_hoofdproject
+		dataType: string
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: dfafefbe-7a36-57dd-87ca-e048838c9425
+		sourceColumn: maand_ca_hoofdproject
+
+	column jaar_begindatum_hoofdproject
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 113ec55d-a32e-5820-8332-d2146d30418c
+		sourceColumn: jaar_begindatum_hoofdproject
+
+	column jaar_opstart
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: f0a8f1e2-af2b-5204-9627-f42c622b2bba
+		sourceColumn: jaar_opstart
+
+	column maandnr_opstart
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 0ae247a2-d124-555a-8231-f2cf18809177
+		sourceColumn: maandnr_opstart
+
+	column maandnaam_opstart
+		sortByColumn: maandnr_opstart
+		dataType: string
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: ecce133c-ae9f-5d85-ba02-cb313b614bb3
+		sourceColumn: maandnaam_opstart
+
 	measure 'berekende marge verkoper' = sum(ProjectenNAV[Nominale Marge sales])/sum(ProjectenNAV[Omzet Sales])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: d6e067bf-6b8d-5323-909a-94061ffd5543

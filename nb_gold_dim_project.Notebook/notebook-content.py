@@ -545,6 +545,23 @@ NIEUWE_KOLOMMEN = [
 ]
 out = zonder_datums_voor_1900(g.select(*p.columns, *NIEUWE_KOLOMMEN))   # B27, zie de functie hieronder
 
+# Jaar- en maandkolommen voor het rapport (H2, 26/11/2026). Het originele model had automatische datumhiërarchieën
+#   (Auto date/time, ±105 verborgen datumtabellen); Direct Lake ondersteunt die niet. Slicers en grafieken op
+#   'Datum CA Hoofdproject', 'Begindatum Hoofdproject' en 'Datum Opstart' gebruikten de niveaus Jaar en Maand.
+#   Maandnaam in het Nederlands, kleine letters (zoals de automatische hiërarchie met cultuur nl-NL), met een maandnummer
+#   om op te sorteren. Berekend NA B27, dus lege datums geven een leeg jaar/maand.
+MAANDEN_NL = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober",
+              "november", "december"]
+maandnaam = lambda c: F.element_at(F.array(*[F.lit(m) for m in MAANDEN_NL]), F.month(c))
+out = (out
+    .withColumn("jaar_ca_hoofdproject", F.year("datum_ca_hoofdproject"))
+    .withColumn("maandnr_ca_hoofdproject", F.month("datum_ca_hoofdproject"))
+    .withColumn("maand_ca_hoofdproject", maandnaam("datum_ca_hoofdproject"))
+    .withColumn("jaar_begindatum_hoofdproject", F.year("begindatum_hoofdproject"))
+    .withColumn("jaar_opstart", F.year("datum_opstart"))
+    .withColumn("maandnr_opstart", F.month("datum_opstart"))
+    .withColumn("maandnaam_opstart", maandnaam("datum_opstart")))
+
 (out.write.format("delta")
     .mode("overwrite")
     .option("overwriteSchema", "true")
