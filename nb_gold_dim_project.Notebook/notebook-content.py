@@ -107,6 +107,20 @@ def geen_datum(c):
     return F.col(c).isNull() | F.col(c).cast("date").isin(*[F.lit(d).cast("date") for d in NUL_DATUMS])
 
 
+def zonder_datums_voor_1900(df):
+    """B27 (26/11/2026): Direct Lake (en het semantisch model) kan geen datums vóór 30/12/1899 verwerken; een query die
+    zo'n datum raakt, faalt ('DateTime value is outside the transportation protocol's supported range'). In de BC-data zijn
+    dat altijd lege datums (01/01/0001) of invoerfouten (bv. een datum CA in 1899). Elke datum vóór 1/1/1900 wordt
+    daarom leeg, PAS NET VOOR HET WEGSCHRIJVEN: kolommen die erop steunen (penaliteit, betalingstermijn, bonus, ...) zijn
+    dan al berekend zoals in het origineel."""
+    from pyspark.sql import types as T
+    for veld in df.schema.fields:
+        if isinstance(veld.dataType, (T.DateType, T.TimestampType)):
+            c = F.col(f"`{veld.name}`")
+            df = df.withColumn(veld.name, F.when(c < F.lit("1900-01-01").cast(veld.dataType.simpleString()), F.lit(None)).otherwise(c))
+    return df
+
+
 def is_trap_of_trede(c):
     """B15: 'trap' of 'trede' in de omschrijving en geen 'plaatsing' (hoofdletterongevoelig, zoals CONTAINSSTRING in DAX).
     Lege omschrijving -> False (CONTAINSSTRING op BLANK geeft FALSE, de regel telt dus mee)."""
@@ -529,7 +543,7 @@ NIEUWE_KOLOMMEN = [
     "verschil_marge_bonus", "bonus_epl", "bonus_ipl", "extra_epl", "extra_ipl", "bum", "bonus_bum",
     "variabel_loon_calculator_deel_epl", "nominale_marge_verkoper",
 ]
-out = g.select(*p.columns, *NIEUWE_KOLOMMEN)
+out = zonder_datums_voor_1900(g.select(*p.columns, *NIEUWE_KOLOMMEN))   # B27, zie de functie hieronder
 
 (out.write.format("delta")
     .mode("overwrite")
