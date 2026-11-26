@@ -212,7 +212,7 @@ ref_bonus_parameter = spark.createDataFrame(
 #       AR = Alexander Reynaert, FVA = Frederic Van Asten, RN = Robbe Naudts, PW = Pieter Winne (aanname op basis van de
 #       codes in BetaaldeBonus/Facturen DBFACT van dezelfde rollen).
 #   LETTERLIJK OVERGENOMEN, maar na te kijken of het zo bedoeld is:
-#     - Anthony: ziet in het rapport ook IPL DV, op de bonuspagina's niet.
+#     - Anthony: ziet in het rapport ook IPL DV en RSE, op de bonuspagina's niet.
 #     - Dirk: ziet in het rapport ook EPL "Dirk en Samie", op de bonuspagina's alleen "Dirk Notebaert".
 #     - Samie: ziet in het rapport ook EPL "Dirk Notebaert" (maar niet "Dirk en Samie"), op de bonuspagina's alleen
 #       "Samie Boudry".
@@ -281,7 +281,7 @@ R += regels("Alexander", "care", "toegewezen", ["Alexander Reynaert"], "rol Alex
 # --- Anke
 R += regels("Anke", "project", "epl", ["Anke Mertens"], "rol Anke")
 R += regels("Anke", "bonus", "epl", ["Anke Mertens"], "rol Anke")
-# --- Anthony (ziet in het rapport ook IPL DV, op de bonuspagina's niet: letterlijk overgenomen)
+# --- Anthony (ziet in het rapport ook IPL DV en RSE, op de bonuspagina's niet: letterlijk overgenomen)
 R += regels("Anthony", "project", "ipl", ["AV", "GH", "MM", "CD", "DV", "TT", "CR", "VL", "RSE", "JV"], "rol Anthony")
 R += regels("Anthony", "bonus", "ipl", ["AV", "GH", "MM", "CD", "TT", "CR", "VL", "JV"], "rol Anthony")
 # --- Broos
