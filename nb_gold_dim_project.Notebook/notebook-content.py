@@ -526,6 +526,16 @@ out = g.select(*p.columns, *NIEUWE_KOLOMMEN)
     .option("overwriteSchema", "true")
     .saveAsTable(TARGET_TABLE))
 
+# dim_bonusproject (beslissingen F2 en G4, 26/11/2026): de rijen van dim_project met is_bonus_project, als aparte fysieke
+#   tabel voor de bonuspagina's van het rapport (origineel: tabel 'Bonusprojecten'). Waarom een aparte tabel: in het
+#   semantisch model krijgt Bonusprojecten een eigen beveiligingsfilter (bereik 'bonus'), en een SQL-view zou Direct Lake
+#   laten terugvallen op DirectQuery. Geen eigen logica: zelfde kolommen en waarden als dim_project.
+(spark.read.table(TARGET_TABLE).filter("is_bonus_project")
+    .write.format("delta")
+    .mode("overwrite")
+    .option("overwriteSchema", "true")
+    .saveAsTable(SCHEMA + ".dim_bonusproject"))
+
 # METADATA ********************
 
 # META {
@@ -540,6 +550,7 @@ res = spark.read.table(TARGET_TABLE)
 n = res.count()
 print("silver dim_project:        ", p.count())
 print("gold dim_project:          ", n)
+print("gold dim_bonusproject:     ", spark.read.table(SCHEMA + ".dim_bonusproject").count(), "(= is_bonus_project)")
 print("  dubbele key (verwacht 0):", n - res.select("key").distinct().count())
 for v in ("is_rapport_project", "is_workload_project", "is_projectie_project"):
     print(f"  {v:24s}", res.filter(F.col(v)).count())
