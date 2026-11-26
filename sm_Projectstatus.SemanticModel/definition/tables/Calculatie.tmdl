@@ -1,0 +1,116 @@
+/// Origineel: tabel 'Calculatie'
+/// Bron: lh_gold.projectstatus.fct_calculatie (Direct Lake)
+table Calculatie
+	lineageTag: 7c432663-979f-527f-93eb-1c88e8c4dee7
+
+	column Project
+		dataType: string
+		summarizeBy: none
+		lineageTag: 59679d54-71c1-5a5c-816b-f816fa52b4a7
+		sourceColumn: project
+
+	column Bewakingscode
+		dataType: string
+		summarizeBy: none
+		lineageTag: f63afadd-af6c-5548-bfac-1ca2ef53bdfe
+		sourceColumn: bewakingscode
+
+	column Lijn
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 69b65b84-9147-54fa-ae95-0d21fb327ae8
+		sourceColumn: lijn
+
+	column Document
+		dataType: string
+		summarizeBy: none
+		lineageTag: ad69e0e0-f9bd-5c0d-97ad-ecf4dba33679
+		sourceColumn: document
+
+	column Type
+		dataType: string
+		summarizeBy: none
+		lineageTag: df9d1530-d0a0-5493-9e94-d15f9bf7574c
+		sourceColumn: type
+
+	column Nummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2d0ee3a8-5cc2-5f4a-8cff-2c0ccb3761af
+		sourceColumn: nummer
+
+	column Omschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7006e4fa-6539-5bdd-9acd-ea2e7b9a8d2c
+		sourceColumn: omschrijving
+
+	column Aantal
+		dataType: double
+		summarizeBy: sum
+		lineageTag: f33534c3-c2cc-5093-a531-5746a2ccf019
+		sourceColumn: aantal
+
+	column Kostprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 09367f86-1bad-5347-ba6c-9f7b8baaaf8a
+		sourceColumn: kostprijs
+
+	column 'Totale Kostprijs'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: cd7e2d25-5451-5bbf-a61a-50349c65a469
+		sourceColumn: totale_kostprijs
+
+	column Eenheidsprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: d143dda2-c6c2-5b9a-96fd-ece43c31e5c1
+		sourceColumn: eenheidsprijs
+
+	column Regelbedrag
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 7b52b592-c3a2-53f0-8466-72229edaa0f6
+		sourceColumn: regelbedrag
+
+	column Eenheid
+		dataType: string
+		summarizeBy: none
+		lineageTag: df27fc16-7864-55db-a5d4-3aa6368f486d
+		sourceColumn: eenheid
+
+	column Documentdatum
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 1f7a7c7d-a094-56ef-8caa-531a559ca9af
+		sourceColumn: documentdatum
+
+	column cmfrtJOLineType
+		dataType: string
+		summarizeBy: none
+		lineageTag: 123d2a90-3f39-5603-95e7-18ed6255552e
+		sourceColumn: cmfrtjolinetype
+
+	column Meetstaatlijn
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 14aec085-676b-5e76-93c9-d3b9cf121305
+		sourceColumn: meetstaatlijn
+
+	column Meetstaatpost
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9085953c-bf0c-5115-b82a-25d6fd3f0e0a
+		sourceColumn: meetstaatpost
+
+	partition Calculatie = entity
+		mode: directLake
+		source
+			entityName: fct_calculatie
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

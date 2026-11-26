@@ -1,0 +1,237 @@
+/// Origineel: tabel 'ProjectPosten'
+/// Bron: lh_gold.projectstatus.fct_projectpost (Direct Lake)
+/// Niet overgenomen kolommen: absoluut Aantal. Reden: absoluut Aantal (niet gebruikt)
+table ProjectPosten
+	lineageTag: 6c23d9ad-131b-53d4-8d45-57641c1d540e
+
+	column JobKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: a1b7ba0f-ac54-5d78-ad1d-7022950e7ff5
+		sourceColumn: job_key
+
+	column BudgetKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: 71e6b13c-66ae-5a0d-8b39-b255ef1bc992
+		sourceColumn: budget_key
+
+	column Bedrijf
+		dataType: string
+		summarizeBy: none
+		lineageTag: a84d0d22-55b1-5d23-a3bb-da6e3fd74c3f
+		sourceColumn: bedrijf
+
+	column Omschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2f653d41-d160-552e-be61-591d553dba78
+		sourceColumn: omschrijving
+
+	column Hoofdproject
+		dataType: string
+		summarizeBy: none
+		lineageTag: a202f792-69ed-53dc-89ec-7ecdb71aa98d
+		sourceColumn: hoofdproject
+
+	column Projecttype
+		dataType: string
+		summarizeBy: none
+		lineageTag: b42fe95b-4703-5cc5-9fce-b8030c9ef081
+		sourceColumn: projecttype
+
+	column Productgroep
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6b9ae65c-deec-577d-8688-af993af7476c
+		sourceColumn: productgroep
+
+	column Artikelcategorie
+		dataType: string
+		summarizeBy: none
+		lineageTag: edd28611-1956-5d52-af1f-8e275cf37716
+		sourceColumn: artikelcategorie
+
+	column Plaatser
+		dataType: string
+		summarizeBy: none
+		lineageTag: a4ade9ad-af97-5d83-bcd0-20eb0bb1e7e3
+		sourceColumn: plaatser
+
+	column Projectnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 90db0043-b583-563e-a6bf-0feaebe9be54
+		sourceColumn: projectnummer
+
+	column Boekingsdatum
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 6dc4b7bf-a6d5-555f-9604-77c0e96ea332
+		sourceColumn: boekingsdatum
+
+	column 'Document Nr'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 904e9aef-f5fe-57d1-a8f3-606dca886394
+		sourceColumn: document_nr
+
+	column Type
+		dataType: string
+		summarizeBy: none
+		lineageTag: e72916be-a4b9-5997-8c97-f7472fab31a6
+		sourceColumn: type
+
+	column Nummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0e6f7fe7-0113-5344-820c-a6ff80ecde2a
+		sourceColumn: nummer
+
+	column 'Omschrijving 1'
+		dataType: string
+		summarizeBy: none
+		lineageTag: cf188e41-4547-50bb-a544-7ccb54035134
+		sourceColumn: omschrijving_1
+
+	column Aantal
+		dataType: double
+		summarizeBy: sum
+		lineageTag: e067bbf5-b1dd-53ff-8685-048f18672c1b
+		sourceColumn: aantal
+
+	column Kostprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: e7cfea7b-42de-59a0-99fd-1b01d81b7ad5
+		sourceColumn: kostprijs
+
+	column 'Totale Kosten'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: d5e91970-0ac0-5599-892d-a315a2a41250
+		sourceColumn: totale_kosten
+
+	column 'Totale Omzet'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 36ffbf54-6c01-544b-94a1-74dd762136e2
+		sourceColumn: totale_omzet
+
+	column Eenheid
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0c6d4123-015a-578d-b052-4f21175c7335
+		sourceColumn: eenheid
+
+	column Boekingssoort
+		dataType: string
+		summarizeBy: none
+		lineageTag: 708a2e81-906f-550f-8cac-2c373a752300
+		sourceColumn: boekingssoort
+
+	column 'Product Boekingsgroep'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9b63aa70-4b36-50b2-9958-b3bb0a5aae8f
+		sourceColumn: product_boekingsgroep
+
+	column Bewakingscode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 81434172-e2b9-5d98-872a-78e1aa09936d
+		sourceColumn: bewakingscode
+
+	column 'Omschrijving 2'
+		dataType: string
+		summarizeBy: none
+		lineageTag: d0270e27-d120-5a51-8921-73b6a47aacb6
+		sourceColumn: omschrijving_2
+
+	column Leveranciersnaam
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8c17ea16-2519-5424-94ab-3dee9a52f2ba
+		sourceColumn: leveranciersnaam
+
+	column Leverancier
+		dataType: string
+		summarizeBy: none
+		lineageTag: ddfbb98f-8aba-54a0-8c66-2f75b257c49e
+		sourceColumn: leverancier
+
+	column ItemKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: de387181-4bc8-598d-bf1b-d2af442898bf
+		sourceColumn: item_key
+
+	column DocumentKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: f52f18f6-580b-5c31-b6cf-8fc24f8ca57a
+		sourceColumn: document_key
+
+	measure 'Mobiliteitkost Ochtend' =
+			CALCULATE(
+			    SUM(ProjectPosten[Totale Kosten]),
+			    CONTAINSSTRING(ProjectPosten[Omschrijving], "Mobiliteit Ochtend")/*,
+			    ProjectPosten[Type] = 0*/
+			)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 0dec29bf-5b5a-5c2d-bcf3-d9e04fb58f9a
+
+	measure 'Mobiliteitkost Avond' =
+			CALCULATE(
+			    SUM(ProjectPosten[Totale Kosten]),
+			    CONTAINSSTRING(ProjectPosten[Omschrijving], "Mobiliteit Avond")/*,
+			    ProjectPosten[Type] = 0*/
+			)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 3ca40beb-6670-579d-be7c-af43a68d042f
+
+	measure 'Mobiliteit Avond' =
+			CALCULATE(
+			    SUM(ProjectPosten[Aantal]),
+			    CONTAINSSTRING(ProjectPosten[Omschrijving], "Mobiliteit Avond")/*,
+			    ProjectPosten[Type] = 0*/
+			)
+
+		lineageTag: 4bdc9b11-d3db-5fab-a366-03376ffb01f1
+
+	measure 'Mobiliteit Ochtend' =
+			CALCULATE(
+			    SUM(ProjectPosten[Aantal]),
+			    CONTAINSSTRING(ProjectPosten[Omschrijving], "Mobiliteit Ochtend")/*,
+			    ProjectPosten[Type] = 0*/
+			)
+
+		lineageTag: e091de47-f40a-5944-8e2e-5925c5ebbaf3
+
+	measure 'Totaal mobiliteit' = [Mobiliteit Avond]+[Mobiliteit Ochtend]
+
+		lineageTag: 84628d66-3616-5109-8d49-bd1141dc051a
+
+	measure 'Totaal Mobiliteitskost' = [Mobiliteitkost Avond]+[Mobiliteitkost Ochtend]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 97675f4c-ae67-571d-a886-8ebcfe04a88b
+
+	measure Werkuren = CALCULATE(SUM(ProjectPosten[Aantal]),ProjectPosten[Bewakingscode]="100")-[Totaal mobiliteit]
+
+		lineageTag: e44e6231-fd24-503d-a280-e92be924649d
+
+	measure 'Totale kost Werkuren' = CALCULATE(SUM(ProjectPosten[Totale Kosten]),ProjectPosten[Bewakingscode]="100")-[Totaal Mobiliteitskost]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: dbfb42fa-3f8c-59fd-ae8b-c8449a7b3d12
+
+	measure 'Mobiliteit vs werkuren' = [Totaal mobiliteit]/[Werkuren]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a50b73b6-8aea-5595-a3a1-cfa15d44404d
+
+	partition ProjectPosten = entity
+		mode: directLake
+		source
+			entityName: fct_projectpost
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

@@ -1,0 +1,72 @@
+/// Origineel: tabel 'Productietermijn'
+/// Bron: lh_gold.projectstatus.dim_productietermijn (Direct Lake)
+table Productietermijn
+	lineageTag: f161ab3a-bd5c-5257-967d-6d2968193ee8
+
+	column Afwerking
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1cb29b24-432c-5094-bf88-7d6613c0e2ed
+		sourceColumn: afwerking
+
+	column 'Productietermijn in werkdagen'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 131576db-9f7b-5311-8a2a-398182a1a6f7
+		sourceColumn: productietermijn_in_werkdagen
+
+	column 'Datum levering WXX'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 8372fde7-e092-56ac-8fd0-c7cd050372c5
+		sourceColumn: datum_levering_wxx
+
+	column Leverdatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: c1abc47d-7514-5cba-a136-c5c6e7072fbc
+		sourceColumn: leverdatum
+
+	column 'Leverdatum verweerde kleuren'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 567ba220-4191-5edd-ba0c-0ac2e94a8200
+		sourceColumn: leverdatum_verweerde_kleuren
+
+	column 'Datum Levering'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 40184b9d-fe97-52d8-9c70-6a0d0f80a8b8
+		sourceColumn: datum_levering
+
+	column 'Datum beschikbaar bij leverancier'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 11926bdf-2c6a-5ac6-847e-b09f54b9f514
+		sourceColumn: datum_beschikbaar_bij_leverancier
+
+	column 'Leverdatum WXX'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: ce7e9dfa-4bbe-5d77-9e4b-242fee936b05
+		sourceColumn: leverdatum_wxx
+
+	column peildatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 59ca9676-b4fc-5be1-a378-a4a00f4716e2
+		sourceColumn: peildatum
+
+	partition Productietermijn = entity
+		mode: directLake
+		source
+			entityName: dim_productietermijn
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

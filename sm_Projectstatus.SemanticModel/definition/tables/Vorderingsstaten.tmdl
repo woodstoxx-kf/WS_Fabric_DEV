@@ -1,0 +1,196 @@
+/// Origineel: tabel 'Vorderingsstaten'
+/// Bron: lh_gold.projectstatus.fct_vorderingsstaat (Direct Lake)
+table Vorderingsstaten
+	lineageTag: 3e4c50bc-4003-51d2-8c68-35d06187e425
+
+	column Vorderingsstaat
+		dataType: string
+		summarizeBy: none
+		lineageTag: 88091dac-40ef-5627-8f66-91d649b78b6b
+		sourceColumn: vorderingsstaat
+
+	column Leeftijd
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: c2aa904d-2c3d-53a8-9e88-fabefb712d4d
+		sourceColumn: leeftijd
+
+	column Doorlooptijd
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 55db5529-ec3a-5d2c-ba09-8186cf564408
+		sourceColumn: doorlooptijd
+
+	column 'Penaliteit VS'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 01d31a1e-0c08-5721-9845-f3b976da6b54
+		sourceColumn: penaliteit_vs
+
+	column Bedrijf
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9c6aeea3-eb64-5373-b92a-7e615d431a68
+		sourceColumn: bedrijf
+
+	column Key
+		dataType: string
+		summarizeBy: none
+		lineageTag: cf50ece8-5b63-5ebe-9870-7c21abf02962
+		sourceColumn: key
+
+	column Klantnaam
+		dataType: string
+		summarizeBy: none
+		lineageTag: c146e2da-10ad-562b-890f-400a6dea5f06
+		sourceColumn: klantnaam
+
+	column IPL
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8075c781-05af-52ef-bf52-3de175424724
+		sourceColumn: ipl
+
+	column EPL
+		dataType: string
+		summarizeBy: none
+		lineageTag: c1146bb5-4eb4-5b3b-b0d6-4d86b177d2cf
+		sourceColumn: epl
+
+	column Bewakingscode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4b9d3e13-9ffd-5994-8d1e-dc01bd7685e9
+		sourceColumn: bewakingscode
+
+	column Hoofdproject
+		dataType: string
+		summarizeBy: none
+		lineageTag: d2374480-6169-54d5-8c4e-f587af835523
+		sourceColumn: hoofdproject
+
+	column 'Creatie datum'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 5cef7408-92bf-5f60-ac63-10d9f09c86eb
+		sourceColumn: creatie_datum
+
+	column Project
+		dataType: string
+		summarizeBy: none
+		lineageTag: c495fe37-2da8-596f-9a26-e5186014ef6c
+		sourceColumn: project
+
+	column 'Einde Periode'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 576d44be-532d-548f-bf49-6d7dc2fb3b51
+		sourceColumn: einde_periode
+
+	column Volgnummer
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 72907dc3-d48e-5833-9efc-38717a61ab10
+		sourceColumn: volgnummer
+
+	column 'Start Periode'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 803de887-8bc9-5f47-baad-8dd86b31a416
+		sourceColumn: start_periode
+
+	column Nummer
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: a6c486e0-e530-5e21-a435-5f6ea10d29af
+		sourceColumn: nummer
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		lineageTag: d9b4a5c6-92b8-5ede-b130-28ef5fe0b117
+		sourceColumn: status
+
+	column Versie
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 458c5b24-09bb-5a10-b7d0-152cf80a7b46
+		sourceColumn: versie
+
+	column Bedrag
+		dataType: double
+		summarizeBy: sum
+		lineageTag: e9728b4b-cae8-5f5d-a7eb-fcc2fb249d6b
+		sourceColumn: bedrag
+
+	column cmfrtMSCreditMemos
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: a1be4d47-1138-5d5d-bc9e-ea0ca16c0815
+		sourceColumn: cmfrt_ms_credit_memos
+
+	column cmfrtMSInvoices
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 1ad8b28d-22b9-5071-be0e-c1087ea4a85f
+		sourceColumn: cmfrt_ms_invoices
+
+	column 'Project omschrijving'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4bcf401a-920a-56d7-a480-d754aa7dd750
+		sourceColumn: project_omschrijving
+
+	column 'Geboekte factuur'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 446054a1-34e1-5fe5-9749-5dcf4290f84e
+		sourceColumn: geboekte_factuur
+
+	column PSKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6c49ac04-29e5-5e7f-9dd4-670a8f2aa62a
+		sourceColumn: ps_key
+
+	column Boekingsdatum
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 226a6427-4726-5bb8-9026-e1e0cf42fbdc
+		sourceColumn: boekingsdatum
+
+	column Opmerkingen
+		dataType: string
+		summarizeBy: none
+		lineageTag: a2b0f68b-737a-54be-aafc-02e6b65547ee
+		sourceColumn: opmerkingen
+
+	column peildatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 3bfe0a99-9e4f-5477-a2c2-5314fc576208
+		sourceColumn: peildatum
+
+	measure 'Open Vorderingsstaten' = CALCULATE(SUM(Vorderingsstaten[Bedrag]),OR(Vorderingsstaten[Status]="Open",OR(Vorderingsstaten[Status]="Approved",Vorderingsstaten[Status]="Send")))
+
+		lineageTag: ea7ba7c6-cae8-5080-8951-40bf9d674dc3
+
+	partition Vorderingsstaten = entity
+		mode: directLake
+		source
+			entityName: fct_vorderingsstaat
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

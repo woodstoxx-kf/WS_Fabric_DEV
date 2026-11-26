@@ -1,0 +1,143 @@
+/// Origineel: tabel 'Klantentevredenheid Submission'
+/// Bron: lh_gold.projectstatus.fact_klantentevredenheid (Direct Lake)
+table 'Klantentevredenheid Submission'
+	lineageTag: 7ea92d90-f2ac-523a-8dd9-ae93c9220c34
+
+	column Id
+		dataType: string
+		summarizeBy: none
+		lineageTag: c9ec464e-fca1-5d49-a27f-b399b3896eae
+		sourceColumn: Id
+
+	column OwnerId
+		dataType: string
+		summarizeBy: none
+		lineageTag: d71aabe5-b531-535e-b74c-1907e16492a3
+		sourceColumn: OwnerId
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 9c0157fa-8941-5775-8cfc-6dfebe8489ee
+		sourceColumn: IsDeleted
+
+	column Name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 765f38c4-d356-5ac9-b974-5cadc2321f1d
+		sourceColumn: Name
+
+	column CurrencyIsoCode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2b818d7f-b456-5c3f-81ce-1f9e0b7382ab
+		sourceColumn: CurrencyIsoCode
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 44c133d3-7b56-5792-8c09-d013e2a950f2
+		sourceColumn: CreatedDate
+
+	column CreatedById
+		dataType: string
+		summarizeBy: none
+		lineageTag: 85f648aa-0fc8-5cb5-86c5-93d419f6d501
+		sourceColumn: CreatedById
+
+	column LastModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 4d28e9bb-b519-5ec0-9f4f-0499d8f07d0c
+		sourceColumn: LastModifiedDate
+
+	column LastModifiedById
+		dataType: string
+		summarizeBy: none
+		lineageTag: 15b58bc7-72ba-5229-ad3e-14745b03c7a2
+		sourceColumn: LastModifiedById
+
+	column SystemModstamp
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 90595ffc-7ca7-58ef-a718-f3cf8219e844
+		sourceColumn: SystemModstamp
+
+	column LastViewedDate
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: b2731d32-4ca5-595e-8d52-f76f538a5c3e
+		sourceColumn: LastViewedDate
+
+	column LastReferencedDate
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: c35b5eb6-a89a-5f15-8f49-028f11a14d99
+		sourceColumn: LastReferencedDate
+
+	column Afspraak__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 794d5bf2-333d-5ee7-8bdc-ad40cf408625
+		sourceColumn: Afspraak__c
+
+	column Project__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 160480e4-093d-5021-8ed9-7f3b81edf18e
+		sourceColumn: Project__c
+
+	column Email__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: c3b8d9a0-9608-5f0f-b306-137ca8ec41c7
+		sourceColumn: Email__c
+
+	column klantentevredenheid_opmerkingen__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 537ba38f-1b57-5079-a3a1-1529562b0743
+		sourceColumn: klantentevredenheid_opmerkingen__c
+
+	column klantentevredenheid_oplevering__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 879fa6c4-1b25-513d-8e73-d356c21599da
+		sourceColumn: klantentevredenheid_oplevering__c
+
+	column klantentevredenheid_opvolging_contact__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: d472f936-2546-5b2b-afcf-d463b4f04175
+		sourceColumn: klantentevredenheid_opvolging_contact__c
+
+	column klantentevredenheid_opvolging_salesteam__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 648da34f-6d0e-56f3-b072-3600a0188ff8
+		sourceColumn: klantentevredenheid_opvolging_salesteam__c
+
+	column klantentevredenheid_opvolging_project__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 152ad64f-70f6-5d56-be41-973492f89875
+		sourceColumn: klantentevredenheid_opvolging_project__c
+
+	column Score__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 50875d71-d614-5001-b85f-5667d60f759e
+		sourceColumn: Score__c
+
+	partition 'Klantentevredenheid Submission' = entity
+		mode: directLake
+		source
+			entityName: fact_klantentevredenheid
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

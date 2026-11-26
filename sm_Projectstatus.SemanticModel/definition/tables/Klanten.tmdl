@@ -1,0 +1,162 @@
+/// Origineel: tabel 'Klanten'
+/// Bron: lh_gold.projectstatus.dim_klant (Direct Lake)
+table Klanten
+	lineageTag: 492e79d0-8818-5780-a295-94f216d7a514
+
+	column Custom_Field_8
+		dataType: string
+		summarizeBy: none
+		lineageTag: da3fd23c-b985-5eff-a04f-2155f64dadfc
+		sourceColumn: custom_field_8
+
+	column Hoofdklant
+		dataType: string
+		summarizeBy: none
+		lineageTag: b90f3156-928e-557f-a73a-81fbce3a66be
+		sourceColumn: hoofdklant
+
+	column Klantnaam
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1e54ea3f-a297-5788-95da-43d457fafb42
+		sourceColumn: klantnaam
+
+	column Bedrijf
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9f3b1fb3-f369-55bb-a678-9e9f703729b0
+		sourceColumn: bedrijf
+
+	column Nr
+		dataType: string
+		summarizeBy: none
+		lineageTag: 913f1814-9157-5d29-be4c-1baad4a41300
+		sourceColumn: nr
+
+	column Naam
+		dataType: string
+		summarizeBy: none
+		lineageTag: c354e456-9a1a-55d2-82e9-83974038695b
+		sourceColumn: naam
+
+	column Adres
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8812d6ad-9e48-5b1c-9e4f-32dc5225d336
+		sourceColumn: adres
+
+	column Stad
+		dataType: string
+		summarizeBy: none
+		lineageTag: 004ef822-fb91-542c-aa11-694727f0f1fd
+		sourceColumn: stad
+
+	column Telefoon
+		dataType: string
+		summarizeBy: none
+		lineageTag: 11154667-822b-5020-ac02-323abd49f5f8
+		sourceColumn: telefoon
+
+	column Kredietlimiet
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 9539786b-08f9-50f9-8fa8-d898438021f2
+		sourceColumn: kredietlimiet
+
+	column Betalingsconditie
+		dataType: string
+		summarizeBy: none
+		lineageTag: 44300bcb-18eb-584b-a537-a4df0baa87c8
+		sourceColumn: betalingsconditie
+
+	column Verkoper
+		dataType: string
+		summarizeBy: none
+		lineageTag: ac3b1669-6e65-50be-9887-00fe42653a95
+		sourceColumn: verkoper
+
+	column Land
+		dataType: string
+		summarizeBy: none
+		lineageTag: 21b6fb7a-e8c2-5148-8410-4b7e9566ebfc
+		sourceColumn: land
+
+	column Geblokkeerd
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5a951136-0d85-59a8-b17a-194af81eb49a
+		sourceColumn: geblokkeerd
+
+	column 'BTW Nummer'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4cf9c1d3-980f-5e6b-9c2a-28bff9789565
+		sourceColumn: btw_nummer
+
+	column Postcode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 94ef5288-336b-5336-9bcc-0d6060959f37
+		sourceColumn: postcode
+
+	column Email
+		dataType: string
+		summarizeBy: none
+		lineageTag: 40a1d138-4c2a-501b-bbcf-9096f7792013
+		sourceColumn: email
+
+	column 'BTW Productgroep'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3e005d76-a026-5ecc-a44e-9e2e997ff539
+		sourceColumn: btw_productgroep
+
+	column Contact
+		dataType: string
+		summarizeBy: none
+		lineageTag: a8bc72f9-3872-547d-a392-5591c12ad0c6
+		sourceColumn: contact
+
+	column 'GSM Nummer'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2147cea3-42fd-515a-86d7-0894a477acee
+		sourceColumn: gsm_nummer
+
+	column Creatiedatum
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: fa8804a9-9528-5021-9268-b495b1780f29
+		sourceColumn: creatiedatum
+
+	column 'Creatie door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3d2ea2be-df75-525e-990c-dbab9645106e
+		sourceColumn: creatie_door
+
+	column Key
+		dataType: string
+		summarizeBy: none
+		lineageTag: e30855ef-e9eb-58eb-9568-27f83367b82d
+		sourceColumn: key
+
+	column ContactKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: de03b47c-1f65-5100-b44e-053b6e6ae8a9
+		sourceColumn: contact_key
+
+	column 'Klant met bankwaarborg'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5b9a87a3-0c50-5771-aad9-6375aaba5783
+		sourceColumn: klant_met_bankwaarborg
+
+	partition Klanten = entity
+		mode: directLake
+		source
+			entityName: dim_klant
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

@@ -1,0 +1,20 @@
+/// Origineel: tabel 'Marge'
+/// Bron: lh_gold.projectstatus.ref_marge (Direct Lake)
+table Marge
+	lineageTag: 10fae373-444e-5718-a39d-34be5a23562e
+
+	column Marge
+		dataType: double
+		summarizeBy: none
+		lineageTag: 96d1ca2a-ab58-5d71-8c05-98f0e411a80f
+		sourceColumn: marge
+
+	measure 'Waarde van Marge' = SELECTEDVALUE('Marge'[Marge], 0.33)
+		lineageTag: 01ac8753-ef64-5992-b773-c7a3d87b9441
+
+	partition Marge = entity
+		mode: directLake
+		source
+			entityName: ref_marge
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

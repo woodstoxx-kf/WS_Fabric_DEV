@@ -1,0 +1,430 @@
+/// Origineel: tabel 'Woodstoxx Care'
+/// Bron: lh_gold.projectstatus.fct_care_ticket (Direct Lake)
+table 'Woodstoxx Care'
+	lineageTag: ea5e0e79-c3a0-5098-90ff-84e4e1eec3a1
+
+	column 'C-nummer'
+		dataType: string
+		summarizeBy: none
+		lineageTag: ace71284-5638-5971-a0b9-bc3db4b4416e
+		sourceColumn: c_nummer
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9c273343-f8e1-5099-ae72-348668f194fd
+		sourceColumn: status
+
+	column Probleem
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4ea53349-0d1f-5085-aef5-5120fe2b79c1
+		sourceColumn: probleem
+
+	column 'Document Link'
+		dataType: string
+		summarizeBy: none
+		lineageTag: b04a42d2-1e6b-5d0b-a034-04cfca0a4f4d
+		sourceColumn: document_link
+
+	column 'stad/gemeente'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0f412fc0-94f9-5e48-ba63-eda09e1b7c80
+		sourceColumn: stad_gemeente
+
+	column 'Garantie WXX'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 8d1fbe5d-7adc-5461-95a0-8c1986312aa1
+		sourceColumn: garantie_wxx
+
+	column 'Contact via'
+		dataType: string
+		summarizeBy: none
+		lineageTag: bfe47e6a-492e-5563-a831-818f9e65008a
+		sourceColumn: contact_via
+
+	column 'Type werk'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3119dd07-deb8-517c-a3e5-76598d51a263
+		sourceColumn: type_werk
+
+	column 'Type houtsoort'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1705c459-9ac2-554c-a3f4-d5094117bcba
+		sourceColumn: type_houtsoort
+
+	column 'Project- of factuurnummer'
+		dataType: string
+		summarizeBy: none
+		lineageTag: a29b519a-7e9f-527d-8ece-d775ccd14d4e
+		sourceColumn: project_of_factuurnummer
+
+	column 'Naam klant'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 20f6fb35-dc76-5650-b518-38bc9a73e4b2
+		sourceColumn: naam_klant
+
+	column 'Email adres'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 115839b0-5067-54fe-b128-0c612a100d4c
+		sourceColumn: email_adres
+
+	column Telefoonnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8c761f33-8167-50c7-a4c2-454622298b40
+		sourceColumn: telefoonnummer
+
+	column 'Adres project'
+		dataType: string
+		summarizeBy: none
+		lineageTag: e8793fd0-978c-5439-9be1-ea4c3fce2f77
+		sourceColumn: adres_project
+
+	column 'Type aanvraag'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 79973117-bc01-54a8-9284-cc3cefae33be
+		sourceColumn: type_aanvraag
+
+	column 'Beschrijving aanvraag'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 27fcaa43-ed3f-5a06-ad29-9ced87aba6ea
+		sourceColumn: beschrijving_aanvraag
+
+	column Prioriteit
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4f1fca30-6dfe-5fc3-bdd0-389def9f9bc5
+		sourceColumn: prioriteit
+
+	column 'DBfact? oude klant?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: f938bf93-6965-5b79-bc64-05a36c1e44c5
+		sourceColumn: dbfact_oude_klant
+
+	column 'Toegewezen aan'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 09449b80-aa82-572f-bb22-d7277f1bc836
+		sourceColumn: toegewezen_aan
+
+	column email
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6378bfa3-9a83-5f5a-a3c8-b53645b37fe5
+		sourceColumn: email
+
+	column 'Gerapporteerd op'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: eb494d31-08e5-56cb-88b0-5ddbd7790a84
+		sourceColumn: gerapporteerd_op
+
+	column 'Gekoppelde bestanden'
+		dataType: string
+		summarizeBy: none
+		lineageTag: c4c19010-dcb3-5ef3-8316-797290e1835a
+		sourceColumn: gekoppelde_bestanden
+
+	column 'Probleem geregistreerd door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5c25ed71-b863-5e1d-bbc3-b0439edd02ea
+		sourceColumn: probleem_geregistreerd_door
+
+	column mail
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6ee2316a-ea81-5d1d-ae0d-33e8e2ce4fef
+		sourceColumn: mail
+
+	column 'offerte maken?'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 45147ca9-d6f7-57f6-8a5d-30bcf9a85292
+		sourceColumn: offerte_maken
+
+	column Kleurlabel
+		dataType: string
+		summarizeBy: none
+		lineageTag: db7ef115-36fc-5366-b868-64fa2c345568
+		sourceColumn: kleurlabel
+
+	column 'Activum-id voor compliance'
+		dataType: string
+		summarizeBy: none
+		lineageTag: d81f7af4-42d1-5d50-9585-8b707888a562
+		sourceColumn: activum_id_voor_compliance
+
+	column Uitgiftebron
+		dataType: string
+		summarizeBy: none
+		lineageTag: 16f5687a-6c54-5ce7-bec7-8e47b79cfe35
+		sourceColumn: uitgiftebron
+
+	column Afbeeldingen
+		dataType: string
+		summarizeBy: none
+		lineageTag: 224f7664-136b-52b3-acfa-ed3fef6343f8
+		sourceColumn: afbeeldingen
+
+	column Verantwoordelijke
+		dataType: string
+		summarizeBy: none
+		lineageTag: 75630964-3d80-5697-a763-cea8e683d0d3
+		sourceColumn: verantwoordelijke
+
+	column 'Klant gecontacteerd?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 14c3e5c4-ebb0-5c5a-9148-7c43a6bf0bc3
+		sourceColumn: klant_gecontacteerd
+
+	column 'Datum laatste contact'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: b3b1e60e-d188-58e6-812c-ad2a42d89258
+		sourceColumn: datum_laatste_contact
+
+	column 'Interventie ingepland?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: afb33eda-945b-50f4-bed4-f77d09698523
+		sourceColumn: interventie_ingepland
+
+	column 'Datum interventie'
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 2224ccce-18e8-5d97-aba9-29bc9f3df64f
+		sourceColumn: datum_interventie
+
+	column 'Nr.'
+		dataType: string
+		summarizeBy: none
+		lineageTag: d70ce037-594c-5fa7-9b16-5f6e3d5cb369
+		sourceColumn: nr
+
+	column 'Nieuw projectnummer'
+		dataType: string
+		summarizeBy: none
+		lineageTag: bf3fc3c7-94f6-5f46-83a3-e3774b4dbf14
+		sourceColumn: nieuw_projectnummer
+
+	column Id
+		dataType: int64
+		formatString: 0
+		summarizeBy: count
+		lineageTag: d1202d8d-fbc5-5681-8e8e-2f5068817fe7
+		sourceColumn: id
+
+	column Inhoudstype
+		dataType: string
+		summarizeBy: none
+		lineageTag: c521895f-e59d-5336-9f09-344426832be3
+		sourceColumn: inhoudstype
+
+	column Gewijzigd
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 2846ed33-7727-5696-98e0-e744ec247e29
+		sourceColumn: gewijzigd
+
+	column Gemaakt
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 75fd9884-c4d8-5d66-b977-5609a7695451
+		sourceColumn: gemaakt
+
+	column 'Gemaakt door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 81fbd035-5df4-5574-9212-cdade63c708c
+		sourceColumn: gemaakt_door
+
+	column 'Gewijzigd door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: bf01e8bb-7aeb-510d-93f0-1cdd463129fa
+		sourceColumn: gewijzigd_door
+
+	column Versie
+		dataType: string
+		summarizeBy: none
+		lineageTag: 265d4c7a-b811-549d-8e9c-91196da80789
+		sourceColumn: versie
+
+	column Bewerken
+		dataType: string
+		summarizeBy: none
+		lineageTag: ad5d3977-38dd-5f32-808a-6bde7133e356
+		sourceColumn: bewerken
+
+	column Type
+		dataType: string
+		summarizeBy: none
+		lineageTag: 11479021-16d5-5b8d-8164-903fa0ce6a25
+		sourceColumn: type
+
+	column 'Aantal onderliggende objecten'
+		dataType: string
+		summarizeBy: none
+		lineageTag: f657c832-17da-5fbb-ad8f-f05b880f278d
+		sourceColumn: aantal_onderliggende_objecten
+
+	column 'Aantal onderliggende mappen'
+		dataType: string
+		summarizeBy: none
+		lineageTag: baeab887-255b-59d4-9e90-b630fc5e836d
+		sourceColumn: aantal_onderliggende_mappen
+
+	column Labelinstelling
+		dataType: string
+		summarizeBy: none
+		lineageTag: efae0d29-a77d-5a06-9bb1-104de2e2ae1c
+		sourceColumn: labelinstelling
+
+	column Retentielabel
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3621a7cb-8859-5224-8e93-a69e09120bd9
+		sourceColumn: retentielabel
+
+	column 'Retentielabel toegepast'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5c10c289-104d-573b-9e53-3e4b85a5d673
+		sourceColumn: retentielabel_toegepast
+
+	column 'Label is toegepast door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: b9d63fd9-9156-5dec-9580-92bd58589587
+		sourceColumn: label_is_toegepast_door
+
+	column 'Item is een record'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 07eb7c11-3300-5586-aa3a-f26f4869e6df
+		sourceColumn: item_is_een_record
+
+	column 'App gemaakt door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 42f59ed1-7832-5e7d-bcec-292e266860ba
+		sourceColumn: app_gemaakt_door
+
+	column 'App gewijzigd door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 29379d67-8030-59e2-8886-0a574d69de85
+		sourceColumn: app_gewijzigd_door
+
+	column Documenten
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		lineageTag: 9898a955-f889-511d-ab75-6f42f58e7c6d
+		sourceColumn: documenten
+
+	column Link
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		lineageTag: 63430bf3-a212-5187-9abf-d5ec10fe11c5
+		sourceColumn: link
+
+	column Plaatsingsdatum
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 2e12c289-30c2-5345-9d4c-b6bd4a300202
+		sourceColumn: plaatsingsdatum
+
+	column Taal
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1b8215c5-ead8-5268-aba7-641456af1fa6
+		sourceColumn: taal
+
+	column 'Stuur Mail'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: e144dc56-9848-51af-9c2f-586f9b8f892b
+		sourceColumn: stuur_mail
+
+	column Kleur
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 0b9178a6-a2e0-50c1-8b7e-af71b2b091ee
+		sourceColumn: kleur
+
+	column Adres
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3bb43641-c988-547f-b64d-e33a6be1e9cd
+		sourceColumn: adres
+
+	column 'Stad/Gemeente 2'
+		dataType: string
+		summarizeBy: none
+		lineageTag: a963ea70-24a9-5db5-b312-4e19d5888bdd
+		sourceColumn: stad_gemeente_2
+
+	column 'Tel. nr'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 12f3c561-42e5-575f-bf75-788b175eb4cd
+		sourceColumn: tel_nr
+
+	column 'Beplanting zwembad/vijver'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 7eb886bd-e747-5353-8d88-0f41f50f8e0f
+		sourceColumn: beplanting_zwembad_vijver
+
+	column 'Houtsoort + oppervlakte'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1393be57-a117-5bd9-9d28-62ecaf204cf6
+		sourceColumn: houtsoort_oppervlakte
+
+	column Bijlagen
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3c17c8c1-f6af-58e6-820d-b08a0410d031
+		sourceColumn: bijlagen
+
+	column peildatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 211529de-04d0-58f6-9785-d55f49e6b8f1
+		sourceColumn: peildatum
+
+	partition 'Woodstoxx Care' = entity
+		mode: directLake
+		source
+			entityName: fct_care_ticket
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

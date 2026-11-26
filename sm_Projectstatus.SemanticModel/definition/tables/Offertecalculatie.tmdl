@@ -1,0 +1,84 @@
+/// Origineel: tabel 'Offertecalculatie'
+/// Bron: lh_gold.projectstatus.fct_offertecalculatie (Direct Lake)
+table Offertecalculatie
+	lineageTag: ca0c0b54-bf85-5032-8b45-52080909dc51
+
+	column Document
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7b4d6a89-2c14-56d2-a3b8-f99bcccf40dc
+		sourceColumn: document
+
+	column Lijn
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 01402464-dfbb-50b1-8008-7bb9a8aaae9a
+		sourceColumn: lijn
+
+	column Lijnsoort
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9ebabe10-15b4-55eb-a33f-c7f61b14ac63
+		sourceColumn: lijnsoort
+
+	column Nummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9f5f3245-fad7-5ae4-8400-b12db6c9c026
+		sourceColumn: nummer
+
+	column Omschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7b6e53f7-471f-59f6-8690-f89e077a9b55
+		sourceColumn: omschrijving
+
+	column Aantal
+		dataType: double
+		summarizeBy: sum
+		lineageTag: b1fc867e-cde8-5b66-9de5-876af17596ee
+		sourceColumn: aantal
+
+	column Eenheidsprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 27b5df26-6a1b-593d-a80c-ecede736d026
+		sourceColumn: eenheidsprijs
+
+	column Regelbedrag
+		dataType: double
+		summarizeBy: sum
+		lineageTag: f584943f-aab9-5bd4-84f9-09a744edede3
+		sourceColumn: regelbedrag
+
+	column Kostprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: b2306852-113f-5bf7-a981-9b94c680c7bd
+		sourceColumn: kostprijs
+
+	column 'Totale Kostprijs'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 76b6752a-579f-5a75-9830-53451c1f1e69
+		sourceColumn: totale_kostprijs
+
+	column 'Optie/Variant'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 27525b20-7039-5af7-b97d-f1b441b11831
+		sourceColumn: optie_variant
+
+	column Bewakingscode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 55fe577c-becb-558f-9a5d-d846b96b55e5
+		sourceColumn: bewakingscode
+
+	partition Offertecalculatie = entity
+		mode: directLake
+		source
+			entityName: fct_offertecalculatie
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

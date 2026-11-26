@@ -1,0 +1,53 @@
+/// Origineel: tabel 'Bewakingscodes'
+/// Bron: lh_gold.projectstatus.dim_bewakingscode (Direct Lake)
+table Bewakingscodes
+	lineageTag: 259c0d8a-4bee-5a43-aeed-1802d59b2c90
+
+	column Name
+		dataType: string
+		summarizeBy: none
+		lineageTag: edaf7d14-2656-50f5-8377-d54023cd2827
+		sourceColumn: name
+
+	column BudgetKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7d488beb-438c-5850-9a06-2358cf821c6c
+		sourceColumn: budget_key
+
+	column Template_Code
+		dataType: string
+		summarizeBy: none
+		lineageTag: d29d4fb4-3b42-57c2-b3c0-770f5bf08959
+		sourceColumn: template_code
+
+	column Code
+		dataType: string
+		summarizeBy: none
+		lineageTag: 643943ff-5b25-5959-aec4-ba2e3f277c75
+		sourceColumn: code
+
+	column 'Name.1'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 751a8010-49c3-5ee6-9242-9db028bec8ec
+		sourceColumn: name_1
+
+	column Totaling
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0120752d-9d92-5ae2-b675-c46e0c39793a
+		sourceColumn: totaling
+
+	column Budgetpost
+		dataType: string
+		summarizeBy: none
+		lineageTag: 791f41ff-b1e8-538b-abdd-72f621a6f7db
+		sourceColumn: budgetpost
+
+	partition Bewakingscodes = entity
+		mode: directLake
+		source
+			entityName: dim_bewakingscode
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

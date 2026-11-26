@@ -1,33 +1,32 @@
+/// Nieuw: security_care
+/// Bron: lh_gold.projectstatus.security_care (Direct Lake)
 table security_care
-	lineageTag: 322f2fbd-69a8-4e6a-9fbb-8278a78d6207
-	sourceLineageTag: [projectstatus].[security_care]
+	isHidden
+	lineageTag: d2e1b541-6e3c-590e-8e75-bb1437a710c0
 
 	column persoon
 		dataType: string
-		lineageTag: 00d752ee-9147-4a71-9771-9a7f5213434c
-		sourceLineageTag: persoon
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: 0912831d-1a7d-5284-9298-fbf24c30df30
 		sourceColumn: persoon
-
-		annotation SummarizationSetBy = Automatic
 
 	column toegewezen_aan
 		dataType: string
-		lineageTag: 3accdb79-3d06-4581-8983-a575f732bf9d
-		sourceLineageTag: toegewezen_aan
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: a4fa6d88-49d9-593d-b3a2-ba40dafb6869
 		sourceColumn: toegewezen_aan
-
-		annotation SummarizationSetBy = Automatic
 
 	column email
 		dataType: string
-		lineageTag: 7015d90e-bd76-440a-aa05-5646981d42af
-		sourceLineageTag: email
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: fef8b53c-7f66-56ea-8b96-b83f600d3a8b
 		sourceColumn: email
-
-		annotation SummarizationSetBy = Automatic
 
 	partition security_care = entity
 		mode: directLake
@@ -35,4 +34,3 @@ table security_care
 			entityName: security_care
 			schemaName: projectstatus
 			expressionSource: 'DirectLake - lh_gold'
-

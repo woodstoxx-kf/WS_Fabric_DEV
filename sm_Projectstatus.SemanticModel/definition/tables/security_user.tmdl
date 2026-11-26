@@ -1,73 +1,64 @@
+/// Nieuw: security_user
+/// Bron: lh_gold.projectstatus.security_user (Direct Lake)
 table security_user
-	lineageTag: 6061933d-a36c-4f38-93c9-3bd197b6cf89
-	sourceLineageTag: [projectstatus].[security_user]
+	isHidden
+	lineageTag: ef413642-bf54-5685-83f1-b493411a6b7f
 
 	column persoon
 		dataType: string
-		lineageTag: 125b8f04-f397-4fef-97a2-4026d64d0434
-		sourceLineageTag: persoon
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: f9ecc258-fb03-55f5-86b8-9df7e372ffa1
 		sourceColumn: persoon
-
-		annotation SummarizationSetBy = Automatic
 
 	column volledige_naam
 		dataType: string
-		lineageTag: 0bbf0d96-5dec-43df-ba3e-91ed687d7bf4
-		sourceLineageTag: volledige_naam
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: fda62bac-3d63-5a10-8170-bf121cae5434
 		sourceColumn: volledige_naam
-
-		annotation SummarizationSetBy = Automatic
 
 	column email
 		dataType: string
-		lineageTag: 2f606907-61e0-4b5b-9b15-ee728a16b39e
-		sourceLineageTag: email
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: 0ac0c493-3141-5c73-8c1b-63b3e47e8d05
 		sourceColumn: email
-
-		annotation SummarizationSetBy = Automatic
 
 	column mag_bum_paginas
 		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 4484265d-a672-4c89-a308-a88b126f7261
-		sourceLineageTag: mag_bum_paginas
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: 24847103-a0c5-5b24-bd6b-011bf521c0da
 		sourceColumn: mag_bum_paginas
-
-		annotation SummarizationSetBy = Automatic
 
 	column heeft_care_filter
 		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 07d4c4dc-8eb5-47db-8951-ab93daee9ef3
-		sourceLineageTag: heeft_care_filter
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: 35c8bff5-3fcd-5d28-a939-c3fa91f9cf83
 		sourceColumn: heeft_care_filter
-
-		annotation SummarizationSetBy = Automatic
 
 	column ziet_alle_projecten
 		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 45ddba75-3dd4-49b2-816c-1dd90eaa59a4
-		sourceLineageTag: ziet_alle_projecten
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: d65ef7e4-0a1c-598f-9b64-fb39b2c09547
 		sourceColumn: ziet_alle_projecten
-
-		annotation SummarizationSetBy = Automatic
 
 	column email_ontbreekt
 		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: b252c6d1-75dd-44b1-960d-31b9156c59d8
-		sourceLineageTag: email_ontbreekt
+		displayFolder: Nieuw in Fabric
+		isHidden
 		summarizeBy: none
+		lineageTag: 78343b37-2e24-5f3e-9503-5024887629f8
 		sourceColumn: email_ontbreekt
-
-		annotation SummarizationSetBy = Automatic
 
 	partition security_user = entity
 		mode: directLake
@@ -75,4 +66,3 @@ table security_user
 			entityName: security_user
 			schemaName: projectstatus
 			expressionSource: 'DirectLake - lh_gold'
-
