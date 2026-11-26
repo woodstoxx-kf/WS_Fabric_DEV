@@ -1,0 +1,515 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection654e407b6545a50ac350",
+  "displayName": "Dashboard Floorz",
+  "displayOption": "FitToWidth",
+  "height": 2020,
+  "width": 1550,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter0679555e098e10a53e66",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Project type hoofdproject"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filterc654e86310c08ea0b05c",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter29b352dfa8e9145bd8b1",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Open goedkeuringsposten"
+              }
+            },
+            "Property": "Approver_ID"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter35d984a802208bedc78e",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Facturen DBFACT"
+              }
+            },
+            "Property": "EPL"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter712d1d4d206ca64ce60c",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Facturen DBFACT"
+              }
+            },
+            "Property": "IPL"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filtera34b08c9872ca31c4c60",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "IPL"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter3e3876324484e3d38555",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BetaaldeBonus"
+              }
+            },
+            "Property": "PL"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter578577ce0c4da2c71566",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Klantenposten"
+              }
+            },
+            "Property": "Document Nummer"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter2745280f0b3d4b425638",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Creatie door"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filtercd911dabe3a5cb80eaaa",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "EPL"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter00a13f5093ceb22649e1",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Project type"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProjectenNAV",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Contains": {
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "p"
+                        }
+                      },
+                      "Property": "Project type"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "'FLOORZ'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "pageBinding": {
+    "name": "Pod18",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filterc654e86310c08ea0b05c",
+        "boundFilter": "Filterc654e86310c08ea0b05c",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter0679555e098e10a53e66",
+        "boundFilter": "Filter0679555e098e10a53e66",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Project type hoofdproject"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "201L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "fcaee21330c2c2e134a8",
+      "target": "ab9b13318d52e2b4e80a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fcaee21330c2c2e134a8",
+      "target": "b9c0e752de5eee267005",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "b124eb6416444048790a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "fcaee21330c2c2e134a8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "7c16e9d4d9297c74878e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "b9c0e752de5eee267005",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "ab9b13318d52e2b4e80a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "04263fa50c799521262c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "caf68897b5e213298b9c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "560f45f0062d70abe096",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "672e3db9cd0e8d436369",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "caf68897b5e213298b9c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "fcaee21330c2c2e134a8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "ab9b13318d52e2b4e80a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "b9c0e752de5eee267005",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "0893837014c986c1025e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "c64e5b1ea478d52eb6b7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "7dc0048c34e680d48b80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "2fb7b7ba6771c5286000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "4ee038c2568ce1713a79",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "672e3db9cd0e8d436369",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "04bd3a10c439740d7582",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "04bd3a10c439740d7582",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "0893837014c986c1025e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "2fb7b7ba6771c5286000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "c64e5b1ea478d52eb6b7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "9aa5a43f64a83c07e041",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "d9598877ade846e83336",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "f456a7e3e06d82ba62e6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "588cb5212d353c5b1021",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "4f455f0995b8ce73ab9e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "bb0ceac4d5d13949cc90",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "9aa5a43f64a83c07e041",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "d9598877ade846e83336",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "f456a7e3e06d82ba62e6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "560f45f0062d70abe096",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "a7c0fc78b203b99cb988",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cea273fe6be42880d078",
+      "target": "93c5d22f99a85e2a0123",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "93c5d22f99a85e2a0123",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "bb0ceac4d5d13949cc90",
+      "type": "NoFilter"
+    },
+    {
+      "source": "866a0dc4188b3dbc79e0",
+      "target": "7dc0048c34e680d48b80",
+      "type": "NoFilter"
+    }
+  ]
+}

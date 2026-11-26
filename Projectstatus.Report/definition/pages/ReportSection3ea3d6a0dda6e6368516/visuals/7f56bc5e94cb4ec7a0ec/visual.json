@@ -1,0 +1,251 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "7f56bc5e94cb4ec7a0ec",
+  "position": {
+    "x": 166.89530685920579,
+    "y": 83.4476534296029,
+    "z": 4000,
+    "height": 636.44404332129966,
+    "width": 1213.1046931407943,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
+                    }
+                  },
+                  "Property": "Projectnummer"
+                }
+              },
+              "queryRef": "Bonusprojecten.Projectnummer",
+              "nativeQueryRef": "Projectnummer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
+                    }
+                  },
+                  "Property": "Datum CA Hoofdproject"
+                }
+              },
+              "queryRef": "Bonusprojecten.Datum CA Hoofdproject",
+              "nativeQueryRef": "Datum CA Hoofdproject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
+                    }
+                  },
+                  "Property": "Calculator"
+                }
+              },
+              "queryRef": "Bonusprojecten.Calculator",
+              "nativeQueryRef": "Calculator"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
+                    }
+                  },
+                  "Property": "Omschrijving"
+                }
+              },
+              "queryRef": "Bonusprojecten.Omschrijving",
+              "nativeQueryRef": "Omschrijving"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
+                    }
+                  },
+                  "Property": "Klant"
+                }
+              },
+              "queryRef": "Bonusprojecten.Klant",
+              "nativeQueryRef": "Klant"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Bonusprojecten"
+                        }
+                      },
+                      "Property": "Omzet Sales"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Bonusprojecten.Omzet Sales)",
+              "nativeQueryRef": "Omzet Sales"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Bonusprojecten"
+                        }
+                      },
+                      "Property": "Budget"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Bonusprojecten.Budget)",
+              "nativeQueryRef": "Budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
+                    }
+                  },
+                  "Property": "Berekende marge Verkoper2"
+                }
+              },
+              "queryRef": "Bonusprojecten.Berekende marge Verkoper2",
+              "nativeQueryRef": "Marge Verkoper1",
+              "displayName": "Marge Verkoper"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
+                    }
+                  },
+                  "Property": "Berekende marge PL2"
+                }
+              },
+              "queryRef": "Bonusprojecten.Berekende marge PL2",
+              "nativeQueryRef": "Marge PL",
+              "displayName": "Marge PL"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Bonusprojecten"
+                        }
+                      },
+                      "Property": "Variabel loon Robbe Calculator - Deel EPL"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Bonusprojecten.Variabel loon Robbe Calculator - Deel EPL)",
+              "nativeQueryRef": "Variabel loon",
+              "displayName": "Variabel loon"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Bonusprojecten"
+                  }
+                },
+                "Property": "Projectnummer"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6d48f7f46c1ed22734f7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Bonusprojecten"
+              }
+            },
+            "Property": "Calculator"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "Bonusprojecten",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "StartsWith": {
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "b"
+                        }
+                      },
+                      "Property": "Calculator"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "'RN'"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "isHidden": true
+}

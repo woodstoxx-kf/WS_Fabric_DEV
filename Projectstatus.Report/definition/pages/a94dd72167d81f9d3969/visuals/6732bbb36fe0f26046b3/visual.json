@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "6732bbb36fe0f26046b3",
+  "position": {
+    "x": 436.44052863436121,
+    "y": 0,
+    "z": 3000,
+    "height": 87.9647577092511,
+    "width": 138.7136563876652,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "advanceCardE03760C5AB684758B56AA29F9E6C257B",
+    "query": {
+      "queryState": {
+        "mainMeasure": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Offertes"
+                    }
+                  },
+                  "Property": "Slaagkans Care"
+                }
+              },
+              "queryRef": "Offertes.Slaagkans Care",
+              "nativeQueryRef": "Slaagkans Care"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Offertes"
+                  }
+                },
+                "Property": "Slaagkans Care"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

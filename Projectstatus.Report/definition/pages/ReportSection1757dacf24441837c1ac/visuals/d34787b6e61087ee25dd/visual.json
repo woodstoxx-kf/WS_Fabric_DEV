@@ -1,0 +1,528 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "d34787b6e61087ee25dd",
+  "position": {
+    "x": 219.91189427312776,
+    "y": 88.810572687224678,
+    "z": 2000,
+    "height": 631.54185022026434,
+    "width": 1380.0881057268723,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "DocNr"
+                }
+              },
+              "queryRef": "AankoopPosten.DocNr",
+              "nativeQueryRef": "DocNr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "Leverancier"
+                }
+              },
+              "queryRef": "AankoopPosten.Leverancier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Projectnummer"
+                }
+              },
+              "queryRef": "ProjectenNAV.Projectnummer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "Nummer"
+                }
+              },
+              "queryRef": "AankoopPosten.Nummer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "Omschrijving 1"
+                }
+              },
+              "queryRef": "AankoopPosten.Omschrijving 1",
+              "nativeQueryRef": "Omschrijving 1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "Omschrijving 2"
+                }
+              },
+              "queryRef": "AankoopPosten.Omschrijving 2",
+              "nativeQueryRef": "Omschrijving 2"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "AankoopPosten"
+                        }
+                      },
+                      "Property": "Aantal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(AankoopPosten.Quantity)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "Eenheid"
+                }
+              },
+              "queryRef": "AankoopPosten.Unit_of_Measure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "Kostprijs"
+                }
+              },
+              "queryRef": "Sum(AankoopPosten.Direct_Unit_Cost)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "AankoopPosten"
+                        }
+                      },
+                      "Property": "Aantal Ontvangen"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(AankoopPosten.Aantal Ontvangen)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "AankoopPosten"
+                        }
+                      },
+                      "Property": "Bedrag"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(AankoopPosten.Bedrag)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AankoopPosten"
+                    }
+                  },
+                  "Property": "Bewakingscode"
+                }
+              },
+              "queryRef": "AankoopPosten.Bewakingscode"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "AankoopPosten"
+                        }
+                      },
+                      "Property": "Nog te factureren"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(AankoopPosten.Nog te factureren)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "AankoopPosten"
+                        }
+                      },
+                      "Property": "Openstaand Bedrag2"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(AankoopPosten.Openstaand Bedrag)",
+              "displayName": "Nog te ontvangen"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AankoopPosten"
+                  }
+                },
+                "Property": "Nummer"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.44597934287094D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Vorderingsstaat versies.Status"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter3cbac75b8c4da47a0900",
+        "ordinal": 0,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AankoopPosten"
+                  }
+                },
+                "Property": "Nog te factureren"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter163a80228ea636bd30e2",
+        "ordinal": 1,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AankoopPosten"
+                  }
+                },
+                "Property": "Aantal"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter352dda14a2977060b240",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Eenheid"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterf27e32badba65c5db35c",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Kostprijs"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter321631a4d903b4bea035",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter43c0041ccd6d38c71047",
+        "ordinal": 5,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AankoopPosten"
+                  }
+                },
+                "Property": "Openstaand Bedrag2"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter21e042b0bdbadc0d00c6",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Leverancier"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter34d51e430e916ba53d05",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Nummer"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterc33d12b80b5a2dccc069",
+        "ordinal": 8,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AankoopPosten"
+                  }
+                },
+                "Property": "Aantal Ontvangen"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter552ead45a80e99a6593d",
+        "ordinal": 9,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AankoopPosten"
+                  }
+                },
+                "Property": "Bedrag"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filterc7be9200a7819675a0ce",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Bewakingscode"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4f0e0d9dc2cc2eea0ca9",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "DocNr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3a43363e0aeee57aba49",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Omschrijving 1"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "66424c87e4db7f78a303",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AankoopPosten"
+              }
+            },
+            "Property": "Omschrijving 2"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

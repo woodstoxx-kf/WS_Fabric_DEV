@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "834f45e80189b01858e4",
+  "position": {
+    "x": 184.38661710037175,
+    "y": 444.90706319702605,
+    "z": 5000,
+    "height": 274.79553903345726,
+    "width": 1095.6133828996283,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kalender"
+                    }
+                  },
+                  "Property": "MonthNameLong"
+                }
+              },
+              "queryRef": "Kalender.MonthNameLong",
+              "nativeQueryRef": "MonthNameLong",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Werkuren"
+                }
+              },
+              "queryRef": "ProjectPosten.Werkuren",
+              "nativeQueryRef": "Werkuren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Totaal mobiliteit"
+                }
+              },
+              "queryRef": "ProjectPosten.Totaal mobiliteit",
+              "nativeQueryRef": "mobiliteit",
+              "displayName": "mobiliteit"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

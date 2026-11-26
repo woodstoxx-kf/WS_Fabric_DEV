@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "045ec7d2093979cefe56",
+  "position": {
+    "x": 184.38661710037175,
+    "y": 88.029739776951672,
+    "z": 1000,
+    "height": 356.87732342007439,
+    "width": 1095.6133828996283,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "EPL"
+                }
+              },
+              "queryRef": "ProjectenNAV.EPL",
+              "nativeQueryRef": "EPL",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Plaatser"
+                }
+              },
+              "queryRef": "ProjectPosten.Plaatser",
+              "nativeQueryRef": "Plaatser",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Projectnummer"
+                }
+              },
+              "queryRef": "ProjectenNAV.Projectnummer",
+              "nativeQueryRef": "Projectnummer",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Mobiliteit Ochtend"
+                }
+              },
+              "queryRef": "ProjectPosten.Mobiliteit Ochtend1",
+              "nativeQueryRef": "Mobiliteit Ochtend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Mobiliteitkost Ochtend"
+                }
+              },
+              "queryRef": "ProjectPosten.Mobiliteit Ochtend",
+              "nativeQueryRef": "Mobiliteitkost Ochtend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Mobiliteit Avond"
+                }
+              },
+              "queryRef": "ProjectPosten.Mobiliteit Avond1",
+              "nativeQueryRef": "Mobiliteit Avond"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Mobiliteitkost Avond"
+                }
+              },
+              "queryRef": "ProjectPosten.Mobiliteit Avond",
+              "nativeQueryRef": "Mobiliteitkost Avond"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Totaal mobiliteit"
+                }
+              },
+              "queryRef": "ProjectPosten.Totaal mobiliteit",
+              "nativeQueryRef": "Totaal mobiliteit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Totaal Mobiliteitskost"
+                }
+              },
+              "queryRef": "ProjectPosten.Totaal Mobiliteitskost",
+              "nativeQueryRef": "Totaal Mobiliteitskost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Werkuren"
+                }
+              },
+              "queryRef": "ProjectPosten.Werkuren",
+              "nativeQueryRef": "Werkuren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Totale kost Werkuren"
+                }
+              },
+              "queryRef": "ProjectPosten.Totale kost Werkuren",
+              "nativeQueryRef": "Totale kost Werkuren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectPosten"
+                    }
+                  },
+                  "Property": "Mobiliteit vs werkuren"
+                }
+              },
+              "queryRef": "ProjectPosten.Mobiliteit vs werkuren",
+              "nativeQueryRef": "Mobiliteit vs werkuren"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "ProjectenNAV.EPL"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectPosten.Plaatser"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "ProjectenNAV.Projectnummer"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "840c1e5629718ec666c3",
+  "position": {
+    "x": 183.31306990881458,
+    "y": 88.844984802431611,
+    "z": 1000,
+    "height": 630.91185410334344,
+    "width": 1296.6869300911853,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "C-nummer"
+                }
+              },
+              "queryRef": "Woodstoxx Care.C-nummer",
+              "nativeQueryRef": "C-nummer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Link"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Link",
+              "nativeQueryRef": "Link"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Probleem"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Probleem",
+              "nativeQueryRef": "Probleem"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "stad/gemeente"
+                }
+              },
+              "queryRef": "Woodstoxx Care.stad/gemeente",
+              "nativeQueryRef": "stad/gemeente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Naam klant"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Naam klant",
+              "nativeQueryRef": "Naam klant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Type aanvraag"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Type aanvraag",
+              "nativeQueryRef": "Type aanvraag"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Documenten"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Documenten",
+              "nativeQueryRef": "Documenten"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Toegewezen aan"
+                }
+              },
+              "queryRef": "Woodstoxx Care.title",
+              "nativeQueryRef": "Toegewezen aan",
+              "displayName": "Toegewezen aan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Datum interventie"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Datum interventie",
+              "nativeQueryRef": "Datum interventie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Gemaakt"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Gemaakt",
+              "nativeQueryRef": "Creatiedatum",
+              "displayName": "Creatiedatum"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Woodstoxx Care"
+                  }
+                },
+                "Property": "Naam klant"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "471.8996960486322D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Woodstoxx Care.Probleem"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "Woodstoxx Care"
+                                        }
+                                      },
+                                      "Property": "Kleur"
+                                    }
+                                  },
+                                  "Function": 0
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "1D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FD625E'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Woodstoxx Care.C-nummer"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

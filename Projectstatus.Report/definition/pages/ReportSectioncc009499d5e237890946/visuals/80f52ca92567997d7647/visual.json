@@ -1,0 +1,1490 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "80f52ca92567997d7647",
+  "position": {
+    "x": 0,
+    "y": 85.714285714285722,
+    "z": 1000,
+    "height": 632.50564334085777,
+    "width": 1800.0000000000002,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Project"
+                }
+              },
+              "queryRef": "Middellijst.Job_No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Omschrijving"
+                }
+              },
+              "queryRef": "ProjectenNAV.Omschrijving"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "EPL"
+                }
+              },
+              "queryRef": "ProjectenNAV.EPL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "IPL"
+                }
+              },
+              "queryRef": "ProjectenNAV.IPL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Productgroep"
+                }
+              },
+              "queryRef": "Middellijst.Product_Group_Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Nummer"
+                }
+              },
+              "queryRef": "Middellijst.Nummer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Omschrijving"
+                }
+              },
+              "queryRef": "Middellijst.Description"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Middellijst"
+                        }
+                      },
+                      "Property": "Aantal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Middellijst.Quantity)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Middellijst"
+                        }
+                      },
+                      "Property": "Aantal Verwerkt"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Middellijst.Aantal Verwerkt)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Voorraad"
+                }
+              },
+              "queryRef": "Sum(Artikelen.Voorraad)",
+              "nativeQueryRef": "Voorraad1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Eenheid"
+                }
+              },
+              "queryRef": "Middellijst.Eenheid"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Middellijst"
+                        }
+                      },
+                      "Property": "Nog te verwerken kost - CA"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Middellijst.Nog te verwerken kost)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Type Verwerking"
+                }
+              },
+              "queryRef": "Middellijst.Handle_Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Identifier 1"
+                }
+              },
+              "queryRef": "Middellijst.Identifier 1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Middellijst"
+                    }
+                  },
+                  "Property": "Identifier 2"
+                }
+              },
+              "queryRef": "Middellijst.Identifier 2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Datum CA Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Datum CA Hoofdproject",
+              "nativeQueryRef": "Datum CA Hoofdproject"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "73.87521448435005D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Bestelbon klant.b_totaalb)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75.79239390987036D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Uren.p_totaal)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.16638068753328D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.r_totaal)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100.13012440291848D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.totale_aankoop)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.71108155815507D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Analytisch.saldo)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.50683253722464D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Niet gefactureerde leveringen.aktotaal)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70.60332087978392D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Factuur.Meting winst per project"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(Factuur.voorschot)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.83361931246672D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.voorschot_verrekend)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.2386657711447D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag factuur na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "127.75093170962154D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Projecten.projectleider"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "111.27142932129547D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag factuur aankoopwaarde na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75.97959223359246D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag analytische kosten na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.93939214642133D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag niet gefactureerde leveringsbonnen na cutt off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67.84576849496085D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Bedrag uren na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "43.87378980112544D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.marge"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.56724327404734D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Facturatie voor"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71.09705540106108D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Facturatie na"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.14701750554035D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Algemeen aankoop detail.Extra factuur"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85.48903916177454D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.VOOR_VER)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69.42703855160602D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Analytisch.SALDO)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "125.90248505819437D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Projecten.PROJL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.63113719902587D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Factuur.R_TOTAAL)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "326.6484021793732D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(Projecten.P_OMSCHR)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.8681170060667D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag factuur na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96.95502144596006D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag analytische kosten na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68.6643224235867D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag uren na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104.53641949070678D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Bedrag niet gefactureerde leveringsbonnen na cut off"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.82755513500072D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Meting winst per project"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "63.611383747440016D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Facturatie voor"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66.20379458248D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Facturatie na"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "61.96806848708103D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Meting"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "251.50388422220817D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectenNAV.Omschrijving"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "215.9700089323577D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ProjectenNAV.Klantnaam"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Bestelbon klant.b_totaalb)"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "roles": [
+                  "Rows",
+                  "Columns"
+                ]
+              }
+            ],
+            "metadata": "Measures 1.Meting winst per project"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Default'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterd6de6de1a89217ebf2e6",
+        "ordinal": 0,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Middellijst"
+                  }
+                },
+                "Property": "Aantal"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter4042db3d841a5b123c20",
+        "ordinal": 1,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Middellijst"
+                  }
+                },
+                "Property": "Aantal Verwerkt"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filterdc25de0ac8a3b83d305b",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Artikelcategorie"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter2ec3befed8b757ce5f5a",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Datum Commercieel Afgesloten"
+          }
+        },
+        "type": "RelativeDate",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter2f6b43b892d3b8be719c",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Eenheid"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e5a0164fef2c77486ee3",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Bewakingscode"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Middellijst",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "m"
+                          }
+                        },
+                        "Property": "Bewakingscode"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'200'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter1472dbc6c276848ecb74",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "EPL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter4bb7a1640194b86445cd",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Identifier 1"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Middellijst",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "Identifier 1"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "' wxx'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'in stock'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'in stock wxx'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ins stock'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'stock wx'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'stock wxx'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'wx'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'wxx'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'wxx - uit stock nemen'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'wxxx'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter65da17068643b5b3e4b9",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Identifier 2"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filtercd955bb65c1d146e826a",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Inkoopstatus"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterdac80ac709546210d97c",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "IPL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterd09e85fb3a90ecaeb7b8",
+        "ordinal": 11,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Middellijst"
+                  }
+                },
+                "Property": "Nog te verwerken kost - CA"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Middellijst",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "m"
+                            }
+                          },
+                          "Property": "Nog te verwerken kost - CA"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter035f39bff75143e1cb85",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Nummer"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter015c9fe14fa46143f265",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProjectenNAV",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "Status"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'5. Verloren'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'4. Afgesloten'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter997bd66fd9407c763ad6",
+        "ordinal": 14,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Omschrijving"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter414587e300620f011739",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Omschrijving"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterdc584327cdb83a58a927",
+        "ordinal": 16,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Productgroep"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter48607d024a0037b29a88",
+        "ordinal": 17,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Project"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter31dd64e7488c8cd23d94",
+        "ordinal": 18,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter3211d2e1cd1ee63b4a53",
+        "ordinal": 19,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Middellijst"
+              }
+            },
+            "Property": "Type Verwerking"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filterdceefab8e30e079da9f6",
+        "ordinal": 20,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Extra Status Hoofdproject"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProjectenNAV",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Extra Status Hoofdproject"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'9-COMM. AFGESLOTEN'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

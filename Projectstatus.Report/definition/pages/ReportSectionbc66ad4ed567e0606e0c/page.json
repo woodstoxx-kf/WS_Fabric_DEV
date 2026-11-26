@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSectionbc66ad4ed567e0606e0c",
+  "displayName": "Overzicht Plaatsing",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter8ec16006b4aec49c0c0c",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Extra_Status_Hoofdproject"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "219L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "a57bfb33885002473278",
+      "target": "ce8a4ecbd605d15b0c05",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a57bfb33885002473278",
+      "target": "04f28f571f52045b05ca",
+      "type": "DataFilter"
+    },
+    {
+      "source": "04f28f571f52045b05ca",
+      "target": "9f1546cd71928a0822e3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a57bfb33885002473278",
+      "target": "9f1546cd71928a0822e3",
+      "type": "NoFilter"
+    }
+  ]
+}

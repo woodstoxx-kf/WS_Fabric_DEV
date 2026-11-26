@@ -1,0 +1,1469 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "91667b8f1d05136687e5",
+  "position": {
+    "x": 183.66666666666666,
+    "y": 87.4,
+    "z": 0,
+    "height": 632.06666666666661,
+    "width": 1336.3333333333333,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Projectnummer"
+                }
+              },
+              "queryRef": "ProjectenNAV.Projectnummer",
+              "nativeQueryRef": "Projectnummer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "SPURL"
+                }
+              },
+              "queryRef": "ProjectenNAV.SPURL",
+              "nativeQueryRef": "URL SP",
+              "displayName": "URL SP"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "url"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.url",
+              "nativeQueryRef": "Eerste url",
+              "displayName": "URL SF"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Omschrijving"
+                }
+              },
+              "queryRef": "ProjectenNAV.Omschrijving",
+              "nativeQueryRef": "Omschrijving"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Omschrijving 2"
+                }
+              },
+              "queryRef": "ProjectenNAV.Omschrijving 2",
+              "nativeQueryRef": "Interne Omschrijving",
+              "displayName": "Interne Omschrijving"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "KBG_on_hold__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.KBG_on_hold__c",
+              "nativeQueryRef": "Eerste KBG_on_hold__c",
+              "displayName": "KBG on hold"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "Overdracht_KBG__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Overdracht_KBG__c",
+              "nativeQueryRef": "Eerste Overdracht_KBG__c",
+              "displayName": "Datum overdracht KBG"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Leidraad KBG"
+                }
+              },
+              "queryRef": "ProjectenNAV.Leidraad KBG",
+              "nativeQueryRef": "Leidraad KBG"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Status H"
+                }
+              },
+              "queryRef": "ProjectenNAV.Status H",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Extra Status Hoofdproject"
+                }
+              },
+              "queryRef": "ProjectenNAV.Extra Status Hoofdproject",
+              "nativeQueryRef": "Extra Status",
+              "displayName": "Extra Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Bankwaarborg"
+                }
+              },
+              "queryRef": "ProjectenNAV.Bankwaarborg",
+              "nativeQueryRef": "Status contract",
+              "displayName": "Status contract"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Verkoper"
+                }
+              },
+              "queryRef": "ProjectenNAV.Verkoper",
+              "nativeQueryRef": "Verkoper"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Klantenbegeleider"
+                }
+              },
+              "queryRef": "ProjectenNAV.Klantenbegeleider",
+              "nativeQueryRef": "Klantenbegeleider"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "IPL"
+                }
+              },
+              "queryRef": "ProjectenNAV.IPL",
+              "nativeQueryRef": "IPL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "EPL"
+                }
+              },
+              "queryRef": "ProjectenNAV.EPL",
+              "nativeQueryRef": "EPL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opportunities SF KBG"
+                    }
+                  },
+                  "Property": "Externe_KBG__c"
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Externe_KBG__c",
+              "nativeQueryRef": "Externe KBG",
+              "displayName": "Externe KBG"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "Leidraad_OK__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Leidraad_OK__c",
+              "nativeQueryRef": "Eerste Leidraad_OK__c",
+              "displayName": "LD OK"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "Aanmaak_klantnr_s_ok__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Aanmaak_klantnr_s_ok__c",
+              "nativeQueryRef": "Klantnr ok?",
+              "displayName": "Klantnr ok?"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "Kopers_te_contacteren_vanaf__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Kopers_te_contacteren_vanaf__c",
+              "nativeQueryRef": "Kopers contacteren vanaf",
+              "displayName": "Kopers contacteren vanaf"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Creatiedatum"
+                }
+              },
+              "queryRef": "ProjectenNAV.Creatiedatum",
+              "nativeQueryRef": "Creatiedatum"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Aantal Subprojecten"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ProjectenNAV.Aantal Subprojecten)",
+              "nativeQueryRef": "Aantal Subprojecten"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "Start_KBG__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Start_KBG__c",
+              "nativeQueryRef": "Start KBG",
+              "displayName": "Start KBG"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "Deadline_KBG__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Deadline_KBG__c",
+              "nativeQueryRef": "Deadline KBG",
+              "displayName": "Deadline KBG"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Werfbezoek nodig vanaf"
+                }
+              },
+              "queryRef": "ProjectenNAV.Werfbezoek nodig vanaf",
+              "nativeQueryRef": "Datum werfbezoek PL",
+              "displayName": "Datum werfbezoek PL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Begindatum"
+                }
+              },
+              "queryRef": "ProjectenNAV.Begindatum",
+              "nativeQueryRef": "Begindatum"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
+                    }
+                  },
+                  "Property": "Einddatum"
+                }
+              },
+              "queryRef": "ProjectenNAV.Einddatum",
+              "nativeQueryRef": "Einddatum"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Opportunities SF KBG"
+                        }
+                      },
+                      "Property": "KBG_Opgestart__c"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Opportunities SF KBG.KBG_Opgestart__c",
+              "nativeQueryRef": "KBG opgestart",
+              "displayName": "KBG opgestart"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opportunities SF KBG"
+                    }
+                  },
+                  "Property": "Aantal Onverkocht"
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Aantal Onverkocht",
+              "nativeQueryRef": "Aantal Onverkocht"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opportunities SF KBG"
+                    }
+                  },
+                  "Property": "Aantal niet ingepland"
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Aantal niet ingepland",
+              "nativeQueryRef": "Aantal niet ingepland"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opportunities SF KBG"
+                    }
+                  },
+                  "Property": "Aantal open offertes"
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Aantal open offertes",
+              "nativeQueryRef": "Aantal open offertes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opportunities SF KBG"
+                    }
+                  },
+                  "Property": "Aantal Verloren"
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Aantal Verloren",
+              "nativeQueryRef": "Aantal Verloren"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opportunities SF KBG"
+                    }
+                  },
+                  "Property": "Aantal Gewonnen"
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Aantal Gewonnen",
+              "nativeQueryRef": "Aantal Gewonnen"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Aantal middellijsten"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ProjectenNAV.Aantal middellijsten)",
+              "nativeQueryRef": "Aantal middellijsten"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opportunities SF KBG"
+                    }
+                  },
+                  "Property": "Voortgang KBG"
+                }
+              },
+              "queryRef": "Opportunities SF KBG.Voortgang KBG",
+              "nativeQueryRef": "Voortgang KBG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Voortgang"
+                }
+              },
+              "queryRef": "Measures 1.Voortgang",
+              "nativeQueryRef": "Voortgang project",
+              "displayName": "Voortgang project"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures 1"
+                    }
+                  },
+                  "Property": "Berekende marge PL"
+                }
+              },
+              "queryRef": "Measures 1.Berekende marge PL",
+              "nativeQueryRef": "Marge PL",
+              "displayName": "Marge PL"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Budget"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ProjectenNAV.Budget)",
+              "nativeQueryRef": "Totaal bestelbon",
+              "displayName": "Totaal bestelbon"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
+                        }
+                      },
+                      "Property": "Omzet Sales"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ProjectenNAV.Omzet Sales)",
+              "nativeQueryRef": "Orderentry Sales",
+              "displayName": "Orderentry Sales"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Projectnummer"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter14eed69c31397bd3a0c7",
+        "ordinal": 0,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "Id"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterdd2e4f7b058b7ad115e7",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Aantal gecontacteerd"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter470c63dfe5b9c90a11b4",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Aantal Gewonnen"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter49fb4d78aa844b7303da",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Aantal offerte opgemaakt"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter4933ad3c45ca9e548d66",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Begindatum"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter2208359f468030b9cc03",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "EPL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter946995f5c98371c33693",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "IPL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter6338dac6de110350a734",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Klantenbegeleider"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter9ababf80e5d94d0853c7",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Omschrijving"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter5bfd7ffe1e6879de0153",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Projectnummer"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter742e698313602a9da3a7",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Extra Status Hoofdproject"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProjectenNAV",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "Extra Status Hoofdproject"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'9-COMM. AFGESLOTEN'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'9B - VOORLOPIGE OPLE'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filterfa3ae65cc2cdeb60d7bc",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Status H"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProjectenNAV",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "Status H"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Afgesloten'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Verloren'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Filter87d2b6f79e268eb1e478",
+        "ordinal": 12,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Voortgang KBG"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filterdb5ebcb154a0e29e69c7",
+        "ordinal": 13,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Aantal middellijsten"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "320f3b823294c1a001db",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "SPURL"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "456f70bf810007d6e480",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "url"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0fbed8fbe6ac10c6b29c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Omschrijving 2"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d476bf849ddc4143bb98",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "KBG_on_hold__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d464a0cd552b321174ee",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "Overdracht_KBG__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "28d20d4483c448560cd7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Bankwaarborg"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c98dc470c5e46255259e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Verkoper"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4663ecb524c9d7a6d84e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Externe_KBG__c"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "84c9e7b5d8c30a2197ba",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "Leidraad_OK__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "61fdc3b53092e660e8d7",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "Aanmaak_klantnr_s_ok__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7209dc61541408555462",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "Kopers_te_contacteren_vanaf__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bdbb3fb00a1e75d6564b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Creatiedatum"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f1763254044e799ec77e",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Aantal Subprojecten"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c116db6b0842901abc27",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "Start_KBG__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "39ae1a877aa559d08ebc",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "Deadline_KBG__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "02801d8540842448da90",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Werfbezoek nodig vanaf"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "76fe7b3ac091500008d6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Einddatum"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "949b1ec298d95301799c",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Opportunities SF KBG"
+                  }
+                },
+                "Property": "KBG_Opgestart__c"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "338f32670d26410d4bde",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Aantal Onverkocht"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ed5fae44c252e9c35b0b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Aantal niet ingepland"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d6154637d4d04b0a3e09",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Aantal open offertes"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3249c50bc79d2365cb60",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Opportunities SF KBG"
+              }
+            },
+            "Property": "Aantal Verloren"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "eff0860c78060949e7c0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Voortgang"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e74743332808c283a112",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures 1"
+              }
+            },
+            "Property": "Berekende marge PL"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9cd5e5b0b83558565be6",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Budget"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1450e34fcabdad41e1ac",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
+                  }
+                },
+                "Property": "Omzet Sales"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "845b509109c311b128a0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "Leidraad KBG"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

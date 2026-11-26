@@ -1,0 +1,252 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "d34787b6e61087ee25dd",
+  "position": {
+    "x": 0,
+    "y": 88.310387984981219,
+    "z": 1000,
+    "height": 631.68961201501872,
+    "width": 1080.450563204005
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Nummer"
+                }
+              },
+              "queryRef": "Artikelen.Nummer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Omschrijving 1"
+                }
+              },
+              "queryRef": "Artikelen.Omschrijving 1",
+              "nativeQueryRef": "Omschrijving 1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Omschrijving 2"
+                }
+              },
+              "queryRef": "Artikelen.Omschrijving 2",
+              "nativeQueryRef": "Omschrijving 2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Artikelcategorie"
+                }
+              },
+              "queryRef": "Artikelen.Artikelcategorie",
+              "nativeQueryRef": "Artikelcategorie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Productgroep"
+                }
+              },
+              "queryRef": "Artikelen.Productgroep"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Artikelen"
+                        }
+                      },
+                      "Property": "Voorraad"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Artikelen.Voorraad)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Eenheid"
+                }
+              },
+              "queryRef": "Artikelen.Eenheid"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Artikelen"
+                        }
+                      },
+                      "Property": "calculatieprijs"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Artikelen.calculatieprijs)",
+              "nativeQueryRef": "calculatieprijs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artikelen"
+                    }
+                  },
+                  "Property": "Eenheidsprijs"
+                }
+              },
+              "queryRef": "Sum(Artikelen.Eenheidsprijs)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.44597934287094D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Vorderingsstaat versies.Status"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f6024c12418c65a49584",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Artikelen"
+                  }
+                },
+                "Property": "Voorraad"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "Artikelen",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "a"
+                            }
+                          },
+                          "Property": "Voorraad"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

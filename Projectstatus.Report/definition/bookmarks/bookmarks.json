@@ -1,0 +1,228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "Bookmark89aa7a5f2052a0985302"
+    },
+    {
+      "name": "Bookmark0473661f7b14beba0d40"
+    },
+    {
+      "name": "f033389db642c8f9cf1a",
+      "displayName": "Dashboards",
+      "children": [
+        "Bookmarkb19f8dc4319c0d8ba9ad",
+        "Bookmark96e71063d22720718eb1",
+        "Bookmarkc0145ea42e5c44268ae9",
+        "Bookmark9be0578fa8a3013a77de",
+        "Bookmarke4d642c2a0a98e5c392b",
+        "Bookmark988d24b3402101ade207",
+        "Bookmarkb4a84501466890ae0d54",
+        "Bookmarka4f6e7d254a8679e76ab",
+        "Bookmark1f40ffe222d363ea927d",
+        "Bookmarka7d6d7058eb3af10a250",
+        "Bookmarkb5fd7f7fb4b940d25cd0",
+        "Bookmark032b24502db7450ed232",
+        "Bookmark9197b400406868c08940",
+        "Bookmarkb22d3a10aecdca989107",
+        "Bookmark15b0978ec762c8b2d6d7",
+        "Bookmark1656737a575f94d8d3ab",
+        "Bookmarkd76d8a99091cab795462",
+        "Bookmark6b0aa9777b5ad517b055",
+        "Bookmark7ebd21f81b3570d697bf",
+        "Bookmark3acaadb5faebc988c229",
+        "Bookmark859b54e5c89c96ea37b1",
+        "Bookmark55a7670d5f85b2103cae",
+        "Bookmark272f0ecd5938c9451e95",
+        "Bookmark801fa406909099eceeb6",
+        "Bookmark0427ea806fc7602f1133",
+        "Bookmarka2c03f5c977ae9899fd7",
+        "2aaea75394828a084579",
+        "43218a9d14bc09525aac",
+        "d99a0f75907392d03d0a",
+        "Bookmark0bba2f73ba5312538fe9",
+        "Bookmarkea097c7bdb34fb5e6a90",
+        "Bookmarkb27c541f2bb9a29b4bb2",
+        "e1862b7b711733aaa00e",
+        "e3c69e1a19fdacf1c79e",
+        "089149557c02d1a2b7c7",
+        "b027b4c5de1702e140d0",
+        "39a09193e75e90a337d5"
+      ]
+    },
+    {
+      "name": "Bookmark3da554a09d2b9aa04857"
+    },
+    {
+      "name": "Bookmark010c90abc208cad07beb"
+    },
+    {
+      "name": "Bookmark6e0b84c799c7169ad046"
+    },
+    {
+      "name": "Bookmark7593ef39c3d618007ce9"
+    },
+    {
+      "name": "Bookmark24a612f9167090a00526"
+    },
+    {
+      "name": "Bookmark604f58de0a79365fdde5"
+    },
+    {
+      "name": "Bookmark0b8206aabd4119cee8c5"
+    },
+    {
+      "name": "Bookmarkcd2924c9ea41f79ccb5a"
+    },
+    {
+      "name": "Bookmarka6aa6f07556932ddca76"
+    },
+    {
+      "name": "Bookmark99fc2a953f07562226d0"
+    },
+    {
+      "name": "Bookmark64d1d27e444c6d651476"
+    },
+    {
+      "name": "Bookmarkaf0d00f8bccd00309041"
+    },
+    {
+      "name": "Bookmarkc19ba96f10e14690ad6d"
+    },
+    {
+      "name": "Bookmark346a542c22f4bdcb118a"
+    },
+    {
+      "name": "Bookmark6e8d41d5e6fa12b151a5"
+    },
+    {
+      "name": "Bookmark1b5d350d85b4cc1a25bb"
+    },
+    {
+      "name": "Bookmarkc97751c0fec6fb44314a"
+    },
+    {
+      "name": "Bookmark849546e7a60526887557"
+    },
+    {
+      "name": "Bookmark89ecfbdc8454b953361c"
+    },
+    {
+      "name": "Bookmarkd620b10b476b022c59c0"
+    },
+    {
+      "name": "Bookmarkbb11510c11e77ed2eb92"
+    },
+    {
+      "name": "Bookmark7ec54cc6779316d70dc2"
+    },
+    {
+      "name": "Bookmarkf6097233a4f5d986059a"
+    },
+    {
+      "name": "Bookmarkf5e012c1759672b628ab"
+    },
+    {
+      "name": "Bookmarkdd17cc92067e519035ad"
+    },
+    {
+      "name": "Bookmarkf031ab64ab3774c3a102"
+    },
+    {
+      "name": "Bookmark955ce98dd4c20979dbd0"
+    },
+    {
+      "name": "Bookmark82f4503288d3755e9463"
+    },
+    {
+      "name": "Bookmark73abcc06aca9524b1086"
+    },
+    {
+      "name": "Bookmark56e9aa4fb9ccabb0d970"
+    },
+    {
+      "name": "Bookmarkd1f1d7c93e03890888a0"
+    },
+    {
+      "name": "Bookmarkc7e938f44ab758dc8352"
+    },
+    {
+      "name": "Bookmarka7101c68d209c34fceab"
+    },
+    {
+      "name": "Bookmarkd493a7fbb5f3346ec7f9"
+    },
+    {
+      "name": "Bookmarkac84fa0600363e79bc91"
+    },
+    {
+      "name": "Bookmark0d2dcf6eaeeeec6126d9"
+    },
+    {
+      "name": "c8110c15241b4b58860b"
+    },
+    {
+      "name": "f039b845a732dc9b7319"
+    },
+    {
+      "name": "5881fc4c5213c6d31ae0"
+    },
+    {
+      "name": "e64cc4bd539aed6092e1"
+    },
+    {
+      "name": "be458260aa0c4420f857"
+    },
+    {
+      "name": "2f541cf0c5110cbb05a3"
+    },
+    {
+      "name": "69f74581b5d1e4301a05"
+    },
+    {
+      "name": "4701021922e7ed3f3cde"
+    },
+    {
+      "name": "df1e19f69701c8217927"
+    },
+    {
+      "name": "86c370fe7cb6c80de67c",
+      "displayName": "Care",
+      "children": [
+        "89b6114b3ae499f1d420",
+        "fc2d459de1bdeac19ad3",
+        "b0243dac3ae537109148",
+        "f2814f8ad1a2fb54ae97",
+        "c0dd6086280ac37862dd",
+        "89736f36d1062a189bda"
+      ]
+    },
+    {
+      "name": "73b95d11508e46b3a7a3"
+    },
+    {
+      "name": "5d1afe69d8bad33d6710"
+    },
+    {
+      "name": "07cc38b13cb005502d06"
+    },
+    {
+      "name": "ee80b45ba962a7b27e7a"
+    },
+    {
+      "name": "5909a0490bd200d111cb"
+    },
+    {
+      "name": "8b449bc4e253532a98d7"
+    },
+    {
+      "name": "c468669b026c8793672d"
+    },
+    {
+      "name": "0754d8200e923aeea20a"
+    },
+    {
+      "name": "cb2903d9160459d1a0be"
+    }
+  ]
+}

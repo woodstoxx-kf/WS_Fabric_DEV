@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "2ff28c7670e6068670b5",
+  "position": {
+    "x": 280.6138306138306,
+    "y": 309.51825951825953,
+    "z": 58000,
+    "height": 283.022533022533,
+    "width": 230.03108003108002,
+    "tabOrder": 58000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productietermijn"
+                    }
+                  },
+                  "Property": "Afwerking"
+                }
+              },
+              "queryRef": "Productietermijn.Afwerking",
+              "nativeQueryRef": "Afwerking"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productietermijn"
+                    }
+                  },
+                  "Property": "Productietermijn in werkdagen"
+                }
+              },
+              "queryRef": "Sum(Productietermijn.Productietermijn in werkdagen)",
+              "nativeQueryRef": "Productietermijn in werkdagen1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productietermijn"
+                    }
+                  },
+                  "Property": "Leverdatum WXX"
+                }
+              },
+              "queryRef": "Productietermijn.Leverdatum WXX",
+              "nativeQueryRef": "Leverdatum WXX"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Productietermijn"
+                  }
+                },
+                "Property": "Productietermijn in werkdagen"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "93.09904756890464D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Productietermijn.Productietermijn in werkdagen)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "122.71212798572265D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Productietermijn.Afwerking"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Productietermijn in werkdagen'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

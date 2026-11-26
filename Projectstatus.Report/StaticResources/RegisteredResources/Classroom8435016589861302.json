@@ -1,0 +1,16 @@
+{
+  "name": "Classroom",
+  "dataColors": [
+    "#4A8DDC",
+    "#4C5D8A",
+    "#DD915F",
+    "#95C8F0",
+    "#33AE81",
+    "#DC5B57",
+    "#F3C911",
+    "#9A64A0"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#070f25",
+  "tableAccent": "#0F1934"
+}

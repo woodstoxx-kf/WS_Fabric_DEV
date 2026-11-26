@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "602b794398a8c64008c7",
+  "position": {
+    "x": 0,
+    "y": 89.483282674772042,
+    "z": 2000,
+    "height": 329.726443768997,
+    "width": 183.82978723404256,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Woodstoxx Care"
+                    }
+                  },
+                  "Property": "Toegewezen aan"
+                }
+              },
+              "queryRef": "Woodstoxx Care.Toegewezen aan",
+              "nativeQueryRef": "Toegewezen aan",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
