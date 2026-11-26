@@ -1,0 +1,272 @@
+table fct_projectpost
+	lineageTag: e1a717b6-68d1-411a-a7b5-959595367752
+	sourceLineageTag: [projectstatus].[fct_projectpost]
+
+	column job_key
+		dataType: string
+		lineageTag: 82a86171-75fb-416c-bc21-1fd7ab10d409
+		sourceLineageTag: job_key
+		summarizeBy: none
+		sourceColumn: job_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_key
+		dataType: string
+		lineageTag: e2e803a1-96e1-437e-84a1-06c587dbaa3e
+		sourceLineageTag: budget_key
+		summarizeBy: none
+		sourceColumn: budget_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedrijf
+		dataType: string
+		lineageTag: e8de5f92-f353-4e06-908e-73d3de14afe2
+		sourceLineageTag: bedrijf
+		summarizeBy: none
+		sourceColumn: bedrijf
+
+		annotation SummarizationSetBy = Automatic
+
+	column omschrijving
+		dataType: string
+		lineageTag: 262610ac-d8aa-4ad7-b0db-7e7ae3ed0e63
+		sourceLineageTag: omschrijving
+		summarizeBy: none
+		sourceColumn: omschrijving
+
+		annotation SummarizationSetBy = Automatic
+
+	column hoofdproject
+		dataType: string
+		lineageTag: 8fd932a8-3a0b-493b-b137-017ae0c21eb4
+		sourceLineageTag: hoofdproject
+		summarizeBy: none
+		sourceColumn: hoofdproject
+
+		annotation SummarizationSetBy = Automatic
+
+	column projecttype
+		dataType: string
+		lineageTag: 332d20a1-d7ca-455d-a993-46990aa24e55
+		sourceLineageTag: projecttype
+		summarizeBy: none
+		sourceColumn: projecttype
+
+		annotation SummarizationSetBy = Automatic
+
+	column productgroep
+		dataType: string
+		lineageTag: 9ca7728e-1778-48dc-a3aa-07c0719d7905
+		sourceLineageTag: productgroep
+		summarizeBy: none
+		sourceColumn: productgroep
+
+		annotation SummarizationSetBy = Automatic
+
+	column artikelcategorie
+		dataType: string
+		lineageTag: f2ccb19e-0173-4785-9b70-933017ba0909
+		sourceLineageTag: artikelcategorie
+		summarizeBy: none
+		sourceColumn: artikelcategorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column projectnummer
+		dataType: string
+		lineageTag: 31fa2ba7-cabe-43c0-9c2f-a686aa49c715
+		sourceLineageTag: projectnummer
+		summarizeBy: none
+		sourceColumn: projectnummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column boekingsdatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 86c4092f-de4d-48b9-a2f6-df5faf871e8d
+		sourceLineageTag: boekingsdatum
+		summarizeBy: none
+		sourceColumn: boekingsdatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_nr
+		dataType: string
+		lineageTag: f38686e7-287e-4c3b-912d-27ae0be45960
+		sourceLineageTag: document_nr
+		summarizeBy: none
+		sourceColumn: document_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: f9901179-3ba3-449c-b35e-72ec9112db7a
+		sourceLineageTag: type
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column nummer
+		dataType: string
+		lineageTag: 3cbf0816-7e2d-4d0b-b0bc-43c10b5c6f17
+		sourceLineageTag: nummer
+		summarizeBy: none
+		sourceColumn: nummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column omschrijving_1
+		dataType: string
+		lineageTag: 81fdbad2-229f-4186-bfc9-7572a3ca38fd
+		sourceLineageTag: omschrijving_1
+		summarizeBy: none
+		sourceColumn: omschrijving_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column aantal
+		dataType: double
+		lineageTag: f2115e5b-9baa-4bb2-b1ce-c25d9d4cd9fd
+		sourceLineageTag: aantal
+		summarizeBy: sum
+		sourceColumn: aantal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kostprijs
+		dataType: double
+		lineageTag: 6434f9ed-ef1c-4585-8c04-bd4e22e8d6d0
+		sourceLineageTag: kostprijs
+		summarizeBy: sum
+		sourceColumn: kostprijs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column totale_kosten
+		dataType: double
+		lineageTag: 1fe377b7-9a23-42cb-9487-3ee2f156620d
+		sourceLineageTag: totale_kosten
+		summarizeBy: sum
+		sourceColumn: totale_kosten
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column totale_omzet
+		dataType: double
+		lineageTag: 73897e56-e066-4ef5-88cc-5a4708e17823
+		sourceLineageTag: totale_omzet
+		summarizeBy: sum
+		sourceColumn: totale_omzet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eenheid
+		dataType: string
+		lineageTag: 20d1f0b3-76d7-426a-82f8-f2a7f7769e7b
+		sourceLineageTag: eenheid
+		summarizeBy: none
+		sourceColumn: eenheid
+
+		annotation SummarizationSetBy = Automatic
+
+	column boekingssoort
+		dataType: string
+		lineageTag: 5ef97abb-0584-42fa-bba9-0eab30bb034b
+		sourceLineageTag: boekingssoort
+		summarizeBy: none
+		sourceColumn: boekingssoort
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_boekingsgroep
+		dataType: string
+		lineageTag: cd039bdb-20a8-404b-9650-503e599b4b3c
+		sourceLineageTag: product_boekingsgroep
+		summarizeBy: none
+		sourceColumn: product_boekingsgroep
+
+		annotation SummarizationSetBy = Automatic
+
+	column bewakingscode
+		dataType: string
+		lineageTag: b6a5e72b-99bd-4455-a1b3-12f77f27484e
+		sourceLineageTag: bewakingscode
+		summarizeBy: none
+		sourceColumn: bewakingscode
+
+		annotation SummarizationSetBy = Automatic
+
+	column omschrijving_2
+		dataType: string
+		lineageTag: c37a17c1-5817-44cf-85b8-6c6ae5e9efd8
+		sourceLineageTag: omschrijving_2
+		summarizeBy: none
+		sourceColumn: omschrijving_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column leveranciersnaam
+		dataType: string
+		lineageTag: 261c65bf-720f-49e1-afdc-92a833488ae3
+		sourceLineageTag: leveranciersnaam
+		summarizeBy: none
+		sourceColumn: leveranciersnaam
+
+		annotation SummarizationSetBy = Automatic
+
+	column leverancier
+		dataType: string
+		lineageTag: d8446ee5-af2b-4ff8-b1d8-94b265b7a4f4
+		sourceLineageTag: leverancier
+		summarizeBy: none
+		sourceColumn: leverancier
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_key
+		dataType: string
+		lineageTag: 61995e46-6789-4260-9d62-366ce240ff71
+		sourceLineageTag: item_key
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_key
+		dataType: string
+		lineageTag: d6ad17e0-a58e-4f96-8c82-1a6508c21c31
+		sourceLineageTag: document_key
+		summarizeBy: none
+		sourceColumn: document_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column plaatser
+		dataType: string
+		lineageTag: b1fcfeb9-0340-4c9b-8c25-4c3e9794874d
+		sourceLineageTag: plaatser
+		summarizeBy: none
+		sourceColumn: plaatser
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_projectpost = entity
+		mode: directLake
+		source
+			entityName: fct_projectpost
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
+

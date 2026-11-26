@@ -1,0 +1,239 @@
+table dim_klant
+	lineageTag: e44dd195-0b71-48ee-87d3-b8059bab0c44
+	sourceLineageTag: [projectstatus].[dim_klant]
+
+	column custom_field_8
+		dataType: string
+		lineageTag: 353f2685-e9bd-4d3b-850b-e552d041eb00
+		sourceLineageTag: custom_field_8
+		summarizeBy: none
+		sourceColumn: custom_field_8
+
+		annotation SummarizationSetBy = Automatic
+
+	column hoofdklant
+		dataType: string
+		lineageTag: c1758f05-369f-4fd2-845f-bad3f3ff9c51
+		sourceLineageTag: hoofdklant
+		summarizeBy: none
+		sourceColumn: hoofdklant
+
+		annotation SummarizationSetBy = Automatic
+
+	column klantnaam
+		dataType: string
+		lineageTag: 86f43089-0c9a-4c29-9115-67d9aeb7904d
+		sourceLineageTag: klantnaam
+		summarizeBy: none
+		sourceColumn: klantnaam
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedrijf
+		dataType: string
+		lineageTag: 7a4e4ca6-f805-44dd-9120-034ac79df84d
+		sourceLineageTag: bedrijf
+		summarizeBy: none
+		sourceColumn: bedrijf
+
+		annotation SummarizationSetBy = Automatic
+
+	column nr
+		dataType: string
+		lineageTag: 1723ddac-a2cb-4bcc-86d3-7534769e9c0a
+		sourceLineageTag: nr
+		summarizeBy: none
+		sourceColumn: nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column naam
+		dataType: string
+		lineageTag: 96156df9-db68-46d6-a4fc-95207296fb83
+		sourceLineageTag: naam
+		summarizeBy: none
+		sourceColumn: naam
+
+		annotation SummarizationSetBy = Automatic
+
+	column adres
+		dataType: string
+		lineageTag: 3cb757ba-cf13-49d8-a40d-940622335c48
+		sourceLineageTag: adres
+		summarizeBy: none
+		sourceColumn: adres
+
+		annotation SummarizationSetBy = Automatic
+
+	column stad
+		dataType: string
+		lineageTag: 6074aff7-bd34-43fa-818a-b60a662d1724
+		sourceLineageTag: stad
+		summarizeBy: none
+		sourceColumn: stad
+
+		annotation SummarizationSetBy = Automatic
+
+	column telefoon
+		dataType: string
+		lineageTag: 7e50cd58-d6b7-4c99-8aa0-279d9d56eb5f
+		sourceLineageTag: telefoon
+		summarizeBy: none
+		sourceColumn: telefoon
+
+		annotation SummarizationSetBy = Automatic
+
+	column kredietlimiet
+		dataType: double
+		lineageTag: b08d25c7-01b5-4ab6-aad8-2905777bece6
+		sourceLineageTag: kredietlimiet
+		summarizeBy: sum
+		sourceColumn: kredietlimiet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column betalingsconditie
+		dataType: string
+		lineageTag: ab1652f8-497a-47f3-9376-62c30892b1b9
+		sourceLineageTag: betalingsconditie
+		summarizeBy: none
+		sourceColumn: betalingsconditie
+
+		annotation SummarizationSetBy = Automatic
+
+	column verkoper
+		dataType: string
+		lineageTag: b76c9f8e-53e9-4e6e-9bea-657bcb0a582c
+		sourceLineageTag: verkoper
+		summarizeBy: none
+		sourceColumn: verkoper
+
+		annotation SummarizationSetBy = Automatic
+
+	column land
+		dataType: string
+		lineageTag: 100e3316-e316-4805-98da-1666eee52b35
+		sourceLineageTag: land
+		summarizeBy: none
+		sourceColumn: land
+
+		annotation SummarizationSetBy = Automatic
+
+	column geblokkeerd
+		dataType: string
+		lineageTag: 054cca30-b308-4e38-bba8-a812cadda14e
+		sourceLineageTag: geblokkeerd
+		summarizeBy: none
+		sourceColumn: geblokkeerd
+
+		annotation SummarizationSetBy = Automatic
+
+	column btw_nummer
+		dataType: string
+		lineageTag: 65734765-251b-435f-915a-18973ffba7f1
+		sourceLineageTag: btw_nummer
+		summarizeBy: none
+		sourceColumn: btw_nummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column postcode
+		dataType: string
+		lineageTag: 246a24ff-754a-48ae-92be-5ee0f60b8bd2
+		sourceLineageTag: postcode
+		summarizeBy: none
+		sourceColumn: postcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 6a5d48e8-0cb3-4e76-8fa9-d3f41bce0292
+		sourceLineageTag: email
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column btw_productgroep
+		dataType: string
+		lineageTag: 10746fbb-eadd-492f-a2ce-ea45a4c67b0b
+		sourceLineageTag: btw_productgroep
+		summarizeBy: none
+		sourceColumn: btw_productgroep
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact
+		dataType: string
+		lineageTag: 6f08cd73-49da-4456-aa47-418711735632
+		sourceLineageTag: contact
+		summarizeBy: none
+		sourceColumn: contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column gsm_nummer
+		dataType: string
+		lineageTag: d8dbdba9-ba71-458a-b810-08f38113c128
+		sourceLineageTag: gsm_nummer
+		summarizeBy: none
+		sourceColumn: gsm_nummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column creatiedatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 262aad4e-0980-447a-95d4-f20cc75cd826
+		sourceLineageTag: creatiedatum
+		summarizeBy: none
+		sourceColumn: creatiedatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column creatie_door
+		dataType: string
+		lineageTag: 30392db8-dce9-468c-80b2-a59625f2934a
+		sourceLineageTag: creatie_door
+		summarizeBy: none
+		sourceColumn: creatie_door
+
+		annotation SummarizationSetBy = Automatic
+
+	column key
+		dataType: string
+		lineageTag: 09228e8d-fbcf-4e03-8684-5765bcde4a28
+		sourceLineageTag: key
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_key
+		dataType: string
+		lineageTag: c61fb31a-3dd0-4cef-b110-44f3b768e5c4
+		sourceLineageTag: contact_key
+		summarizeBy: none
+		sourceColumn: contact_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column klant_met_bankwaarborg
+		dataType: string
+		lineageTag: a13fece6-d63e-4be1-a4a3-f7b28445d3fc
+		sourceLineageTag: klant_met_bankwaarborg
+		summarizeBy: none
+		sourceColumn: klant_met_bankwaarborg
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_klant = entity
+		mode: directLake
+		source
+			entityName: dim_klant
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
+

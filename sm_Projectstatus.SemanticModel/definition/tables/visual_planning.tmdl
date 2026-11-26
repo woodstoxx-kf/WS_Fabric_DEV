@@ -1,0 +1,121 @@
+table visual_planning
+	lineageTag: 01333341-f15a-42c1-819f-796b8df5dc66
+	sourceLineageTag: [projectstatus].[visual_planning]
+
+	column start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3583d795-fb6d-4632-b6e2-c2f4cc721891
+		sourceLineageTag: start_date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1def5326-0851-4d20-b7c4-9d2174ef9552
+		sourceLineageTag: end_date
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: 237231c5-d42c-4559-ac9c-74ee35935656
+		sourceLineageTag: event_type
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column taaknaam
+		dataType: string
+		lineageTag: 6d0dac02-9d53-488e-9c4d-b7f728162dab
+		sourceLineageTag: taaknaam
+		summarizeBy: none
+		sourceColumn: taaknaam
+
+		annotation SummarizationSetBy = Automatic
+
+	column projectnr
+		dataType: string
+		lineageTag: bbbd03a7-bf10-4a41-9834-30e603450c55
+		sourceLineageTag: projectnr
+		summarizeBy: none
+		sourceColumn: projectnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column projecttype
+		dataType: string
+		lineageTag: d479864e-2d8c-4337-a0e3-226fcbd28438
+		sourceLineageTag: projecttype
+		summarizeBy: none
+		sourceColumn: projecttype
+
+		annotation SummarizationSetBy = Automatic
+
+	column ref
+		dataType: string
+		lineageTag: 80343174-518c-44d6-ac72-1d942a02c2db
+		sourceLineageTag: ref
+		summarizeBy: none
+		sourceColumn: ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column pl_naam
+		dataType: string
+		lineageTag: 425147d9-50e7-4458-a025-46f00360c596
+		sourceLineageTag: pl_naam
+		summarizeBy: none
+		sourceColumn: pl_naam
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource
+		dataType: string
+		lineageTag: 28f5dee3-575c-451e-82ee-dce394dff215
+		sourceLineageTag: resource
+		summarizeBy: none
+		sourceColumn: resource
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_naam
+		dataType: string
+		lineageTag: d524a28f-43be-4673-be03-53a6e1c4800b
+		sourceLineageTag: resource_naam
+		summarizeBy: none
+		sourceColumn: resource_naam
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_group
+		dataType: string
+		lineageTag: 3bdb0616-1ce4-4659-b884-4eff43219703
+		sourceLineageTag: resource_group
+		summarizeBy: none
+		sourceColumn: resource_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column note
+		dataType: string
+		lineageTag: d8eadb9b-38d3-41f1-aa41-93a0ea20143a
+		sourceLineageTag: note
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition visual_planning = entity
+		mode: directLake
+		source
+			entityName: visual_planning
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
+

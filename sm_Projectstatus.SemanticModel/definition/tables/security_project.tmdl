@@ -1,0 +1,47 @@
+table security_project
+	lineageTag: 497daff6-ddda-4855-9f4c-cc33adbb6a6b
+	sourceLineageTag: [projectstatus].[security_project]
+
+	column persoon
+		dataType: string
+		lineageTag: d2b2a89d-a1a6-4801-89c1-7472347ae0b1
+		sourceLineageTag: persoon
+		summarizeBy: none
+		sourceColumn: persoon
+
+		annotation SummarizationSetBy = Automatic
+
+	column bereik
+		dataType: string
+		lineageTag: 98ed8078-ae84-442a-9380-4cf72d2d1f0c
+		sourceLineageTag: bereik
+		summarizeBy: none
+		sourceColumn: bereik
+
+		annotation SummarizationSetBy = Automatic
+
+	column key
+		dataType: string
+		lineageTag: 504151ea-2af2-4a7a-9991-9575dd1e8222
+		sourceLineageTag: key
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 0d273c24-9b04-4489-8ab4-b091af3d0386
+		sourceLineageTag: email
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition security_project = entity
+		mode: directLake
+		source
+			entityName: security_project
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
+

@@ -1,0 +1,486 @@
+table fct_aankoop
+	lineageTag: f2218a31-dce9-4374-896c-b26b3a75f521
+	sourceLineageTag: [projectstatus].[fct_aankoop]
+
+	column job_key
+		dataType: string
+		lineageTag: 2d07e397-9147-4791-ba1f-7181a377c19e
+		sourceLineageTag: job_key
+		summarizeBy: none
+		sourceColumn: job_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_key
+		dataType: string
+		lineageTag: 84140254-2a4a-48f4-b0a1-cda079456ac4
+		sourceLineageTag: budget_key
+		summarizeBy: none
+		sourceColumn: budget_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column middellijst
+		dataType: string
+		lineageTag: 49fa02ac-8eb8-4ba4-979f-362185a961e2
+		sourceLineageTag: middellijst
+		summarizeBy: none
+		sourceColumn: middellijst
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedrijf
+		dataType: string
+		lineageTag: ecbc7e1f-2bc2-4a54-93a6-7da1401c43eb
+		sourceLineageTag: bedrijf
+		summarizeBy: none
+		sourceColumn: bedrijf
+
+		annotation SummarizationSetBy = Automatic
+
+	column key
+		dataType: string
+		lineageTag: 8cd8014d-b826-4be2-be7e-3b0581eaf4b8
+		sourceLineageTag: key
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_type
+		dataType: string
+		lineageTag: 32fd24b0-93b3-4a83-8410-13a4d5702765
+		sourceLineageTag: document_type
+		summarizeBy: none
+		sourceColumn: document_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column project
+		dataType: string
+		lineageTag: ec3618cc-d6a9-4450-a45e-21b2bb66d07f
+		sourceLineageTag: project
+		summarizeBy: none
+		sourceColumn: project
+
+		annotation SummarizationSetBy = Automatic
+
+	column bewakingscode
+		dataType: string
+		lineageTag: d8f81f2b-f811-4e57-81d0-7009b84a14ff
+		sourceLineageTag: bewakingscode
+		summarizeBy: none
+		sourceColumn: bewakingscode
+
+		annotation SummarizationSetBy = Automatic
+
+	column nummer
+		dataType: string
+		lineageTag: 67c0b4b9-0a65-42b8-90a0-421d3532ee48
+		sourceLineageTag: nummer
+		summarizeBy: none
+		sourceColumn: nummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column aantal
+		dataType: double
+		lineageTag: 02b803d5-849a-4cd8-bb95-3ae73682026b
+		sourceLineageTag: aantal
+		summarizeBy: sum
+		sourceColumn: aantal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eenheid
+		dataType: string
+		lineageTag: 030504d8-60e1-409d-966f-3c9020f6a450
+		sourceLineageTag: eenheid
+		summarizeBy: none
+		sourceColumn: eenheid
+
+		annotation SummarizationSetBy = Automatic
+
+	column kostprijs
+		dataType: double
+		lineageTag: c4507178-3721-40fc-8c2a-6437c4b54c45
+		sourceLineageTag: kostprijs
+		summarizeBy: sum
+		sourceColumn: kostprijs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bedrag
+		dataType: double
+		lineageTag: 9fb439f3-e647-4712-9e8b-5985ee803072
+		sourceLineageTag: bedrag
+		summarizeBy: sum
+		sourceColumn: bedrag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column openstaand_bedrag
+		dataType: double
+		lineageTag: 0baf785a-8588-42f7-9fa3-84eb77fca98a
+		sourceLineageTag: openstaand_bedrag
+		summarizeBy: sum
+		sourceColumn: openstaand_bedrag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aantal_ontvangen
+		dataType: double
+		lineageTag: 4b6bacab-96da-41d7-80cf-280f8656c405
+		sourceLineageTag: aantal_ontvangen
+		summarizeBy: sum
+		sourceColumn: aantal_ontvangen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aantal_ontvangen_niet_gefactureerd
+		dataType: double
+		lineageTag: bc1836db-6126-42b3-b15e-059350d84de1
+		sourceLineageTag: aantal_ontvangen_niet_gefactureerd
+		summarizeBy: sum
+		sourceColumn: aantal_ontvangen_niet_gefactureerd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aantal_gefactureerd
+		dataType: double
+		lineageTag: 719b4066-dd77-4435-9688-b67996ac55ab
+		sourceLineageTag: aantal_gefactureerd
+		summarizeBy: sum
+		sourceColumn: aantal_gefactureerd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aantal_te_factureren
+		dataType: double
+		lineageTag: 391c7c25-370a-4d41-841c-1d709166ee5a
+		sourceLineageTag: aantal_te_factureren
+		summarizeBy: sum
+		sourceColumn: aantal_te_factureren
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column openstaand_aantal
+		dataType: double
+		lineageTag: 91b684d1-8d37-49ce-a78e-d1fa7807b974
+		sourceLineageTag: openstaand_aantal
+		summarizeBy: sum
+		sourceColumn: openstaand_aantal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column middellijst_regelnr
+		dataType: int64
+		formatString: 0
+		lineageTag: c07ba742-44d3-490e-a5ff-64ad8898e9bf
+		sourceLineageTag: middellijst_regelnr
+		summarizeBy: sum
+		sourceColumn: middellijst_regelnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column verkoopdocument
+		dataType: string
+		lineageTag: d37cb0dd-4c30-45fa-bdbf-45e2e85230d3
+		sourceLineageTag: verkoopdocument
+		summarizeBy: none
+		sourceColumn: verkoopdocument
+
+		annotation SummarizationSetBy = Automatic
+
+	column volledig_ontvangen
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1abbccc4-7241-4052-8977-361129a41ae4
+		sourceLineageTag: volledig_ontvangen
+		summarizeBy: none
+		sourceColumn: volledig_ontvangen
+
+		annotation SummarizationSetBy = Automatic
+
+	column vestiging
+		dataType: string
+		lineageTag: 9cef1924-8a18-4607-b2df-0bc1702bb0ac
+		sourceLineageTag: vestiging
+		summarizeBy: none
+		sourceColumn: vestiging
+
+		annotation SummarizationSetBy = Automatic
+
+	column identifier_1
+		dataType: string
+		lineageTag: b8169348-b685-4df5-8363-42faa0755fff
+		sourceLineageTag: identifier_1
+		summarizeBy: none
+		sourceColumn: identifier_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column identifier_2
+		dataType: string
+		lineageTag: c108b316-4257-4a6e-a69e-562713cfdcd7
+		sourceLineageTag: identifier_2
+		summarizeBy: none
+		sourceColumn: identifier_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column regel
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ccd7aab-39c1-49ee-90b3-43e504b509f0
+		sourceLineageTag: regel
+		summarizeBy: sum
+		sourceColumn: regel
+
+		annotation SummarizationSetBy = Automatic
+
+	column leveranciersnr
+		dataType: string
+		lineageTag: 046b8321-1dbf-41b5-a378-bc9b42d078ef
+		sourceLineageTag: leveranciersnr
+		summarizeBy: none
+		sourceColumn: leveranciersnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column docnr
+		dataType: string
+		lineageTag: 583daabf-fdd7-4fd3-8eab-6797855a0d73
+		sourceLineageTag: docnr
+		summarizeBy: none
+		sourceColumn: docnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column referentie
+		dataType: string
+		lineageTag: b18ee256-8c4c-44c6-ba3e-38db03299ae8
+		sourceLineageTag: referentie
+		summarizeBy: none
+		sourceColumn: referentie
+
+		annotation SummarizationSetBy = Automatic
+
+	column boekingsdatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3ba89325-d3b6-4349-a2b1-d62bd806846b
+		sourceLineageTag: boekingsdatum
+		summarizeBy: none
+		sourceColumn: boekingsdatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column verwachte_ontvangstdatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d987c1a6-629a-4bdc-af93-ea3e1719ed05
+		sourceLineageTag: verwachte_ontvangstdatum
+		summarizeBy: none
+		sourceColumn: verwachte_ontvangstdatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column betalingsconditie
+		dataType: string
+		lineageTag: 67e21e3b-9d31-4565-8610-44a10b558ad9
+		sourceLineageTag: betalingsconditie
+		summarizeBy: none
+		sourceColumn: betalingsconditie
+
+		annotation SummarizationSetBy = Automatic
+
+	column laatste_ontvangst
+		dataType: string
+		lineageTag: 88feea27-34c3-4100-bf1a-4b75fde0bf76
+		sourceLineageTag: laatste_ontvangst
+		summarizeBy: none
+		sourceColumn: laatste_ontvangst
+
+		annotation SummarizationSetBy = Automatic
+
+	column leverancier
+		dataType: string
+		lineageTag: aadd5a55-9724-4796-b1d0-27a24b0aef9f
+		sourceLineageTag: leverancier
+		summarizeBy: none
+		sourceColumn: leverancier
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_datum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a22886e5-c8a0-4408-85e6-c4c5d1f4f5e8
+		sourceLineageTag: document_datum
+		summarizeBy: none
+		sourceColumn: document_datum
+
+		annotation SummarizationSetBy = Automatic
+
+	column toegezegde_ontvangstdatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 101e58fb-8927-4011-b198-f3980b392593
+		sourceLineageTag: toegezegde_ontvangstdatum
+		summarizeBy: none
+		sourceColumn: toegezegde_ontvangstdatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_bedrag
+		dataType: double
+		lineageTag: 4ff95608-25c7-40fc-a8dd-714d46355406
+		sourceLineageTag: document_bedrag
+		summarizeBy: sum
+		sourceColumn: document_bedrag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column meerwerk
+		dataType: string
+		lineageTag: a00eb225-a371-4618-a420-f79072f39469
+		sourceLineageTag: meerwerk
+		summarizeBy: none
+		sourceColumn: meerwerk
+
+		annotation SummarizationSetBy = Automatic
+
+	column vo_regel
+		dataType: string
+		lineageTag: bd36ecd8-5c41-4441-a845-2b435604f98d
+		sourceLineageTag: vo_regel
+		summarizeBy: none
+		sourceColumn: vo_regel
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_ref
+		dataType: string
+		lineageTag: af7c3142-7152-4f1a-a138-54bc48d6eb51
+		sourceLineageTag: project_ref
+		summarizeBy: none
+		sourceColumn: project_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column creatiedatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 47a19762-e551-4ee0-8dc8-d54886775d90
+		sourceLineageTag: creatiedatum
+		summarizeBy: none
+		sourceColumn: creatiedatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column creatie_door
+		dataType: string
+		lineageTag: 643d7e1a-a1cc-4a3d-81c1-f7d840a5d68e
+		sourceLineageTag: creatie_door
+		summarizeBy: none
+		sourceColumn: creatie_door
+
+		annotation SummarizationSetBy = Automatic
+
+	column omschrijving_1
+		dataType: string
+		lineageTag: 1c0b8f6e-44c4-4369-bc1a-51f55cda5c4f
+		sourceLineageTag: omschrijving_1
+		summarizeBy: none
+		sourceColumn: omschrijving_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column omschrijving_2
+		dataType: string
+		lineageTag: 5b2ced4d-2e9c-4967-93af-29b7a00c201a
+		sourceLineageTag: omschrijving_2
+		summarizeBy: none
+		sourceColumn: omschrijving_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_nr
+		dataType: string
+		lineageTag: 08a65cc1-c8fe-4863-9d0f-6e7f73c8cd72
+		sourceLineageTag: document_nr
+		summarizeBy: none
+		sourceColumn: document_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column aantal_te_ontvangen
+		dataType: double
+		lineageTag: 282c9463-6a47-4b2e-9b70-3c211f77184d
+		sourceLineageTag: aantal_te_ontvangen
+		summarizeBy: sum
+		sourceColumn: aantal_te_ontvangen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bedrijf_1
+		dataType: string
+		lineageTag: 710cae88-710e-425a-9688-5e52395aae1b
+		sourceLineageTag: bedrijf_1
+		summarizeBy: none
+		sourceColumn: bedrijf_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column openstaand_bedrag2
+		dataType: double
+		lineageTag: d7735706-5843-4e63-832d-a81e2ddbf4fc
+		sourceLineageTag: openstaand_bedrag2
+		summarizeBy: sum
+		sourceColumn: openstaand_bedrag2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nog_te_factureren
+		dataType: double
+		lineageTag: a6787c8c-a658-46c7-ac5d-1ed1ded69fa7
+		sourceLineageTag: nog_te_factureren
+		summarizeBy: sum
+		sourceColumn: nog_te_factureren
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fct_aankoop = entity
+		mode: directLake
+		source
+			entityName: fct_aankoop
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
+

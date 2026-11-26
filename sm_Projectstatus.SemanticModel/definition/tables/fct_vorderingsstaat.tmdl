@@ -1,0 +1,280 @@
+table fct_vorderingsstaat
+	lineageTag: 2bc87c2a-9310-407b-998b-dcc3fd30064b
+	sourceLineageTag: [projectstatus].[fct_vorderingsstaat]
+
+	column vorderingsstaat
+		dataType: string
+		lineageTag: 5ae4c0e3-a1a1-4be6-bc37-44036d7c5451
+		sourceLineageTag: vorderingsstaat
+		summarizeBy: none
+		sourceColumn: vorderingsstaat
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedrijf
+		dataType: string
+		lineageTag: 00515399-25bb-41c3-bf71-772db4ae2f8e
+		sourceLineageTag: bedrijf
+		summarizeBy: none
+		sourceColumn: bedrijf
+
+		annotation SummarizationSetBy = Automatic
+
+	column key
+		dataType: string
+		lineageTag: 9d16688b-e9b0-4892-9087-2d61dc2ffba9
+		sourceLineageTag: key
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column klantnaam
+		dataType: string
+		lineageTag: cc5d6014-47bf-4997-af4b-788cb394477a
+		sourceLineageTag: klantnaam
+		summarizeBy: none
+		sourceColumn: klantnaam
+
+		annotation SummarizationSetBy = Automatic
+
+	column ipl
+		dataType: string
+		lineageTag: de69a565-4625-4877-9207-59994b015c29
+		sourceLineageTag: ipl
+		summarizeBy: none
+		sourceColumn: ipl
+
+		annotation SummarizationSetBy = Automatic
+
+	column epl
+		dataType: string
+		lineageTag: 951ec4fd-b09d-4efa-8995-e77c4a68a08f
+		sourceLineageTag: epl
+		summarizeBy: none
+		sourceColumn: epl
+
+		annotation SummarizationSetBy = Automatic
+
+	column hoofdproject
+		dataType: string
+		lineageTag: 4dc8051c-ff66-4548-bd1f-4d07c9f57a83
+		sourceLineageTag: hoofdproject
+		summarizeBy: none
+		sourceColumn: hoofdproject
+
+		annotation SummarizationSetBy = Automatic
+
+	column creatie_datum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 83e71eb6-6f18-4f08-bc92-5ecd9789d42f
+		sourceLineageTag: creatie_datum
+		summarizeBy: none
+		sourceColumn: creatie_datum
+
+		annotation SummarizationSetBy = Automatic
+
+	column project
+		dataType: string
+		lineageTag: a6b590c7-d27c-4149-8f1a-2ef6a26b60f8
+		sourceLineageTag: project
+		summarizeBy: none
+		sourceColumn: project
+
+		annotation SummarizationSetBy = Automatic
+
+	column einde_periode
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ee8ab821-c35d-47a9-87fb-233031cd3255
+		sourceLineageTag: einde_periode
+		summarizeBy: none
+		sourceColumn: einde_periode
+
+		annotation SummarizationSetBy = Automatic
+
+	column volgnummer
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d730d5c-dbb8-4f09-9afa-3ca1bb90e1da
+		sourceLineageTag: volgnummer
+		summarizeBy: sum
+		sourceColumn: volgnummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_periode
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a3c154d4-d90b-4fc3-8cba-61d2be20e3a0
+		sourceLineageTag: start_periode
+		summarizeBy: none
+		sourceColumn: start_periode
+
+		annotation SummarizationSetBy = Automatic
+
+	column nummer
+		dataType: int64
+		formatString: 0
+		lineageTag: c5f1bb73-64d2-4eff-a6d2-6a2b894185ff
+		sourceLineageTag: nummer
+		summarizeBy: sum
+		sourceColumn: nummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 18ba0a67-98b4-4b38-b0e3-3e33f530815c
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column versie
+		dataType: int64
+		formatString: 0
+		lineageTag: df7556b4-4da1-4f10-a1fa-636b5b7fcbd3
+		sourceLineageTag: versie
+		summarizeBy: sum
+		sourceColumn: versie
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedrag
+		dataType: double
+		lineageTag: caa82ed7-04bd-48d8-ac5d-3fcac86bcdb9
+		sourceLineageTag: bedrag
+		summarizeBy: sum
+		sourceColumn: bedrag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cmfrt_ms_credit_memos
+		dataType: int64
+		formatString: 0
+		lineageTag: c6ff0fae-9536-4951-9bbf-ca3cf13c3060
+		sourceLineageTag: cmfrt_ms_credit_memos
+		summarizeBy: sum
+		sourceColumn: cmfrt_ms_credit_memos
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmfrt_ms_invoices
+		dataType: int64
+		formatString: 0
+		lineageTag: 92b5ef6c-aae5-485e-aeab-73f38152c5c8
+		sourceLineageTag: cmfrt_ms_invoices
+		summarizeBy: sum
+		sourceColumn: cmfrt_ms_invoices
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_omschrijving
+		dataType: string
+		lineageTag: 7aeb75f8-b88b-442d-afc6-e0bf81b29d3c
+		sourceLineageTag: project_omschrijving
+		summarizeBy: none
+		sourceColumn: project_omschrijving
+
+		annotation SummarizationSetBy = Automatic
+
+	column geboekte_factuur
+		dataType: int64
+		formatString: 0
+		lineageTag: 86889f25-825f-4630-a9e6-390813291847
+		sourceLineageTag: geboekte_factuur
+		summarizeBy: sum
+		sourceColumn: geboekte_factuur
+
+		annotation SummarizationSetBy = Automatic
+
+	column ps_key
+		dataType: string
+		lineageTag: c08a3117-3e7a-4b52-ab06-1a494a904204
+		sourceLineageTag: ps_key
+		summarizeBy: none
+		sourceColumn: ps_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column boekingsdatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 98e18b86-95a2-452c-b427-c23182ce7079
+		sourceLineageTag: boekingsdatum
+		summarizeBy: none
+		sourceColumn: boekingsdatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column opmerkingen
+		dataType: string
+		lineageTag: 793675ff-65d8-4424-a831-13d6ee243ad4
+		sourceLineageTag: opmerkingen
+		summarizeBy: none
+		sourceColumn: opmerkingen
+
+		annotation SummarizationSetBy = Automatic
+
+	column bewakingscode
+		dataType: string
+		lineageTag: c29ca427-7200-4989-96d2-2c9cfc7567b6
+		sourceLineageTag: bewakingscode
+		summarizeBy: none
+		sourceColumn: bewakingscode
+
+		annotation SummarizationSetBy = Automatic
+
+	column peildatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 200fcc15-4d77-4608-b16e-e64680badc88
+		sourceLineageTag: peildatum
+		summarizeBy: none
+		sourceColumn: peildatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column leeftijd
+		dataType: int64
+		formatString: 0
+		lineageTag: 77aec6fb-eb6a-49e1-99b7-e3670144591b
+		sourceLineageTag: leeftijd
+		summarizeBy: sum
+		sourceColumn: leeftijd
+
+		annotation SummarizationSetBy = Automatic
+
+	column doorlooptijd
+		dataType: int64
+		formatString: 0
+		lineageTag: 90056462-f7f9-4c53-9e9c-096d286a6ae6
+		sourceLineageTag: doorlooptijd
+		summarizeBy: sum
+		sourceColumn: doorlooptijd
+
+		annotation SummarizationSetBy = Automatic
+
+	column penaliteit_vs
+		dataType: double
+		lineageTag: 72127fc3-b90a-4185-9463-3d0c31332bcb
+		sourceLineageTag: penaliteit_vs
+		summarizeBy: sum
+		sourceColumn: penaliteit_vs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fct_vorderingsstaat = entity
+		mode: directLake
+		source
+			entityName: fct_vorderingsstaat
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
+

@@ -1,0 +1,244 @@
+table fct_budgetpost
+	lineageTag: 73d67d25-7181-4a75-b3d7-392566bffe30
+	sourceLineageTag: [projectstatus].[fct_budgetpost]
+
+	column budget_key
+		dataType: string
+		lineageTag: c166f923-f772-4191-85ed-3906c76b2f43
+		sourceLineageTag: budget_key
+		summarizeBy: none
+		sourceColumn: budget_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedrijf
+		dataType: string
+		lineageTag: 4a1f6ce0-3adb-40a0-9c9f-2735bab94105
+		sourceLineageTag: bedrijf
+		summarizeBy: none
+		sourceColumn: bedrijf
+
+		annotation SummarizationSetBy = Automatic
+
+	column hoofdproject
+		dataType: string
+		lineageTag: 314edacc-ca17-4478-8ff3-5cfd4aee880f
+		sourceLineageTag: hoofdproject
+		summarizeBy: none
+		sourceColumn: hoofdproject
+
+		annotation SummarizationSetBy = Automatic
+
+	column creatiedatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5bbef5bf-eb77-4ff2-abc6-28e24ae7918e
+		sourceLineageTag: creatiedatum
+		summarizeBy: none
+		sourceColumn: creatiedatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column budgetsleutel
+		dataType: double
+		lineageTag: 928df61a-7ac6-4b3c-a305-c88afb8f8d22
+		sourceLineageTag: budgetsleutel
+		summarizeBy: sum
+		sourceColumn: budgetsleutel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gecorrigeerd_bedrag
+		dataType: double
+		lineageTag: 259cdcb6-eede-4b47-84aa-c40453149015
+		sourceLineageTag: gecorrigeerd_bedrag
+		summarizeBy: sum
+		sourceColumn: gecorrigeerd_bedrag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column projectnummer
+		dataType: string
+		lineageTag: 338d648a-1f8d-4128-8874-92e8b69b480c
+		sourceLineageTag: projectnummer
+		summarizeBy: none
+		sourceColumn: projectnummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column bewakingscode
+		dataType: string
+		lineageTag: 842149f8-e9ed-41fb-b284-6659e7d67921
+		sourceLineageTag: bewakingscode
+		summarizeBy: none
+		sourceColumn: bewakingscode
+
+		annotation SummarizationSetBy = Automatic
+
+	column bronsoort
+		dataType: string
+		lineageTag: 368b62d7-842d-488e-99e3-1209d68e393b
+		sourceLineageTag: bronsoort
+		summarizeBy: none
+		sourceColumn: bronsoort
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_nr
+		dataType: string
+		lineageTag: 4a101628-8db7-42b8-8ff0-28779e33ee58
+		sourceLineageTag: document_nr
+		summarizeBy: none
+		sourceColumn: document_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column omschrijving
+		dataType: string
+		lineageTag: e09aaa67-7bea-433e-a3ab-268ef01e0733
+		sourceLineageTag: omschrijving
+		summarizeBy: none
+		sourceColumn: omschrijving
+
+		annotation SummarizationSetBy = Automatic
+
+	column aantal
+		dataType: double
+		lineageTag: d0a5399f-9119-43f3-8f79-744c00eae1ee
+		sourceLineageTag: aantal
+		summarizeBy: sum
+		sourceColumn: aantal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column budget_kosten
+		dataType: double
+		lineageTag: e386a75a-83d7-4e1b-899c-12a7059d7249
+		sourceLineageTag: budget_kosten
+		summarizeBy: sum
+		sourceColumn: budget_kosten
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column budget_omzet
+		dataType: double
+		lineageTag: 64307120-d806-4d70-86e1-8f54e08cb7c7
+		sourceLineageTag: budget_omzet
+		summarizeBy: sum
+		sourceColumn: budget_omzet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column type
+		dataType: string
+		lineageTag: 08d9e7d5-db2a-4ee6-82c0-a1eb0fbbc318
+		sourceLineageTag: type
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column omschrijving_2
+		dataType: string
+		lineageTag: 9f5caf55-f183-4b28-83a4-fb0e1e80a121
+		sourceLineageTag: omschrijving_2
+		summarizeBy: none
+		sourceColumn: omschrijving_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column meetstaat_regel
+		dataType: int64
+		formatString: 0
+		lineageTag: 23f1e567-bb10-451c-9a2e-2dd6c70249e2
+		sourceLineageTag: meetstaat_regel
+		summarizeBy: sum
+		sourceColumn: meetstaat_regel
+
+		annotation SummarizationSetBy = Automatic
+
+	column meetstaatpost
+		dataType: string
+		lineageTag: 703278a2-f147-4a73-9f4e-a7284cf5e109
+		sourceLineageTag: meetstaatpost
+		summarizeBy: none
+		sourceColumn: meetstaatpost
+
+		annotation SummarizationSetBy = Automatic
+
+	column boekingsdatum
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1301970b-7c19-4471-a247-33dddb138d8f
+		sourceLineageTag: boekingsdatum
+		summarizeBy: none
+		sourceColumn: boekingsdatum
+
+		annotation SummarizationSetBy = Automatic
+
+	column key
+		dataType: string
+		lineageTag: ca83fc3d-139f-421d-8996-4398efcba35d
+		sourceLineageTag: key
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bedrag
+		dataType: double
+		lineageTag: 1466a8f6-0cc0-49f0-a1c2-872ec85bb581
+		sourceLineageTag: bedrag
+		summarizeBy: sum
+		sourceColumn: bedrag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deelproject
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 67bd6fe0-9477-4ac4-b6ef-415f4e7cbb80
+		sourceLineageTag: deelproject
+		summarizeBy: none
+		sourceColumn: deelproject
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmfrtjono
+		dataType: string
+		lineageTag: 4b266c5b-98b4-45c5-bda9-4fd70ebf1f09
+		sourceLineageTag: cmfrtjono
+		summarizeBy: none
+		sourceColumn: cmfrtjono
+
+		annotation SummarizationSetBy = Automatic
+
+	column middellijst
+		dataType: int64
+		formatString: 0
+		lineageTag: 7474f9c2-56e3-4eb0-b363-eb83f5735c45
+		sourceLineageTag: middellijst
+		summarizeBy: sum
+		sourceColumn: middellijst
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_budgetpost = entity
+		mode: directLake
+		source
+			entityName: fct_budgetpost
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
+

@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - lh_gold"]
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb"]
+
+ref table dim_calendar
+ref table dim_artikel
+ref table dim_bewakingscode
+ref table dim_bonusproject
+ref table dim_klant
+ref table dim_offerte
+ref table dim_productietermijn
+ref table dim_project
+ref table fact_klantentevredenheid
+ref table fct_aankoop
+ref table fct_budgetpost
+ref table fct_calculatie
+ref table fct_care_ticket
+ref table fct_klantenpost
+ref table fct_middellijst
+ref table fct_offertecalculatie
+ref table fct_open_goedkeuring
+ref table fct_planning_dag
+ref table fct_projectie_dag
+ref table fct_projectpost
+ref table fct_vorderingsstaat
+ref table pagina_beveiliging
+ref table ref_marge
+ref table security_care
+ref table security_project
+ref table security_user
+ref table sf_opportunity_kbg
+ref table visual_planning
+
