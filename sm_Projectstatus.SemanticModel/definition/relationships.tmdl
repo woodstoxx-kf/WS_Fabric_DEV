@@ -1,7 +1,6 @@
 /// Relaties: de 39 van het origineel zonder die naar vervallen tabellen (Contacten, Resources, Projecten,
 /// Projecten (4), Projectie v2, Facturen DBFACT) en zonder de 99 automatische datumtabellen.
 /// Nieuw: 'Projectie Planning'[Project] -> ProjectenNAV (was via Projecten) en 'Projectie Planning'[Datum] -> Kalender.
-
 relationship b6fb11c1-c8b2-5895-9a06-af75a8438692
 	fromColumn: BudgetPosten.BudgetKey
 	toColumn: Bewakingscodes.BudgetKey
