@@ -245,6 +245,12 @@ KOPIEEN = [
 for naam in KOPIEEN:
     schrijf(spark.read.table(S + naam), naam)
 
+# ref_marge (What-if-parameter 'Marge' van het origineel, beslissing G1/G2, 26/11/2026): in het origineel een berekende
+#   tabel GENERATESERIES(0, 1, 0.01) met measure 'Waarde van Marge' = SELECTEDVALUE(Marge[Marge], 0.33). Direct Lake
+#   ondersteunt geen berekende tabellen, dus hier als vaste tabel: 101 waarden 0,00 ... 1,00. De measure blijft in het model.
+#   Afronding op 2 decimalen, zodat 0.33 exact als waarde bestaat (zoals GENERATESERIES met stap 0.01 in DAX).
+schrijf(spark.range(0, 101).select(F.round(F.col("id") / 100, 2).cast("double").alias("marge")), "ref_marge")
+
 # METADATA ********************
 
 # META {
