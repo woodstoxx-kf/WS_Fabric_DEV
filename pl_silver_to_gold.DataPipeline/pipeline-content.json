@@ -9,8 +9,8 @@
         },
         "policy": {
           "timeout": "0.12:00:00",
-          "retry": 0,
-          "retryIntervalInSeconds": 30,
+          "retry": 2,
+          "retryIntervalInSeconds": 300,
           "secureInput": false,
           "secureOutput": false
         },
@@ -25,8 +25,8 @@
         },
         "policy": {
           "timeout": "0.12:00:00",
-          "retry": 0,
-          "retryIntervalInSeconds": 30,
+          "retry": 2,
+          "retryIntervalInSeconds": 300,
           "secureInput": false,
           "secureOutput": false
         },
@@ -48,8 +48,8 @@
         },
         "policy": {
           "timeout": "0.12:00:00",
-          "retry": 0,
-          "retryIntervalInSeconds": 30,
+          "retry": 2,
+          "retryIntervalInSeconds": 300,
           "secureInput": false,
           "secureOutput": false
         },
@@ -71,8 +71,8 @@
         },
         "policy": {
           "timeout": "0.12:00:00",
-          "retry": 0,
-          "retryIntervalInSeconds": 30,
+          "retry": 2,
+          "retryIntervalInSeconds": 300,
           "secureInput": false,
           "secureOutput": false
         },
@@ -94,8 +94,8 @@
         },
         "policy": {
           "timeout": "0.12:00:00",
-          "retry": 0,
-          "retryIntervalInSeconds": 30,
+          "retry": 2,
+          "retryIntervalInSeconds": 300,
           "secureInput": false,
           "secureOutput": false
         },
@@ -103,6 +103,29 @@
         "dependsOn": [
           {
             "activity": "Notebook gold feiten",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "48375de6-0b64-4da4-ab0c-2211ba23743a",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 300,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook refresh semantisch model",
+        "dependsOn": [
+          {
+            "activity": "Notebook gold security",
             "dependencyConditions": [
               "Succeeded"
             ]
