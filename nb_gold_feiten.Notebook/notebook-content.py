@@ -51,7 +51,22 @@ PEIL = F.lit(peildatum_waarde).cast("date")
 print("peildatum:", peildatum_waarde)
 
 
+def zonder_datums_voor_1900(df):
+    """B27 (26/11/2026): Direct Lake (en het semantisch model) kan geen datums vóór 30/12/1899 verwerken; een query die
+    zo'n datum raakt, faalt ('DateTime value is outside the transportation protocol's supported range'). In de BC-data zijn
+    dat altijd lege datums (01/01/0001) of invoerfouten (bv. een datum CA in 1899). Elke datum vóór 1/1/1900 wordt
+    daarom leeg, PAS NET VOOR HET WEGSCHRIJVEN: kolommen die erop steunen (penaliteit, betalingstermijn, bonus, ...) zijn
+    dan al berekend zoals in het origineel."""
+    from pyspark.sql import types as T
+    for veld in df.schema.fields:
+        if isinstance(veld.dataType, (T.DateType, T.TimestampType)):
+            c = F.col(f"`{veld.name}`")
+            df = df.withColumn(veld.name, F.when(c < F.lit("1900-01-01").cast(veld.dataType.simpleString()), F.lit(None)).otherwise(c))
+    return df
+
+
 def schrijf(df, naam):
+    df = zonder_datums_voor_1900(df)   # B27, zie hierboven
     (df.write.format("delta")
         .mode("overwrite")
         .option("overwriteSchema", "true")
@@ -89,6 +104,10 @@ def maand_index(c):
 #     TODAY() - BLANK als een heel groot getal -> '5. > 90d'.
 #   - Penaliteit Facturatie: de voorwaarde OR(Open = TRUE(), Datum Afgesloten <> BLANK()) is altijd waar (een open post heeft
 #     1753 als datum); alleen een post zonder datum afgesloten en niet open krijgt een lege penaliteit.
+#   - B27: na deze berekeningen wordt 'datum_afgesloten' 01/01/0001 (lege BC-datum, 33.806 posten in het origineel) leeg
+#     gemaakt bij het wegschrijven. Gevolg in het model: de measure 'Open Facturen' telt die posten mee in de tak
+#     'Datum Afgesloten = BLANK()' (resterend bedrag); in het origineel vielen ze buiten beide takken. Te vergelijken met
+#     het origineel (3.317.117 op 20/11).
 kp = spark.read.table(S + "fct_klantenpost")
 verval = F.to_date("vervaldatum")
 afgesloten_dt = F.to_date("datum_afgesloten")
