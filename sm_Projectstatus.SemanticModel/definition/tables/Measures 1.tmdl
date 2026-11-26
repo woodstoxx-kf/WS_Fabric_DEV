@@ -222,26 +222,23 @@ table 'Measures 1'
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: f083d5e7-7ad9-52a4-84eb-888407b6bad3
 
+	/// B15 (26/11/2026): één definitie van de voorziene uren in het hele model. Origineel: SUM(BudgetPosten[Budget Kosten]) / 40 (kost ZONDER budgetsleutel). Nu: SUM(BudgetPosten[Gecorrigeerd Bedrag]) / 40 = budgetsleutel x kost, zoals de gold-kolommen (Voorziene/Resterende uren, Optelling, projectie) en zoals Budget. De filter op bewakingscode 100/300 en trap/trede (tenzij plaatsing, hoofdletterongevoelig via CONTAINSSTRING) is ongewijzigd. Volgt ook in Voorziene dagen, Resterende uren/dagen, Voortgang.
 	measure 'Voorziene Uren' = ```
 			CALCULATE (
-			    SUM ( BudgetPosten[Budget Kosten] ) / 40,
-			    OR (
-			        BudgetPosten[Bewakingscode] = "100",
-			        BudgetPosten[Bewakingscode] = "300"
-			    ),
-			FILTER (
-			    BudgetPosten,
-			    NOT (
-			        (CONTAINSSTRING ( BudgetPosten[Omschrijving], "Trap" ) 
-			        || CONTAINSSTRING ( BudgetPosten[Omschrijving], "Trede" ))
-			        && NOT CONTAINSSTRING ( BudgetPosten[Omschrijving], "Plaatsing" )
+			    SUM ( BudgetPosten[Gecorrigeerd Bedrag] ) / 40,
+			    OR ( BudgetPosten[Bewakingscode] = "100", BudgetPosten[Bewakingscode] = "300" ),
+			    FILTER (
+			        BudgetPosten,
+			        NOT (
+			            ( CONTAINSSTRING ( BudgetPosten[Omschrijving], "Trap" )
+			                || CONTAINSSTRING ( BudgetPosten[Omschrijving], "Trede" ) )
+			                && NOT CONTAINSSTRING ( BudgetPosten[Omschrijving], "Plaatsing" )
+			        )
 			    )
-			)
 			)
 			```
 		formatString: #,0
-
-		lineageTag: 9660b51e-da97-569a-a528-8e66f6eb299a
+		lineageTag: 3079e181-c2e0-541c-94b4-250bd4043249
 
 	measure 'Gepresteerde uren' = ```
 			CALCULATE(SUM(ProjectPosten[Totale Kosten])/40,ProjectPosten[Bewakingscode]="300",ProjectPosten[Boekingssoort]="Usage", FILTER (
