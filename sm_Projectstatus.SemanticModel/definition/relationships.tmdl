@@ -1,0 +1,133 @@
+/// Relaties: de 39 van het origineel zonder die naar vervallen tabellen (Contacten, Resources, Projecten,
+/// Projecten (4), Projectie v2, Facturen DBFACT) en zonder de 99 automatische datumtabellen.
+/// Nieuw: 'Projectie Planning'[Project] -> ProjectenNAV (was via Projecten) en 'Projectie Planning'[Datum] -> Kalender.
+
+relationship b6fb11c1-c8b2-5895-9a06-af75a8438692
+	fromColumn: BudgetPosten.BudgetKey
+	toColumn: Bewakingscodes.BudgetKey
+
+relationship 611cb08e-f982-5b23-8901-e5b0857365a8
+	fromColumn: AankoopPosten.BudgetKey
+	toColumn: Bewakingscodes.BudgetKey
+
+relationship 4e25e7b9-dfa2-56f0-b7b8-4590e61af645
+	fromColumn: ProjectPosten.BudgetKey
+	toColumn: Bewakingscodes.BudgetKey
+
+relationship f0b1bea9-3609-5320-b3fa-d6df5ddab081
+	fromColumn: ProjectPosten.JobKey
+	toColumn: ProjectenNAV.Key
+
+relationship 3f42029e-329e-5d54-8354-6fc4c982c0ef
+	fromColumn: AankoopPosten.JobKey
+	toColumn: ProjectenNAV.Key
+
+relationship 692eff09-928c-5a31-9105-720855c29240
+	isActive: false
+	fromColumn: ProjectPosten.JobKey
+	toColumn: Bonusprojecten.Key
+
+relationship dd0dad8b-e829-5355-b58c-2648276dde92
+	isActive: false
+	fromColumn: Vorderingsstaten.Key
+	toColumn: Bonusprojecten.Key
+
+relationship 0f5c6fb8-e7a1-5315-aca5-54200014d631
+	fromColumn: 'ProjectPosten (2)'.BudgetKey
+	toColumn: Bewakingscodes.BudgetKey
+
+relationship fd8c578b-0502-50ab-87ed-ab82739e423f
+	fromColumn: BudgetPosten.Key
+	toColumn: ProjectenNAV.Key
+
+relationship 1a2725c7-a638-5759-826d-c7353368a4fd
+	fromColumn: Klantenposten.Project
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship c0c0a5ef-bd55-53dc-996d-3a74b50dc99e
+	fromColumn: Klantenposten.Project
+	toColumn: Bonusprojecten.Projectnummer
+
+relationship 7aa02b14-c545-5f47-8296-692c5cb1d64a
+	fromColumn: 'Opportunities SF KBG'.Job_No__c
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship bf11ce32-19f6-572f-a0c5-aa686a2119ca
+	fromColumn: ProjectenNAV.Klantnummer
+	toColumn: Klanten.Nr
+
+relationship 8c7a4a73-3736-5804-b18e-c0e67fd17bbd
+	fromColumn: Vorderingsstaten.Project
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship 8bae9c2e-f9a9-57f3-833f-de5b6cd99e81
+	fromColumn: 'Projectie Planning'.Project
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship 851aeca3-2fa3-5419-ba4b-574c10a7c3c7
+	fromColumn: 'ProjectPosten (2)'.Projectnummer
+	toColumn: Bonusprojecten.Projectnummer
+
+relationship ed1bffa2-abd7-50f2-b6ea-f8c2db83138a
+	fromColumn: Middellijst.Project
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship fc6b338f-d565-5ef0-91c0-52f1fae7c543
+	fromColumn: 'Projectie Projecten'.Projectnummer
+	toColumn: Bonusprojecten.Projectnummer
+
+relationship f4b9739b-78a3-5d16-a8f2-905c186e5b8a
+	fromColumn: 'Projectie Projecten'.Projectnummer
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship 887b47b7-7806-5c30-a0fe-d67992821f5d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Visual Planning'.Projectnr
+	toColumn: Middellijst.Project
+
+relationship 4bfcb95e-3f57-5add-8912-30d59176e73e
+	fromColumn: Offertecalculatie.Document
+	toColumn: Offertes.Document
+
+relationship 25074efb-b981-5a34-bfc0-88cd07fdba41
+	fromColumn: Offertes.Project
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship 477e6d9b-184f-58c4-8335-8645e78919d4
+	fromColumn: Vorderingsstaten.Bewakingscode
+	toColumn: Bewakingscodes.Code
+
+relationship 5e5b73f6-e192-5fa4-a61b-2e732d89f006
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Klantentevredenheid Submission'.Project__c
+	toColumn: ProjectenNAV.Projectnummer
+
+relationship bb2ec10f-f5d4-5674-a9bb-aa662271ca5c
+	fromColumn: AankoopPosten.Boekingsdatum
+	toColumn: Kalender.Date
+
+relationship 6f6fb33e-94fe-5837-a11c-d7bb537b64d6
+	fromColumn: ProjectPosten.Boekingsdatum
+	toColumn: Kalender.Date
+
+relationship 6b870a19-006e-564d-8279-971b82d47a88
+	fromColumn: 'ProjectPosten (2)'.Boekingsdatum
+	toColumn: Kalender.Date
+
+relationship dff875a4-d69c-55ec-9ef3-90f32af7abaf
+	fromColumn: 'Projectie Projecten'.Datum
+	toColumn: Kalender.Date
+
+relationship 2752d9b6-5bef-5581-9571-1c7ac694eaed
+	fromColumn: 'Projectie Planning'.Datum
+	toColumn: Kalender.Date
+
+relationship cd1815bf-ea1f-50b6-a602-b99fcff8aa17
+	fromColumn: BudgetPosten.cmfrtJONo
+	toColumn: Artikelen.Nummer
+
+relationship 74cbe357-eb5b-5443-99ad-c2f90ed5cd69
+	fromColumn: Middellijst.Nummer
+	toColumn: Artikelen.Nummer

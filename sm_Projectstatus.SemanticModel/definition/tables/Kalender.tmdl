@@ -1,0 +1,156 @@
+/// Origineel: tabel 'Kalender'
+/// Bron: lh_gold.common.dim_calendar (Direct Lake)
+/// Niet overgenomen kolommen: projectie
+table Kalender
+	dataCategory: Time
+	lineageTag: 437ef976-efdf-5ac1-9a10-d064ad428810
+
+	column Date
+		isKey
+		dataType: dateTime
+		formatString: d-m-yyyy
+		summarizeBy: none
+		lineageTag: 7a44e28b-6a5d-52f8-bed6-bf7718105cda
+		sourceColumn: Date
+
+	column DateAsInteger
+		dataType: int64
+		summarizeBy: none
+		lineageTag: 4aef793b-ce5b-56d1-bbb8-16f7d9428d47
+		sourceColumn: DateAsInteger
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 27ac723d-cbe6-5bf8-a8b5-775c1e103718
+		sourceColumn: Year
+
+	column Monthnumber
+		dataType: int64
+		summarizeBy: none
+		lineageTag: d5689028-d476-5615-a100-88cf2eb54e45
+		sourceColumn: Monthnumber
+
+	column YearMonthnumber
+		dataType: string
+		summarizeBy: none
+		lineageTag: b7a58d91-6779-53f2-b03f-b5285a11cba4
+		sourceColumn: YearMonthnumber
+
+	column YearMonthShort
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1eee2772-7691-5c8a-b74d-28e7b9ff7ea9
+		sourceColumn: YearMonthShort
+
+	column MonthNameShort
+		dataType: string
+		summarizeBy: none
+		lineageTag: bbe1ddc9-a76b-59f4-9f6b-5146e8cd44ce
+		sourceColumn: MonthNameShort
+
+	column MonthNameLong
+		sortByColumn: Monthnumber
+		dataType: string
+		summarizeBy: none
+		lineageTag: d40086cb-d254-5c55-96e7-a66e3f25b591
+		sourceColumn: MonthNameLong
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 4f15983c-3d48-57ec-a27b-d611fda35d45
+		sourceColumn: DayOfWeekNumber
+
+	column DayOfWeek
+		dataType: string
+		summarizeBy: none
+		lineageTag: bb666d5d-fafd-5304-b0a8-173660242f6f
+		sourceColumn: DayOfWeek
+
+	column DayOfWeekShort
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6a0fa8c2-df8f-5c44-8c9e-8075cfa38a5d
+		sourceColumn: DayOfWeekShort
+
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		lineageTag: 80e98731-5b7e-5685-a880-404e3c02bfdd
+		sourceColumn: Quarter
+
+	column YearQuarter
+		dataType: string
+		summarizeBy: none
+		lineageTag: edb26ad2-2683-5d4c-8698-dfcd62351a77
+		sourceColumn: YearQuarter
+
+	column 'Datum DDMMYYY'
+		dataType: string
+		summarizeBy: none
+		lineageTag: a7e1c227-61ef-5cd5-9dc8-95b575e8afc5
+		sourceColumn: Datum_DDMMYYYY
+
+	column YearWeek
+		dataType: string
+		summarizeBy: none
+		lineageTag: 43afd675-0729-524a-935f-8f91e71ee703
+		sourceColumn: YearWeek
+
+	column YearMonthLink
+		dataType: string
+		summarizeBy: none
+		lineageTag: 91f17f08-20ed-5f0f-9813-437d542122e6
+		sourceColumn: YearMonthLink
+
+	column FirstDayOfMonth
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 0b264bfe-6034-586d-96e6-f09aaad782b3
+		sourceColumn: FirstDayOfMonth
+
+	column is_feestdag
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 996e8975-6f46-5145-9aff-2df81012115b
+		sourceColumn: is_feestdag
+
+	column is_feestdag_verweerde_kleuren
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: c0f6b564-7edc-5a6e-856d-964e315f2ca6
+		sourceColumn: is_feestdag_verweerde_kleuren
+
+	column is_weekend
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 2afcf671-90f4-5227-87be-12a0d58928a6
+		sourceColumn: is_weekend
+
+	column is_werkdag
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: f4d77436-2b10-5994-92c2-f67eaf2b1a2e
+		sourceColumn: is_werkdag
+
+	column is_werkdag_verweerde_kleuren
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: ce053d91-c55a-525e-80dc-1a8d655d235b
+		sourceColumn: is_werkdag_verweerde_kleuren
+
+	partition Kalender = entity
+		mode: directLake
+		source
+			entityName: dim_calendar
+			schemaName: common
+			expressionSource: 'DirectLake - lh_gold'

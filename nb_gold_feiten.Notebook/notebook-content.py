@@ -251,6 +251,10 @@ for naam in KOPIEEN:
 #   Afronding op 2 decimalen, zodat 0.33 exact als waarde bestaat (zoals GENERATESERIES met stap 0.01 in DAX).
 schrijf(spark.range(0, 101).select(F.round(F.col("id") / 100, 2).cast("double").alias("marge")), "ref_marge")
 
+# measure_tabel (G1): in het origineel stonden 88 measures in de tabel 'Measures 1' (een lege Import-tabel). Direct Lake
+#   kan geen tabel zonder bron hebben; deze tabel van één rij is alleen de 'drager' van die measures in het model.
+schrijf(spark.range(1).select(F.lit(1).alias("measure_drager")), "measure_tabel")
+
 # METADATA ********************
 
 # META {

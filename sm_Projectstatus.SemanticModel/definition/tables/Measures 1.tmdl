@@ -1,0 +1,484 @@
+/// Origineel: tabel 'Measures 1'
+/// Bron: lh_gold.projectstatus.measure_tabel (Direct Lake)
+table 'Measures 1'
+	lineageTag: 486e460b-5a1b-5e58-b41d-8867da5d37db
+
+	column measure_drager
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		isHidden
+		summarizeBy: none
+		lineageTag: de4bdf47-a0ac-513e-b67b-2528724c9642
+		sourceColumn: measure_drager
+
+	measure 'Marge Nominaal' = [Gefactureerd + Open vorderingen]-[Totaal Kosten]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 3e716edc-4b61-534a-9989-dc7de1e9a9ab
+
+	measure 'Extra factuur' = CALCULATE(([Gefactureerd + Open vorderingen])-[Facturatie voor],FILTER(ProjectenNAV,LEFT(ProjectenNAV[Extra Status Hoofdproject],1)<>"9"))
+		formatString: #,0.00
+		lineageTag: c0fb06a0-45ab-597c-a3fd-50555bc43ddf
+
+	measure 'Facturatie voor' = ([Totaal Kosten]/(1-[Budget Marge PL Totaal]))
+
+		lineageTag: 15352ce7-670f-5397-8b76-3ecdc888d724
+
+	measure 'cut of date' = ```
+			max(Kalender[Date]) 
+			```
+		formatString: General Date
+		lineageTag: c882f9e6-4c25-5875-a20a-8f242fedfac2
+
+	measure marge = AVERAGE(ProjectenNAV[Marge])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f9b3a50f-88a3-53fe-999d-ded40d350614
+
+	measure Winstmarge = ([Marge Nominaal]/[Totaal gefactureerd])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3c6cf979-cd34-5b35-8b0b-c1a7e4d0343b
+
+	measure 'Totaal gefactureerd' = CALCULATE(sum(ProjectPosten[Totale Omzet]),ProjectPosten[Boekingssoort]="Sale")
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 28963966-30e3-53c1-a800-707d80e001ec
+
+	measure NC = if(OR([Totaal Kosten]=0,[Totaal gefactureerd]=0),BLANK(),([Marge Nominaal]/ CALCULATE([Totaal gefactureerd])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 419d9e15-46b7-5b18-9942-3e607437134e
+
+	measure 'huidige marge' = if([Gefactureerd + Open vorderingen]>0,([Marge Nominaal]/[Gefactureerd + Open vorderingen]),IF([Gefactureerd + Open vorderingen]<0,([Marge Nominaal]/[Gefactureerd + Open vorderingen])*-1,BLANK()))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9c4253aa-a45b-5768-b14e-fa891057e875
+
+	measure 'Totaal gefactureerd (zonder voorschotten)' = [Totaal gefactureerd]
+
+		lineageTag: b33d26fe-feba-550a-a3cb-083b71844022
+
+	measure 'Openstaande backorders' = [Totaal bestelbon]-[Totaal gefactureerd]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: b5008a2e-6ee0-5c89-97be-d59d1e360d4b
+
+	measure mfactYTD2019 = CALCULATE([Totaal gefactureerd (zonder voorschotten)],Kalender[Year] = 2019)
+
+		lineageTag: da04bd11-2709-5c89-bff3-f734311378e2
+
+	measure 'mfactYTD2019 (met VS )' = CALCULATE([Totaal gefactureerd],Kalender[Year] = 2019)
+
+		lineageTag: be08413d-d3a0-586f-8b1e-a49193b9b79b
+
+	measure mfactYTD2018 = CALCULATE([Totaal gefactureerd (zonder voorschotten)],Kalender[Year] = 2018)
+
+		lineageTag: 964ed6e4-17f0-5090-8821-6bfad23ecc5c
+
+	measure mfactYTD2017 = CALCULATE([Totaal gefactureerd (zonder voorschotten)],Kalender[Year] = 2017)
+
+		lineageTag: 043e0a0e-40a7-5301-9128-beb2760b44f0
+
+	measure mfactYTD2016 = CALCULATE([Totaal gefactureerd (zonder voorschotten)],Kalender[Year] = 2016)
+
+		lineageTag: 06868145-378d-501c-a61e-0fc4e946bf38
+
+	measure 'Totaal Kosten' = CALCULATE(sum(ProjectPosten[Totale Kosten]),ProjectPosten[Boekingssoort]="Usage")
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: f4902307-430a-595c-a90f-12b796e3be25
+
+	measure 'Totaal bestelbon' = CALCULATE(SUM(BudgetPosten[Gecorrigeerd Bedrag]),BudgetPosten[Bewakingscode]="950")
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 5719975e-a435-5687-8622-dc79dd5c705e
+
+	measure 'Totaal Uren' = CALCULATE(SUM(ProjectPosten[Totale Kosten]),ProjectPosten[Bewakingscode]="100",ProjectPosten[Boekingssoort]="Usage")
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 8c546d8b-70e1-5bf4-8ecb-b52bf9e5817c
+
+	measure 'Totaal Materiaal' = CALCULATE(SUM(ProjectPosten[Totale Kosten]), ProjectPosten[Bewakingscode]="200",ProjectPosten[Boekingssoort]="Usage")
+
+		lineageTag: 89804abc-73d0-5d93-af31-bfe5abf74372
+
+	measure 'Totaal Onderaanneming' = CALCULATE(SUM(ProjectPosten[Totale Kosten]),ProjectPosten[Bewakingscode]="300",ProjectPosten[Boekingssoort]="Usage")
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: a02aa1fa-0185-5dbc-b2f8-c96df0a4259d
+
+	measure 'Totaal Materieel' = CALCULATE(SUM(ProjectPosten[Totale Kosten]),ProjectPosten[Bewakingscode]="400",ProjectPosten[Boekingssoort]="Usage")
+
+		lineageTag: c0ac68cc-14d4-5569-85a3-91fe215d448c
+
+	measure 'Totaal Vertikaal transport' = CALCULATE(SUM(ProjectPosten[Totale Kosten]), ProjectPosten[Bewakingscode]="470",ProjectPosten[Boekingssoort]="Usage")
+
+		lineageTag: f1683f87-bc50-5d4e-ba25-1f5e3495060a
+
+	measure 'Totaal horizontaal transport' = CALCULATE(SUM(ProjectPosten[Totale Kosten]), ProjectPosten[Bewakingscode]="450",ProjectPosten[Boekingssoort]="Usage")
+
+		lineageTag: 2e7c84a2-c738-5c13-bd6e-95330bcc0251
+
+	measure 'Budget Kosten' = CALCULATE(sum(BudgetPosten[Gecorrigeerd Bedrag]),BudgetPosten[Bewakingscode]<>"950")
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 951e83ac-b7b4-5b44-b3ba-1f15a14a0f3f
+
+	measure 'Budget Winst' = [Totaal bestelbon]-[Budget Kosten]
+
+		lineageTag: 8fafa37b-2078-56e7-98c2-be697eb2c678
+
+	measure 'Budget Marge PL Initieel' = CALCULATE([Budget Winst]/[Totaal bestelbon],BudgetPosten[Bronsoort]=0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f89ed9ea-88a5-59d6-8f90-6a8eed9a1ce6
+
+	measure 'Budget Marge PL Totaal' = [Budget Winst]/[Totaal bestelbon]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1b852c8d-0421-5e1d-bfae-1fd06bccaada
+
+	measure 'Verschil VC' = (sum(ProjectenNAV[Marge Verkoper])/100)-[Budget Marge PL Totaal]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 16ea5916-815a-54df-a181-1a3360a08f68
+
+	measure 'mVerschil VC nom' = [Totaal bestelbon]*[Verschil VC]
+
+		lineageTag: 7f0adb14-8682-5275-9622-ea5149a8529c
+
+	measure 'mMarge te kort' = (0.33-[Budget Marge PL Totaal])*[Totaal bestelbon]
+
+		lineageTag: b1c21b86-c058-52fb-8910-3029a87e6a8e
+
+	measure 'Fict Winst' = [Budget Marge PL Totaal]*[Totaal gefactureerd]
+
+		lineageTag: 3ed00413-5521-501a-aa01-f00e9f579739
+
+	measure 'mFict%NC tot' = [Fict Winst]/[Totaal gefactureerd]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0da821d0-662b-5396-b299-edbb64458750
+
+	measure 'Totaal Commissie - Erelonen' = CALCULATE(SUM(ProjectPosten[Totale Kosten]), ProjectPosten[Bewakingscode]="490",ProjectPosten[Boekingssoort]="Usage")
+
+		lineageTag: 7c198792-07dc-5bb9-ac52-8bdba294a02e
+
+	measure 'Totaal Open vorderingsstaten' = CALCULATE(SUM(Vorderingsstaten[Bedrag]),OR(Vorderingsstaten[Status]="Open",OR(Vorderingsstaten[Status]="Send",OR(Vorderingsstaten[Status]="Approved",Vorderingsstaten[Status]="Invoice"))))
+
+		lineageTag: e604b6c8-5d69-5262-9e38-48484361e979
+
+	measure 'Gefactureerd + Open vorderingen' = [Totaal gefactureerd]+[Totaal Open vorderingsstaten]
+
+		lineageTag: 256a83fa-f169-58d6-b305-19be41654529
+
+	measure 'Voortgang kosten' = ([Totaal Kosten]/[Budget Kosten])*100
+
+		lineageTag: 627e5ebb-1b68-5276-be68-ced7b14b82d4
+
+	measure 'Totaal ZB' = CALCULATE(SUM(ProjectPosten[Totale Kosten]),or(ProjectPosten[Bewakingscode]="",ProjectPosten[Bewakingscode]="950"),ProjectPosten[Boekingssoort]="Usage")
+
+		lineageTag: 6f8bb2cc-e31a-568f-9a88-6b3f9f841231
+
+	measure 'Voortgang Kosten %' = IF([Budget Kosten]<>0,[Totaal kosten + open inkoopbedrag]/[Budget Kosten],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 86adfb67-9684-5e89-bd2a-1779f7c9e2f6
+
+	measure 'Voortgang % - Plaatsing' = CALCULATE([Voortgang Kosten %],or(Bewakingscodes[Code]="100",Bewakingscodes[Code]="300"))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3200b361-8ef0-5053-bbff-c63ba0a2728e
+
+	measure 'Voortgang % - Materiaal' = CALCULATE([Voortgang Kosten %],Bewakingscodes[Code]="200")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 13fc0075-6be8-5ed6-a92c-42709fd8f6d1
+
+	measure 'Voortgang % - Materieel' = CALCULATE([Voortgang Kosten %],Bewakingscodes[Code]="400")
+
+		lineageTag: cb6e3bf4-0cbc-54d2-9d7a-8cba28dc7d93
+
+	measure 'Voortgang % - Hor. Transport' = CALCULATE([Voortgang Kosten %],Bewakingscodes[Code]="450")
+
+		lineageTag: 3b36a752-3942-5280-bef6-fee1b6bd569c
+
+	measure 'Voortgang % - Vert. Transport' = CALCULATE([Voortgang Kosten %],Bewakingscodes[Code]="470")
+
+		lineageTag: 8b5bf6e8-e4b3-5229-bbaa-e6d70d853a37
+
+	measure 'Voortgang % - Commissie' = CALCULATE([Voortgang Kosten %],Bewakingscodes[Code]="490")
+
+		lineageTag: 258f7cd3-e2c8-51db-b200-fbf20f801034
+
+	measure 'Voortgang barometer' = IF(OR([Voortgang % - Plaatsing]>1,[Voortgang % - Materiaal]>1),0,IF(OR([Voortgang % - Plaatsing]>0.9,[Voortgang % - Materiaal]>0.9),1,if([Totaal Kosten]>0,3)))
+		formatString: 0
+		lineageTag: 2e6be134-ac15-59d4-adcd-5de0ce5611f3
+
+	measure Budget = ABS(SUM(BudgetPosten[Gecorrigeerd Bedrag]))
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 36aa7d01-3afe-5037-9cbb-8f3de90f782d
+
+	measure Gerealiseerd = CALCULATE(SUM(ProjectPosten[Totale Kosten]),ProjectPosten[Bewakingscode]<>"950",ProjectPosten[Boekingssoort]="Usage")+CALCULATE(ABS(SUM(ProjectPosten[Totale Omzet])),ProjectPosten[Bewakingscode]="950",ProjectPosten[Boekingssoort]="Sale")+sum(AankoopPosten[Nog te factureren])+[Open Vorderingsstaten]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 0d00dcb0-c7a9-5519-8b1d-aaff577142e7
+
+	measure 'Voortgang %' = IF([Budget]<>0,[Gerealiseerd]/[Budget],if([Gerealiseerd]>0,1,0))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f29636b6-b697-5e03-b078-28d70f605dcd
+
+	measure 'Nominaal verschil' = [Budget]-[Gerealiseerd]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 85fa1653-d742-5bc7-8ce4-a548738eebc7
+
+	measure nul = 0
+		formatString: 0
+		lineageTag: 0fad52eb-3c9f-5326-a1ff-b50b518d2e16
+
+	/// Origineel: ... + SUM('Facturen DBFACT'[R_TOTAAL]). Bron factuurdata 18-19.xlsx geschrapt (niet meer relevant volgens de klant).
+	measure Omzet = (CALCULATE(sum(ProjectPosten[Totale Omzet]),ProjectPosten[Boekingssoort]="Sale"))
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: f083d5e7-7ad9-52a4-84eb-888407b6bad3
+
+	measure 'Voorziene Uren' = ```
+			CALCULATE (
+			    SUM ( BudgetPosten[Budget Kosten] ) / 40,
+			    OR (
+			        BudgetPosten[Bewakingscode] = "100",
+			        BudgetPosten[Bewakingscode] = "300"
+			    ),
+			FILTER (
+			    BudgetPosten,
+			    NOT (
+			        (CONTAINSSTRING ( BudgetPosten[Omschrijving], "Trap" ) 
+			        || CONTAINSSTRING ( BudgetPosten[Omschrijving], "Trede" ))
+			        && NOT CONTAINSSTRING ( BudgetPosten[Omschrijving], "Plaatsing" )
+			    )
+			)
+			)
+			```
+		formatString: #,0
+
+		lineageTag: 9660b51e-da97-569a-a528-8e66f6eb299a
+
+	measure 'Gepresteerde uren' = ```
+			CALCULATE(SUM(ProjectPosten[Totale Kosten])/40,ProjectPosten[Bewakingscode]="300",ProjectPosten[Boekingssoort]="Usage", FILTER (
+			    ProjectPosten,
+			    NOT (
+			        (CONTAINSSTRING ( ProjectPosten[Omschrijving], "Trap" ) 
+			        || CONTAINSSTRING ( ProjectPosten[Omschrijving], "Trede" ))
+			        && NOT CONTAINSSTRING ( ProjectPosten[Omschrijving], "Plaatsing" )
+			    )
+			))
+			+CALCULATE(SUM(ProjectPosten[Aantal]),ProjectPosten[Boekingssoort]="Usage",ProjectPosten[Eenheid]="UUR",ProjectPosten[Bewakingscode]="100")
+			+CALCULATE(SUM(ProjectPosten[Totale Kosten])/40,ProjectPosten[Boekingssoort]="Usage",ProjectPosten[Eenheid]<>"UUR",ProjectPosten[Bewakingscode]="100")
+			```
+
+
+		lineageTag: c184d1e4-01b3-54a1-86ca-abe225a43e92
+
+	measure Voortgang = [Gepresteerde uren]/[Voorziene Uren]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0d7854cc-0e08-5981-8e4e-6c209a77ebbe
+
+	measure 'Totaal kosten + open inkoopbedrag' = [Totaal Kosten]+sum(AankoopPosten[Nog te factureren])
+
+		lineageTag: 4179480a-f5a5-5414-b70a-8434e95c33b6
+
+	measure 'Berekende marge PL' = SUM(ProjectenNAV[Nominale Marge PL])/calculate(SUM(ProjectenNAV[Budget]),ProjectenNAV[Nominale Marge PL]<>0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f6918000-5f74-5f9c-8829-b5e1cb536263
+
+	measure 'Resterende uren' = if([Voorziene Uren]-[Gepresteerde uren]<0,0,[Voorziene Uren]-[Gepresteerde uren])
+
+		lineageTag: 13441938-c2ca-5cf7-80bd-bff73e58a62d
+
+	measure 'Penaliteit EPL' = SUM(Klantenposten[Penaliteit Facturatie])+SUM(Vorderingsstaten[Penaliteit VS])
+
+		lineageTag: 30754947-453e-523a-b58c-2b9a37db312b
+
+	measure 'Penaliteit IPL' = SUM(Klantenposten[Penaliteit Facturatie])+SUM(Vorderingsstaten[Penaliteit VS])
+
+		lineageTag: 578b3ab3-2e64-5298-aa05-1bc71ba8c99b
+
+	measure 'Resterende dagen' = if(('Measures 1'[Resterende uren]/8)<0,0,'Measures 1'[Resterende uren]/8)
+		formatString: #,0.00
+
+		lineageTag: fb316b54-7d3c-5a7e-aca5-35615dae2298
+
+	measure Budgetoverschrijding = [Budget Kosten]-[Totaal kosten + open inkoopbedrag]
+
+		lineageTag: fa970e55-91cc-5348-9027-1eb26f0a899d
+
+	measure 'Budgetoverschrijding Plaatsing' = CALCULATE([Budget Kosten],OR(BudgetPosten[Bewakingscode]="100",BudgetPosten[Bewakingscode]="300"))-[Totaal Uren]-[Totaal Onderaanneming]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 6ba84cbb-f5d4-59bc-aff0-471cf52da09d
+
+	measure 'Budgetoverschrijding Materiaal' = CALCULATE([Budget Kosten],BudgetPosten[Bewakingscode]="200")-[Totaal Materiaal]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 5687faf3-86fe-51f9-957d-69d4c1f83ff7
+
+	measure 'Voorziene dagen' = [Voorziene Uren]/8
+		formatString: #,0
+
+		lineageTag: ab7640f3-69a8-5723-8b6e-68652552caef
+
+	measure 'Gepresteerde dagen' = [Gepresteerde uren]/8
+		formatString: #,0
+		lineageTag: 2a396136-8d96-54b9-845d-7fd784bcc41a
+
+	measure 'Projectie + Gepresteerde dagen' = [Gepresteerde dagen]+SUM('Projectie Projecten'[Resterende dagen])
+		formatString: 0
+		lineageTag: 60ca0228-ea8f-558a-bfb0-c852fb2d2b3b
+
+	measure 'Omzet + projectie omzet' = [Omzet]+SUM('Projectie Projecten'[Omzet])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 6a0f9ce6-acd9-5fd5-adcb-8adaf4a81573
+
+	measure 'Verschil verloren budget' = (CALCULATE(SUM(BudgetPosten[Budget Omzet]),BudgetPosten[Bewakingscode]="950")*-1)-CALCULATE(SUM(BudgetPosten[Gecorrigeerd Bedrag]),BudgetPosten[Bewakingscode]="950")*-1
+
+		lineageTag: 109a8159-2524-583a-afd3-4064e1230644
+
+	measure 'Verschil PL - Nacal' = [huidige marge]-[Berekende marge PL]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: df7a1cc9-b3a5-558b-8831-a96fe42904c0
+
+	measure 'Aandeel Eigen plaatsing %' = IF(AND([Totaal Uren]=0,[Totaal Onderaanneming]<>0),0,[Totaal Uren]/([Totaal Uren]+[Totaal Onderaanneming]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 171ea0be-a69c-5241-bc72-0891051dc1fe
+
+	measure 'Verwachte Marge %' =
+			
+			VAR Omzet =
+			    MAX(
+			        [Totaal gefactureerd] + [Totaal Open vorderingsstaten],
+			        [Totaal bestelbon]
+			    )
+			
+			VAR Kosten =
+			    MAX(
+			        [Totaal kosten + open inkoopbedrag],
+			        [Budget kosten]
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        Omzet - Kosten,
+			        Omzet,
+			        0
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d5481ce4-4a2f-50e7-afd1-ee37ffacb1a0
+
+	measure 'Totaal plaatsing' = [Totaal Uren]+[Totaal Onderaanneming]
+
+		lineageTag: 5ca065f7-7310-5087-bfb1-0559248d2c14
+
+	measure 'Verwachte Marge' =
+			
+			VAR Omzet =
+			    MAX(
+			        [Totaal gefactureerd] + [Totaal Open vorderingsstaten],
+			        [Totaal bestelbon]
+			    )
+			
+			VAR Kosten =
+			    MAX(
+			        [Totaal kosten + open inkoopbedrag],
+			        [Budget kosten]
+			    )
+			
+			RETURN
+			    Omzet - Kosten
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 52c12966-0f21-5f48-8045-a7a3ea5603a8
+
+	/// Origineel op Kalender, met de tabel Projecten (Workload). Projecten vervalt: dezelfde projecten zijn ProjectenNAV met is_workload_project.
+	measure 'Aantal projecten in uitvoering' = CALCULATE(DISTINCTCOUNT(ProjectenNAV[Projectnummer]), FILTER(ProjectenNAV, ProjectenNAV[is_workload_project] && MAX(Kalender[FirstDayOfMonth]) >= ProjectenNAV[maand_opstart] && MAX(Kalender[FirstDayOfMonth]) <= ProjectenNAV[maand_einde]))
+		formatString: 0
+		lineageTag: e6a41e3e-4848-508f-8c85-7e1532282b34
+
+	/// Vervangt Projectie v2[Gepresteerd v2] (B2: stopte na 2024). Gepresteerde dagen per periode via Kalender.
+	measure 'Gepresteerd v2' = [Gepresteerde dagen]
+		formatString: 0.0
+		displayFolder: Projectie
+		lineageTag: b42a3d51-5121-50ae-8c79-b0ac2673b508
+
+	/// Vervangt Projectie v2[Projectie v2] (B1/B3/B4/B5/B19: Plaatsing-kolommen per maand). Projectie per dag uit fct_projectie_dag (D1).
+	measure 'Projectie v2' = SUM('Projectie Projecten'[Resterende dagen])
+		formatString: 0.0
+		displayFolder: Projectie
+		lineageTag: 9472ac0c-0c5d-5df7-94e3-1097e4dc31af
+
+	/// Vervangt Projectie v2[Totaal] = gepresteerd + projectie, per periode via Kalender.
+	measure Totaal = [Gepresteerd v2] + [Projectie v2]
+		formatString: 0.0
+		displayFolder: Projectie
+		lineageTag: 5c91d8e2-df4c-5f87-a233-deef00a3dc67
+
+	/// G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar -2.
+	measure 'Projectie + omzet 2 jaar terug' = CALCULATE([Omzet + projectie omzet], Kalender[Year] = YEAR(TODAY()) - 2)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: Per jaar (relatief)
+		lineageTag: 7831443a-5713-5f6e-a2c1-79c80d3142e1
+
+	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar -2.
+	measure 'Projectie + gepresteerd 2 jaar terug' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()) - 2)
+		formatString: 0.0
+		displayFolder: Per jaar (relatief)
+		lineageTag: 52535bf4-6d04-5c3a-8654-6b867851bb1f
+
+	/// G3: vervangt 'Totaal kosten JJJJ' (vast jaartal). Jaar = huidig jaar -2.
+	measure 'Totaal kosten 2 jaar terug' = CALCULATE([Totaal Kosten], YEAR(ProjectPosten[Boekingsdatum]) = YEAR(TODAY()) - 2)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: Per jaar (relatief)
+		lineageTag: 6dea08d0-7496-5a5f-9c05-e451893cad60
+
+	/// G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar -1.
+	measure 'Projectie + omzet vorig jaar' = CALCULATE([Omzet + projectie omzet], Kalender[Year] = YEAR(TODAY()) - 1)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: Per jaar (relatief)
+		lineageTag: 2baf2c39-f8a3-5b9c-9997-f9b0a7e65e79
+
+	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar -1.
+	measure 'Projectie + gepresteerd vorig jaar' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()) - 1)
+		formatString: 0.0
+		displayFolder: Per jaar (relatief)
+		lineageTag: aff23fb0-0961-540f-982b-846f3b4ff6af
+
+	/// G3: vervangt 'Totaal kosten JJJJ' (vast jaartal). Jaar = huidig jaar -1.
+	measure 'Totaal kosten vorig jaar' = CALCULATE([Totaal Kosten], YEAR(ProjectPosten[Boekingsdatum]) = YEAR(TODAY()) - 1)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: Per jaar (relatief)
+		lineageTag: 7f2588dc-0fce-5b54-88a6-a30d3e20d4c7
+
+	/// G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +0.
+	measure 'Projectie + omzet huidig jaar' = CALCULATE([Omzet + projectie omzet], Kalender[Year] = YEAR(TODAY()))
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: Per jaar (relatief)
+		lineageTag: 09a9a141-dfaa-50d1-9731-26fad871522e
+
+	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +0.
+	measure 'Projectie + gepresteerd huidig jaar' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()))
+		formatString: 0.0
+		displayFolder: Per jaar (relatief)
+		lineageTag: 58c10cf2-27dc-5304-ae54-1e231fe6662f
+
+	/// G3: vervangt 'Totaal kosten JJJJ' (vast jaartal). Jaar = huidig jaar +0.
+	measure 'Totaal kosten huidig jaar' = CALCULATE([Totaal Kosten], YEAR(ProjectPosten[Boekingsdatum]) = YEAR(TODAY()))
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: Per jaar (relatief)
+		lineageTag: e5cb38f3-c2c6-5f9e-b83d-74d6667fc5f9
+
+	/// G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +1.
+	measure 'Projectie + omzet volgend jaar' = CALCULATE([Omzet + projectie omzet], Kalender[Year] = YEAR(TODAY()) + 1)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: Per jaar (relatief)
+		lineageTag: b4a13f08-656d-5258-9a9d-15a5cca63f7c
+
+	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +1.
+	measure 'Projectie + gepresteerd volgend jaar' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()) + 1)
+		formatString: 0.0
+		displayFolder: Per jaar (relatief)
+		lineageTag: f0f427c0-acb6-5a85-91e0-0d04a38d69e5
+
+	/// G3: vervangt 'Gemiddelde vorig Jaar' (vast 2025): gepresteerde dagen van vorig jaar / 12.
+	measure 'Gemiddelde vorig jaar' = CALCULATE([Gepresteerde dagen], FILTER(ALL(Kalender), YEAR(Kalender[Date]) = YEAR(TODAY()) - 1)) / 12
+		formatString: 0.0
+		displayFolder: Per jaar (relatief)
+		lineageTag: b98251e4-88c6-541e-aa0d-9011c90696d6
+
+	/// G3: vervangt 'Gemiddelde huidig Jaar' (vast 2026): gepresteerde dagen van de afgelopen maanden van dit jaar / aantal maanden. DIVIDE i.p.v. / (in januari gaf het origineel een deling door 0).
+	measure 'Gemiddelde huidig jaar' = DIVIDE(CALCULATE([Gepresteerde dagen], FILTER(ALL(Kalender), YEAR(Kalender[Date]) = YEAR(TODAY()) && MONTH(Kalender[Date]) <= MONTH(TODAY()) - 1)), MONTH(TODAY()) - 1)
+		formatString: 0.0
+		displayFolder: Per jaar (relatief)
+		lineageTag: c748662f-db71-5886-97a1-f0db313a358e
+
+	partition 'Measures 1' = entity
+		mode: directLake
+		source
+			entityName: measure_tabel
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

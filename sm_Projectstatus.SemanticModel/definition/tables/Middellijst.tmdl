@@ -1,0 +1,278 @@
+/// Origineel: tabel 'Middellijst'
+/// Bron: lh_gold.projectstatus.fct_middellijst (Direct Lake)
+table Middellijst
+	lineageTag: 322d6b92-1da4-5785-9592-95d406e136af
+
+	column 'Nog te verwerken'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 0de29ca2-9b78-570d-bfba-5e78765615de
+		sourceColumn: nog_te_verwerken
+
+	column 'Nog te verwerken kost - CA'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: 86baeea5-a2c6-580e-b0d5-b642cabe1f80
+		sourceColumn: nog_te_verwerken_kost_ca
+
+	column Creatiedatum
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: ac5828f3-e6c7-50cb-bb51-41eb3bb81ac2
+		sourceColumn: creatiedatum
+
+	column Projecttype
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5fc6eff6-012e-5673-af5d-8ad5729c2abb
+		sourceColumn: projecttype
+
+	column Deelproject
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 2a62d14f-fc68-5302-b1aa-8ece71f9d823
+		sourceColumn: deelproject
+
+	column Hoofdproject
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7cfa2a72-8544-56b3-aba8-15ab2c3790c1
+		sourceColumn: hoofdproject
+
+	column 'Extra Status'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 37f49aed-d254-5ba7-965c-1a6efae8b289
+		sourceColumn: extra_status
+
+	column Projectomschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: 04c81ec3-c76c-56f2-824a-8b61d3da3c8e
+		sourceColumn: projectomschrijving
+
+	column Begindatum
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 42d77ccc-34ae-5a15-a78d-f84b59373e8f
+		sourceColumn: begindatum
+
+	column Regel
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 5d88467e-75ee-5595-aead-00cdb24f8178
+		sourceColumn: regel
+
+	column Project
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3410a3bd-7900-5f85-a4de-6037cdcb95c2
+		sourceColumn: project
+
+	column Mijlpaaldatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: e015d08f-a0d3-53d2-b8cd-9e248e6ecff7
+		sourceColumn: mijlpaaldatum
+
+	column 'Document Nr'
+		dataType: string
+		summarizeBy: none
+		lineageTag: fdb99c2f-9961-5911-911f-9b6448bc5d6c
+		sourceColumn: document_nr
+
+	column Type
+		dataType: string
+		summarizeBy: none
+		lineageTag: e8928ad2-3cd3-5c55-9f84-883872cc0213
+		sourceColumn: type
+
+	column Nummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9a29e1cd-0d8d-5a03-bb1d-3dfeb6fd8517
+		sourceColumn: nummer
+
+	column Omschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: 077ca0a9-b608-5df6-b54a-6ec117a106b8
+		sourceColumn: omschrijving
+
+	column Aantal
+		dataType: double
+		summarizeBy: sum
+		lineageTag: af541160-a4dc-55be-b15f-2650f6657dda
+		sourceColumn: aantal
+
+	column Kostprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 233296ee-f2e1-5fd8-86af-437c966351ba
+		sourceColumn: kostprijs
+
+	column 'Totale Kost'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: e2e909df-8554-5d45-af1e-0f9ca397cf88
+		sourceColumn: totale_kost
+
+	column Eenheidsprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 5e91a84b-0cbe-5f1e-8816-2e7b49dcfb55
+		sourceColumn: eenheidsprijs
+
+	column 'Totale verkoopprijs'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 08184024-374f-5620-a81a-eda8837e0782
+		sourceColumn: totale_verkoopprijs
+
+	column Eenheid
+		dataType: string
+		summarizeBy: none
+		lineageTag: 543913da-9664-5d46-90dc-6308cb9b1c1e
+		sourceColumn: eenheid
+
+	column Vestiging
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8a9f5fd1-9fda-5aae-a931-d5b632546d86
+		sourceColumn: vestiging
+
+	column Bewakingscode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6c8737b9-077e-51f4-9582-dd091e15606f
+		sourceColumn: bewakingscode
+
+	column Regelsoort
+		dataType: string
+		summarizeBy: none
+		lineageTag: d9c29b7a-89cc-5095-b6da-047af1570657
+		sourceColumn: regelsoort
+
+	column 'Omschrijving 2'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 64141249-a75a-5d19-b91a-d3a6868fe574
+		sourceColumn: omschrijving_2
+
+	column 'Status Project'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8bb2c795-6437-5292-81ae-ad08815ca751
+		sourceColumn: status_project
+
+	column 'Te verwerken aantal'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: bec4bc7d-93d9-546f-a02b-2ea1b1d0da91
+		sourceColumn: te_verwerken_aantal
+
+	column 'Te verwerken aantal (Basis)'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 28db97c2-61a8-51c6-b1b1-cd5451e17884
+		sourceColumn: te_verwerken_aantal_basis
+
+	column 'Aantal Verwerkt'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 3e809720-651a-56e1-8cde-b60f3f71cd81
+		sourceColumn: aantal_verwerkt
+
+	column 'Aantal (Basis)'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 91314f7a-8925-508a-8cfc-0876dc3de863
+		sourceColumn: aantal_basis
+
+	column 'Identifier 1'
+		dataType: string
+		summarizeBy: none
+		lineageTag: be924833-9f06-5c19-84fc-a10bfe408d01
+		sourceColumn: identifier_1
+
+	column 'Identifier 2'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6409d877-d095-5a18-8c3e-11fa831b64f8
+		sourceColumn: identifier_2
+
+	column Leverancier
+		dataType: string
+		summarizeBy: none
+		lineageTag: a96ac1c2-4eaa-5218-9a53-713521f9283f
+		sourceColumn: leverancier
+
+	column 'Type Verwerking'
+		dataType: string
+		summarizeBy: none
+		lineageTag: c8b899f8-b60e-54a6-b542-a4d34e655c9f
+		sourceColumn: type_verwerking
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4173b122-dde0-5ec7-bac6-d7ef7c1374f1
+		sourceColumn: status
+
+	column Meetstaatcode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 794c8796-0ebf-5879-ad3b-2a5ff024ea78
+		sourceColumn: meetstaatcode
+
+	column Meetstaatlijn
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 234946dc-3bcd-5b82-a0e1-5d98222df24a
+		sourceColumn: meetstaatlijn
+
+	column Uitvoerder
+		dataType: string
+		summarizeBy: none
+		lineageTag: 69f43f00-a5f7-570d-b0f7-4b500c1dfe90
+		sourceColumn: uitvoerder
+
+	column Productgroep
+		dataType: string
+		summarizeBy: none
+		lineageTag: 29f8725f-c9ce-52c1-80d7-b580bf5995c0
+		sourceColumn: productgroep
+
+	column Artikelcategorie
+		dataType: string
+		summarizeBy: none
+		lineageTag: 458766ba-e9da-5dad-bb00-c75490ab8f09
+		sourceColumn: artikelcategorie
+
+	column 'Datum Goedgekeurd'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 98973d2b-f017-5cc8-8d33-5d3f9e218072
+		sourceColumn: datum_goedgekeurd
+
+	column Creatie
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: cd8cf4f3-66e4-54e9-ba23-5ac26809ad14
+		sourceColumn: creatie
+
+	partition Middellijst = entity
+		mode: directLake
+		source
+			entityName: fct_middellijst
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

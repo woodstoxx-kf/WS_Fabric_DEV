@@ -1,0 +1,279 @@
+/// Origineel: tabel 'Opportunities SF KBG'
+/// Bron: lh_gold.projectstatus.sf_opportunity_kbg (Direct Lake)
+table 'Opportunities SF KBG'
+	lineageTag: c303bedb-ae05-5c39-8e51-17400ab0ec18
+
+	column Id
+		dataType: string
+		summarizeBy: none
+		lineageTag: bdf6080e-d012-5296-addd-2f237a969f08
+		sourceColumn: Id
+
+	column IsDeleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 4af09de0-98fb-56f0-8318-723efd5d863e
+		sourceColumn: IsDeleted
+
+	column AccountId
+		dataType: string
+		summarizeBy: none
+		lineageTag: 69a8f790-6241-529d-9b84-f94ebbbda44e
+		sourceColumn: AccountId
+
+	column RecordTypeId
+		dataType: string
+		summarizeBy: none
+		lineageTag: f351d416-9235-529c-8d7c-121edd1804a0
+		sourceColumn: RecordTypeId
+
+	column Name
+		dataType: string
+		summarizeBy: none
+		lineageTag: ad1a0d83-002e-5983-8f4a-e3705c0854f9
+		sourceColumn: Name
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		lineageTag: 50301b74-cf98-507b-b273-866696793410
+		sourceColumn: Description
+
+	column StageName
+		dataType: string
+		summarizeBy: none
+		lineageTag: d27db7f1-09c7-5998-9d38-08de7e069c9c
+		sourceColumn: StageName
+
+	column IsClosed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 92c5d33d-4a48-543f-9328-9acb3cf7f506
+		sourceColumn: IsClosed
+
+	column IsWon
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: a58943d9-2595-57a5-b399-eca68beb1459
+		sourceColumn: IsWon
+
+	column OwnerId
+		dataType: string
+		summarizeBy: none
+		lineageTag: 979820b1-d75a-515d-a7e5-51b7bcc161f5
+		sourceColumn: OwnerId
+
+	column LastActivityDate
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: dd819eba-c2be-5b3b-a307-35b072f3e93f
+		sourceColumn: LastActivityDate
+
+	column Job_No__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 45a2951c-a61f-575f-9de4-7fd97ce1368d
+		sourceColumn: Job_No__c
+
+	column Appartement_No__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 37326220-0a5f-5004-ae10-bc0bd0be5434
+		sourceColumn: Appartement_No__c
+
+	column Parent_Opportunity__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: e2133e2a-8da2-5304-be28-66c9bafc8d04
+		sourceColumn: Parent_Opportunity__c
+
+	column 'Meerwaarde SF'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: d1b8475e-2cde-5612-b23a-66891168c1ed
+		sourceColumn: meerwaarde_sf
+
+	column Type_Koper__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8b5d9804-cc8a-5df0-906c-b0b0d9d1125d
+		sourceColumn: Type_Koper__c
+
+	column 'Date Closed'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 627cea71-1e41-53b7-8c8b-68157524387a
+		sourceColumn: date_closed
+
+	column KBG_afgerond__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 76d86a0c-86c7-556e-8d70-29b10cf9882e
+		sourceColumn: KBG_afgerond__c
+
+	column Type_Project__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3c65a11a-29e8-5a38-b774-c5cc03dd5805
+		sourceColumn: Type_Project__c
+
+	column Aanmaak_klantnr_s_ok__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 28732bdb-6edb-5c8a-80e5-371cd208c9a6
+		sourceColumn: Aanmaak_klantnr_s_ok__c
+
+	column Deadline_KBG__c
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: ae22744f-95ca-509c-b72e-8d5d1299a790
+		sourceColumn: Deadline_KBG__c
+
+	column KBG_Opgestart__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 58279634-047e-5678-966f-659bf582dcfd
+		sourceColumn: KBG_Opgestart__c
+
+	column Kopers_te_contacteren_vanaf__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: d571efb7-ca37-540e-8bf5-9962bd613684
+		sourceColumn: Kopers_te_contacteren_vanaf__c
+
+	column Leidraad_OK__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 277d56cb-03b5-59ec-8472-6b29db5c4543
+		sourceColumn: Leidraad_OK__c
+
+	column Nr_sjabloon_offerte__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 10ea33d9-b22b-5bcb-9ed7-334dc12700bb
+		sourceColumn: Nr_sjabloon_offerte__c
+
+	column Projectleider_WXX_voorgesteld__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: ddb97e60-a973-55b6-9ac8-aab091fa433b
+		sourceColumn: Projectleider_WXX_voorgesteld__c
+
+	column Start_KBG__c
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: e20d5abc-24fb-5688-8359-f3e64aa352d6
+		sourceColumn: Start_KBG__c
+
+	column url
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		lineageTag: c1dbb4eb-5026-5cdb-827b-82ab71d6dcbf
+		sourceColumn: url
+
+	column Datum_Afspraak__c
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 28581e98-b686-57b3-8c8d-88875a5f157b
+		sourceColumn: Datum_Afspraak__c
+
+	column KBG_on_hold__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: 79035bd3-1f22-5208-b86c-d61dcb77b814
+		sourceColumn: KBG_on_hold__c
+
+	column Navision_Created_Date__c
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 2cd1f2fa-8658-58c3-8f7a-20b626f58a57
+		sourceColumn: Navision_Created_Date__c
+
+	column Navision_Quote_ID__c
+		dataType: string
+		summarizeBy: none
+		lineageTag: de3e84db-0ce1-52b0-9eb4-a2eac60f9f7a
+		sourceColumn: Navision_Quote_ID__c
+
+	column Total_Amount__c
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 38f339a6-7763-5048-95e3-b08f8a6ee8e2
+		sourceColumn: Total_Amount__c
+
+	column Externe_KBG__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 4124c2ff-ecff-5e16-8edd-d1263bdf2498
+		sourceColumn: Externe_KBG__c
+
+	column 'Url BC'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		lineageTag: 6983504f-99ea-5245-8f56-b3223054f442
+		sourceColumn: url_bc
+
+	column Overdracht_KBG__c
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 4fb7214d-5cc2-578c-941f-b7f24cc0ea34
+		sourceColumn: Overdracht_KBG__c
+
+	column 'Offerte Status'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5b29294f-c87e-51b9-87e4-a34d41ef68c3
+		sourceColumn: offerte_status
+
+	measure 'Aantal gecontacteerd' = calculate(DISTINCTCOUNT('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[StageName]="Contacted")
+		formatString: 0
+		lineageTag: 86b26804-4bd5-512b-b7cd-66ef07da1873
+
+	measure 'Aantal Gewonnen' = calculate(DISTINCTCOUNT('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[StageName]="Closed Won")
+		formatString: 0
+		lineageTag: 60c12aee-11bc-5baf-968d-5c04eefb3f99
+
+	measure 'Aantal offerte opgemaakt' = calculate(DISTINCTCOUNT('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[StageName]="Proposal")
+		formatString: 0
+		lineageTag: 2c44f2d0-d1a4-576b-bc20-ea80c7ef1bda
+
+	measure 'Voortgang KBG' = calculate(distinctcount('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[IsClosed]=true())/DISTINCTCOUNT('Opportunities SF KBG'[Id])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: af62b1ca-334a-5ae0-a2e6-2f4f10063401
+
+	measure 'Aantal niet ingepland' = calculate(DISTINCTCOUNT('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[IsClosed]=FALSE(),'Opportunities SF KBG'[Datum_Afspraak__c]=BLANK())
+		formatString: 0
+		lineageTag: 951ac851-20c7-5603-96dd-1834d2cf63fc
+
+	measure 'Aantal Verloren' = calculate(DISTINCTCOUNT('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[StageName]="Closed Lost")
+		formatString: 0
+		lineageTag: 636678a2-da57-5c89-8848-7e73ceaf0b3e
+
+	measure 'Aantal Onverkocht' = calculate(DISTINCTCOUNT('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[StageName]="Onverkocht")
+		formatString: 0
+		lineageTag: 1ebb98c9-74ba-53f7-9e59-d00b7d2ee589
+
+	measure 'Aantal open offertes' = calculate(DISTINCTCOUNT('Opportunities SF KBG'[Id]),'Opportunities SF KBG'[IsClosed]=FALSE(),'Opportunities SF KBG'[Navision_Quote_ID__c]<>BLANK())
+		formatString: 0
+		lineageTag: 32ff8cc6-13e7-5061-9630-63c31d6e03b3
+
+	partition 'Opportunities SF KBG' = entity
+		mode: directLake
+		source
+			entityName: sf_opportunity_kbg
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

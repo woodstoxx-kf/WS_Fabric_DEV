@@ -1,43 +1,46 @@
 model Model
-	culture: en-US
+	culture: nl-NL
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: en-US
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DirectLake - lh_gold"]
 
 annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb"]
 
-ref table dim_calendar
-ref table dim_artikel
-ref table dim_bewakingscode
-ref table dim_bonusproject
-ref table dim_klant
-ref table dim_offerte
-ref table dim_productietermijn
-ref table dim_project
-ref table fact_klantentevredenheid
-ref table fct_aankoop
-ref table fct_budgetpost
-ref table fct_calculatie
-ref table fct_care_ticket
-ref table fct_klantenpost
-ref table fct_middellijst
-ref table fct_offertecalculatie
-ref table fct_open_goedkeuring
-ref table fct_planning_dag
-ref table fct_projectie_dag
-ref table fct_projectpost
-ref table fct_vorderingsstaat
-ref table pagina_beveiliging
-ref table ref_marge
-ref table security_care
-ref table security_project
+ref table ProjectenNAV
+ref table Bonusprojecten
+ref table ProjectPosten
+ref table 'ProjectPosten (2)'
+ref table BudgetPosten
+ref table AankoopPosten
+ref table Middellijst
+ref table Klantenposten
+ref table Vorderingsstaten
+ref table 'Open goedkeuringsposten'
+ref table 'Woodstoxx Care'
+ref table Productietermijn
+ref table Calculatie
+ref table Offertecalculatie
+ref table Offertes
+ref table Artikelen
+ref table Bewakingscodes
+ref table Klanten
+ref table 'Klantentevredenheid Submission'
+ref table 'Opportunities SF KBG'
+ref table 'Pagina Beveiliging'
+ref table 'Visual Planning'
+ref table Kalender
+ref table Marge
+ref table 'Projectie Projecten'
+ref table 'Projectie Planning'
+ref table 'Measures 1'
 ref table security_user
-ref table sf_opportunity_kbg
-ref table visual_planning
+ref table security_project
+ref table security_care
 
+ref role Gebruiker

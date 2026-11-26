@@ -1,0 +1,945 @@
+/// Origineel: tabel 'ProjectenNAV'
+/// Bron: lh_gold.projectstatus.dim_rapportproject (Direct Lake)
+/// Niet overgenomen kolommen: ranking, Potentiële Bonus EPL, Potentiële Bonus IPL, Plaatsing 2023, Plaatsing 2024, Plaatsing 08/2023, Plaatsing 09/2023, Plaatsing 10/2023, Plaatsing 11/2023, Plaatsing 12/2023, Contacten.Customer_No, Aantal dagen, Plaatsing 01/2024, Plaatsing 02/2024, Plaatsing 03/2024, Plaatsing 04/2024, Plaatsing 05/2024, Plaatsing 06/2024, Plaatsing 07/2024, Plaatsing 08/2024, Plaatsing 09/2024, Plaatsing 10/2024, Plaatsing 11/2024, Plaatsing 12/2024, Plaatsing 01/2025, Plaatsing 02/2025, Plaatsing 03/2025, Plaatsing 04/2025, Plaatsing 05/2025, Plaatsing 06/2025, Plaatsing 07/2025, Plaatsing 08/2025, Plaatsing 09/2025, Plaatsing 10/2025, Plaatsing 11/2025, Plaatsing 12/2025, Plaatsing 2025, Gepasseerde omzet, Gepaseerde omzet, Verschil geplande - behaalde winst, cmfrtJOSubjob, Aantal te verwerken. Reden: Plaatsing MM/JJJJ-kolommen (vervangen door Projectie Projecten, D1), ranking (niet gebruikt), Potentiële bonus, Gepasseerde/Gepaseerde omzet, Aantal dagen, Aantal te verwerken, Verschil geplande - behaalde winst (niet gebruikt)
+table ProjectenNAV
+	lineageTag: ee616ca7-c46f-5469-baaf-ea634df67fd1
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		lineageTag: fe4818d4-9c0c-5bce-9f01-f546be4cd73c
+		sourceColumn: status
+
+	column Projectstatus
+		dataType: string
+		summarizeBy: none
+		lineageTag: b9e204f7-2ba6-5a26-af26-1180084b2b02
+		sourceColumn: projectstatus
+
+	column Marge
+		dataType: double
+		formatString: 0%;-0%;0%
+		summarizeBy: sum
+		lineageTag: 7d49099e-7b57-5768-b7d2-dc62b4b9a239
+		sourceColumn: marge
+
+	column 'Marge Sales'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: 69907cc4-2ea9-59ee-8b34-e28b9558c7f1
+		sourceColumn: marge_sales
+
+	column 'Marge PL hoofdproject'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: 648a3c79-b8d2-5421-9e73-e6f8a2948e71
+		sourceColumn: marge_pl_hoofdproject
+
+	column Gestart
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9b07189b-1ec3-5aaa-b9ad-a8e760bb7246
+		sourceColumn: gestart
+
+	column 'Marge NC'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: 8afd0924-1814-5a8e-a042-f9b9de3827df
+		sourceColumn: marge_nc
+
+	column 'Verschil Marge'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: 9a108f4a-0dec-594d-9e01-0d45c278276d
+		sourceColumn: verschil_marge
+
+	column 'Bonus EPL'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: e351e29f-66b0-5538-8a2b-610c11edcdf9
+		sourceColumn: bonus_epl
+
+	column 'Bonus IPL'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: db454f99-b981-5f99-bcc2-815b04d5318a
+		sourceColumn: bonus_ipl
+
+	column 'Nominale Marge PL'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: 4fa28009-d8a0-5db2-9e87-f807a5503b0f
+		sourceColumn: nominale_marge_pl
+
+	column Budget
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 78e0bf80-cdd2-5355-a28a-d43f91c7ef4b
+		sourceColumn: budget
+
+	column 'Resterende uren'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 45523838-f2e8-5d7b-91b8-dae0d6e041ad
+		sourceColumn: resterende_uren
+
+	column 'Nominale Marge sales'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 32cd48b9-380b-58cf-87b8-a2a9fed54caa
+		sourceColumn: nominale_marge_sales
+
+	column 'Extra EPL'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: 8b87babd-dc28-512b-8a18-f8be420e7a46
+		sourceColumn: extra_epl
+
+	column 'Extra IPL'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: 719c1d94-1a17-5fb6-8d3e-cb75fefa5563
+		sourceColumn: extra_ipl
+
+	column 'Voorziene Uren'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: sum
+		lineageTag: 7d852d18-e4a6-5d55-9e23-01b9b4f3375d
+		sourceColumn: voorziene_uren
+
+	column 'Resterende dagen'
+		dataType: int64
+		summarizeBy: sum
+		lineageTag: 7723204e-d419-53d1-b924-6e0636380ace
+		sourceColumn: resterende_dagen
+
+	column Bedrijf
+		dataType: string
+		summarizeBy: none
+		lineageTag: dbf06cf8-853a-5c11-b0c8-6273c5c2ab54
+		sourceColumn: bedrijf
+
+	column Key
+		dataType: string
+		summarizeBy: none
+		lineageTag: 94b489bb-949f-5711-a563-3aa2965fe70d
+		sourceColumn: key
+
+	column 'Status Hoofdproject'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 027677db-4f5c-514b-9c94-31cc30380843
+		sourceColumn: status_hoofdproject
+
+	column 'Extra Status Hoofdproject'
+		dataType: string
+		summarizeBy: none
+		lineageTag: defdefa5-d4af-508e-94b1-9c9ff935f6d8
+		sourceColumn: extra_status_hoofdproject
+
+	column 'Datum CA Hoofdproject'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: bd643faf-b6e1-5d58-b7ef-fab358962664
+		sourceColumn: datum_ca_hoofdproject
+
+	column 'Project type hoofdproject'
+		dataType: string
+		summarizeBy: none
+		lineageTag: a121c8ac-5686-5726-b77d-b058018000e9
+		sourceColumn: project_type_hoofdproject
+
+	column Contactkey
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3d487820-a3a3-5e79-9ccc-4b0deb452413
+		sourceColumn: contact_key
+
+	column Verkoperkey
+		dataType: string
+		summarizeBy: none
+		lineageTag: ec70aa60-552f-5d18-a3af-13dc417e0ff6
+		sourceColumn: verkoper_key
+
+	column 'Status H'
+		dataType: string
+		summarizeBy: none
+		lineageTag: eab6fd9f-bd8c-5655-b5cf-46d3ab4a63e3
+		sourceColumn: status_h
+
+	column 'Begindatum Hoofdproject'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 723513d7-d120-59e4-963a-80f495d1e76a
+		sourceColumn: begindatum_hoofdproject
+
+	column 'Einddatum Hoofdproject'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 11822562-1bfb-541c-8d42-52ded5b57f83
+		sourceColumn: einddatum_hoofdproject
+
+	column 'Email PL'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 44a122d2-7765-5ef4-901a-3787af1671e5
+		sourceColumn: email_pl
+
+	column 'Mail EPL'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 59a65a5e-868e-530a-885a-482165d17142
+		sourceColumn: mail_epl
+
+	column 'Contacten.Address'
+		dataType: string
+		summarizeBy: none
+		lineageTag: ef2460fa-5e4f-58ed-ba22-70f583273bb5
+		sourceColumn: contact_adres
+
+	column 'Contacten.City'
+		dataType: string
+		summarizeBy: none
+		lineageTag: f5363b10-575f-5dcf-9494-00697c6d005d
+		sourceColumn: contact_stad
+
+	column 'Contacten.Post_Code'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4d201b43-f96e-51f3-bd3d-738b21100159
+		sourceColumn: contact_postcode
+
+	column 'Gepasseerde dagen'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: e581c021-1283-554f-b467-bc96ce75ab63
+		sourceColumn: gepasseerde_dagen
+
+	column 'Resterende dagen2'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 317da15f-c3a8-53ca-a099-808a5abd3450
+		sourceColumn: resterende_dagen2
+
+	column 'Niet ingeplande dagen'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 7dc7d742-d15e-5a5f-8e3d-62da33e26219
+		sourceColumn: niet_ingeplande_dagen
+
+	column Looptijd
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: e687a116-f1f2-5fd8-87cc-9ecadebb3bf7
+		sourceColumn: looptijd
+
+	column Nummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 30556a4b-23c9-5703-b3ba-582e0c74903e
+		sourceColumn: afwerking_te_bepalen
+
+	column 'Te Controleren'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3bf084f9-a55f-54c2-b904-064237a1f559
+		sourceColumn: te_controleren
+
+	column 'Kleur Onvolledig'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 4fc18e9b-4d39-5f09-868f-b32e5941b2cf
+		sourceColumn: kleur_onvolledig
+
+	column 'Kleur Overdracht'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 87ffa250-b052-5c89-ac62-f335d6aae171
+		sourceColumn: kleur_overdracht
+
+	column 'Kleur Contacteren'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 67d7c021-d274-5196-bb9b-074bb0d921b5
+		sourceColumn: kleur_contacteren
+
+	column 'Kleur Begindatum'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 6edb3d77-e4a6-53ff-b162-b78dc3126ea2
+		sourceColumn: kleur_begindatum
+
+	column 'Kleur Afwerking te bepalen'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: d3fd97bb-9c8d-5486-a5d9-1f1373689ac5
+		sourceColumn: kleur_afwerking_te_bepalen
+
+	column 'Kleur Bankwaarborg'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 58cd58eb-3700-515c-8443-14283d94dbeb
+		sourceColumn: kleur_bankwaarborg
+
+	column 'Werf Provincie'
+		dataType: string
+		dataCategory: Uncategorized
+		summarizeBy: none
+		lineageTag: 60406ba3-d3ef-5bfa-aca1-3c9f592d527b
+		sourceColumn: werf_provincie
+
+	column Binnenwerk
+		dataType: string
+		summarizeBy: none
+		lineageTag: eaa4ddf1-5454-5d54-9733-9c5c58a7a50c
+		sourceColumn: binnenwerk
+
+	column Buitenwerk
+		dataType: string
+		summarizeBy: none
+		lineageTag: f7a403c8-7688-5424-aeb3-7948b4049c62
+		sourceColumn: buitenwerk
+
+	column Combinatie
+		dataType: string
+		summarizeBy: none
+		lineageTag: 07d769fc-6b87-5d5f-a11e-61fbad411963
+		sourceColumn: combinatie
+
+	column 'Kleur IPL'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 3b1c46dd-8e04-5f01-ab2a-34ba89450535
+		sourceColumn: kleur_ipl
+
+	column 'Aantal middellijsten'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 4b23aaa5-0e4b-53d0-a1e3-2c6b44d1ab06
+		sourceColumn: aantal_middellijsten
+
+	column 'Kleur Verkoper'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: bf64f644-7abc-5e71-936a-d347767c3171
+		sourceColumn: kleur_verkoper
+
+	column 'Omschrijving Hoofdproject'
+		dataType: string
+		summarizeBy: none
+		lineageTag: a0497b86-c31b-5af4-acbe-4ca619a134fe
+		sourceColumn: omschrijving_hoofdproject
+
+	column 'Klant Hoofdproject'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6dd75cff-1f61-5013-b06b-8ad62e544a27
+		sourceColumn: klant_hoofdproject
+
+	column 'Resterende aantal dagen'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 29005110-02cb-51ff-9b5e-48d5791c450f
+		sourceColumn: resterende_aantal_dagen
+
+	column 'Nominale Marge uitvoering'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 98438eb9-954f-57f3-8b2b-f646252ec78d
+		sourceColumn: nominale_marge_uitvoering
+
+	column 'Te factureren'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 71207171-5457-56eb-bc4a-a73cb0e17aea
+		sourceColumn: te_factureren
+
+	column 'Gepresteerde uren'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 98cfb98e-0a83-531d-ab1f-e4d7d48fc2c6
+		sourceColumn: gepresteerde_uren
+
+	column 'Contact Hoofdproject'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5a9095ab-0bd0-5542-93ae-b250964016df
+		sourceColumn: contact_hoofdproject
+
+	column 'Herstelling Hoofdproject'
+		dataType: string
+		summarizeBy: none
+		lineageTag: a4b2cabe-3781-55c4-9ef9-3d175e5e8749
+		sourceColumn: herstelling_hoofdproject
+
+	column 'Commentaar VP'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 765251af-a3a2-5cab-8df9-0ef05b75962d
+		sourceColumn: commentaar_vp
+
+	column Projectnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4ee65b4c-042c-5ce4-a4a0-d08eb729105a
+		sourceColumn: projectnummer
+
+	column Omschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6f278e0e-c487-5248-a6c4-e3fe52e6853c
+		sourceColumn: omschrijving
+
+	column 'Omschrijving 2'
+		dataType: string
+		summarizeBy: none
+		lineageTag: ef60e4e1-fc3a-58fa-a8d1-0b95caba315d
+		sourceColumn: omschrijving_2
+
+	column Creatiedatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: e28aa73f-049e-5bed-9985-b82cd0d85483
+		sourceColumn: creatiedatum
+
+	column Begindatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 71f059ee-2725-5a33-85d1-93f1a89fcea2
+		sourceColumn: begindatum
+
+	column Einddatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 4925300a-ecfa-5297-ad26-04ab663d6e76
+		sourceColumn: einddatum
+
+	column StatusEN
+		dataType: string
+		summarizeBy: none
+		lineageTag: e2e4f346-fa56-5d43-9f1f-bc2a65fd8a8e
+		sourceColumn: status_en
+
+	column IPL
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9825d4da-f13b-5f96-b05b-9d0382c6e5ab
+		sourceColumn: ipl
+
+	column Klantgroep
+		dataType: string
+		summarizeBy: none
+		lineageTag: 76752d25-e2be-5aa8-a2db-a1d860162675
+		sourceColumn: klantgroep
+
+	column Productgroep
+		dataType: string
+		summarizeBy: none
+		lineageTag: adffa654-abe8-5a57-8a8b-ab937fcd0d97
+		sourceColumn: productgroep
+
+	column Klantnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4fdae32a-e4fe-58ba-8df1-13460bf7076d
+		sourceColumn: klantnummer
+
+	column Klant
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6f611acf-1e25-5726-92dc-56c773c3c9f6
+		sourceColumn: klant
+
+	column Contactnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 99f6a30c-b9b0-5395-98db-485900591e54
+		sourceColumn: contactnummer
+
+	column 'Werf Adres'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 9b4b76db-8c6d-5a14-a499-98775d3aa79e
+		sourceColumn: werf_adres
+
+	column 'Werf Stad'
+		dataType: string
+		summarizeBy: none
+		lineageTag: a4e2c281-ea2e-59f2-b3a9-76f6af3ead21
+		sourceColumn: werf_stad
+
+	column 'Werf Contact'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 28e7c47d-e013-5977-9f9e-33cf62f84d31
+		sourceColumn: werf_contact
+
+	column 'Werf Postcode'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 959f6ab3-3b0d-56ce-a1c9-cadb448fdf52
+		sourceColumn: werf_postcode
+
+	column 'Werf Land'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 15890cab-938d-554e-abf0-4aef777609c6
+		sourceColumn: werf_land
+
+	column 'Referentie klant'
+		dataType: string
+		summarizeBy: none
+		lineageTag: fc9ca58f-daec-5c6f-ab72-fe0afee0fb9f
+		sourceColumn: referentie_klant
+
+	column 'BTW Bedrijfsboekingsgroep'
+		dataType: string
+		summarizeBy: none
+		lineageTag: d7bd0521-c471-5255-91f8-f60e88522758
+		sourceColumn: btw_bedrijfsboekingsgroep
+
+	column Hoofdproject
+		dataType: string
+		summarizeBy: none
+		lineageTag: e6a77d18-b198-5a28-b39b-45d8e848853d
+		sourceColumn: hoofdproject
+
+	column Deelproject
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 01bd9021-c406-59c3-8e2e-78676986441a
+		sourceColumn: deelproject
+
+	column Niveau
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 5e141b33-f5b4-55d3-97a7-901ca6c2897c
+		sourceColumn: niveau
+
+	column 'Project type'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0b5a3104-71c7-5f88-87ff-320208ce25c4
+		sourceColumn: project_type
+
+	column Overdracht
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7a800bf0-b3f4-55ac-9bd3-53a601abf3cf
+		sourceColumn: overdracht
+
+	column Werfdoek
+		dataType: string
+		summarizeBy: none
+		lineageTag: c224d008-67cb-5658-9184-693bf17c45e8
+		sourceColumn: werfdoek
+
+	column Calculator
+		dataType: string
+		summarizeBy: none
+		lineageTag: 11fe08e1-cc51-5bfc-897a-b80b47bd89b7
+		sourceColumn: calculator
+
+	column 'Werfbezoek nodig vanaf'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7abca60f-5257-5959-bf20-1ca6e7781e6b
+		sourceColumn: werfbezoek_nodig_vanaf
+
+	column Facturatiemethode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4c47695d-fedc-56cb-b592-017122227707
+		sourceColumn: facturatiemethode
+
+	column 'Marge Verkoper'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: 26abfe7f-3dce-56ae-ac2c-7dcac364c7f1
+		sourceColumn: marge_verkoper
+
+	column 'Verrekening Meerwaarde'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7a0b8a2d-ca4e-58d6-9de9-43d9bd3b9614
+		sourceColumn: verrekening_meerwaarde
+
+	column 'Extra status'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 25fb4893-cea3-5eac-aed7-de8ee979c646
+		sourceColumn: extra_status
+
+	column Herstelling
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7531db23-415e-5753-938b-b8ce4cf948a5
+		sourceColumn: herstelling
+
+	column 'Marge Projectleider'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: e510303e-7547-5399-8dfd-369d69813e30
+		sourceColumn: marge_projectleider
+
+	column EPL
+		dataType: string
+		summarizeBy: none
+		lineageTag: eb66bc3e-6a9a-569b-9dde-8eed11226ebc
+		sourceColumn: epl
+
+	column MainKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: fb0e6378-22d3-57d3-8f55-a62897277e75
+		sourceColumn: main_key
+
+	column 'Datum Commercieel Afgesloten'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 93301b76-dd28-5ef6-95f4-28732fa8a79c
+		sourceColumn: datum_commercieel_afgesloten
+
+	column Bankwaarborg
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5119d777-cdcd-5d8b-bfd4-446c074fd8b9
+		sourceColumn: bankwaarborg
+
+	column 'Aangepaste Marge'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: 0972b7c2-c3e0-5e9d-97c9-7e2c38c57386
+		sourceColumn: aangepaste_marge
+
+	column 'Marge zonder Comissie'
+		dataType: double
+		summarizeBy: none
+		lineageTag: 1a6579fa-81b5-572f-b38e-9d1707c853b4
+		sourceColumn: marge_zonder_comissie
+
+	column 'Omzet Sales'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: 87758fa0-1cd7-52ed-af70-8c801dbf2140
+		sourceColumn: omzet_sales
+
+	column Verkoper
+		dataType: string
+		summarizeBy: none
+		lineageTag: e10ed5e7-a4dd-53ee-80a0-2a6ccdc19981
+		sourceColumn: verkoper
+
+	column Klantenbegeleider
+		dataType: string
+		summarizeBy: none
+		lineageTag: bacda937-1a5e-55ad-9dd5-fd51e529db31
+		sourceColumn: klantenbegeleider
+
+	column 'Opmerkingen Marge'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 96b6b291-9783-578c-924f-0b94c5fb77b0
+		sourceColumn: opmerkingen_marge
+
+	column 'Opmerkingen Marge PL'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 43928126-0cbe-5aac-aa26-de4232762509
+		sourceColumn: opmerkingen_marge_pl
+
+	column SPURL
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		lineageTag: f5d9c786-1e93-50b6-8222-cc413d726bf0
+		sourceColumn: spurl
+
+	column 'Aantal Subprojecten'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 6c117df5-142d-5fbb-b958-3c915a908c8c
+		sourceColumn: aantal_subprojecten
+
+	column 'Nacalculatie OK'
+		dataType: string
+		summarizeBy: none
+		lineageTag: e7142210-1254-59ac-95d7-63b4f6517935
+		sourceColumn: nacalculatie_ok
+
+	column 'Openstaand saldo klant'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 09017d92-3bd6-5a31-bc34-b12bffea3e3a
+		sourceColumn: openstaand_saldo_klant
+
+	column 'Delta orderentry/budget'
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		summarizeBy: sum
+		lineageTag: db8b6e2b-643a-5e53-a952-5e926f37bafc
+		sourceColumn: delta_orderentry_budget
+
+	column 'Leidraad KBG'
+		dataType: string
+		summarizeBy: none
+		lineageTag: f21e9322-e63b-5caf-b777-3d85ffac3912
+		sourceColumn: leidraad_kbg
+
+	column 'Kleur leidraad'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 625e658e-5264-548a-a37a-0ce6e90451ee
+		sourceColumn: kleur_leidraad
+
+	column Projectencategorie
+		dataType: string
+		summarizeBy: none
+		lineageTag: c1076043-3e9e-59c2-a53a-4c91df863f12
+		sourceColumn: projectencategorie
+
+	column 'Aandeel Eigen plaatsing'
+		dataType: string
+		summarizeBy: none
+		lineageTag: ac9efa4b-3f5b-5aa2-949b-936ed7990cae
+		sourceColumn: aandeel_eigen_plaatsing
+
+	column 'Aangepaste Marge Hoofdproject'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		summarizeBy: sum
+		lineageTag: 5719cca3-df28-5468-90f3-427c4c87ee8d
+		sourceColumn: aangepaste_marge_hoofdproject
+
+	column is_rapport_project
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 92586053-dad5-5265-8842-71b832f8e124
+		sourceColumn: is_rapport_project
+
+	column is_bonus_project
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 5449aeb1-c2c9-5069-aa1c-2bcc8c84c532
+		sourceColumn: is_bonus_project
+
+	column is_workload_project
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 107b8c9d-4420-520a-9b93-6c2b563e2561
+		sourceColumn: is_workload_project
+
+	column is_projectie_project
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: d1d40eb8-271d-5040-a4af-fee5c5ee9fe3
+		sourceColumn: is_projectie_project
+
+	column begindatum_bron
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 1e6c09ba-3ca7-5324-ba81-34abc50d3e4d
+		sourceColumn: begindatum_bron
+
+	column einddatum_bron
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 73fb0e26-0bf5-5702-b07f-1740b925297e
+		sourceColumn: einddatum_bron
+
+	column omzet_gefactureerd
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 2c0ad43a-b1f0-5d27-a95b-45bf45f2bcf4
+		sourceColumn: omzet_gefactureerd
+
+	column totaal_kosten_hoofdproject
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 333bcd3d-b602-57ee-a794-f41a8e186d17
+		sourceColumn: totaal_kosten_hoofdproject
+
+	column backorder
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: c2b70cde-026e-58ba-a0c7-64e00c415e79
+		sourceColumn: backorder
+
+	column optelling
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 9f6bfe04-f132-5382-9b76-6f915fde0ccb
+		sourceColumn: optelling
+
+	column datum_opstart
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 7f4233af-2ef8-580e-8bab-3c63b2fe7cf2
+		sourceColumn: datum_opstart
+
+	column datum_einde
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 6a45f2bf-319c-5bfd-a9a7-efd967323b84
+		sourceColumn: datum_einde
+
+	column maand_opstart
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: efe53708-2070-5903-8798-aa5b7c2c11c2
+		sourceColumn: maand_opstart
+
+	column maand_einde
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 17f95389-161c-5cef-84c2-abc2cdf0f367
+		sourceColumn: maand_einde
+
+	column aandeel_eigen_plaatsing_pct
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 5dcc1a0b-8659-5f0d-8cca-96baac411594
+		sourceColumn: aandeel_eigen_plaatsing_pct
+
+	column peildatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 51ae5807-820c-5702-9f79-ce16bb91103e
+		sourceColumn: peildatum
+
+	column verschil_marge_bonus
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: b595703b-b6a8-540e-abd1-d5fee6f45119
+		sourceColumn: verschil_marge_bonus
+
+	column bum
+		dataType: string
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 0d2b9f70-111a-5fce-8725-98a3bbe9157a
+		sourceColumn: bum
+
+	column bonus_bum
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 60d87ab2-793f-5b5d-af89-b417d9bbb7e7
+		sourceColumn: bonus_bum
+
+	column variabel_loon_calculator_deel_epl
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 50bbfc4d-2b10-505d-97cd-6c165483050b
+		sourceColumn: variabel_loon_calculator_deel_epl
+
+	column nominale_marge_verkoper
+		dataType: double
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 14ed7824-1634-5dbb-9008-a70e34f00c21
+		sourceColumn: nominale_marge_verkoper
+
+	measure 'berekende marge verkoper' = sum(ProjectenNAV[Nominale Marge sales])/sum(ProjectenNAV[Omzet Sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d6e067bf-6b8d-5323-909a-94061ffd5543
+
+	measure 'Berekende aangepaste marge' = CALCULATE(SUM(ProjectenNAV[Nominale Marge uitvoering])/sum(ProjectenNAV[Budget]),ProjectenNAV[Aangepaste Marge]<>0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9b240d11-37da-5134-93fc-31de7dae170d
+
+	measure 'Nominaal verschil aangepaste marge' = sum(ProjectenNAV[Nominale Marge uitvoering])-([Totaal bestelbon]-[Budget Kosten])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 53b7dd1c-7b8a-5997-984e-c1a8bce4e93c
+
+	measure 'Aangepaste marge v2' = (SUM(ProjectenNAV[Te factureren])-[Totaal Kosten])/SUM(ProjectenNAV[Te factureren])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0c45e733-1a61-51f3-9941-000b07eec122
+
+	measure 'Verschil marge sales en behaalde marge' = [huidige marge]-[berekende marge verkoper]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 02b5e892-d6fa-5ef9-9684-80dc71ba546e
+
+	measure 'verschil marge sales en nacalculatie €' = [Marge Nominaal]-sum(ProjectenNAV[Nominale Marge sales])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: a43163ec-8022-588f-a378-acd3079f6dde
+
+	measure 'verschil marge PL en nacalculatie €' = [Marge Nominaal]-sum(ProjectenNAV[Nominale Marge PL])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: c605a753-f3cb-5221-bb26-3990efefedc2
+
+	measure 'Verschil marge PL en behaalde marge' = [huidige marge]-[Berekende marge PL]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9441f1b0-3b94-5401-a0a8-5fcb18ea6481
+
+	measure 'Gemiddelde Staffel' = SUM(ProjectenNAV[Bonus EPL])/[Gefactureerd + Open vorderingen]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d766bf0f-7671-5430-9f73-8ad561a27766
+
+	measure 'Delta omzet sales' = [Gefactureerd + Open vorderingen]-SUM(ProjectenNAV[Omzet Sales])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 722f0624-d92a-5e83-8b36-d86bd37d3443
+
+	measure 'Delta omzet sales %' = ([Gefactureerd + Open vorderingen]/SUM(ProjectenNAV[Omzet Sales]))-1
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 35491756-4d48-527e-8e64-7cbec262bac4
+
+	partition ProjectenNAV = entity
+		mode: directLake
+		source
+			entityName: dim_rapportproject
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

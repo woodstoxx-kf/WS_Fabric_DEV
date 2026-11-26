@@ -1,0 +1,80 @@
+/// Origineel: tabel 'Projectie Projecten'
+/// Bron: lh_gold.projectstatus.fct_projectie_dag (Direct Lake)
+/// Niet overgenomen kolommen: Verkoper, IPL, EPL, Project Type, Klantgroep
+table 'Projectie Projecten'
+	lineageTag: c6ed627c-78f8-539c-a1b0-57963810bbfb
+
+	column Projectnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: ac591af5-9f25-51f0-9acd-3cb14a95d576
+		sourceColumn: projectnummer
+
+	column Datum
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: e41cbc29-31f4-5383-83a1-bc8b9322cdab
+		sourceColumn: datum
+
+	column Omzet
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 50bde5e4-47fd-528e-9a5c-50c8b503e408
+		sourceColumn: omzet_projectie
+
+	column 'Resterende dagen'
+		dataType: double
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: dfd3eb0a-1b80-52c4-b410-73cb9a5c5f7f
+		sourceColumn: dagen_projectie
+
+	column key
+		dataType: string
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 2709180d-2e6e-5658-97cb-5f95ee6d9c65
+		sourceColumn: key
+
+	column is_achterstallig
+		dataType: boolean
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 0b4a5ebc-5edd-5b15-8fc2-8d8f6a6f836d
+		sourceColumn: is_achterstallig
+
+	column startdatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: a3506684-0da3-5aae-92aa-81311c3ba277
+		sourceColumn: startdatum
+
+	column stopdatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 827bad9c-5439-5f60-8c6c-158ecd545013
+		sourceColumn: stopdatum
+
+	column aantal_dagen
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 3308ead9-8aad-5ece-80c2-285a89a7672c
+		sourceColumn: aantal_dagen
+
+	column peildatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: a25fab55-5bb7-56b4-bf06-5e7b93cb5303
+		sourceColumn: peildatum
+
+	partition 'Projectie Projecten' = entity
+		mode: directLake
+		source
+			entityName: fct_projectie_dag
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

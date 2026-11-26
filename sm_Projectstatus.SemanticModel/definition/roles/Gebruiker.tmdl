@@ -1,0 +1,20 @@
+/// Beveiliging per gebruiker (F1-F5, 26/11/2026). Vervangt de 25 vaste rollen van het origineel.
+/// Rechten in lh_gold.projectstatus.security_* (gemaakt door nb_gold_security uit ref_security_* in nb_statische_lijsten).
+/// Leden van de werkruimte (beheerder, lid, bijdrager) zien altijd alles; gebruikers via de app of met leesrechten
+/// moeten in deze rol zitten (of in een groep die erin zit).
+role Gebruiker
+	modelPermission: read
+
+	tablePermission ProjectenNAV = [Key] IN CALCULATETABLE(VALUES(security_project[key]), security_project[email] = USERPRINCIPALNAME(), security_project[bereik] = "project")
+
+	tablePermission Bonusprojecten = [Key] IN CALCULATETABLE(VALUES(security_project[key]), security_project[email] = USERPRINCIPALNAME(), security_project[bereik] = "bonus")
+
+	tablePermission 'Woodstoxx Care' = IF(ISEMPTY(FILTER(ALL(security_care), security_care[email] = USERPRINCIPALNAME())), TRUE(), [Toegewezen aan] IN CALCULATETABLE(VALUES(security_care[toegewezen_aan]), security_care[email] = USERPRINCIPALNAME()))
+
+	tablePermission 'Pagina Beveiliging' = COALESCE(LOOKUPVALUE(security_user[mag_bum_paginas], security_user[email], USERPRINCIPALNAME()), FALSE())
+
+	tablePermission security_user = [email] = USERPRINCIPALNAME()
+
+	tablePermission security_project = [email] = USERPRINCIPALNAME()
+
+	tablePermission security_care = [email] = USERPRINCIPALNAME()

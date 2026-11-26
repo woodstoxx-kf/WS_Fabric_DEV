@@ -1,0 +1,133 @@
+/// Origineel: tabel 'Artikelen'
+/// Bron: lh_gold.projectstatus.dim_artikel (Direct Lake)
+table Artikelen
+	lineageTag: 317e206f-bef8-593f-93f7-bb415676fb70
+
+	column Bedrijf
+		dataType: string
+		summarizeBy: none
+		lineageTag: 86df3c45-a237-5fa0-9ee5-413d1c4a93a0
+		sourceColumn: bedrijf
+
+	column Key
+		dataType: string
+		summarizeBy: none
+		lineageTag: 35a55db7-9ed7-5a3f-a757-f11ea25dc3dd
+		sourceColumn: key
+
+	column Voorraad
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 93646a4f-a979-500a-be2c-ffa96e876ec2
+		sourceColumn: voorraad
+
+	column Nummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: e5d15b0d-e63e-57ef-9c2f-c85d4e5e60c6
+		sourceColumn: nummer
+
+	column 'Omschrijving 1'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 19923476-47ae-5de1-9801-544f2f20e388
+		sourceColumn: omschrijving_1
+
+	column 'Omschrijving 2'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8851d2b1-19b1-5906-a28c-d7b4de604474
+		sourceColumn: omschrijving_2
+
+	column Eenheid
+		dataType: string
+		summarizeBy: none
+		lineageTag: 87867149-ca88-51c5-9167-d9fa79951cff
+		sourceColumn: eenheid
+
+	column type
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8e586f9f-31df-5b55-b374-e9207f0009f2
+		sourceColumn: type
+
+	column Eenheidsprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: e29daea5-9d2f-541a-9e33-4e8b51e305c3
+		sourceColumn: eenheidsprijs
+
+	column Kostprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: a3f79ca8-1785-51e2-be10-2f3a3a47b514
+		sourceColumn: kostprijs
+
+	column Leverancier
+		dataType: string
+		summarizeBy: none
+		lineageTag: 066c0f20-3ecc-5446-bf52-574fb8c67a5e
+		sourceColumn: leverancier
+
+	column Geblokkeerd
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 96603798-04db-50bf-bd86-0c6f6bdadb01
+		sourceColumn: geblokkeerd
+
+	column 'Datum Laatste wijziging'
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 1df19d4e-4690-5a6c-ae3d-58127c5b6f61
+		sourceColumn: datum_laatste_wijziging
+
+	column 'Logistieke Eenheid'
+		dataType: string
+		summarizeBy: none
+		lineageTag: b67df0f5-5bae-57a0-83b0-0443f88da82c
+		sourceColumn: logistieke_eenheid
+
+	column Productgroep
+		dataType: string
+		summarizeBy: none
+		lineageTag: 85fc4adc-43c1-587a-b2db-09987845000e
+		sourceColumn: productgroep
+
+	column 'Type verwerking'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0ce2505e-66c9-5965-8fca-36d4fd6ec551
+		sourceColumn: type_verwerking
+
+	column calculatieprijs
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 45eb96fa-acc1-56d9-b077-41680b37974f
+		sourceColumn: calculatieprijs
+
+	column systemModifiedBy
+		dataType: string
+		summarizeBy: none
+		lineageTag: 13a4d04e-3ab8-5fdc-a1c8-d4ed79655f3a
+		sourceColumn: system_modified_by
+
+	column Artikelcategorie
+		dataType: string
+		summarizeBy: none
+		lineageTag: d14fb6cd-aa53-5ee5-8998-16a6406f3c3d
+		sourceColumn: artikelcategorie
+
+	column 'Gewijzigd Door'
+		dataType: string
+		summarizeBy: none
+		lineageTag: bf88658e-8111-512e-bc67-52a619561d08
+		sourceColumn: gewijzigd_door
+
+	partition Artikelen = entity
+		mode: directLake
+		source
+			entityName: dim_artikel
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

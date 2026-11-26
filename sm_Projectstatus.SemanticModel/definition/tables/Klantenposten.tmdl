@@ -1,0 +1,248 @@
+/// Origineel: tabel 'Klantenposten'
+/// Bron: lh_gold.projectstatus.fct_klantenpost (Direct Lake)
+table Klantenposten
+	lineageTag: a60a9708-76b3-5cdf-880d-4b87352d41c9
+
+	column Vervallen
+		dataType: string
+		summarizeBy: none
+		lineageTag: aca87a9e-1693-5221-acc4-1cc4630bea3d
+		sourceColumn: vervallen
+
+	column Leeftijd
+		dataType: string
+		summarizeBy: none
+		lineageTag: a57d3904-b43d-571e-86a6-c06de3ae4a1d
+		sourceColumn: leeftijd
+
+	column betalingstermijn
+		dataType: int64
+		summarizeBy: sum
+		lineageTag: 244e5779-f680-52f5-a314-9d9d34641f5b
+		sourceColumn: betalingstermijn
+
+	column 'Penaliteit Facturatie'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 38ffb851-2b44-5d7d-98bd-1b9bc4a780de
+		sourceColumn: penaliteit_facturatie
+
+	column 'Open/Afgesloten'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5a5834f7-88ea-592a-95b9-ea5a769e833e
+		sourceColumn: open_afgesloten
+
+	column 'Dagen tot penaliteit'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: e5ce0707-d5b5-5953-b658-e6fcd75ba283
+		sourceColumn: dagen_tot_penaliteit
+
+	column Bedrijf
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7a6167f2-47bd-5a37-9cfc-1217c2ecb610
+		sourceColumn: bedrijf
+
+	column 'Resterend bedrag'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 9fbceee9-879f-5e7a-9715-e1ebe210e58c
+		sourceColumn: resterend_bedrag
+
+	column Project
+		dataType: string
+		summarizeBy: none
+		lineageTag: f4c47c38-d6a7-56f3-be58-d4545b3d724b
+		sourceColumn: project
+
+	column Betalingsconditie
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1b706ddc-078a-5020-a552-12b91f23c5e3
+		sourceColumn: betalingsconditie
+
+	column Entry
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: a1147c53-c90e-53be-97b5-fd21578b5455
+		sourceColumn: entry
+
+	column Klantnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0e0ffe51-510e-5638-b1a8-cc7874cdd8c1
+		sourceColumn: klantnummer
+
+	column Boekingsdatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: c4c7eb55-3e91-5d56-a7db-ed4964d6ae8e
+		sourceColumn: boekingsdatum
+
+	column 'Document Type'
+		dataType: string
+		summarizeBy: none
+		lineageTag: d5b0a918-5fc5-589b-b464-3c82a7cc2096
+		sourceColumn: document_type
+
+	column 'Document Nummer'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 70f79c7d-3b82-59d3-a42b-c9a8e8f28fb9
+		sourceColumn: document_nummer
+
+	column Omschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: e208aa52-510c-52e6-b0a8-9a76e42277d8
+		sourceColumn: omschrijving
+
+	column Klant
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3550f8b7-ca4e-5cba-a9c5-cf30644f8f0c
+		sourceColumn: klant
+
+	column Verkoopbedrag
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 83dc971b-82d1-5458-ba0d-2bdf0c111fff
+		sourceColumn: verkoopbedrag
+
+	column Klantgroep
+		dataType: string
+		summarizeBy: none
+		lineageTag: 42481ce1-9aff-551b-91ba-3b19de88e5d7
+		sourceColumn: klantgroep
+
+	column Productgroep
+		dataType: string
+		summarizeBy: none
+		lineageTag: 68e18d26-5f1b-51cb-b8d8-d7601c60783e
+		sourceColumn: productgroep
+
+	column Verkoper
+		dataType: string
+		summarizeBy: none
+		lineageTag: c49eb5c7-d76c-5ff9-8609-39f3e5888dbd
+		sourceColumn: verkoper
+
+	column Gebruiker
+		dataType: string
+		summarizeBy: none
+		lineageTag: 54babab0-ef6d-580f-87ec-4f2e78152879
+		sourceColumn: gebruiker
+
+	column 'On Hold'
+		dataType: string
+		summarizeBy: none
+		lineageTag: bdb50883-5525-57fd-8d9c-58b43b80422f
+		sourceColumn: on_hold
+
+	column Open
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 54aa4d35-07d7-59a9-b048-c790f63bee70
+		sourceColumn: open
+
+	column Vervaldatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 0859cf61-0e47-5131-a645-d844ae4b29e6
+		sourceColumn: vervaldatum
+
+	column 'Datum Afgesloten'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 35eef606-a98b-5ed0-a190-ccaec42d7e57
+		sourceColumn: datum_afgesloten
+
+	column Documentdatum
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		lineageTag: 37cffad3-ef79-55d8-ab71-025e913d5cb9
+		sourceColumn: documentdatum
+
+	column Aanmaningsniveau
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 27534bed-7f3f-59d1-89c4-b1df6dfa378b
+		sourceColumn: aanmaningsniveau
+
+	column Vooruitbetaling
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 87761088-56b5-5152-b9ba-cdf32e8a44a0
+		sourceColumn: vooruitbetaling
+
+	column 'Bericht aan ontvanger'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 53b89eae-071b-59b6-b886-74aaabd3f8d4
+		sourceColumn: bericht_aan_ontvanger
+
+	column 'Oorspronkelijk bedrag'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: ad66ccb8-9d1a-529b-9eb9-2e9635475af1
+		sourceColumn: oorspronkelijk_bedrag
+
+	column DocumentKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: 084e0ff9-3048-5741-b21a-5a2aa781d85e
+		sourceColumn: document_key
+
+	column Betalingskey
+		dataType: string
+		summarizeBy: none
+		lineageTag: a529e599-76b3-572d-904c-eb8fb00b3d21
+		sourceColumn: betalingskey
+
+	column KlantKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: 98df8f69-657f-5e18-98e5-e4c37cb35e23
+		sourceColumn: klant_key
+
+	column peildatum
+		dataType: dateTime
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: b21deff8-1a37-513a-a2b9-590e5ec17271
+		sourceColumn: peildatum
+
+	measure 'Open Facturen' = ```
+			
+			var __lastVisibleDate = MAX(Kalender[Date])
+			var __result = 
+			    CALCULATE(
+			        SUM(Klantenposten[Oorspronkelijk bedrag]),
+			        KEEPFILTERS( Klantenposten[Boekingsdatum] <= __lastVisibleDate),
+			        Klantenposten[Datum Afgesloten]> __lastVisibleDate) 
+				+ CALCULATE( 
+			        SUM(Klantenposten[Resterend bedrag]),
+			        KEEPFILTERS( Klantenposten[Boekingsdatum] <= __lastVisibleDate),
+			        Klantenposten[Datum Afgesloten] = BLANK()) 
+			 return __result
+			```
+
+		lineageTag: 87da1d6e-d3fb-5cb6-b008-aa7c00ace773
+
+	partition Klantenposten = entity
+		mode: directLake
+		source
+			entityName: fct_klantenpost
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

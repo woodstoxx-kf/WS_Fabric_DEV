@@ -265,6 +265,16 @@ g = (g
         F.when(~niveau0, F.lit(0.0))
          .when(F.coalesce(F.col("aangepaste_marge") != 0, F.lit(False)), F.col("budget") * F.col("aangepaste_marge"))
          .otherwise(F.col("budget") * F.col("marge_pl_hoofdproject")))
+    # Marge (B25, 26/11/2026): origineel DAX-kolom IF(Marge Projectleider <> 0, Marge Projectleider / 100,
+    #   IF(Marge Verkoper <> 0, Marge Verkoper / 100, Marge[Waarde van Marge])). Twee aannames/afwijkingen:
+    #   - M had beide marges al door 100 gedeeld; de extra /100 gaf 0,0035 i.p.v. 0,35 (gecontroleerd in het origineel).
+    #     Hier zonder die tweede deling (zelfde fout als B16/B18).
+    #   - Marge[Waarde van Marge] is de What-if-measure (SELECTEDVALUE(Marge[Marge], 0.33)). In een berekende kolom is er
+    #     bij de refresh geen selectie, dus was dat altijd 0,33 (7.594 projecten in het origineel). Hier vast 0,33.
+    .withColumn("marge",
+        F.when(F.coalesce(F.col("marge_projectleider") != 0, F.lit(False)), F.col("marge_projectleider"))
+         .when(F.coalesce(F.col("marge_verkoper") != 0, F.lit(False)), F.col("marge_verkoper"))
+         .otherwise(F.lit(0.33)))
     # Nominale Marge sales = Omzet Sales x Marge Verkoper (eigen project)
     .withColumn("nominale_marge_sales", F.col("omzet_sales") * F.col("marge_verkoper"))
     # Delta orderentry/budget = Budget - Omzet Sales (BLANK telt als 0, beide leeg -> leeg)
@@ -508,7 +518,7 @@ g = (g
 # een ontbrekende join).
 
 NIEUWE_KOLOMMEN = [
-    "budget", "omzet_gefactureerd", "totaal_kosten_hoofdproject", "backorder",
+    "budget", "omzet_gefactureerd", "totaal_kosten_hoofdproject", "backorder", "marge",
     "marge_nc", "verschil_marge", "nominale_marge_pl", "nominale_marge_uitvoering", "nominale_marge_sales",
     "delta_orderentry_budget", "te_factureren",
     "voorziene_uren", "gepresteerde_uren", "resterende_uren", "optelling", "resterende_dagen2", "niet_ingeplande_dagen",
@@ -536,6 +546,15 @@ out = g.select(*p.columns, *NIEUWE_KOLOMMEN)
     .option("overwriteSchema", "true")
     .saveAsTable(SCHEMA + ".dim_bonusproject"))
 
+# dim_rapportproject (G1, 26/11/2026): de rijen van dim_project met is_rapport_project = de tabel 'ProjectenNAV' van het
+#   origineel (zonder MARKETING / R EN D / SAMPLE / INTERN). Het semantisch model houdt de originele tabelnaam ProjectenNAV,
+#   zodat de 265 visuals en de measures op die tabel dezelfde rijen zien als vroeger. Geen eigen logica.
+(spark.read.table(TARGET_TABLE).filter("is_rapport_project")
+    .write.format("delta")
+    .mode("overwrite")
+    .option("overwriteSchema", "true")
+    .saveAsTable(SCHEMA + ".dim_rapportproject"))
+
 # METADATA ********************
 
 # META {
@@ -551,6 +570,7 @@ n = res.count()
 print("silver dim_project:        ", p.count())
 print("gold dim_project:          ", n)
 print("gold dim_bonusproject:     ", spark.read.table(SCHEMA + ".dim_bonusproject").count(), "(= is_bonus_project)")
+print("gold dim_rapportproject:   ", spark.read.table(SCHEMA + ".dim_rapportproject").count(), "(= is_rapport_project)")
 print("  dubbele key (verwacht 0):", n - res.select("key").distinct().count())
 for v in ("is_rapport_project", "is_workload_project", "is_projectie_project"):
     print(f"  {v:24s}", res.filter(F.col(v)).count())

@@ -1,0 +1,160 @@
+/// Origineel: tabel 'BudgetPosten'
+/// Bron: lh_gold.projectstatus.fct_budgetpost (Direct Lake)
+table BudgetPosten
+	lineageTag: 66a281f0-25d3-5be7-85bc-5383db8608c7
+
+	column BudgetKey
+		dataType: string
+		summarizeBy: none
+		lineageTag: 28eb4c59-d7e7-5a11-94f6-c1423e817602
+		sourceColumn: budget_key
+
+	column Bedrijf
+		dataType: string
+		summarizeBy: none
+		lineageTag: b5fc1350-c2e0-512a-8cf3-f90c48a1e418
+		sourceColumn: bedrijf
+
+	column Hoofdproject
+		dataType: string
+		summarizeBy: none
+		lineageTag: 781e7664-bd46-5daa-a183-8ae5d63f89d4
+		sourceColumn: hoofdproject
+
+	column Creatiedatum
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 9a0bf11a-e309-5021-9487-97f0fbe656e2
+		sourceColumn: creatiedatum
+
+	column Budgetsleutel
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 8b2f8b27-6fe2-5323-8bc7-a5c757537bfb
+		sourceColumn: budgetsleutel
+
+	column 'Gecorrigeerd Bedrag'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: afe41134-5760-525c-9478-25df048008e7
+		sourceColumn: gecorrigeerd_bedrag
+
+	column Projectnummer
+		dataType: string
+		summarizeBy: none
+		lineageTag: 1ad79e88-0ad4-5f43-b664-4d0799df333a
+		sourceColumn: projectnummer
+
+	column Bewakingscode
+		dataType: string
+		summarizeBy: none
+		lineageTag: 65c0354e-d528-50e2-b7df-615256259155
+		sourceColumn: bewakingscode
+
+	column Bronsoort
+		dataType: string
+		summarizeBy: none
+		lineageTag: e9793a58-113d-51a0-9034-f001bdb7c337
+		sourceColumn: bronsoort
+
+	column 'Document Nr'
+		dataType: string
+		summarizeBy: none
+		lineageTag: ff36b665-5d34-5144-8c55-5878db184ced
+		sourceColumn: document_nr
+
+	column Omschrijving
+		dataType: string
+		summarizeBy: none
+		lineageTag: 65c4a011-a6e2-56e8-8b0d-4f4d0851f8e9
+		sourceColumn: omschrijving
+
+	column Aantal
+		dataType: double
+		summarizeBy: sum
+		lineageTag: 9a2788b1-87cd-5785-af50-b7b26a8ab99e
+		sourceColumn: aantal
+
+	column 'Budget Kosten'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: ca500ae8-caba-5902-8bb5-ddfbb0c0e7f3
+		sourceColumn: budget_kosten
+
+	column 'Budget Omzet'
+		dataType: double
+		summarizeBy: sum
+		lineageTag: daf616b5-3666-5030-982b-96dfdf712e03
+		sourceColumn: budget_omzet
+
+	column Type
+		dataType: string
+		summarizeBy: none
+		lineageTag: f479417c-0262-564e-9c23-c77584b57099
+		sourceColumn: type
+
+	column 'Omschrijving 2'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 02edc43d-013c-5ecd-982b-02f2bff9eab5
+		sourceColumn: omschrijving_2
+
+	column 'Meetstaat regel'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: c074e8e1-9437-5196-bb8a-dc3e9d8bcd44
+		sourceColumn: meetstaat_regel
+
+	column Meetstaatpost
+		dataType: string
+		summarizeBy: none
+		lineageTag: 49302b1b-cfae-5321-829d-7cb05fe4f2a7
+		sourceColumn: meetstaatpost
+
+	column Boekingsdatum
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		lineageTag: 1864deb7-4153-5859-97cb-cced6d5a5f4c
+		sourceColumn: boekingsdatum
+
+	column Key
+		dataType: string
+		summarizeBy: none
+		lineageTag: 69f148a6-d883-5d2e-ad67-c28b8c8d5650
+		sourceColumn: key
+
+	column Bedrag
+		dataType: double
+		summarizeBy: sum
+		lineageTag: b9572564-276e-5243-9415-b43498d0300a
+		sourceColumn: bedrag
+
+	column Deelproject
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		lineageTag: 13461d11-db33-5228-8b61-af05e3611f9d
+		sourceColumn: deelproject
+
+	column cmfrtJONo
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5938a66f-b51f-5a8d-a8f5-88642e16cfae
+		sourceColumn: cmfrtjono
+
+	column Middellijst
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		lineageTag: 0a8fa243-836b-56c4-b98d-fd01d607fcc6
+		sourceColumn: middellijst
+
+	partition BudgetPosten = entity
+		mode: directLake
+		source
+			entityName: fct_budgetpost
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'

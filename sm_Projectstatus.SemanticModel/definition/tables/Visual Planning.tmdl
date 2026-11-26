@@ -1,0 +1,85 @@
+/// Origineel: tabel 'Visual Planning'
+/// Bron: lh_gold.projectstatus.visual_planning (Direct Lake)
+table 'Visual Planning'
+	lineageTag: aff182a3-03eb-588e-a67b-34a7768f8fdb
+
+	column 'Start date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 20aa9eb5-8b58-5ce8-8e48-4cac532335ae
+		sourceColumn: start_date
+
+	column 'End date'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		lineageTag: 91a08e57-cb76-5f2c-80aa-8714f6938b24
+		sourceColumn: end_date
+
+	column 'Event type'
+		dataType: string
+		summarizeBy: none
+		lineageTag: ddb75ab1-40a2-557a-b2ff-216562ad2f82
+		sourceColumn: event_type
+
+	column Taaknaam
+		dataType: string
+		summarizeBy: none
+		lineageTag: fd03ed28-0723-5ddb-87c6-00b565a032ff
+		sourceColumn: taaknaam
+
+	column Projectnr
+		dataType: string
+		summarizeBy: none
+		lineageTag: cd81af76-e834-5cd0-b3ab-868fdac8c688
+		sourceColumn: projectnr
+
+	column Projecttype
+		dataType: string
+		summarizeBy: none
+		lineageTag: e05dd387-5a82-5ffb-a4a1-1007cfdc709a
+		sourceColumn: projecttype
+
+	column Ref
+		dataType: string
+		summarizeBy: none
+		lineageTag: 94a9666b-53e9-56fd-a8a0-7fe5d402401b
+		sourceColumn: ref
+
+	column 'PL(Naam)'
+		dataType: string
+		summarizeBy: none
+		lineageTag: fd01b9d0-7f48-5399-909f-3cb3cb34fe89
+		sourceColumn: pl_naam
+
+	column Resource
+		dataType: string
+		summarizeBy: none
+		lineageTag: a48642fe-4157-512a-9cb4-2cd239fefd26
+		sourceColumn: resource
+
+	column 'Resource Naam'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 232d37b2-8244-5346-8c44-71866d195340
+		sourceColumn: resource_naam
+
+	column 'Resource Group'
+		dataType: string
+		summarizeBy: none
+		lineageTag: 946e1ebf-d458-564d-9217-6da3ccee7549
+		sourceColumn: resource_group
+
+	column Note
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6d71e4ca-19bb-5b3f-8438-0917234c064e
+		sourceColumn: note
+
+	partition 'Visual Planning' = entity
+		mode: directLake
+		source
+			entityName: visual_planning
+			schemaName: projectstatus
+			expressionSource: 'DirectLake - lh_gold'
