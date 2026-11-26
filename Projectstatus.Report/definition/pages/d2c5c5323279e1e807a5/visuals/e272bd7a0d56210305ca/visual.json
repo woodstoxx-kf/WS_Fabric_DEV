@@ -3,9 +3,9 @@
   "name": "e272bd7a0d56210305ca",
   "position": {
     "x": 190.63829787234044,
-    "y": 62.249240121580549,
+    "y": 62.24924012158055,
     "z": 1000,
-    "height": 657.50759878419456,
+    "height": 657.5075987841946,
     "width": 1089.3617021276596,
     "tabOrder": 1000
   },
@@ -17,27 +17,16 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Projecten"
-                            }
-                          },
-                          "Name": "Variatie",
-                          "Property": "Datum Opstart"
-                        }
-                      },
-                      "Hierarchy": "Datumhiërarchie"
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
                     }
                   },
-                  "Level": "Maand"
+                  "Property": "maandnaam_opstart"
                 }
               },
-              "queryRef": "Projecten.Datum Opstart.Variatie.Datumhiërarchie.Maand",
+              "queryRef": "ProjectenNAV.maandnaam_opstart",
               "nativeQueryRef": "Datum Opstart Maand",
               "active": true
             }
@@ -47,27 +36,16 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Projecten"
-                            }
-                          },
-                          "Name": "Variatie",
-                          "Property": "Datum Opstart"
-                        }
-                      },
-                      "Hierarchy": "Datumhiërarchie"
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
                     }
                   },
-                  "Level": "Jaar"
+                  "Property": "jaar_opstart"
                 }
               },
-              "queryRef": "Projecten.Datum Opstart.Variatie.Datumhiërarchie.Jaar",
+              "queryRef": "ProjectenNAV.jaar_opstart",
               "nativeQueryRef": "Datum Opstart Jaar"
             }
           ]
@@ -81,7 +59,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Projecten"
+                          "Entity": "ProjectenNAV"
                         }
                       },
                       "Property": "Projectnummer"
@@ -90,7 +68,7 @@
                   "Function": 2
                 }
               },
-              "queryRef": "CountNonNull(Projecten.Projectnummer)",
+              "queryRef": "CountNonNull(ProjectenNAV.Projectnummer)",
               "nativeQueryRef": "Totaal van Projectnummer1"
             }
           ]
@@ -124,10 +102,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LocalDateTable_d518c45a-10de-4d9c-af27-0c828f28c6ef"
+                            "Entity": "ProjectenNAV"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "jaar_opstart"
                       }
                     },
                     "Right": {
@@ -166,10 +144,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LocalDateTable_d518c45a-10de-4d9c-af27-0c828f28c6ef"
+                            "Entity": "ProjectenNAV"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "jaar_opstart"
                       }
                     },
                     "Right": {
@@ -208,10 +186,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LocalDateTable_d518c45a-10de-4d9c-af27-0c828f28c6ef"
+                            "Entity": "ProjectenNAV"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "jaar_opstart"
                       }
                     },
                     "Right": {
@@ -250,10 +228,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LocalDateTable_d518c45a-10de-4d9c-af27-0c828f28c6ef"
+                            "Entity": "ProjectenNAV"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "jaar_opstart"
                       }
                     },
                     "Right": {
@@ -317,24 +295,13 @@
       {
         "name": "774f9c23cab2869888e4",
         "field": {
-          "HierarchyLevel": {
+          "Column": {
             "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Projecten"
-                      }
-                    },
-                    "Name": "Variatie",
-                    "Property": "Datum Opstart"
-                  }
-                },
-                "Hierarchy": "Datumhiërarchie"
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
               }
             },
-            "Level": "Jaar"
+            "Property": "jaar_opstart"
           }
         },
         "type": "Categorical",
@@ -343,7 +310,7 @@
           "From": [
             {
               "Name": "l",
-              "Entity": "LocalDateTable_d518c45a-10de-4d9c-af27-0c828f28c6ef",
+              "Entity": "ProjectenNAV",
               "Type": 0
             }
           ],
@@ -359,7 +326,7 @@
                             "Source": "l"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "jaar_opstart"
                       }
                     }
                   ],
@@ -387,99 +354,64 @@
                     ]
                   ]
                 }
-              },
-              "Annotations": {
-                "filterExpressionMetadata": {
-                  "expressions": [
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "fabricWorkloadFilter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
+              }
+            },
+            "Property": "is_workload_project"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProjectenNAV",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
                     {
-                      "HierarchyLevel": {
+                      "Column": {
                         "Expression": {
-                          "Hierarchy": {
-                            "Expression": {
-                              "PropertyVariationSource": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Entity": "Projecten"
-                                  }
-                                },
-                                "Name": "Variatie",
-                                "Property": "Datum Opstart"
-                              }
-                            },
-                            "Hierarchy": "Datumhiërarchie"
+                          "SourceRef": {
+                            "Source": "p"
                           }
                         },
-                        "Level": "Jaar"
+                        "Property": "is_workload_project"
                       }
                     }
                   ],
-                  "decomposedIdentities": {
-                    "values": [
-                      [
-                        {
-                          "0": [
-                            {
-                              "Literal": {
-                                "Value": "2023L"
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      [
-                        {
-                          "0": [
-                            {
-                              "Literal": {
-                                "Value": "2024L"
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      [
-                        {
-                          "0": [
-                            {
-                              "Literal": {
-                                "Value": "2025L"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    ],
-                    "columns": [
+                  "Values": [
+                    [
                       {
-                        "value": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "LocalDateTable_d518c45a-10de-4d9c-af27-0c828f28c6ef"
-                              }
-                            },
-                            "Property": "Jaar"
-                          }
+                        "Literal": {
+                          "Value": "true"
                         }
                       }
                     ]
-                  },
-                  "valueMap": [
-                    {
-                      "0": "2023"
-                    },
-                    {
-                      "0": "2024"
-                    },
-                    {
-                      "0": "2025"
-                    }
                   ]
                 }
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       }
     ]
   },

@@ -3,9 +3,9 @@
   "name": "f9bc492a3400fb472570",
   "position": {
     "x": 190.63829787234044,
-    "y": 62.249240121580549,
+    "y": 62.24924012158055,
     "z": 6000,
-    "height": 657.50759878419456,
+    "height": 657.5075987841946,
     "width": 1089.3617021276596,
     "tabOrder": 6000
   },
@@ -17,27 +17,16 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Projectie Planning"
-                            }
-                          },
-                          "Name": "Variatie",
-                          "Property": "Datum"
-                        }
-                      },
-                      "Hierarchy": "Datumhiërarchie"
+                    "SourceRef": {
+                      "Entity": "Kalender"
                     }
                   },
-                  "Level": "Maand"
+                  "Property": "MonthNameLong"
                 }
               },
-              "queryRef": "Projectie Planning.Datum.Variatie.Datumhiërarchie.Maand",
+              "queryRef": "Kalender.MonthNameLong",
               "nativeQueryRef": "Datum Maand",
               "active": true
             }
@@ -47,27 +36,16 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Projectie Planning"
-                            }
-                          },
-                          "Name": "Variatie",
-                          "Property": "Datum"
-                        }
-                      },
-                      "Hierarchy": "Datumhiërarchie"
+                    "SourceRef": {
+                      "Entity": "Kalender"
                     }
                   },
-                  "Level": "Jaar"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "Projectie Planning.Datum.Variatie.Datumhiërarchie.Jaar",
+              "queryRef": "Kalender.Year",
               "nativeQueryRef": "Datum Jaar"
             }
           ]
@@ -124,10 +102,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LocalDateTable_867fcdd5-18c9-42f5-aacd-4aee26d6603b"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -166,10 +144,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LocalDateTable_867fcdd5-18c9-42f5-aacd-4aee26d6603b"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -208,10 +186,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "LocalDateTable_867fcdd5-18c9-42f5-aacd-4aee26d6603b"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -275,24 +253,13 @@
       {
         "name": "20f50b3df359bdc45c55",
         "field": {
-          "HierarchyLevel": {
+          "Column": {
             "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Projectie Planning"
-                      }
-                    },
-                    "Name": "Variatie",
-                    "Property": "Datum"
-                  }
-                },
-                "Hierarchy": "Datumhiërarchie"
+              "SourceRef": {
+                "Entity": "Kalender"
               }
             },
-            "Level": "Jaar"
+            "Property": "Year"
           }
         },
         "type": "Advanced"

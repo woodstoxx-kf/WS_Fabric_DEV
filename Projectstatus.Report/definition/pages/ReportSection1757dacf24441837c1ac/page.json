@@ -8,21 +8,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter7b34cfcc4b86800c49aa",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "AankoopPosten"
-              }
-            },
-            "Property": "Document Nr."
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
         "name": "Filter0dc8b7304ea1ca881bd3",
         "field": {
           "Column": {
@@ -47,21 +32,6 @@
               }
             },
             "Property": "Hoofdproject"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
-        "name": "Filterdcd99f6040bbe3975c50",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "AankoopPosten"
-              }
-            },
-            "Property": "Created_By"
           }
         },
         "type": "Categorical",

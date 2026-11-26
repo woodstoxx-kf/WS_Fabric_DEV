@@ -186,37 +186,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "Filtere65075fdc9d44adb6d20",
-        "ordinal": 6,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status_Hoofdproject"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
       }
     ],
     "filterSortOrder": "Custom"

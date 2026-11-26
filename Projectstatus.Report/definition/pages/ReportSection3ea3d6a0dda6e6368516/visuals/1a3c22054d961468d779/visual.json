@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 7000,
-    "height": 59.772036474164139,
+    "height": 59.77203647416414,
     "width": 166.73252279635258,
     "tabOrder": 7000
   },
@@ -17,27 +17,16 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Bonusprojecten"
-                            }
-                          },
-                          "Name": "Variatie",
-                          "Property": "Datum CA Hoofdproject"
-                        }
-                      },
-                      "Hierarchy": "Datumhiërarchie"
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
                     }
                   },
-                  "Level": "Jaar"
+                  "Property": "jaar_ca_hoofdproject"
                 }
               },
-              "queryRef": "Bonusprojecten.Datum CA Hoofdproject.Variatie.Datumhiërarchie.Jaar",
+              "queryRef": "Bonusprojecten.jaar_ca_hoofdproject",
               "nativeQueryRef": "Datum CA Hoofdproject Jaar",
               "active": true
             }
@@ -48,24 +37,13 @@
         "sort": [
           {
             "field": {
-              "HierarchyLevel": {
+              "Column": {
                 "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "PropertyVariationSource": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Bonusprojecten"
-                          }
-                        },
-                        "Name": "Variatie",
-                        "Property": "Datum CA Hoofdproject"
-                      }
-                    },
-                    "Hierarchy": "Datumhiërarchie"
+                  "SourceRef": {
+                    "Entity": "Bonusprojecten"
                   }
                 },
-                "Level": "Jaar"
+                "Property": "jaar_ca_hoofdproject"
               }
             },
             "direction": "Ascending"
@@ -115,7 +93,7 @@
                 "From": [
                   {
                     "Name": "l",
-                    "Entity": "LocalDateTable_31001c34-4158-40e2-b6b4-1cbb49e493db",
+                    "Entity": "Bonusprojecten",
                     "Type": 0
                   }
                 ],
@@ -131,7 +109,7 @@
                                   "Source": "l"
                                 }
                               },
-                              "Property": "Jaar"
+                              "Property": "jaar_ca_hoofdproject"
                             }
                           }
                         ],
@@ -143,67 +121,6 @@
                               }
                             }
                           ]
-                        ]
-                      }
-                    },
-                    "Annotations": {
-                      "filterExpressionMetadata": {
-                        "expressions": [
-                          {
-                            "HierarchyLevel": {
-                              "Expression": {
-                                "Hierarchy": {
-                                  "Expression": {
-                                    "PropertyVariationSource": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "Bonusprojecten"
-                                        }
-                                      },
-                                      "Name": "Variatie",
-                                      "Property": "Datum CA Hoofdproject"
-                                    }
-                                  },
-                                  "Hierarchy": "Datumhiërarchie"
-                                }
-                              },
-                              "Level": "Jaar"
-                            }
-                          }
-                        ],
-                        "decomposedIdentities": {
-                          "values": [
-                            [
-                              {
-                                "0": [
-                                  {
-                                    "Literal": {
-                                      "Value": "2026L"
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          ],
-                          "columns": [
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "LocalDateTable_31001c34-4158-40e2-b6b4-1cbb49e493db"
-                                    }
-                                  },
-                                  "Property": "Jaar"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        "valueMap": [
-                          {
-                            "0": "2026"
-                          }
                         ]
                       }
                     }
@@ -222,24 +139,13 @@
       {
         "name": "671bf5d3d470b9a83eaa",
         "field": {
-          "HierarchyLevel": {
+          "Column": {
             "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Bonusprojecten"
-                      }
-                    },
-                    "Name": "Variatie",
-                    "Property": "Datum CA Hoofdproject"
-                  }
-                },
-                "Hierarchy": "Datumhiërarchie"
+              "SourceRef": {
+                "Entity": "Bonusprojecten"
               }
             },
-            "Level": "Jaar"
+            "Property": "jaar_ca_hoofdproject"
           }
         },
         "type": "Advanced",
@@ -258,24 +164,13 @@
                 "Comparison": {
                   "ComparisonKind": 2,
                   "Left": {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "b"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Datum CA Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Source": "b"
                         }
                       },
-                      "Level": "Jaar"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   },
                   "Right": {

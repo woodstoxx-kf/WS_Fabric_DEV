@@ -6,7 +6,7 @@
     "y": 346.26139817629183,
     "z": 2000,
     "height": 168.26747720364742,
-    "width": 671.12462006079033,
+    "width": 671.1246200607903,
     "tabOrder": 2000
   },
   "visual": {
@@ -172,43 +172,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "Filter6c71a61474b0a2e0ac28",
-        "ordinal": 0,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "ProjectenNAV"
-                  }
-                },
-                "Property": "JobKey"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
-        "name": "Filter018e5d7da8bb0eabbe10",
-        "ordinal": 1,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "RelativeDate",
-        "howCreated": "User"
-      },
       {
         "name": "Filter715cd22b63b330020066",
         "ordinal": 2,

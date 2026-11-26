@@ -3,9 +3,9 @@
   "name": "f3c3a83e08ea8b3b3dd7",
   "position": {
     "x": 0,
-    "y": 89.318755256518088,
+    "y": 89.31875525651809,
     "z": 5000,
-    "height": 631.77737881508074,
+    "height": 631.7773788150807,
     "width": 1799.9999999999998,
     "tabOrder": 7000
   },
@@ -1664,22 +1664,6 @@
               }
             },
             "Property": "Totaal Open vorderingsstaten"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
-        "name": "Filterf119ad4c5e3b0193017b",
-        "ordinal": 23,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measures 1"
-              }
-            },
-            "Property": "Verwachte kosten"
           }
         },
         "type": "Advanced",

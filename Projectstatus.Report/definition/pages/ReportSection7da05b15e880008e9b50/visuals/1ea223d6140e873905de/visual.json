@@ -81,12 +81,12 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Gemiddelde vorig Jaar"
+                  "Property": "Gemiddelde vorig jaar"
                 }
               },
               "queryRef": "Measures 1.Totaal huidig Jaar",
-              "nativeQueryRef": "Gemiddelde 20251",
-              "displayName": "Gemiddelde 2025"
+              "nativeQueryRef": "Gemiddelde vorig jaar",
+              "displayName": "Gemiddelde vorig jaar"
             },
             {
               "field": {
@@ -96,12 +96,12 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Gemiddelde huidig Jaar"
+                  "Property": "Gemiddelde huidig jaar"
                 }
               },
-              "queryRef": "Measures 1.Gemiddelde huidig Jaar",
-              "nativeQueryRef": "Gemiddelde 2026",
-              "displayName": "Gemiddelde 2026"
+              "queryRef": "Measures 1.Gemiddelde huidig jaar",
+              "nativeQueryRef": "Gemiddelde huidig jaar",
+              "displayName": "Gemiddelde huidig jaar"
             },
             {
               "field": {
@@ -111,11 +111,11 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Projectie + gepresteerd 2026"
+                  "Property": "Projectie + gepresteerd huidig jaar"
                 }
               },
-              "queryRef": "Measures 1.Projectie + gepresteerd 2026",
-              "nativeQueryRef": "Projectie + gepresteerd 2026"
+              "queryRef": "Measures 1.Projectie + gepresteerd huidig jaar",
+              "nativeQueryRef": "Projectie + gepresteerd huidig jaar"
             },
             {
               "field": {
@@ -125,11 +125,11 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Projectie + gepresteerd 2027"
+                  "Property": "Projectie + gepresteerd volgend jaar"
                 }
               },
-              "queryRef": "Measures 1.Projectie + gepresteerd 2027",
-              "nativeQueryRef": "Projectie + gepresteerd 2027"
+              "queryRef": "Measures 1.Projectie + gepresteerd volgend jaar",
+              "nativeQueryRef": "Projectie + gepresteerd volgend jaar"
             }
           ]
         }
@@ -188,10 +188,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -232,10 +232,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -385,7 +385,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Gemiddelde huidig Jaar"
+            "metadata": "Measures 1.Gemiddelde huidig jaar"
           }
         },
         {
@@ -399,7 +399,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Projectie + gepresteerd 2026"
+            "metadata": "Measures 1.Projectie + gepresteerd huidig jaar"
           }
         }
       ],
@@ -456,10 +456,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -498,10 +498,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -540,10 +540,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -582,10 +582,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -741,7 +741,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Projectie + gepresteerd 2026"
+            "metadata": "Measures 1.Projectie + gepresteerd huidig jaar"
           }
         }
       ],
@@ -768,7 +768,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Projectie + gepresteerd 2026"
+            "metadata": "Measures 1.Projectie + gepresteerd huidig jaar"
           }
         }
       ],

@@ -1445,22 +1445,6 @@
         "howCreated": "User"
       },
       {
-        "name": "Filterf119ad4c5e3b0193017b",
-        "ordinal": 23,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measures 1"
-              }
-            },
-            "Property": "Verwachte kosten"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
         "name": "Filterf2e9d104b90179035a21",
         "ordinal": 24,
         "field": {

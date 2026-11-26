@@ -185,37 +185,6 @@
         "howCreated": "Drillthrough"
       },
       {
-        "name": "Filter8a9a0a525e50aba0bcc2",
-        "ordinal": 9,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Klantnaam"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
         "name": "Filter99ce03c0b269e95a1caa",
         "ordinal": 10,
         "field": {

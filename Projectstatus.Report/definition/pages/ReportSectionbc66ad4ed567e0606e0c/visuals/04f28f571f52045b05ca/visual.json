@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "04f28f571f52045b05ca",
   "position": {
-    "x": 671.69620253164555,
+    "x": 671.6962025316456,
     "y": 0,
     "z": 8000,
     "height": 199.59493670886073,
-    "width": 607.89873417721515
+    "width": 607.8987341772151
   },
   "visual": {
     "visualType": "pivotTable",
@@ -116,10 +116,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Projectie v2"
+                "Entity": "Kalender"
               }
             },
-            "Property": "Maand"
+            "Property": "MonthNameLong"
           }
         },
         "type": "Categorical",

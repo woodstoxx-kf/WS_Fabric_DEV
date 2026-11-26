@@ -5,7 +5,7 @@
     "x": 510.38393557617474,
     "y": 101.23639317557021,
     "z": 28000,
-    "height": 82.313231323132314,
+    "height": 82.31323132313231,
     "width": 136.72367236723673,
     "tabOrder": 28000
   },
@@ -23,10 +23,10 @@
                       "Entity": "ProjectenNAV"
                     }
                   },
-                  "Property": "Datum CA Hoofdproject"
+                  "Property": "jaar_ca_hoofdproject"
                 }
               },
-              "queryRef": "ProjectenNAV.Datum CA Hoofdproject.Variatie.Datumhiërarchie.Jaar",
+              "queryRef": "ProjectenNAV.jaar_ca_hoofdproject",
               "active": true
             }
           ]
@@ -77,7 +77,7 @@
                 "From": [
                   {
                     "Name": "l",
-                    "Entity": "LocalDateTable_3ad1d728-8579-4afa-964d-cc11b4bf8ad2",
+                    "Entity": "ProjectenNAV",
                     "Type": 0
                   }
                 ],
@@ -93,7 +93,7 @@
                                   "Source": "l"
                                 }
                               },
-                              "Property": "Jaar"
+                              "Property": "jaar_ca_hoofdproject"
                             }
                           }
                         ],
@@ -105,56 +105,6 @@
                               }
                             }
                           ]
-                        ]
-                      }
-                    },
-                    "Annotations": {
-                      "filterExpressionMetadata": {
-                        "expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "ProjectenNAV"
-                                }
-                              },
-                              "Property": "Datum CA Hoofdproject"
-                            }
-                          }
-                        ],
-                        "decomposedIdentities": {
-                          "values": [
-                            [
-                              {
-                                "0": [
-                                  {
-                                    "Literal": {
-                                      "Value": "2024L"
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          ],
-                          "columns": [
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "LocalDateTable_3ad1d728-8579-4afa-964d-cc11b4bf8ad2"
-                                    }
-                                  },
-                                  "Property": "Jaar"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        "valueMap": [
-                          {
-                            "0": "2024"
-                          }
                         ]
                       }
                     }

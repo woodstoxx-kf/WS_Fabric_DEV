@@ -360,22 +360,6 @@
         "howCreated": "Drillthrough"
       },
       {
-        "name": "Filterc20e53707a0c3962cde4",
-        "ordinal": 8,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
         "name": "Filtercb227b2c0e0ced384534",
         "ordinal": 9,
         "field": {
@@ -386,22 +370,6 @@
               }
             },
             "Property": "Datum Commercieel Afgesloten"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
-        "name": "Filter25179ca60769e2b61277",
-        "ordinal": 10,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Job_Type_Code"
           }
         },
         "type": "Categorical",
@@ -528,37 +496,6 @@
         },
         "type": "RelativeDate",
         "howCreated": "Drillthrough"
-      },
-      {
-        "name": "transientFilter1",
-        "ordinal": 15,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "requireSingleSelect": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
       }
     ],
     "filterSortOrder": "Custom"

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "ce8a4ecbd605d15b0c05",
   "position": {
-    "x": 185.92405063291139,
+    "x": 185.9240506329114,
     "y": 0,
     "z": 6000,
     "height": 210.53164556962022,
@@ -19,13 +19,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Projectie v2"
+                      "Entity": "Kalender"
                     }
                   },
-                  "Property": "Maand"
+                  "Property": "MonthNameLong"
                 }
               },
-              "queryRef": "Projectie v2.Maand",
+              "queryRef": "Kalender.MonthNameLong",
               "active": true
             }
           ]
@@ -37,13 +37,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Projectie v2"
+                      "Entity": "Kalender"
                     }
                   },
-                  "Property": "Jaar"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "Projectie v2.Jaar"
+              "queryRef": "Kalender.Year"
             }
           ]
         },
@@ -75,10 +75,10 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Gemiddelde vorig Jaar"
+                  "Property": "Gemiddelde vorig jaar"
                 }
               },
-              "queryRef": "Projectie v2.Totaal huidig Jaar",
+              "queryRef": "Measures 1.Totaal huidig Jaar",
               "nativeQueryRef": "Gemiddelde",
               "displayName": "Gemiddelde"
             }
@@ -92,10 +92,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Projectie v2"
+                    "Entity": "Kalender"
                   }
                 },
-                "Property": "Maand"
+                "Property": "MonthNameLong"
               }
             },
             "direction": "Ascending"
@@ -157,10 +157,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -199,10 +199,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -241,10 +241,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -283,10 +283,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -316,7 +316,7 @@
             }
           },
           "selector": {
-            "metadata": "Projectie v2.Totaal huidig Jaar"
+            "metadata": "Measures 1.Totaal huidig Jaar"
           }
         }
       ],
@@ -359,10 +359,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Projectie v2"
+                "Entity": "Kalender"
               }
             },
-            "Property": "Maand"
+            "Property": "MonthNameLong"
           }
         },
         "type": "Categorical",
@@ -371,7 +371,7 @@
           "From": [
             {
               "Name": "p",
-              "Entity": "Projectie v2",
+              "Entity": "Kalender",
               "Type": 0
             }
           ],
@@ -389,7 +389,7 @@
                                 "Source": "p"
                               }
                             },
-                            "Property": "Maand"
+                            "Property": "MonthNameLong"
                           }
                         }
                       ],
@@ -431,10 +431,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Projectie v2"
+                "Entity": "Kalender"
               }
             },
-            "Property": "Jaar"
+            "Property": "Year"
           }
         },
         "type": "Advanced",
@@ -443,7 +443,7 @@
           "From": [
             {
               "Name": "p",
-              "Entity": "Projectie v2",
+              "Entity": "Kalender",
               "Type": 0
             }
           ],
@@ -459,7 +459,7 @@
                           "Source": "p"
                         }
                       },
-                      "Property": "Jaar"
+                      "Property": "Year"
                     }
                   },
                   "Right": {

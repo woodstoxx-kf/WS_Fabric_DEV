@@ -5,7 +5,7 @@
     "x": 0,
     "y": 1010.6531049250536,
     "z": 35000,
-    "height": 479.60385438972168,
+    "height": 479.6038543897217,
     "width": 1548.3404710920772,
     "tabOrder": 34000
   },
@@ -77,11 +77,11 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Totaal kosten 2026"
+                  "Property": "Totaal kosten huidig jaar"
                 }
               },
-              "queryRef": "Measures 1.Totaal kosten 2026",
-              "nativeQueryRef": "Totaal kosten 2026"
+              "queryRef": "Measures 1.Totaal kosten huidig jaar",
+              "nativeQueryRef": "Totaal kosten huidig jaar"
             },
             {
               "field": {
@@ -91,11 +91,11 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Projectie + omzet 2026"
+                  "Property": "Projectie + omzet huidig jaar"
                 }
               },
-              "queryRef": "Measures 1.Projectie + omzet 2026",
-              "nativeQueryRef": "Projectie + omzet 2026"
+              "queryRef": "Measures 1.Projectie + omzet huidig jaar",
+              "nativeQueryRef": "Projectie + omzet huidig jaar"
             },
             {
               "field": {
@@ -105,11 +105,11 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Projectie + omzet 2027"
+                  "Property": "Projectie + omzet volgend jaar"
                 }
               },
-              "queryRef": "Measures 1.Projectie + omzet 2027",
-              "nativeQueryRef": "Projectie + omzet 2027"
+              "queryRef": "Measures 1.Projectie + omzet volgend jaar",
+              "nativeQueryRef": "Projectie + omzet volgend jaar"
             }
           ]
         }
@@ -361,7 +361,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Projectie + omzet 2026"
+            "metadata": "Measures 1.Projectie + omzet huidig jaar"
           }
         }
       ],
@@ -528,7 +528,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Projectie + omzet 2026"
+            "metadata": "Measures 1.Projectie + omzet huidig jaar"
           }
         },
         {
@@ -547,7 +547,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Totaal kosten 2026"
+            "metadata": "Measures 1.Totaal kosten huidig jaar"
           }
         },
         {
@@ -566,7 +566,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures 1.Projectie + omzet 2027"
+            "metadata": "Measures 1.Projectie + omzet volgend jaar"
           }
         }
       ]
@@ -691,7 +691,7 @@
                 "Entity": "Measures 1"
               }
             },
-            "Property": "Projectie + omzet 2024"
+            "Property": "Projectie + omzet 2 jaar terug"
           }
         },
         "type": "Advanced",
@@ -707,7 +707,7 @@
                 "Entity": "Measures 1"
               }
             },
-            "Property": "Projectie + omzet 2025"
+            "Property": "Projectie + omzet vorig jaar"
           }
         },
         "type": "Advanced",
@@ -723,7 +723,7 @@
                 "Entity": "Measures 1"
               }
             },
-            "Property": "Totaal kosten 2025"
+            "Property": "Totaal kosten vorig jaar"
           }
         },
         "type": "Advanced",

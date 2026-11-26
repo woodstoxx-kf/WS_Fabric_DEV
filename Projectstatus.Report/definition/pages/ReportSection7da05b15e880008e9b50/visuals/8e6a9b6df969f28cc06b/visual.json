@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "8e6a9b6df969f28cc06b",
   "position": {
-    "x": 756.09756097560967,
+    "x": 756.0975609756097,
     "y": 116.21499548328816,
     "z": 46000,
-    "height": 81.210478771454376,
+    "height": 81.21047877145438,
     "width": 140.01806684733512,
     "tabOrder": 45000
   },
@@ -17,27 +17,16 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "ProjectenNAV"
-                            }
-                          },
-                          "Name": "Variatie",
-                          "Property": "Datum CA Hoofdproject"
-                        }
-                      },
-                      "Hierarchy": "Datumhiërarchie"
+                    "SourceRef": {
+                      "Entity": "ProjectenNAV"
                     }
                   },
-                  "Level": "Jaar"
+                  "Property": "jaar_ca_hoofdproject"
                 }
               },
-              "queryRef": "ProjectenNAV.Datum CA Hoofdproject.Variatie.Datumhiërarchie.Jaar1",
+              "queryRef": "ProjectenNAV.jaar_ca_hoofdproject1",
               "nativeQueryRef": "Datum CA Hoofdproject Jaar",
               "active": true
             }
@@ -48,24 +37,13 @@
         "sort": [
           {
             "field": {
-              "HierarchyLevel": {
+              "Column": {
                 "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "PropertyVariationSource": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "ProjectenNAV"
-                          }
-                        },
-                        "Name": "Variatie",
-                        "Property": "Datum CA Hoofdproject"
-                      }
-                    },
-                    "Hierarchy": "Datumhiërarchie"
+                  "SourceRef": {
+                    "Entity": "ProjectenNAV"
                   }
                 },
-                "Level": "Jaar"
+                "Property": "jaar_ca_hoofdproject"
               }
             },
             "direction": "Ascending"
@@ -115,7 +93,7 @@
                 "From": [
                   {
                     "Name": "l",
-                    "Entity": "LocalDateTable_d1c5d71d-ecb1-48a6-b082-3ae80eb8ad73",
+                    "Entity": "ProjectenNAV",
                     "Type": 0
                   }
                 ],
@@ -131,7 +109,7 @@
                                   "Source": "l"
                                 }
                               },
-                              "Property": "Jaar"
+                              "Property": "jaar_ca_hoofdproject"
                             }
                           }
                         ],
@@ -143,67 +121,6 @@
                               }
                             }
                           ]
-                        ]
-                      }
-                    },
-                    "Annotations": {
-                      "filterExpressionMetadata": {
-                        "expressions": [
-                          {
-                            "HierarchyLevel": {
-                              "Expression": {
-                                "Hierarchy": {
-                                  "Expression": {
-                                    "PropertyVariationSource": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "ProjectenNAV"
-                                        }
-                                      },
-                                      "Name": "Variatie",
-                                      "Property": "Datum CA Hoofdproject"
-                                    }
-                                  },
-                                  "Hierarchy": "Datumhiërarchie"
-                                }
-                              },
-                              "Level": "Jaar"
-                            }
-                          }
-                        ],
-                        "decomposedIdentities": {
-                          "values": [
-                            [
-                              {
-                                "0": [
-                                  {
-                                    "Literal": {
-                                      "Value": "2026L"
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          ],
-                          "columns": [
-                            {
-                              "value": {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "LocalDateTable_d1c5d71d-ecb1-48a6-b082-3ae80eb8ad73"
-                                    }
-                                  },
-                                  "Property": "Jaar"
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        "valueMap": [
-                          {
-                            "0": "2026"
-                          }
                         ]
                       }
                     }
@@ -247,24 +164,13 @@
       {
         "name": "e4c4782a30fd9a16faf6",
         "field": {
-          "HierarchyLevel": {
+          "Column": {
             "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "ProjectenNAV"
-                      }
-                    },
-                    "Name": "Variatie",
-                    "Property": "Datum CA Hoofdproject"
-                  }
-                },
-                "Hierarchy": "Datumhiërarchie"
+              "SourceRef": {
+                "Entity": "ProjectenNAV"
               }
             },
-            "Level": "Jaar"
+            "Property": "jaar_ca_hoofdproject"
           }
         },
         "type": "Advanced",
@@ -283,24 +189,13 @@
                 "Comparison": {
                   "ComparisonKind": 2,
                   "Left": {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "p"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Datum CA Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Source": "p"
                         }
                       },
-                      "Level": "Jaar"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   },
                   "Right": {

@@ -5,7 +5,7 @@
     "x": 0,
     "y": 63.632218844984806,
     "z": 0,
-    "height": 657.01666666666665,
+    "height": 657.0166666666667,
     "width": 1580,
     "tabOrder": 6000
   },
@@ -1660,22 +1660,6 @@
         "howCreated": "User"
       },
       {
-        "name": "b6c58c18e49d2ecefd8a",
-        "ordinal": 10,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measures 1"
-              }
-            },
-            "Property": "Verwachte kosten"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
         "name": "a1d820a73426c5de2c75",
         "ordinal": 11,
         "field": {
@@ -1825,22 +1809,6 @@
           }
         },
         "type": "Advanced"
-      },
-      {
-        "name": "bbb40f16da257bfe4998",
-        "ordinal": 20,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Verkopercode"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
       },
       {
         "name": "19c57f7b05f6dff5a7fa",

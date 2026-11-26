@@ -3,10 +3,10 @@
   "name": "d34787b6e61087ee25dd",
   "position": {
     "x": 216.270337922403,
-    "y": 88.310387984981219,
+    "y": 88.31038798498122,
     "z": 2000,
-    "height": 631.68961201501872,
-    "width": 760.55068836045052,
+    "height": 631.6896120150187,
+    "width": 760.5506883604505,
     "tabOrder": 3000
   },
   "visual": {
@@ -65,10 +65,10 @@
                       "Entity": "Open goedkeuringsposten"
                     }
                   },
-                  "Property": "Approver_ID"
+                  "Property": "approverID"
                 }
               },
-              "queryRef": "Open goedkeuringsposten.Approver_ID",
+              "queryRef": "Open goedkeuringsposten.approverID",
               "displayName": "Goedkeurder"
             },
             {
@@ -130,7 +130,7 @@
                     "Entity": "Open goedkeuringsposten"
                   }
                 },
-                "Property": "Approver_ID"
+                "Property": "approverID"
               }
             },
             "direction": "Ascending"
@@ -177,22 +177,6 @@
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
-    "filters": [
-      {
-        "name": "Filtera008b9883ad0cfc34d76",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Open goedkeuringsposten"
-              }
-            },
-            "Property": "Name"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      }
-    ]
+    "filters": []
   }
 }

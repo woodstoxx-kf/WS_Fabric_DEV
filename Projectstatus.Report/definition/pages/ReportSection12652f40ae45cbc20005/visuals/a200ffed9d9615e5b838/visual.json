@@ -3,10 +3,10 @@
   "name": "a200ffed9d9615e5b838",
   "position": {
     "x": 336.90140845070425,
-    "y": 83.380281690140848,
+    "y": 83.38028169014085,
     "z": 8000,
     "height": 258.02816901408454,
-    "width": 943.09859154929586,
+    "width": 943.0985915492959,
     "tabOrder": 7000
   },
   "visual": {
@@ -259,22 +259,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "Filter3a7dfe85c8edd7acdd10",
-        "ordinal": 0,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "RelativeDate",
-        "howCreated": "User"
-      },
       {
         "name": "Filter46e25f098d2a57d32bb3",
         "ordinal": 1,

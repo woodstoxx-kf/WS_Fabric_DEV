@@ -3,10 +3,10 @@
   "name": "caf68897b5e213298b9c",
   "position": {
     "x": 1215.9027060418616,
-    "y": 318.42671806003813,
+    "y": 318.4267180600381,
     "z": 12000,
-    "height": 64.916810097532988,
-    "width": 304.13080895008608,
+    "height": 64.91681009753299,
+    "width": 304.1308089500861,
     "tabOrder": 3000
   },
   "visual": {
@@ -145,27 +145,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter6c71a61474b0a2e0ac28",
-        "ordinal": 0,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "ProjectenNAV"
-                  }
-                },
-                "Property": "JobKey"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
         "name": "Filterec164a90ce107ae42092",
         "ordinal": 1,
         "field": {
@@ -195,38 +174,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "Filter896e83300d0868d5d918",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status_Hoofdproject"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "Filter3a7dfe85c8edd7acdd10",
-        "ordinal": 3,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "RelativeDate",
-        "howCreated": "User"
       },
       {
         "name": "Filter715cd22b63b330020066",
@@ -432,22 +379,6 @@
           }
         },
         "type": "Advanced"
-      },
-      {
-        "name": "Filterfe4f8400a1733e7e7003",
-        "ordinal": 14,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Vorderingsstaten"
-              }
-            },
-            "Property": "StatusID"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
       },
       {
         "name": "Filter21a49102d5761a604110",

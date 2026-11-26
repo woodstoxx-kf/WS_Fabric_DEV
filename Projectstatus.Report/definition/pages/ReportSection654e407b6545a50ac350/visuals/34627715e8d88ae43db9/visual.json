@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "34627715e8d88ae43db9",
   "position": {
-    "x": -0.045403165152806929,
-    "y": 415.52324027582381,
+    "x": -0.04540316515280693,
+    "y": 415.5232402758238,
     "z": 24000,
-    "height": 74.611801242236027,
-    "width": 277.98913043478262,
+    "height": 74.61180124223603,
+    "width": 277.9891304347826,
     "tabOrder": 24000
   },
   "visual": {
@@ -25,13 +25,13 @@
                           "Entity": "AankoopPosten"
                         }
                       },
-                      "Property": "Document Nr"
+                      "Property": "Document NR"
                     }
                   },
                   "Function": 2
                 }
               },
-              "queryRef": "AankoopPosten.Document Nr",
+              "queryRef": "AankoopPosten.Document NR",
               "displayName": "Aantal"
             },
             {
@@ -313,26 +313,6 @@
         },
         "type": "Categorical",
         "howCreated": "User"
-      },
-      {
-        "name": "Filterff320ab0b3832649c782",
-        "ordinal": 4,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "AankoopPosten"
-                  }
-                },
-                "Property": "Document Nr"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced"
       },
       {
         "name": "Filtere927ae28a2abcc80bc3c",

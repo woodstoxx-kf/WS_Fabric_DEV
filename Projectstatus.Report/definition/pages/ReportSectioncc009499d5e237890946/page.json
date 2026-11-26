@@ -72,22 +72,6 @@
         "howCreated": "Drillthrough"
       },
       {
-        "name": "Filter7392d9071ddc0ce09602",
-        "ordinal": 4,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Middellijst"
-              }
-            },
-            "Property": "StatusID"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
         "name": "Filter36d5eda07c0c630890c7",
         "ordinal": 5,
         "field": {
@@ -135,22 +119,6 @@
         "howCreated": "User"
       },
       {
-        "name": "Filterc20e53707a0c3962cde4",
-        "ordinal": 7,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
         "name": "Filtercb227b2c0e0ced384534",
         "ordinal": 8,
         "field": {
@@ -161,22 +129,6 @@
               }
             },
             "Property": "Datum Commercieel Afgesloten"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
-        "name": "Filter25179ca60769e2b61277",
-        "ordinal": 9,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Job_Type_Code"
           }
         },
         "type": "Categorical",

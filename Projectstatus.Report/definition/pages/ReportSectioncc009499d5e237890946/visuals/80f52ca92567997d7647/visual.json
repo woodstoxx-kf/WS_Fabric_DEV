@@ -3,9 +3,9 @@
   "name": "80f52ca92567997d7647",
   "position": {
     "x": 0,
-    "y": 85.714285714285722,
+    "y": 85.71428571428572,
     "z": 1000,
-    "height": 632.50564334085777,
+    "height": 632.5056433408578,
     "width": 1800.0000000000002,
     "tabOrder": 4000
   },
@@ -1151,22 +1151,6 @@
           }
         },
         "type": "Categorical"
-      },
-      {
-        "name": "Filtercd955bb65c1d146e826a",
-        "ordinal": 9,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Middellijst"
-              }
-            },
-            "Property": "Inkoopstatus"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
       },
       {
         "name": "Filterdac80ac709546210d97c",

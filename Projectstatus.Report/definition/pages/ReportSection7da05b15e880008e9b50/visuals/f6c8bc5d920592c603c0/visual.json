@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "f6c8bc5d920592c603c0",
   "position": {
-    "x": 512.53993610223642,
-    "y": 418.45047923322682,
+    "x": 512.5399361022364,
+    "y": 418.4504792332268,
     "z": 38000,
     "height": 173.32268370607028,
-    "width": 232.74760383386581,
+    "width": 232.7476038338658,
     "tabOrder": 37000
   },
   "visual": {
@@ -225,53 +225,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "Filter896e83300d0868d5d918",
-        "ordinal": 1,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status_Hoofdproject"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "name": "Filter3a7dfe85c8edd7acdd10",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "RelativeDate",
-        "howCreated": "User"
       },
       {
         "name": "Filter715cd22b63b330020066",

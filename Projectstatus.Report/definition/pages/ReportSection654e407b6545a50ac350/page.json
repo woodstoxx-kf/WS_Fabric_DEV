@@ -40,61 +40,6 @@
         "howCreated": "Drillthrough"
       },
       {
-        "name": "Filter29b352dfa8e9145bd8b1",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Open goedkeuringsposten"
-              }
-            },
-            "Property": "Approver_ID"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "objects": {
-          "general": [
-            {
-              "properties": {}
-            }
-          ]
-        }
-      },
-      {
-        "name": "Filter35d984a802208bedc78e",
-        "ordinal": 3,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Facturen DBFACT"
-              }
-            },
-            "Property": "EPL"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "Filter712d1d4d206ca64ce60c",
-        "ordinal": 4,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Facturen DBFACT"
-              }
-            },
-            "Property": "IPL"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
         "name": "Filtera34b08c9872ca31c4c60",
         "ordinal": 5,
         "field": {
@@ -105,29 +50,6 @@
               }
             },
             "Property": "IPL"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "objects": {
-          "general": [
-            {
-              "properties": {}
-            }
-          ]
-        }
-      },
-      {
-        "name": "Filter3e3876324484e3d38555",
-        "ordinal": 6,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "BetaaldeBonus"
-              }
-            },
-            "Property": "PL"
           }
         },
         "type": "Categorical",

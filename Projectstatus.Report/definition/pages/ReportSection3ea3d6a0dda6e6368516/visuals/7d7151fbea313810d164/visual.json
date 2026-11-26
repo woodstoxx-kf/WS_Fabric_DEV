@@ -6,7 +6,7 @@
     "y": 0,
     "z": 2000,
     "height": 59.718309859154935,
-    "width": 165.63380281690141,
+    "width": 165.6338028169014,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "Bonusprojecten"
                     }
                   },
-                  "Property": "Datum CA Hoofdproject"
+                  "Property": "jaar_ca_hoofdproject"
                 }
               },
-              "queryRef": "Bonusprojecten.Datum CA Hoofdproject.Variatie.Datumhiërarchie.Jaar",
+              "queryRef": "Bonusprojecten.jaar_ca_hoofdproject",
               "nativeQueryRef": "Datum CA Hoofdproject Jaar",
               "active": true
             }

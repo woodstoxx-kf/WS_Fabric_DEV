@@ -913,6 +913,57 @@ table Bonusprojecten
 		lineageTag: cae944b9-2f9d-5193-b26f-8d412a574c55
 		sourceColumn: marge
 
+	column jaar_ca_hoofdproject
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 141558eb-e8d7-5a9b-8f7a-4503c5473e55
+		sourceColumn: jaar_ca_hoofdproject
+
+	column maandnr_ca_hoofdproject
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: b6acfda3-18be-52d4-8a20-fca7b22abbfc
+		sourceColumn: maandnr_ca_hoofdproject
+
+	column maand_ca_hoofdproject
+		sortByColumn: maandnr_ca_hoofdproject
+		dataType: string
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 8f4d37ca-3065-53e5-b1a4-3c63032b077f
+		sourceColumn: maand_ca_hoofdproject
+
+	column jaar_begindatum_hoofdproject
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 825b7b0c-e404-5ff5-982d-752532081353
+		sourceColumn: jaar_begindatum_hoofdproject
+
+	column jaar_opstart
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 3e109d2d-99c6-5327-a43e-81b3f04c7b25
+		sourceColumn: jaar_opstart
+
+	column maandnr_opstart
+		dataType: int64
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: bd23092d-c2bf-5688-a1d7-9cf7c2e7e0f6
+		sourceColumn: maandnr_opstart
+
+	column maandnaam_opstart
+		sortByColumn: maandnr_opstart
+		dataType: string
+		displayFolder: Nieuw in Fabric
+		summarizeBy: none
+		lineageTag: 78708640-a7f8-57df-8961-87e5eeff48ff
+		sourceColumn: maandnaam_opstart
+
 	measure 'Berekende marge PL2' = SUM(Bonusprojecten[Nominale Marge PL])/calculate(SUM(Bonusprojecten[Budget]),Bonusprojecten[Nominale Marge PL]<>0)
 		formatString: 0.00%;-0.00%;0.00%
 

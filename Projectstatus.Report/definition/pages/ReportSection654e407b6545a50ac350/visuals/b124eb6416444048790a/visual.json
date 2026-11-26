@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "b124eb6416444048790a",
   "position": {
-    "x": 647.39248503360488,
+    "x": 647.3924850336049,
     "y": 299.2010576544406,
     "z": 8000,
-    "height": 104.69720496894411,
+    "height": 104.6972049689441,
     "width": 543.944099378882,
     "tabOrder": 10000
   },
@@ -115,7 +115,7 @@
                         "Entity": "ProjectenNAV"
                       }
                     },
-                    "Property": "JobKey"
+                    "Property": "Key"
                   }
                 },
                 "Function": 2

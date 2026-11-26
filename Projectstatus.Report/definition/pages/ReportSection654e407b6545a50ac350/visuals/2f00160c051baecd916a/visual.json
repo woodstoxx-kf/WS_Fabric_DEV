@@ -144,7 +144,7 @@
                         "Entity": "ProjectenNAV"
                       }
                     },
-                    "Property": "JobKey"
+                    "Property": "Key"
                   }
                 },
                 "Function": 2

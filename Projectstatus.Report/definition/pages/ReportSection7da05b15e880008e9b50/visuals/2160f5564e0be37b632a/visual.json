@@ -5,7 +5,7 @@
     "x": 0,
     "y": 354.66101694915255,
     "z": 41000,
-    "height": 73.887711864406782,
+    "height": 73.88771186440678,
     "width": 277.489406779661,
     "tabOrder": 40000
   },
@@ -332,27 +332,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "Filterff320ab0b3832649c782",
-        "ordinal": 4,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "AankoopPosten"
-                  }
-                },
-                "Property": "Document Nr"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced",
         "howCreated": "User"
       },
       {

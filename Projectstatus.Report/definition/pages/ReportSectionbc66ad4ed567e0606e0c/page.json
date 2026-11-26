@@ -6,39 +6,7 @@
   "height": 720,
   "width": 1280,
   "filterConfig": {
-    "filters": [
-      {
-        "name": "Filter8ec16006b4aec49c0c0c",
-        "ordinal": 0,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status_Hoofdproject"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ],
+    "filters": [],
     "filterSortOrder": "Custom"
   },
   "objects": {

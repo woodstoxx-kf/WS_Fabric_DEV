@@ -5,8 +5,8 @@
     "x": 1.6595289079229123,
     "y": 222.37687366167026,
     "z": 4000,
-    "height": 64.721627408993584,
-    "width": 273.82226980728052,
+    "height": 64.72162740899358,
+    "width": 273.8222698072805,
     "tabOrder": 29000
   },
   "visual": {
@@ -49,7 +49,7 @@
                         "Entity": "Open goedkeuringsposten"
                       }
                     },
-                    "Property": "Document_No"
+                    "Property": "documentNo"
                   }
                 },
                 "Function": 2

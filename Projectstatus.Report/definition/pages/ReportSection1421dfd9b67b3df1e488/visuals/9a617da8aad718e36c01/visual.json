@@ -3,9 +3,9 @@
   "name": "9a617da8aad718e36c01",
   "position": {
     "x": 0,
-    "y": 88.510638297872347,
+    "y": 88.51063829787235,
     "z": 1000,
-    "height": 631.24620060790278,
+    "height": 631.2462006079028,
     "width": 1280,
     "tabOrder": 3000
   },
@@ -329,21 +329,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "Filter7c296e85904fe566f597",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Terugkerende klanten"
-              }
-            },
-            "Property": "Houden"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
       {
         "name": "Filter122f4369dc7e03684139",
         "field": {

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "93c5d22f99a85e2a0123",
   "position": {
-    "x": -0.045403165152806929,
+    "x": -0.04540316515280693,
     "y": 1596.0744825118488,
     "z": 31000,
     "height": 399.53416149068323,
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Projectie v2"
+                      "Entity": "Kalender"
                     }
                   },
-                  "Property": "Maand"
+                  "Property": "MonthNameLong"
                 }
               },
-              "queryRef": "Projectie v2.Maand",
+              "queryRef": "Kalender.MonthNameLong",
               "active": true
             }
           ]
@@ -38,13 +38,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Projectie v2"
+                      "Entity": "Kalender"
                     }
                   },
-                  "Property": "Jaar"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "Projectie v2.Jaar"
+              "queryRef": "Kalender.Year"
             }
           ]
         },
@@ -55,13 +55,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Projectie v2"
+                      "Entity": "Measures 1"
                     }
                   },
                   "Property": "Totaal"
                 }
               },
-              "queryRef": "Projectie v2.Totaal"
+              "queryRef": "Measures 1.Totaal"
             }
           ]
         }
@@ -168,10 +168,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -210,10 +210,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -252,10 +252,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -294,10 +294,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -336,10 +336,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Projectie v2"
+                            "Entity": "Kalender"
                           }
                         },
-                        "Property": "Jaar"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -366,7 +366,7 @@
             }
           },
           "selector": {
-            "metadata": "Projectie v2.Totaal"
+            "metadata": "Measures 1.Totaal"
           }
         },
         {
@@ -379,7 +379,7 @@
                 }
               }
             ],
-            "metadata": "Projectie v2.Totaal",
+            "metadata": "Measures 1.Totaal",
             "highlightMatching": 1
           }
         }

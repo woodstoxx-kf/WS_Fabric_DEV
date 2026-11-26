@@ -3,7 +3,7 @@
   "name": "e6ed95b80d89bc857640",
   "position": {
     "x": 0,
-    "y": 87.849056603773576,
+    "y": 87.84905660377358,
     "z": 1000,
     "height": 105.96226415094338,
     "width": 216.45283018867923
@@ -22,10 +22,10 @@
                       "Entity": "Open goedkeuringsposten"
                     }
                   },
-                  "Property": "Approver_ID"
+                  "Property": "approverID"
                 }
               },
-              "queryRef": "Open goedkeuringsposten.Approver_ID",
+              "queryRef": "Open goedkeuringsposten.approverID",
               "active": true,
               "displayName": "Goedkeurder"
             }

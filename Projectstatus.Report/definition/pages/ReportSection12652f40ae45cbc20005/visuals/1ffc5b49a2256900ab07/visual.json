@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "1ffc5b49a2256900ab07",
   "position": {
-    "x": 170.21276595744681,
-    "y": 80.729483282674778,
+    "x": 170.2127659574468,
+    "y": 80.72948328267478,
     "z": 1000,
-    "height": 284.01215805471128,
+    "height": 284.0121580547113,
     "width": 166.32218844984803,
     "tabOrder": 1000
   },
@@ -17,27 +17,16 @@
           "projections": [
             {
               "field": {
-                "HierarchyLevel": {
+                "Column": {
                   "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Bonusprojecten"
-                            }
-                          },
-                          "Name": "Variatie",
-                          "Property": "Datum CA Hoofdproject"
-                        }
-                      },
-                      "Hierarchy": "Datumhiërarchie"
+                    "SourceRef": {
+                      "Entity": "Bonusprojecten"
                     }
                   },
-                  "Level": "Maand"
+                  "Property": "maand_ca_hoofdproject"
                 }
               },
-              "queryRef": "Bonusprojecten.Datum CA Hoofdproject.Variatie.Datumhiërarchie.Maand1",
+              "queryRef": "Bonusprojecten.maand_ca_hoofdproject1",
               "nativeQueryRef": "Datum CA Hoofdproject Maand",
               "active": true
             }
@@ -99,37 +88,6 @@
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
-    "filters": [
-      {
-        "name": "Filter79b7d3099cb30c8b6820",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "Filterde44bac9488b822b9547",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      }
-    ]
+    "filters": []
   }
 }

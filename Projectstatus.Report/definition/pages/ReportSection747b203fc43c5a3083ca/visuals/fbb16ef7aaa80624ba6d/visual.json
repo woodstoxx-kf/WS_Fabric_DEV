@@ -3,7 +3,7 @@
   "name": "fbb16ef7aaa80624ba6d",
   "position": {
     "x": 187.64478764478764,
-    "y": 88.957528957528964,
+    "y": 88.95752895752896,
     "z": 11000,
     "height": 631.042471042471,
     "width": 1612.3552123552124
@@ -1952,22 +1952,6 @@
           }
         },
         "type": "Advanced"
-      },
-      {
-        "name": "Filter2e36e662a8f85c82bcd8",
-        "ordinal": 24,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measures 1"
-              }
-            },
-            "Property": "Verwachte kosten"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
       },
       {
         "name": "Filter735b18e357af6af6b235",

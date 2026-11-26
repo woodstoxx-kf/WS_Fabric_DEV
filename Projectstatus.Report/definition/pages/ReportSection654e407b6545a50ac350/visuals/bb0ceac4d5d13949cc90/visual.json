@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "bb0ceac4d5d13949cc90",
   "position": {
-    "x": -0.045403165152806929,
+    "x": -0.04540316515280693,
     "y": 1195.3369048720972,
     "z": 21000,
-    "height": 400.73757763975158,
+    "height": 400.7375776397516,
     "width": 1550,
     "tabOrder": 21000
   },
@@ -75,7 +75,7 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Totaal kosten 2025"
+                  "Property": "Totaal kosten vorig jaar"
                 }
               },
               "queryRef": "Measures 1.Totaal kosten 2021"
@@ -88,7 +88,7 @@
                       "Entity": "Measures 1"
                     }
                   },
-                  "Property": "Totaal kosten 2024"
+                  "Property": "Totaal kosten 2 jaar terug"
                 }
               },
               "queryRef": "Measures 1.Totaal kosten 2022"

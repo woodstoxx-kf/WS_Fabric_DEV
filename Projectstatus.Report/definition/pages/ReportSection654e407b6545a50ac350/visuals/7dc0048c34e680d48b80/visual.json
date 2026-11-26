@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "7dc0048c34e680d48b80",
   "position": {
-    "x": 646.59144951642327,
+    "x": 646.5914495164233,
     "y": 400.1687902852504,
     "z": 23000,
     "height": 85.1780185758514,
-    "width": 543.45975232198145,
+    "width": 543.4597523219815,
     "tabOrder": 23000
   },
   "visual": {
@@ -140,27 +140,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter6c71a61474b0a2e0ac28",
-        "ordinal": 0,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "ProjectenNAV"
-                  }
-                },
-                "Property": "JobKey"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
         "name": "Filterec164a90ce107ae42092",
         "ordinal": 1,
         "field": {
@@ -190,53 +169,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "Filter896e83300d0868d5d918",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Extra_Status_Hoofdproject"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "name": "Filter3a7dfe85c8edd7acdd10",
-        "ordinal": 3,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "RelativeDate",
-        "howCreated": "User"
       },
       {
         "name": "Filter715cd22b63b330020066",

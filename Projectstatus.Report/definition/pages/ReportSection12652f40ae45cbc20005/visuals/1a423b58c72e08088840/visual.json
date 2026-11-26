@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "1a423b58c72e08088840",
   "position": {
-    "x": 827.72036474164133,
+    "x": 827.7203647416413,
     "y": 0,
     "z": 5000,
-    "height": 80.729483282674778,
-    "width": 272.34042553191489,
+    "height": 80.72948328267478,
+    "width": 272.3404255319149,
     "tabOrder": 5000
   },
   "visual": {
@@ -158,27 +158,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter6c71a61474b0a2e0ac28",
-        "ordinal": 0,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "ProjectenNAV"
-                  }
-                },
-                "Property": "JobKey"
-              }
-            },
-            "Function": 2
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
         "name": "Filterec164a90ce107ae42092",
         "ordinal": 1,
         "field": {
@@ -251,22 +230,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "Filter3a7dfe85c8edd7acdd10",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ProjectenNAV"
-              }
-            },
-            "Property": "Datum_Commercieel_Afgesloten_H"
-          }
-        },
-        "type": "RelativeDate",
-        "howCreated": "User"
       },
       {
         "name": "Filterf495f396b8ed530a1943",

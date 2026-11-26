@@ -8,21 +8,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter9ec8719c28733ee4100c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Open goedkeuringsposten"
-              }
-            },
-            "Property": "Document_No"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
         "name": "Filterd70439cab165c2543827",
         "field": {
           "Column": {
