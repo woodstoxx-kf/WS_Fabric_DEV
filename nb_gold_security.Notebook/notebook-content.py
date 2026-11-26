@@ -78,6 +78,9 @@ def sleutel(c):
 persoon = (spark.read.table(S + "ref_security_persoon")
     .withColumn("email", F.lower(F.trim(F.col("email")))))
 regel = spark.read.table(S + "ref_security_regel")
+# Niet-actieve personen (bevestigd door de klant, 26/11/2026): hun regels tellen niet mee, ze krijgen geen toegang.
+#   Ze blijven in security_user (actief = False) ter documentatie.
+regel = regel.join(persoon.filter(F.coalesce(F.col("actief"), F.lit(True))).select("persoon"), "persoon", "inner")
 p = spark.read.table(G + "dim_project").select("key", "projectnummer", "epl", "ipl", "project_type", "is_bonus_project")
 
 # Controle op de regels zelf: onbekend bereik/regeltype of persoon zonder rij in ref_security_persoon
@@ -169,7 +172,7 @@ care = spark.read.table(G + "fct_care_ticket").select(F.upper(F.trim("toegewezen
 care_tel = (spark.read.table(G + "security_care").select("persoon", F.upper(F.trim("toegewezen_aan")).alias("_t"))
     .join(care, "_t", "inner")
     .groupBy("persoon").agg(F.count("*").alias("care")))
-(spark.read.table(G + "security_user").select("persoon", "email_ontbreekt", "mag_bum_paginas", "heeft_care_filter")
+(spark.read.table(G + "security_user").select("persoon", "actief", "email_ontbreekt", "mag_bum_paginas", "heeft_care_filter")
     .join(tel, "persoon", "left").join(care_tel, "persoon", "left")
     .orderBy("persoon").show(30, truncate=False))
 print("care-tickets totaal (zonder care-filter):", care.count())

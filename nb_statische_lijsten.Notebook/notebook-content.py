@@ -204,7 +204,13 @@ ref_bonus_parameter = spark.createDataFrame(
 #   alles       : geen filter binnen dat bereik
 # Vergelijkingen zijn hoofdletterongevoelig na trim, zoals DAX.
 #
-# Fouten en eigenaardigheden in de originele rollen (F4) - door de klant na te kijken:
+# Bevestiging door de klant (26/11/2026): alle rechten nagekeken. Aanpassingen t.o.v. de originele rollen:
+#   - Anke, Frederic, Jef, Ludovic: niet meer actief -> geen toegang (actief = False in ref_security_persoon).
+#   - Dirk en Samie: op de bonuspagina's ook EPL 'Dirk en Samie'.
+#   - Doran: op de bonuspagina's enkel IPL DV (B24 vervalt daarmee: de EPL-codes worden niet meer gebruikt).
+#   - Vincent L: geen BUM-pagina's meer.
+#   - B23 (Robbe) en de overige verschillen tussen rapport en bonuspagina's: bevestigd zoals hieronder.
+# Fouten en eigenaardigheden in de originele rollen (F4), zoals oorspronkelijk gedocumenteerd:
 #   B23 VERBETERD: rol Robbe filterde ProjectenNAV op "Alexander Reaynaert" (typfout); Robbe zag de projecten van
 #       Alexander Reynaert daardoor niet in het rapport (wel op de bonuspagina's). Hier: "Alexander Reynaert".
 #   B24 VERBETERD: rol Doran filterde Bonusprojecten op EPL = "AR", "FVA", "RN", "PW" (codes), maar de kolom EPL bevat
@@ -231,40 +237,41 @@ ref_bonus_parameter = spark.createDataFrame(
 # ref_security_persoon: e-mailadres (Microsoft 365-aanmelding) nog door de klant aan te vullen (None = nog onbekend;
 #   een persoon zonder e-mailadres krijgt in het model niets te zien).
 #   mag_bum_paginas = True: ziet de pagina's 'Totaal Projectleider' en 'Overzicht Bonus BUM'.
+# BEVESTIGD DOOR DE KLANT (26/11/2026, via het formulier 'Toegang Projectstatus'): e-mailadressen, volledige namen en
+#   rechten. Personen die niet meer actief zijn, blijven in de lijst (documentatie) met actief = False: zij krijgen in het
+#   model geen toegang meer (nb_gold_security neemt hun regels niet mee).
+# Kolommen: persoon = naam van de originele rol; email = Microsoft 365-aanmelding (in het model hoofdletterongevoelig);
+#   mag_bum_paginas = ziet 'Totaal Projectleider' en 'Overzicht Bonus BUM'; actief = krijgt toegang.
 ref_security_persoon = spark.createDataFrame(
     [
-        # (persoon = naam van de originele rol, volledige_naam, email, mag_bum_paginas)
-        ("Alexander", "Alexander Reynaert", None, False),
-        ("Anke", "Anke Mertens", None, False),
-        ("Anthony", "Anthony Verhamme", None, True),
-        ("Broos", "Broos Verlinde", None, False),
-        ("Camille", None, None, False),
-        ("Celine", None, None, False),
-        ("Dirk", "Dirk Notebaert", None, False),
-        ("Doran", "Doran Vancoillie", None, False),
-        ("Elya", "Elya Delanote", None, False),
-        ("Frederic", "Frederic Van Asten", None, False),
-        ("Guilian", "Guilian Herst", None, False),
-        ("Jef", "Jef Driesen", None, False),
-        ("Jens", "Jens Van Loon", None, False),
-        ("Josefien", None, None, False),
-        ("Jurgen", "Jurgen Lagrange", None, False),
-        ("Ludovic", "Ludovic Baekeland", None, False),
-        ("Mégane", None, None, False),
-        ("Patrik", "Patrik Perremans", None, False),
-        ("Pieter", "Pieter Winne", None, False),
-        ("Rafael", None, None, False),
-        ("Robbe", "Robbe Naudts", None, True),
-        ("Samie", "Samie Boudry", None, False),
-        ("Stijn", "Stijn Vanfleteren", None, False),
-        ("Timon", "Timon Rieberghs", None, False),
-        ("Vincent L", "Vincent Lanssens", None, True),
+        ("Alexander", "Alexander Reynaert", "alexander.reynaert@woodstoxx.be", False, True),
+        ("Anke", "Anke Mertens", "anke.mertens@woodstoxx.be", False, False),          # klant: niet meer actief
+        ("Anthony", "Anthony Verhamme", "anthony.verhamme@woodstoxx.be", True, True),
+        ("Broos", "Broos Verlinde", "broos.verlinde@woodstoxx.be", False, True),
+        ("Camille", "Camille Roelens", "camille.roelens@woodstoxx.be", False, True),
+        ("Celine", "Celine Depoortere", "celine.depoortere@woodstoxx.be", False, True),
+        ("Dirk", "Dirk Notebaert", "dirk.notebaert@woodstoxx.be", False, True),
+        ("Doran", "Doran Vancoillie", "doran.vancoillie@woodstoxx.be", False, True),
+        ("Elya", "Elya Delanote", "elya.delanote@woodstoxx.be", False, True),
+        ("Frederic", "Frederic Van Asten", "frederic.vanasten@woodstoxx.be", False, False),  # klant: niet meer actief
+        ("Guilian", "Guilian Herst", "guilian.herst@woodstoxx.be", False, True),
+        ("Jef", "Jef Driesen", "jef.driesen@woodstoxx.be", False, False),            # klant: niet meer actief
+        ("Jens", "Jens Van Loon", "jens.vanloon@woodstoxx.be", False, True),
+        ("Josefien", "Josefien Vanderstraeten", "josefien.vanderstraeten@woodstoxx.be", False, True),
+        ("Jurgen", "Jurgen Lagrange", "jurgen.lagrange@woodstoxx.be", False, True),
+        ("Ludovic", "Ludovic Baekeland", "ludovic.baekeland@woodstoxx.be", False, False),  # klant: niet meer actief
+        ("Mégane", "Mégane Mollen", "megane.mollen@woodstoxx.be", False, True),
+        ("Patrik", "Patrik Perremans", "patrik.perremans@woodstoxx.be", False, True),
+        ("Pieter", "Pieter Winne", "pieter.winne@woodstoxx.be", False, True),
+        ("Rafael", "Rafaël Sabbe", "rafael.sabbe@woodstoxx.be", False, True),
+        ("Robbe", "Robbe Naudts", "robbe.naudts@woodstoxx.be", True, True),
+        ("Samie", "Samie Boudry", "samie.boudry@woodstoxx.be", False, True),
+        ("Stijn", "Stijn Vanfleteren", "stijn.vanfleteren@woodstoxx.be", False, True),
+        ("Timon", "Timon Rieberghs", "timon.rieberghs@woodstoxx.be", False, True),
+        ("Vincent L", "Vincent Lanssens", "vincent.lanssens@woodstoxx.be", False, True),  # klant: geen BUM-pagina's
     ],
-    schema="persoon string, volledige_naam string, email string, mag_bum_paginas boolean",
+    schema="persoon string, volledige_naam string, email string, mag_bum_paginas boolean, actief boolean",
 )
-# Aanname: volledige naam afgeleid uit de EPL-/Care-filters van de rol; voor de rollen die alleen op IPL-codes filteren
-#   (Camille, Celine, Josefien, Mégane, Rafael) is de volledige naam onbekend -> door de klant aan te vullen.
-#   Vincent L = Vincent Lanssens: aanname (EPL "Vincent Lanssens" komt voor in BC; de rol zelf noemt geen achternaam).
 
 BUITENWERK = ["FLOORZ T", "GEVEL", "GT RH", "MIX GT", "WAND", "PLAFOND", "TERRAS", "TERRAS KL", "MIX"]
 
@@ -296,12 +303,10 @@ R += regels("Celine", "project", "ipl", ["AV", "GH", "MM", "CD", "CR", "RSE"], "
 R += regels("Celine", "bonus", "ipl", ["CD"], "rol Celine")
 # --- Dirk (rapport ook 'Dirk en Samie', bonus niet: letterlijk overgenomen)
 R += regels("Dirk", "project", "epl", ["Dirk Notebaert", "Dirk en Samie"], "rol Dirk")
-R += regels("Dirk", "bonus", "epl", ["Dirk Notebaert"], "rol Dirk")
-# --- Doran (B24: codes AR/FVA/RN/PW vertaald naar namen)
+R += regels("Dirk", "bonus", "epl", ["Dirk Notebaert", "Dirk en Samie"], "rol Dirk; klant 26/11: Dirk en Samie ook bij bonus")
+# --- Doran (bonus: enkel IPL DV, bevestigd door de klant 26/11/2026; B24 vervalt)
 R += regels("Doran", "project", "projecttype", BUITENWERK, "rol Doran: ProjectenNAV op Project type")
-R += regels("Doran", "bonus", "ipl", ["SS", "DV"], "rol Doran")
-R += regels("Doran", "bonus", "epl", ["Alexander Reynaert", "Frederic Van Asten", "Robbe Naudts", "Pieter Winne"],
-            "rol Doran, B24: origineel EPL = AR/FVA/RN/PW (vond niets)")
+R += regels("Doran", "bonus", "ipl", ["DV"], "klant 26/11: bonuspagina's enkel IPL DV (vervangt de originele rol: IPL SS/DV + EPL-codes, en de B24-vertaling)")
 # --- Elya
 R += regels("Elya", "project", "epl", ["Elya Delanote"], "rol Elya")
 R += regels("Elya", "bonus", "epl", ["Elya Delanote"], "rol Elya")
@@ -356,7 +361,7 @@ R += regels("Robbe", "bonus", "epl", ["Alexander Reynaert", "Frederic Van Asten"
                                       "Ludovic Baekeland", "Alex en Broos", "Jef Driesen"], "rol Robbe")
 # --- Samie
 R += regels("Samie", "project", "epl", ["Samie Boudry", "Dirk Notebaert"], "rol Samie")
-R += regels("Samie", "bonus", "epl", ["Samie Boudry"], "rol Samie")
+R += regels("Samie", "bonus", "epl", ["Samie Boudry", "Dirk en Samie"], "rol Samie; klant 26/11: Dirk en Samie ook bij bonus")
 R += regels("Samie", "care", "toegewezen", ["Samie Boudry"], "rol Samie")
 # --- Stijn
 R += regels("Stijn", "project", "epl", ["Stijn Vanfleteren"], "rol Stijn")
