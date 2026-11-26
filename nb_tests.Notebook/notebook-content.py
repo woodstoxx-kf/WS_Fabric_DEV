@@ -334,3 +334,33 @@ r.select(
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+# Controle bonus in gold dim_project, zelfde uitsplitsing als de referentie uit het origineel (Bonusprojecten, cache 20/11)
+from pyspark.sql import functions as F
+
+g = spark.read.table("lh_gold.projectstatus.dim_project")
+b = g.filter("is_bonus_project")
+
+print("--- per jaar Datum CA hoofdproject (is_bonus_project)")
+(b.groupBy(F.year("datum_ca_hoofdproject").alias("jaar"))
+  .agg(F.count("*").alias("n"),
+       *[F.round(F.sum(c), 0).alias(c) for c in ("bonus_epl", "bonus_ipl", "extra_epl", "extra_ipl", "bonus_bum")],
+       F.round(F.sum("nominale_marge_pl") / F.sum(F.when(F.col("nominale_marge_pl") != 0, F.col("budget"))), 4).alias("marge_pl2"),
+       F.round(F.sum("nominale_marge_verkoper") / F.sum(F.when(F.col("nominale_marge_verkoper") != 0, F.col("omzet_sales"))), 4).alias("marge_verk2"))
+  .orderBy("jaar").show(truncate=False))
+
+print("--- BUM"); b.groupBy("bum").agg(F.count("*").alias("n"), F.round(F.sum("bonus_bum"), 0).alias("bonus_bum")).show()
+print("--- variabel loon calculator - deel EPL"); b.select(F.round(F.sum("variabel_loon_calculator_deel_epl"), 0).alias("totaal")).show()
+print("--- verschil_marge_bonus <> verschil_marge (verwacht alleen rijen met een INTERN-hoofdproject)")
+(b.filter(~F.col("verschil_marge_bonus").eqNullSafe(F.col("verschil_marge")))
+  .groupBy("project_type_hoofdproject").count().show())
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
