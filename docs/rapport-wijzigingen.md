@@ -1,6 +1,6 @@
 # Rapport Projectstatus: wijzigingen voor het nieuwe model (sm_Projectstatus)
 
-Gegenereerd door het omzettingsscript (beslissingen H2 en H3, 26/11/2026). Bladwijzers zijn niet aangepast.
+Gegenereerd door het omzettingsscript (beslissingen H2 en H3, 26/11/2026). Bladwijzers: zie bladwijzers-wijzigingen.md (aangepast op 27/11/2026).
 
 ## Aangepast per pagina
 

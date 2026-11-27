@@ -101,21 +101,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filterc9902cb6cf7e02a30f74",
           "type": "Categorical",
           "expression": {
@@ -167,21 +152,6 @@
               "howCreated": 5
             },
             {
-              "name": "Filter0835d42cd2e498ba9c27",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectPosten"
-                    }
-                  },
-                  "Property": "Budget_Account_Code"
-                }
-              },
-              "howCreated": 5
-            },
-            {
               "name": "Filtercc1f38bf05a27d7a1999",
               "type": "Categorical",
               "expression": {
@@ -195,93 +165,6 @@
                 }
               },
               "howCreated": 5
-            },
-            {
-              "name": "Filter2e9724b7b26666793002",
-              "type": "Categorical",
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "p",
-                    "Entity": "ProjectenNAV",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Not": {
-                        "Expression": {
-                          "In": {
-                            "Expressions": [
-                              {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Source": "p"
-                                    }
-                                  },
-                                  "Property": "Job_Type_Description"
-                                }
-                              }
-                            ],
-                            "Values": [
-                              [
-                                {
-                                  "Literal": {
-                                    "Value": "'Intern'"
-                                  }
-                                }
-                              ],
-                              [
-                                {
-                                  "Literal": {
-                                    "Value": "'Marketing'"
-                                  }
-                                }
-                              ],
-                              [
-                                {
-                                  "Literal": {
-                                    "Value": "'R&D'"
-                                  }
-                                }
-                              ]
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Job_Type_Description"
-                }
-              },
-              "howCreated": 1
-            },
-            {
-              "name": "Filter8a9a0a525e50aba0bcc2",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Klantnaam"
-                }
-              },
-              "howCreated": 1
             },
             {
               "name": "Filter99ce03c0b269e95a1caa",

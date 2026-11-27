@@ -67,21 +67,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filter29df202af97988da2422",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Klantnaam"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filterdd62121d3baf84254d3d",
           "type": "Categorical",
           "expression": {
@@ -92,36 +77,6 @@
                 }
               },
               "Property": "Projectnummer"
-            }
-          },
-          "howCreated": 1
-        },
-        {
-          "name": "Filter1",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "Vorderingsstaten"
-                }
-              },
-              "Property": "StatusID"
-            }
-          },
-          "howCreated": 1
-        },
-        {
-          "name": "Filterdd79c01d02485299eca4",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Job_Type_Code"
             }
           },
           "howCreated": 1
@@ -392,21 +347,6 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "78a0bff76855652342a1",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ProjectenNAV"
-                        }
-                      },
-                      "Property": "Klantnaam"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
                   "name": "5ecdf03a85ce56edbcc0",
                   "type": "Categorical",
                   "expression": {
@@ -476,7 +416,7 @@
                           "Entity": "Vorderingsstaten"
                         }
                       },
-                      "Property": "StatusID"
+                      "Property": "Status"
                     }
                   },
                   "howCreated": 0
@@ -571,7 +511,7 @@
                           "Entity": "Vorderingsstaten"
                         }
                       },
-                      "Property": "StatusID"
+                      "Property": "Status"
                     }
                   },
                   "howCreated": 0
@@ -667,7 +607,7 @@
                           "Entity": "Vorderingsstaten"
                         }
                       },
-                      "Property": "StatusID"
+                      "Property": "Status"
                     }
                   }
                 ]
@@ -731,23 +671,7 @@
           },
           "e3b928843c7dccab5430": {
             "filters": {
-              "byExpr": [
-                {
-                  "name": "23b275d6547f1397c416",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ProjectenNAV"
-                        }
-                      },
-                      "Property": "Projectleider"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
+              "byExpr": []
             },
             "singleVisual": {
               "visualType": "slicer",
@@ -848,23 +772,7 @@
           },
           "83068cecb010279da3a6": {
             "filters": {
-              "byExpr": [
-                {
-                  "name": "04d6d17e2f5bdd22c4bd",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ProjectenNAV"
-                        }
-                      },
-                      "Property": "Klantnaam"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
+              "byExpr": []
             },
             "singleVisual": {
               "visualType": "textFilter25A4896A83E0487089E2B90C9AE57C8A",

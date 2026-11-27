@@ -99,21 +99,6 @@
             }
           },
           "howCreated": 1
-        },
-        {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
         }
       ]
     },
@@ -182,21 +167,6 @@
               "howCreated": 5
             },
             {
-              "name": "Filter7392d9071ddc0ce09602",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Middellijst"
-                    }
-                  },
-                  "Property": "StatusID"
-                }
-              },
-              "howCreated": 1
-            },
-            {
               "name": "Filter36d5eda07c0c630890c7",
               "type": "Categorical",
               "expression": {
@@ -227,21 +197,6 @@
               "howCreated": 1
             },
             {
-              "name": "Filterc20e53707a0c3962cde4",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Extra_Status"
-                }
-              },
-              "howCreated": 5
-            },
-            {
               "name": "Filtercb227b2c0e0ced384534",
               "type": "Categorical",
               "expression": {
@@ -252,21 +207,6 @@
                     }
                   },
                   "Property": "Datum Commercieel Afgesloten"
-                }
-              },
-              "howCreated": 5
-            },
-            {
-              "name": "Filter25179ca60769e2b61277",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Job_Type_Code"
                 }
               },
               "howCreated": 5
@@ -636,21 +576,6 @@
                     }
                   },
                   "howCreated": 0
-                },
-                {
-                  "name": "Filtercd955bb65c1d146e826a",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Middellijst"
-                        }
-                      },
-                      "Property": "Inkoopstatus"
-                    }
-                  },
-                  "howCreated": 1
                 },
                 {
                   "name": "Filterdac80ac709546210d97c",

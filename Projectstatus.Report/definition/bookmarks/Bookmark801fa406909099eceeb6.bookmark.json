@@ -140,21 +140,6 @@
             }
           },
           "howCreated": 1
-        },
-        {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
         }
       ]
     },
@@ -191,85 +176,6 @@
                 }
               },
               "howCreated": 5
-            },
-            {
-              "name": "Filter29b352dfa8e9145bd8b1",
-              "type": "Advanced",
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "o",
-                    "Entity": "Open goedkeuringsposten",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 0,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "o"
-                              }
-                            },
-                            "Property": "Approver_ID"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "'DORAN VANCOILLIE'"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Open goedkeuringsposten"
-                    }
-                  },
-                  "Property": "Approver_ID"
-                }
-              },
-              "howCreated": 1
-            },
-            {
-              "name": "Filter35d984a802208bedc78e",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Facturen DBFACT"
-                    }
-                  },
-                  "Property": "EPL"
-                }
-              },
-              "howCreated": 1
-            },
-            {
-              "name": "Filter712d1d4d206ca64ce60c",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Facturen DBFACT"
-                    }
-                  },
-                  "Property": "IPL"
-                }
-              },
-              "howCreated": 1
             },
             {
               "name": "Filtera34b08c9872ca31c4c60",
@@ -321,21 +227,6 @@
                     }
                   },
                   "Property": "IPL"
-                }
-              },
-              "howCreated": 1
-            },
-            {
-              "name": "Filter3e3876324484e3d38555",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "BetaaldeBonus"
-                    }
-                  },
-                  "Property": "PL"
                 }
               },
               "howCreated": 1
@@ -1398,7 +1289,7 @@
                               "Entity": "ProjectenNAV"
                             }
                           },
-                          "Property": "JobKey"
+                          "Property": "Key"
                         }
                       },
                       "Function": 2
@@ -1466,7 +1357,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Gemiddelde vorig Jaar"
+                      "Property": "Gemiddelde vorig jaar"
                     }
                   },
                   "howCreated": 0
@@ -1481,7 +1372,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Gemiddelde huidig Jaar"
+                      "Property": "Gemiddelde huidig jaar"
                     }
                   },
                   "howCreated": 0
@@ -1496,7 +1387,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + gepresteerd 2026"
+                      "Property": "Projectie + gepresteerd huidig jaar"
                     }
                   },
                   "howCreated": 0
@@ -1511,7 +1402,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + gepresteerd 2027"
+                      "Property": "Projectie + gepresteerd volgend jaar"
                     }
                   },
                   "howCreated": 0
@@ -1710,7 +1601,7 @@
                               "Entity": "AankoopPosten"
                             }
                           },
-                          "Property": "Document Nr"
+                          "Property": "Document NR"
                         }
                       },
                       "Function": 2
@@ -2198,7 +2089,7 @@
                               "Entity": "Open goedkeuringsposten"
                             }
                           },
-                          "Property": "Document_No"
+                          "Property": "documentNo"
                         }
                       },
                       "Function": 2
@@ -2227,7 +2118,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum_Commercieel_Afgesloten_H"
+                      "Property": "Datum CA Hoofdproject"
                     }
                   },
                   "howCreated": 1
@@ -2242,7 +2133,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum_Commercieel_Afgesloten_H"
+                      "Property": "Datum CA Hoofdproject"
                     }
                   },
                   "howCreated": 1
@@ -2251,24 +2142,13 @@
                   "name": "943f8d03fd372ec77541",
                   "type": "Categorical",
                   "expression": {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "ProjectenNAV"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Datum CA Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
                         }
                       },
-                      "Level": "Maand"
+                      "Property": "maand_ca_hoofdproject"
                     }
                   },
                   "howCreated": 0
@@ -2297,24 +2177,13 @@
               "activeProjections": {
                 "Values": [
                   {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "ProjectenNAV"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Datum CA Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
                         }
                       },
-                      "Level": "Maand"
+                      "Property": "maand_ca_hoofdproject"
                     }
                   }
                 ]
@@ -2458,24 +2327,13 @@
                   "name": "30fd8864eec2927a7625",
                   "type": "Categorical",
                   "expression": {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "ProjectenNAV"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Begindatum Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
                         }
                       },
-                      "Level": "Jaar"
+                      "Property": "jaar_begindatum_hoofdproject"
                     }
                   },
                   "howCreated": 0
@@ -2504,24 +2362,13 @@
               "activeProjections": {
                 "Values": [
                   {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "ProjectenNAV"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Begindatum Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
                         }
                       },
-                      "Level": "Jaar"
+                      "Property": "jaar_begindatum_hoofdproject"
                     }
                   }
                 ]
@@ -2825,7 +2672,7 @@
                               "Entity": "AankoopPosten"
                             }
                           },
-                          "Property": "Document Nr."
+                          "Property": "Document NR"
                         }
                       },
                       "Function": 2
@@ -3007,7 +2854,7 @@
                               "Entity": "ProjectenNAV"
                             }
                           },
-                          "Property": "JobKey"
+                          "Property": "Key"
                         }
                       },
                       "Function": 2
@@ -3274,24 +3121,13 @@
                   "name": "e4c4782a30fd9a16faf6",
                   "type": "Advanced",
                   "expression": {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "ProjectenNAV"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Datum CA Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
                         }
                       },
-                      "Level": "Jaar"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   },
                   "howCreated": 0
@@ -3320,24 +3156,13 @@
               "activeProjections": {
                 "Values": [
                   {
-                    "HierarchyLevel": {
+                    "Column": {
                       "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "ProjectenNAV"
-                                }
-                              },
-                              "Name": "Variatie",
-                              "Property": "Datum CA Hoofdproject"
-                            }
-                          },
-                          "Hierarchy": "Datumhiërarchie"
+                        "SourceRef": {
+                          "Entity": "ProjectenNAV"
                         }
                       },
-                      "Level": "Jaar"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   }
                 ]
@@ -3464,7 +3289,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + omzet 2024"
+                      "Property": "Projectie + omzet 2 jaar terug"
                     }
                   },
                   "howCreated": 1
@@ -3479,7 +3304,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + omzet 2025"
+                      "Property": "Projectie + omzet vorig jaar"
                     }
                   },
                   "howCreated": 1
@@ -3494,7 +3319,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Totaal kosten 2025"
+                      "Property": "Totaal kosten vorig jaar"
                     }
                   },
                   "howCreated": 1
@@ -3558,7 +3383,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Totaal kosten 2026"
+                      "Property": "Totaal kosten huidig jaar"
                     }
                   },
                   "howCreated": 0
@@ -3573,7 +3398,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + omzet 2026"
+                      "Property": "Projectie + omzet huidig jaar"
                     }
                   },
                   "howCreated": 0
@@ -3588,7 +3413,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + omzet 2027"
+                      "Property": "Projectie + omzet volgend jaar"
                     }
                   },
                   "howCreated": 0
@@ -4758,7 +4583,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Extra_Status_Hoofdproject"
+                      "Property": "Extra Status Hoofdproject"
                     }
                   },
                   "howCreated": 1
@@ -4773,7 +4598,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum_Commercieel_Afgesloten_H"
+                      "Property": "Datum CA Hoofdproject"
                     }
                   },
                   "howCreated": 1
