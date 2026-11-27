@@ -26,7 +26,7 @@
 # CELL ********************
 
 # Fabric notebook (PySpark): Bronze -> Silver voor 'Visual Planning' (CSV-export).
-# Bron : lh_bronze.bronze.vp_visual_planning (dataflow df_visual_planning: CSV ';', codering 1252, koprij gepromoveerd,
+# Bron : lh_bronze.bronze.vp_visual_planning (nb_bronze_visual_planning, sinds 27/11/2026; voorheen dataflow df_visual_planning: CSV ';', codering 1252, koprij gepromoveerd,
 #        alles als tekst)
 # Doel : lh_silver.silver.visual_planning
 #
@@ -42,7 +42,7 @@
 
 from pyspark.sql import functions as F
 
-SOURCE_TABLE = "lh_bronze.bronze.vp_visual_planning"  # geladen door dataflow df_visual_planning
+SOURCE_TABLE = "lh_bronze.bronze.vp_visual_planning"  # geladen door nb_bronze_visual_planning (voorheen dataflow df_visual_planning)
 TARGET_TABLE = "lh_silver.silver.visual_planning"
 
 # Bronze bewaart alles als tekst. Datums uit Excel staan als 'yyyy-MM-dd HH:mm:ss'; datums uit de CSV-export staan

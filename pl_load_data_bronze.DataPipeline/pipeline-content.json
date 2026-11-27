@@ -97,25 +97,6 @@
         "dependsOn": []
       },
       {
-        "type": "RefreshDataflow",
-        "typeProperties": {
-          "dataflowId": "b07ea7b4-8bb7-4057-9d2b-4cf8cde8beb4",
-          "workspaceId": "00000000-0000-0000-0000-000000000000",
-          "notifyOption": "NoNotification",
-          "dataflowType": "DataflowFabric",
-          "executeMashupQueriesOnly": true
-        },
-        "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 2,
-          "retryIntervalInSeconds": 300,
-          "secureInput": false,
-          "secureOutput": false
-        },
-        "name": "Dataflow Visual Planning",
-        "dependsOn": []
-      },
-      {
         "type": "TridentNotebook",
         "typeProperties": {
           "notebookId": "76a4f9a0-a8ba-4c9a-ab04-bf3f560249b2",
@@ -130,6 +111,29 @@
         },
         "name": "Notebook bronze planning werk",
         "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "010030f5-6100-4d68-ad09-7c195f482c3f",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 300,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook bronze visual planning",
+        "dependsOn": [
+          {
+            "activity": "Notebook bronze planning werk",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
       }
     ]
   }
