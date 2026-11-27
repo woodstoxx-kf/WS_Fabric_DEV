@@ -257,7 +257,7 @@ ref_security_persoon = spark.createDataFrame(
         ("Guilian", "Guilian Herst", "guilian.herst@woodstoxx.be", False, True),
         ("Jef", "Jef Driesen", "jef.driesen@woodstoxx.be", False, False),            # klant: niet meer actief
         ("Jens", "Jens Van Loon", "jens.vanloon@woodstoxx.be", False, True),
-        ("Josefien", "Josefien Vanderstraeten", "josefien.vanderstraeten@woodstoxx.be", False, True),
+        ("Josefien", "Josefien Vanderstraete", "josefien.vanderstraete@woodstoxx.be", False, True),  # 27/11: typfout in e-mailadres gecorrigeerd
         ("Jurgen", "Jurgen Lagrange", "jurgen.lagrange@woodstoxx.be", False, True),
         ("Ludovic", "Ludovic Baekeland", "ludovic.baekeland@woodstoxx.be", False, False),  # klant: niet meer actief
         ("Mégane", "Mégane Mollen", "megane.mollen@woodstoxx.be", False, True),

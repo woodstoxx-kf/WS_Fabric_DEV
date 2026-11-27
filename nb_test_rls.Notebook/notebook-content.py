@@ -105,7 +105,7 @@ DAX = """EVALUATE ROW(
     "bum", COUNTROWS('Pagina Beveiliging'))"""
 
 werkruimte = fabric.get_workspace_id()
-model_id = fabric.resolve_item_id(MODEL, type="SemanticModel")
+model_id = fabric.resolve_item_id(MODEL, item_type="SemanticModel")
 client = fabric.PowerBIRestClient()
 pad = f"v1.0/myorg/groups/{werkruimte}/datasets/{model_id}/executeQueries"
 
