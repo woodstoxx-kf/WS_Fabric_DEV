@@ -23,7 +23,7 @@
 # CELL ********************
 
 # Fabric notebook (PySpark): bron -> Bronze voor de Visual Planning CSV-export ('Visual Planning').
-# Vervangt de dataflow df_visual_planning (27/11/2026).
+# Vervangt de dataflow df_visual_planning (27/11/2026; de dataflow is dezelfde dag verwijderd na geslaagde runs).
 # Waarom een notebook i.p.v. de dataflow: de dataflow had een aparte verbinding (Web, anoniem) met eigen aanmelding.
 #   Die raakte los ("Credentials are required to connect to the Web source") en liet de hele hoofdpipeline falen.
 #   Het notebook haalt de export rechtstreeks op; er is geen verbinding meer die kan vervallen. Zelfde werkwijze als
