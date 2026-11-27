@@ -68,7 +68,9 @@ n_bonus = (sp.filter(F.col("bereik") == "bonus").join(bonus_keys, "key").groupBy
 
 care = spark.read.table(G + "fct_care_ticket")
 sc = spark.read.table(G + "security_care").select(F.lower(F.trim("email")).alias("email"), "toegewezen_aan").distinct()
-n_care_eigen = sc.join(care, "toegewezen_aan").groupBy("email").agg(F.count(F.lit(1)).alias("care_eigen"))
+# alleen toegewezen_aan van de tickets: fct_care_ticket heeft zelf ook een kolom email (van de klant)
+n_care_eigen = (sc.join(care.select("toegewezen_aan"), "toegewezen_aan").groupBy("email")
+                .agg(F.count(F.lit(1)).alias("care_eigen")))
 n_care_alle = care.count()
 n_bum_alle = spark.read.table(G + "pagina_beveiliging").count()
 
