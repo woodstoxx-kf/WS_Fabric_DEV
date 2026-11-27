@@ -120,7 +120,10 @@ def als(email):
         try:
             r = client.post(pad, json=body)
         except FabricHTTPException as fout:
-            r = fout.response
+            r = getattr(fout, "response", None)
+            if r is None:  # oudere sempy zonder .response: de melding zelf teruggeven
+                code = "RLSNotAuthorizedForModel" if "RLSNotAuthorizedForModel" in str(fout) else str(fout)[:300]
+                return None, f"HTTP-fout: {code}"
         if r.status_code == 429:  # te veel aanvragen: even wachten
             time.sleep(10 * (poging + 1))
             continue
