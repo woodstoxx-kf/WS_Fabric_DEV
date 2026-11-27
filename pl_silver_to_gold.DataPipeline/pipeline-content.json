@@ -4,7 +4,7 @@
       {
         "type": "TridentNotebook",
         "typeProperties": {
-          "notebookId": "9778aca8-ff4c-aef0-4738-2909d1d97ae6",
+          "notebookId": "296c50f3-b461-4a68-b9e6-30082c6493ed",
           "workspaceId": "00000000-0000-0000-0000-000000000000"
         },
         "policy": {
@@ -14,123 +14,8 @@
           "secureInput": false,
           "secureOutput": false
         },
-        "name": "Notebook dim_calendar",
+        "name": "Notebook run gold",
         "dependsOn": []
-      },
-      {
-        "type": "TridentNotebook",
-        "typeProperties": {
-          "notebookId": "ee0e1eff-0cb8-4773-88c0-20ff0cf3e006",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
-        },
-        "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 2,
-          "retryIntervalInSeconds": 300,
-          "secureInput": false,
-          "secureOutput": false
-        },
-        "name": "Notebook gold dim_project",
-        "dependsOn": [
-          {
-            "activity": "Notebook dim_calendar",
-            "dependencyConditions": [
-              "Succeeded"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "TridentNotebook",
-        "typeProperties": {
-          "notebookId": "772104be-4c95-4da6-ba6f-a470c3a40997",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
-        },
-        "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 2,
-          "retryIntervalInSeconds": 300,
-          "secureInput": false,
-          "secureOutput": false
-        },
-        "name": "Notebook gold fct_projectie",
-        "dependsOn": [
-          {
-            "activity": "Notebook gold dim_project",
-            "dependencyConditions": [
-              "Succeeded"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "TridentNotebook",
-        "typeProperties": {
-          "notebookId": "0369c014-67e3-412a-bedd-f9c4f1bf4331",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
-        },
-        "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 2,
-          "retryIntervalInSeconds": 300,
-          "secureInput": false,
-          "secureOutput": false
-        },
-        "name": "Notebook gold feiten",
-        "dependsOn": [
-          {
-            "activity": "Notebook gold fct_projectie",
-            "dependencyConditions": [
-              "Succeeded"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "TridentNotebook",
-        "typeProperties": {
-          "notebookId": "8744ed27-10e6-4f95-ac95-e7d0b3dd99bd",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
-        },
-        "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 2,
-          "retryIntervalInSeconds": 300,
-          "secureInput": false,
-          "secureOutput": false
-        },
-        "name": "Notebook gold security",
-        "dependsOn": [
-          {
-            "activity": "Notebook gold feiten",
-            "dependencyConditions": [
-              "Succeeded"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "TridentNotebook",
-        "typeProperties": {
-          "notebookId": "48375de6-0b64-4da4-ab0c-2211ba23743a",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
-        },
-        "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 2,
-          "retryIntervalInSeconds": 300,
-          "secureInput": false,
-          "secureOutput": false
-        },
-        "name": "Notebook refresh semantisch model",
-        "dependsOn": [
-          {
-            "activity": "Notebook gold security",
-            "dependencyConditions": [
-              "Succeeded"
-            ]
-          }
-        ]
       }
     ]
   }

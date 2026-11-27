@@ -11,7 +11,7 @@
 
 # CELL ********************
 
-# Fabric notebook: vernieuwt het semantisch model sm_Projectstatus na de gold-laag (laatste stap van pl_silver_to_gold).
+# Fabric notebook: vernieuwt het semantisch model sm_Projectstatus na de gold-laag (laatste stap van nb_run_gold, in pl_silver_to_gold).
 #
 # Waarom een notebook i.p.v. de pipeline-activiteit 'Semantic model refresh' (26/11/2026): die activiteit vraagt een
 #   aparte verbinding met aanmelding in de pipeline-editor. Dit notebook gebruikt semantic link (sempy) met de identiteit
