@@ -46,6 +46,7 @@ import time
 
 import pandas as pd
 import sempy.fabric as fabric
+from sempy.fabric.exceptions import FabricHTTPException
 from pyspark.sql import functions as F
 
 MODEL = "sm_Projectstatus"
@@ -113,12 +114,22 @@ def als(email):
     """(resultaat-dict of None, foutmelding of None) van de DAX-query met de identiteit van email."""
     body = {"queries": [{"query": DAX}], "serializerSettings": {"includeNulls": True}, "impersonatedUserName": email}
     for poging in range(3):
-        r = client.post(pad, json=body)
+        # de sempy-client geeft bij HTTP >= 400 een uitzondering i.p.v. het antwoord; hier per persoon opvangen.
+        # RLSNotAuthorizedForModel = deze persoon zit in geen enkele rol van het model (niet in de groep, of de groep
+        # niet in de rol) en ziet dus niets.
+        try:
+            r = client.post(pad, json=body)
+        except FabricHTTPException as fout:
+            r = fout.response
         if r.status_code == 429:  # te veel aanvragen: even wachten
             time.sleep(10 * (poging + 1))
             continue
         if r.status_code != 200:
-            return None, f"HTTP {r.status_code}: {r.text[:300]}"
+            try:
+                code = r.json()["error"]["code"]
+            except Exception:
+                code = r.text[:300]
+            return None, f"HTTP {r.status_code}: {code}"
         res = r.json()["results"][0]
         if "error" in res:
             return None, str(res["error"])[:300]
@@ -157,6 +168,13 @@ display(resultaat)
 # --- 3. besluit
 fout = resultaat[~resultaat["ok"]]
 print(f"In orde: {int(resultaat['ok'].sum())} van {len(resultaat)} personen.")
+geen_rol = resultaat[resultaat["fout"].fillna("").str.contains("RLSNotAuthorizedForModel") & resultaat["actief"]]
+if len(geen_rol) == int(resultaat["actief"].sum()) and len(geen_rol):
+    print("\nGEEN ENKELE actieve persoon zit in een rol: staat de groep SG_projectstatus_gebruikers bij de leden van de "
+          "rol 'Gebruiker' (model → Security), en is die wijziging bewaard?")
+elif len(geen_rol):
+    print(f"\n{len(geen_rol)} actieve personen zitten in geen enkele rol (niet in de groep SG_projectstatus_gebruikers?): "
+          + ", ".join(geen_rol["email"]))
 if len(fout):
     print("\nVERSCHILLEN:")
     for _, r in fout.iterrows():
