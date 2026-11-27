@@ -103,21 +103,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filterc9902cb6cf7e02a30f74",
           "type": "Categorical",
           "expression": {
@@ -212,21 +197,6 @@
                 }
               },
               "howCreated": 5
-            },
-            {
-              "name": "Filter7392d9071ddc0ce09602",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Middellijst"
-                    }
-                  },
-                  "Property": "StatusID"
-                }
-              },
-              "howCreated": 1
             },
             {
               "name": "Filter36d5eda07c0c630890c7",
@@ -621,21 +591,6 @@
               "howCreated": 1
             },
             {
-              "name": "Filterc20e53707a0c3962cde4",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Extra_Status"
-                }
-              },
-              "howCreated": 5
-            },
-            {
               "name": "Filtercb227b2c0e0ced384534",
               "type": "Categorical",
               "expression": {
@@ -646,21 +601,6 @@
                     }
                   },
                   "Property": "Datum Commercieel Afgesloten"
-                }
-              },
-              "howCreated": 5
-            },
-            {
-              "name": "Filter25179ca60769e2b61277",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Job_Type_Code"
                 }
               },
               "howCreated": 5
@@ -868,23 +808,7 @@
           },
           "df2173a05dd3840b0e97": {
             "filters": {
-              "byExpr": [
-                {
-                  "name": "726246de85548d052af7",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Middellijst"
-                        }
-                      },
-                      "Property": "StatusID"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
+              "byExpr": []
             },
             "singleVisual": {
               "visualType": "slicer",
@@ -1256,21 +1180,6 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "Filtercf3e37720701febcb893",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Middellijst"
-                        }
-                      },
-                      "Property": "Leveranciersnaam"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
                   "name": "Filter173824b91e2a4687d4f9",
                   "type": "Categorical",
                   "expression": {
@@ -1436,21 +1345,6 @@
                         }
                       },
                       "Property": "Project"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "Filter28414e0df55429c4832f",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Middellijst"
-                        }
-                      },
-                      "Property": "Status inkoop"
                     }
                   },
                   "howCreated": 0

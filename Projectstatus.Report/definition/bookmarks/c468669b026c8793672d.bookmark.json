@@ -102,21 +102,6 @@
             }
           },
           "howCreated": 1
-        },
-        {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
         }
       ]
     },

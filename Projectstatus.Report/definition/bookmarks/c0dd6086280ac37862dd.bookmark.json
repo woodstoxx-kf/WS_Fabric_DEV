@@ -101,21 +101,6 @@
             }
           },
           "howCreated": 1
-        },
-        {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
         }
       ]
     },
@@ -290,21 +275,6 @@
                 }
               },
               "howCreated": 5
-            },
-            {
-              "name": "Filter8a9a0a525e50aba0bcc2",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Klantnaam"
-                }
-              },
-              "howCreated": 1
             },
             {
               "name": "Filter99ce03c0b269e95a1caa",
@@ -944,21 +914,6 @@
                     }
                   },
                   "howCreated": 0
-                },
-                {
-                  "name": "Filter2e36e662a8f85c82bcd8",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measures 1"
-                        }
-                      },
-                      "Property": "Verwachte kosten"
-                    }
-                  },
-                  "howCreated": 1
                 },
                 {
                   "name": "Filter735b18e357af6af6b235",

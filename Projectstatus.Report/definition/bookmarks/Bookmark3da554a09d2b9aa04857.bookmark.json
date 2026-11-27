@@ -82,21 +82,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filter1",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "Vorderingsstaten"
-                }
-              },
-              "Property": "StatusID"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filter69cd5d3c9bf387f0a7c2",
           "type": "Categorical",
           "expression": {
@@ -137,21 +122,6 @@
                 }
               },
               "Property": "EPL"
-            }
-          },
-          "howCreated": 1
-        },
-        {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
             }
           },
           "howCreated": 1
@@ -221,23 +191,7 @@
         "visualContainers": {
           "57444609ab3800b9c2d2": {
             "filters": {
-              "byExpr": [
-                {
-                  "name": "5bbefe8bb1fdae3847c0",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Klanten"
-                        }
-                      },
-                      "Property": "Custom_Field_5"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
+              "byExpr": []
             },
             "singleVisual": {
               "visualType": "slicer",

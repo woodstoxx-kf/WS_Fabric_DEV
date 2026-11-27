@@ -102,21 +102,6 @@
             }
           },
           "howCreated": 1
-        },
-        {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
         }
       ]
     },
@@ -409,21 +394,6 @@
               "howCreated": 5
             },
             {
-              "name": "Filterc20e53707a0c3962cde4",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Extra_Status"
-                }
-              },
-              "howCreated": 5
-            },
-            {
               "name": "Filtercb227b2c0e0ced384534",
               "type": "Categorical",
               "expression": {
@@ -434,21 +404,6 @@
                     }
                   },
                   "Property": "Datum Commercieel Afgesloten"
-                }
-              },
-              "howCreated": 5
-            },
-            {
-              "name": "Filter25179ca60769e2b61277",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Job_Type_Code"
                 }
               },
               "howCreated": 5
@@ -552,21 +507,6 @@
                     }
                   },
                   "Property": "Datum Commercieel Afgesloten"
-                }
-              },
-              "howCreated": 5
-            },
-            {
-              "name": "transientFilter1",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProjectenNAV"
-                    }
-                  },
-                  "Property": "Extra_Status"
                 }
               },
               "howCreated": 5
@@ -1093,21 +1033,6 @@
                         }
                       },
                       "Property": "Totaal Open vorderingsstaten"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                {
-                  "name": "Filterf119ad4c5e3b0193017b",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measures 1"
-                        }
-                      },
-                      "Property": "Verwachte kosten"
                     }
                   },
                   "howCreated": 1
@@ -1851,21 +1776,6 @@
                         }
                       },
                       "Property": "Totaal Open vorderingsstaten"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                {
-                  "name": "Filterf119ad4c5e3b0193017b",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measures 1"
-                        }
-                      },
-                      "Property": "Verwachte kosten"
                     }
                   },
                   "howCreated": 1

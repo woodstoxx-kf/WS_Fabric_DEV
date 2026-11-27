@@ -80,21 +80,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filter1",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "Vorderingsstaten"
-                }
-              },
-              "Property": "StatusID"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filter69cd5d3c9bf387f0a7c2",
           "type": "Categorical",
           "expression": {
@@ -140,21 +125,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filteraabfbd4633c2ea6ae366",
           "type": "Categorical",
           "expression": {
@@ -175,21 +145,6 @@
       "ReportSection855c1ea7a90805b33fd3": {
         "filters": {
           "byExpr": [
-            {
-              "name": "Filter9ec8719c28733ee4100c",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Open goedkeuringsposten"
-                    }
-                  },
-                  "Property": "Document_No"
-                }
-              },
-              "howCreated": 5
-            },
             {
               "name": "Filterd70439cab165c2543827",
               "type": "Categorical",
@@ -530,7 +485,7 @@
                           "Entity": "Open goedkeuringsposten"
                         }
                       },
-                      "Property": "Approver_ID"
+                      "Property": "approverID"
                     }
                   },
                   "howCreated": 0
@@ -565,7 +520,7 @@
                           "Entity": "Open goedkeuringsposten"
                         }
                       },
-                      "Property": "Approver_ID"
+                      "Property": "approverID"
                     }
                   }
                 ]

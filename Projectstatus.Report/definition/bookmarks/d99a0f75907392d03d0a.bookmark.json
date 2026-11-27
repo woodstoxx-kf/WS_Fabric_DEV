@@ -97,21 +97,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filter1",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "Vorderingsstaten"
-                }
-              },
-              "Property": "StatusID"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filter69cd5d3c9bf387f0a7c2",
           "type": "Categorical",
           "expression": {
@@ -152,21 +137,6 @@
                 }
               },
               "Property": "EPL"
-            }
-          },
-          "howCreated": 1
-        },
-        {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
             }
           },
           "howCreated": 1
@@ -288,85 +258,6 @@
               "howCreated": 5
             },
             {
-              "name": "Filter29b352dfa8e9145bd8b1",
-              "type": "Advanced",
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "o",
-                    "Entity": "Open goedkeuringsposten",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 0,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "o"
-                              }
-                            },
-                            "Property": "Approver_ID"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "'WOLF DELEU'"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Open goedkeuringsposten"
-                    }
-                  },
-                  "Property": "Approver_ID"
-                }
-              },
-              "howCreated": 1
-            },
-            {
-              "name": "Filter35d984a802208bedc78e",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Facturen DBFACT"
-                    }
-                  },
-                  "Property": "EPL"
-                }
-              },
-              "howCreated": 1
-            },
-            {
-              "name": "Filter712d1d4d206ca64ce60c",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Facturen DBFACT"
-                    }
-                  },
-                  "Property": "IPL"
-                }
-              },
-              "howCreated": 1
-            },
-            {
               "name": "Filtera34b08c9872ca31c4c60",
               "type": "Categorical",
               "expression": {
@@ -377,21 +268,6 @@
                     }
                   },
                   "Property": "IPL"
-                }
-              },
-              "howCreated": 1
-            },
-            {
-              "name": "Filter3e3876324484e3d38555",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "BetaaldeBonus"
-                    }
-                  },
-                  "Property": "PL"
                 }
               },
               "howCreated": 1
@@ -1140,10 +1016,10 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Projectie v2"
+                          "Entity": "Kalender"
                         }
                       },
-                      "Property": "Maand"
+                      "Property": "MonthNameLong"
                     }
                   },
                   "howCreated": 1
@@ -1173,7 +1049,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Gemiddelde vorig Jaar"
+                      "Property": "Gemiddelde vorig jaar"
                     }
                   },
                   "howCreated": 0
@@ -1203,7 +1079,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + gepresteerd 2024"
+                      "Property": "Projectie + gepresteerd 2 jaar terug"
                     }
                   },
                   "howCreated": 0
@@ -1218,7 +1094,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + gepresteerd 2025"
+                      "Property": "Projectie + gepresteerd vorig jaar"
                     }
                   },
                   "howCreated": 0
@@ -1550,7 +1426,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum CA Hoofdproject"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   },
                   "howCreated": 0
@@ -1570,7 +1446,7 @@
                             "From": [
                               {
                                 "Name": "l",
-                                "Entity": "LocalDateTable_3ad1d728-8579-4afa-964d-cc11b4bf8ad2",
+                                "Entity": "ProjectenNAV",
                                 "Type": 0
                               }
                             ],
@@ -1586,7 +1462,7 @@
                                               "Source": "l"
                                             }
                                           },
-                                          "Property": "Jaar"
+                                          "Property": "jaar_ca_hoofdproject"
                                         }
                                       }
                                     ],
@@ -1632,7 +1508,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum CA Hoofdproject"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   }
                 ]
@@ -1647,10 +1523,10 @@
                           "Column": {
                             "Expression": {
                               "SourceRef": {
-                                "Entity": "LocalDateTable_3ad1d728-8579-4afa-964d-cc11b4bf8ad2"
+                                "Entity": "ProjectenNAV"
                               }
                             },
-                            "Property": "Jaar"
+                            "Property": "jaar_ca_hoofdproject"
                           }
                         },
                         "Right": {
@@ -2085,7 +1961,7 @@
                               "Entity": "AankoopPosten"
                             }
                           },
-                          "Property": "Document Nr"
+                          "Property": "Document NR"
                         }
                       },
                       "Function": 2
@@ -2202,7 +2078,7 @@
                               "Entity": "ProjectenNAV"
                             }
                           },
-                          "Property": "JobKey"
+                          "Property": "Key"
                         }
                       },
                       "Function": 2
@@ -2235,7 +2111,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Extra_Status_Hoofdproject"
+                      "Property": "Extra Status Hoofdproject"
                     }
                   },
                   "howCreated": 1
@@ -2250,7 +2126,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum_Commercieel_Afgesloten_H"
+                      "Property": "Datum CA Hoofdproject"
                     }
                   },
                   "howCreated": 1
@@ -2532,7 +2408,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + omzet 2024"
+                      "Property": "Projectie + omzet 2 jaar terug"
                     }
                   },
                   "howCreated": 0
@@ -2547,7 +2423,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Projectie + omzet 2025"
+                      "Property": "Projectie + omzet vorig jaar"
                     }
                   },
                   "howCreated": 0
@@ -2562,7 +2438,7 @@
                           "Entity": "Measures 1"
                         }
                       },
-                      "Property": "Totaal kosten 2025"
+                      "Property": "Totaal kosten vorig jaar"
                     }
                   },
                   "howCreated": 0
@@ -4093,7 +3969,7 @@
                               "Entity": "ProjectenNAV"
                             }
                           },
-                          "Property": "JobKey"
+                          "Property": "Key"
                         }
                       },
                       "Function": 2
@@ -4250,7 +4126,7 @@
                               "Entity": "AankoopPosten"
                             }
                           },
-                          "Property": "Document Nr"
+                          "Property": "Document NR"
                         }
                       },
                       "Function": 2
@@ -4275,7 +4151,7 @@
                               "Entity": "AankoopPosten"
                             }
                           },
-                          "Property": "Document Nr."
+                          "Property": "Document NR"
                         }
                       },
                       "Function": 2
@@ -4445,7 +4321,7 @@
                               "Entity": "ProjectenNAV"
                             }
                           },
-                          "Property": "JobKey"
+                          "Property": "Key"
                         }
                       },
                       "Function": 2
@@ -4759,7 +4635,7 @@
                               "Entity": "Open goedkeuringsposten"
                             }
                           },
-                          "Property": "Document_No"
+                          "Property": "documentNo"
                         }
                       },
                       "Function": 2
@@ -4784,7 +4660,7 @@
                               "Entity": "Open goedkeuringsposten"
                             }
                           },
-                          "Property": "Document_No"
+                          "Property": "documentNo"
                         }
                       },
                       "Function": 2
@@ -4964,7 +4840,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum_Commercieel_Afgesloten_H"
+                      "Property": "Datum CA Hoofdproject"
                     }
                   },
                   "howCreated": 1
@@ -4979,7 +4855,7 @@
                           "Entity": "ProjectenNAV"
                         }
                       },
-                      "Property": "Datum_Commercieel_Afgesloten_H"
+                      "Property": "Datum CA Hoofdproject"
                     }
                   },
                   "howCreated": 1

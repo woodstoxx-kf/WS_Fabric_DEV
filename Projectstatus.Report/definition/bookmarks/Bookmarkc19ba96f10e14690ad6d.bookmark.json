@@ -82,21 +82,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filter1",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "Vorderingsstaten"
-                }
-              },
-              "Property": "StatusID"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filter69cd5d3c9bf387f0a7c2",
           "type": "Categorical",
           "expression": {
@@ -142,21 +127,6 @@
           "howCreated": 1
         },
         {
-          "name": "Filtere65075fdc9d44adb6d20",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "ProjectenNAV"
-                }
-              },
-              "Property": "Extra_Status_Hoofdproject"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filteraabfbd4633c2ea6ae366",
           "type": "Categorical",
           "expression": {
@@ -177,21 +147,6 @@
       "ReportSection1757dacf24441837c1ac": {
         "filters": {
           "byExpr": [
-            {
-              "name": "Filter7b34cfcc4b86800c49aa",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "AankoopPosten"
-                    }
-                  },
-                  "Property": "Document Nr."
-                }
-              },
-              "howCreated": 5
-            },
             {
               "name": "Filter0dc8b7304ea1ca881bd3",
               "type": "Categorical",
@@ -218,21 +173,6 @@
                     }
                   },
                   "Property": "Hoofdproject"
-                }
-              },
-              "howCreated": 5
-            },
-            {
-              "name": "Filterdcd99f6040bbe3975c50",
-              "type": "Categorical",
-              "expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "AankoopPosten"
-                    }
-                  },
-                  "Property": "Created_By"
                 }
               },
               "howCreated": 5
@@ -523,64 +463,6 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "Filterd1de807a0202623145b9",
-                  "type": "Categorical",
-                  "filter": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "a",
-                        "Entity": "AankoopPosten",
-                        "Type": 0
-                      }
-                    ],
-                    "Where": [
-                      {
-                        "Condition": {
-                          "Not": {
-                            "Expression": {
-                              "In": {
-                                "Expressions": [
-                                  {
-                                    "Column": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Source": "a"
-                                        }
-                                      },
-                                      "Property": "Type"
-                                    }
-                                  }
-                                ],
-                                "Values": [
-                                  [
-                                    {
-                                      "Literal": {
-                                        "Value": "0L"
-                                      }
-                                    }
-                                  ]
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "AankoopPosten"
-                        }
-                      },
-                      "Property": "Type"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
                   "name": "Filter3cbac75b8c4da47a0900",
                   "type": "Advanced",
                   "filter": {
@@ -639,21 +521,6 @@
                         }
                       },
                       "Function": 0
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "Filterb6c1d1f0351b2bb74b20",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "AankoopPosten"
-                        }
-                      },
-                      "Property": "Omschrijving"
                     }
                   },
                   "howCreated": 0
@@ -768,7 +635,7 @@
                           "Entity": "AankoopPosten"
                         }
                       },
-                      "Property": "Document Nr"
+                      "Property": "Document NR"
                     }
                   },
                   "howCreated": 0
@@ -932,7 +799,7 @@
                           "Entity": "Open goedkeuringsposten"
                         }
                       },
-                      "Property": "Approver_ID"
+                      "Property": "approverID"
                     }
                   },
                   "howCreated": 0
@@ -967,7 +834,7 @@
                           "Entity": "Open goedkeuringsposten"
                         }
                       },
-                      "Property": "Approver_ID"
+                      "Property": "approverID"
                     }
                   }
                 ]
