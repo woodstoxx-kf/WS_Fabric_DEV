@@ -1,0 +1,68 @@
+[
+  {
+    "uniqueIdentifier": "97697ce4-b5aa-4ab6-a711-8c4e89592b1b",
+    "payload": {
+      "name": "pl_MASTER",
+      "description": "Container Description",
+      "type": "rthSubscriptions"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "0ba9e3d5-443b-4255-a461-778f531e6843",
+    "payload": {
+      "name": "WS_Fabric_DEV event",
+      "connection": {
+        "scope": "Artifact",
+        "tenantId": "7552929b-671b-48ac-9381-c04bd1f931e7",
+        "workspaceId": "6b03991e-820c-4f8b-a8b3-2a5254e310a4",
+        "artifactId": "098b78dd-ad22-4457-9717-fab09e863c8c",
+        "eventGroupType": "Microsoft.Fabric.JobEvents"
+      },
+      "filterSettings": {
+        "eventTypes": [
+          {
+            "name": "Microsoft.Fabric.JobEvents.ItemJobFailed"
+          }
+        ],
+        "filters": []
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "97697ce4-b5aa-4ab6-a711-8c4e89592b1b"
+      }
+    },
+    "type": "realTimeHubSource-v1"
+  },
+  {
+    "uniqueIdentifier": "655f2734-ea67-4410-b387-363a9f524443",
+    "payload": {
+      "name": "WS_Fabric_DEV event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "97697ce4-b5aa-4ab6-a711-8c4e89592b1b"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"7391fdc2-0076-4beb-890c-7d35fad368cb\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"0ba9e3d5-443b-4255-a461-778f531e6843\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "39abeaa4-a4b9-4e7c-9b79-98325c42c87b",
+    "payload": {
+      "name": "alert_fail_pl_master",
+      "parentContainer": {
+        "targetUniqueIdentifier": "97697ce4-b5aa-4ab6-a711-8c4e89592b1b"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"8b765c0e-f6b6-49b6-972d-4c0778237251\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"655f2734-ea67-4410-b387-363a9f524443\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"4283c751-e552-418e-927f-3364cbd42bdd\",\"rows\":[{\"name\":\"OnEveryValue\",\"kind\":\"OnEveryValue\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"5bf882eb-ee53-4f81-b8eb-32fb732730d5\",\"rows\":[{\"name\":\"TeamsBinding\",\"kind\":\"TeamsMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"recipients\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"kris.franckx@woodstoxx.be\"},{\"type\":\"string\",\"value\":\"arne.casteleyn@woodstoxx.be\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Projectstatus: laden mislukt\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"De hoofdpipeline pl_MASTER is mislukt. Het rapport toont de gegevens van de vorige geslaagde run. Details in Fabric: Monitor → pl_MASTER.\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"jobStatus\"},{\"kind\":\"EventFieldReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"jobStatus\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"jobStartTime\"},{\"kind\":\"EventFieldReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"jobStartTime\"}],\"name\":\"reference\"}]}]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]
