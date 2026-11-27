@@ -78,7 +78,8 @@ verwacht = (gebruikers.join(n_project, "email", "left").join(n_bonus, "email", "
             .toPandas())
 verwacht["project"] = verwacht["project"].fillna(0).astype(int)
 verwacht["bonus"] = verwacht["bonus"].fillna(0).astype(int)
-verwacht["care"] = [int(e or 0) if f else n_care_alle for e, f in zip(verwacht["care_eigen"], verwacht["heeft_care_filter"])]
+verwacht["care_eigen"] = verwacht["care_eigen"].fillna(0).astype(int)  # NaN = geen eigen tickets
+verwacht["care"] = [int(e) if f else n_care_alle for e, f in zip(verwacht["care_eigen"], verwacht["heeft_care_filter"])]
 verwacht["bum"] = [n_bum_alle if b else 0 for b in verwacht["mag_bum_paginas"]]
 # inactief: niets zien (ze horen ook niet in de groep te zitten)
 for k in ("project", "bonus", "care", "bum"):
