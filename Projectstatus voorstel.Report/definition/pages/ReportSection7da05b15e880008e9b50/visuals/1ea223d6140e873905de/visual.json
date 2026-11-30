@@ -218,80 +218,6 @@
             }
           },
           "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Kalender"
-                          }
-                        },
-                        "Property": "Year"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "2024L"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Kalender"
-                          }
-                        },
-                        "Property": "Year"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "2025L"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
             "metadata": "Measures 1.Totaal huidig Jaar"
           }
         },
@@ -321,6 +247,20 @@
           },
           "selector": {
             "metadata": "Measures 1.Projectie + gepresteerd volgend jaar"
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures 1.Gepresteerde dagen"
           }
         }
       ],
