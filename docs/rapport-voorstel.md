@@ -29,8 +29,7 @@ Gegevenslabels in 'Omzet per maand' en 'Projectie plaatsing' uitgezet (overlappe
 ## Labels huidig jaar (30/11)
 In 'Omzet per maand' en 'Projectie plaatsing' alleen labels op de staven van het huidige jaar en op de lijn
 'Projectie + … huidig jaar' (omzet in miljoen met 1 decimaal, dagen zonder decimalen). De jaren 2024 en 2025 en de
-andere lijnen zijn per reeks uitgezet. Aandachtspunt: bij een nieuw jaar (2027) het vorige jaar (2026) aan de lijst
-met uitgezette jaren toevoegen. Tooltip toont Maand en Jaar in plaats van MonthNameLong en Year.
+andere lijnen zijn per reeks uitgezet (achterhaald, zie hieronder). Tooltip toont Maand en Jaar in plaats van MonthNameLong en Year.
 Bijgestuurd: alleen de lijn 'Projectie + … huidig jaar' krijgt labels. De staven zijn per jaar uitgezet voor 2015–2040 (uitzetten via de
 berekening werkt niet bij staven die per jaar opgesplitst zijn); geen dubbele bedragen en geen onderhoud per jaar tot 2040.
-Notatie: Notatie van Projectie + gepresteerd huidig/volgend jaar: #,0.0 (scheidingsteken duizendtallen).
+Notatie van Projectie + gepresteerd huidig/volgend jaar: #,0.0 (scheidingsteken duizendtallen).
