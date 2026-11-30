@@ -1,0 +1,407 @@
+<title>Checklist Projectstatus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: één kolom; voortgang en filters bovenaan (sticky), daarna algemene punten en per groep een kaart per rapportpagina. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1b2420; --muted: #5a6762; --line: #dde3df;
+  --accent: #1f6b57; --accent-soft: #e3efea;
+  --ok: #2f7d4a; --ok-soft: #e4f2e8; --warn: #a5402d; --warn-soft: #f8e6e1; --busy: #9a6a12; --busy-soft: #f7eed9;
+  --info: #2d5f8a; --info-soft: #e4edf5;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+    --accent: #6cc3a5; --accent-soft: #1d3029; --ok: #7fcf98; --ok-soft: #1c3124; --warn: #f0937e; --warn-soft: #3a221d;
+    --busy: #e2b45c; --busy-soft: #33291a; --info: #8ab8e0; --info-soft: #1c2a36; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+  --accent: #6cc3a5; --accent-soft: #1d3029; --ok: #7fcf98; --ok-soft: #1c3124; --warn: #f0937e; --warn-soft: #3a221d;
+  --busy: #e2b45c; --busy-soft: #33291a; --info: #8ab8e0; --info-soft: #1c2a36; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; }
+h2 { font-size: 20px; font-weight: 800; }
+h3 { font-size: 16px; font-weight: 800; }
+p { margin: 0; max-width: 72ch; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+header, section { display: flex; flex-direction: column; gap: 12px; }
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.how ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.note { font-size: 13px; color: var(--muted); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.stat { font-variant-numeric: tabular-nums; font-size: 14px; }
+.stat b { font-family: var(--font-display); font-size: 18px; }
+.meter { flex: 1 1 160px; max-width: 260px; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.spacer { flex: 1; }
+.save { font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+.save.ok { color: var(--ok); background: var(--ok-soft); }
+.save.busy { color: var(--busy); background: var(--busy-soft); }
+.save.warn { color: var(--warn); background: var(--warn-soft); }
+label.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; cursor: pointer; }
+button { font: inherit; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 7px 14px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+button.ghost { background: transparent; color: var(--accent); }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  display: grid; grid-template-columns: minmax(200px, 1.15fr) minmax(240px, 1fr); gap: 12px 22px; }
+.card.s-ok { border-left-color: var(--ok); }
+.card.s-nok { border-left-color: var(--warn); }
+.card.s-nvt { border-left-color: var(--muted); }
+.card .info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.titel { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.chip { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.chip.hid { color: var(--info); background: var(--info-soft); }
+.chip.bum { color: var(--busy); background: var(--busy-soft); }
+.lbl { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+ul.anders { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.zelfde { font-size: 14px; color: var(--muted); }
+details.bm summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
+details.bm p { font-size: 13px; margin-top: 6px; }
+.bmwarn { font-size: 12px; font-weight: 600; color: var(--busy); background: var(--busy-soft); border-radius: 6px; padding: 5px 8px; }
+.fields { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+input, select, textarea { font: inherit; font-size: 14px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 7px; padding: 7px 9px; width: 100%; min-width: 0; }
+textarea { resize: vertical; min-height: 60px; }
+input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.groep-head { display: flex; flex-direction: column; gap: 4px; }
+.uitleg { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; margin: 0; }
+.uitleg dt { font-weight: 600; }
+.uitleg dd { margin: 0; min-width: 0; }
+@media (max-width: 760px) {
+  .card { grid-template-columns: 1fr; }
+  .pair { grid-template-columns: 1fr; }
+  .uitleg { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Rapport Projectstatus · controle voor ingebruikname</span>
+    <h1>Kloppen de cijfers op elke pagina?</h1>
+    <p class="muted">Het nieuwe rapport Projectstatus draait op Microsoft Fabric en ververst zichzelf elke dag. Voor we het huidige rapport uitschakelen, vragen we jullie om elke pagina naast het huidige rapport te leggen en aan te geven of de cijfers kloppen. Per pagina staat wat er bewust anders is, zodat je weet welke verschillen verwacht zijn.</p>
+  </header>
+
+  <div class="how">
+    <ol>
+      <li>Open het <b>huidige rapport</b> en het <b>nieuwe rapport</b> (Projectstatus in de werkruimte WS_Fabric_DEV) naast elkaar. Vergelijk ze best kort na elkaar vernieuwd, anders zie je verschillen door nieuwe boekingen.</li>
+      <li>Zet op beide rapporten <b>dezelfde filters</b> (bv. dezelfde projectleider of hetzelfde project) en vergelijk de cijfers en visuals die bij de pagina vermeld staan.</li>
+      <li>Kies per pagina <b>Klopt</b>, <b>Klopt niet</b> (met een opmerking: welk project, welk cijfer, wat verwacht je) of <b>Niet meer nodig</b> als de pagina weg mag.</li>
+      <li>Test ook de <b>bladwijzers</b> van de pagina: openen ze de juiste pagina met de juiste filters?</li>
+    </ol>
+    <p class="note" id="opslagUitleg">Wat je invult, wordt automatisch bewaard en komt meteen bij ons toe. Je kan in meerdere keren werken: wat al ingevuld is, blijft staan.</p>
+  </div>
+
+  <div class="bar" aria-live="polite">
+    <span class="stat"><b id="nKlaar">0</b> / <span id="nTotaal">0</span> pagina's nagekeken</span>
+    <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+    <span class="stat" id="nNok"></span>
+    <label class="toggle"><input type="checkbox" id="alleenOpen"> Toon alleen nog niet nagekeken</label>
+    <span class="spacer"></span>
+    <span class="save busy" id="saveState">Verbinden…</span>
+    <button class="ghost" id="kopieer" type="button">Kopieer als tekst</button>
+  </div>
+
+  <section>
+    <h2>Wat overal geldt</h2>
+    <dl class="uitleg">
+      <dt>Rechten</dt><dd>Wie lid is van de Fabric-werkruimte, ziet alle projecten. De beperking per gebruiker testen we apart, zodra jullie IT de toegang heeft ingesteld.</dd>
+      <dt>"Vandaag"</dt><dd>Kolommen die met vandaag rekenen (leeftijd, vervallen, gepasseerde dagen) gebruiken de dag van de laatste vernieuwing.</dd>
+      <dt>Lege datums</dt><dd>Business Central gebruikt 01/01/0001 voor een lege datum. Die datums zijn nu leeg in plaats van een datum in het jaar 1.</dd>
+      <dt>Datumweergave</dt><dd>Datums kunnen in het Engels verschijnen ("Tuesday, November 12, 2024"). Dat hangt af van de taalinstelling van je browser of Power BI. Vermeld het hieronder bij de algemene punten als het bij jou zo is.</dd>
+      <dt>Geen verschil vermeld</dt><dd>Dan is de pagina alleen technisch omgezet en horen de cijfers gelijk te zijn.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <div class="groep-head"><h2>Algemene punten</h2><p class="muted">Vragen die niet bij één pagina horen.</p></div>
+    <div class="list" id="algemeen"></div>
+  </section>
+
+  <div id="groepen" style="display:flex;flex-direction:column;gap:28px"></div>
+</div>
+
+<script>
+const VERSCHIL = {
+  jaar: "Grafieken met jaartallen tonen nu 'vorig jaar', 'huidig jaar' en 'volgend jaar' en schuiven op 1 januari vanzelf op. In het huidige rapport stonden de jaartallen vast (bv. 2025, 2026).",
+  omzet: "Omzet 2018 en 2019 komt alleen nog uit Business Central. Het Excel-bestand met de facturen van 2018-2019 is op jullie vraag niet meer opgenomen; de omzet in die jaren is daardoor lager.",
+  verloren: "Projecten met Extra Status 12-VERLOREN krijgen nu status '5. Verloren'. In het huidige rapport gebeurde dat nooit (verschil in hoofdletters), waardoor ze bij Order, Offerte of Prijsaanvraag stonden.",
+  uren: "Voorziene uren: budgetregels voor trappen en treden tellen niet meer mee, tenzij het om plaatsing gaat. Voorziene en resterende uren of dagen kunnen daardoor lager zijn.",
+  dubbel: "Gepresteerde uren staan alleen nog bij het hoofdproject. Het huidige rapport herhaalde ze bij ongeveer 70 projecten op elk deelproject, waardoor ze in totalen dubbel telden.",
+  nietingepland: "'Niet ingeplande dagen' wordt nu berekend. In het huidige rapport bleef dit cijfer altijd leeg.",
+  marge: "Nominale marge (uitvoering) en de kolom Marge werden in het huidige rapport een tweede keer door 100 gedeeld; dat is rechtgezet.",
+  openfact: "Facturen zonder afsluitdatum tellen nu als open (in Business Central staat daar 01/01/0001).",
+  goedkeur: "'Vervallen' bij de goed te keuren facturen wordt bepaald op de vervaldatum van de factuur.",
+  projectie: "De projectie per dag komt nu uit één berekening, verdeeld over kalenderdagen zoals nu. Achterstallige projecten blijven op vandaag staan, zoals nu.",
+  bonus: "Alle bonuspagina's gebruiken één set regels. Nominale marge PL en verkoper worden niet meer extra door 100 gedeeld (toonde ongeveer 0,33 %).",
+  workload: "Het filter Productgroep en 'Opstarten per maand' werken nu op de projectenlijst zelf; 'Aantal projecten in uitvoering' wordt per maand berekend.",
+  vp: "De planning komt nu rechtstreeks uit de export van Visual Planning; de gegevens zijn dezelfde.",
+};
+
+// bm: bladwijzers die naar deze pagina springen; bmMig: bladwijzers die nog aangepast moeten worden (oude datumvelden)
+const PAGINAS = [
+  { groep: "Dashboards", id: "dashboard", naam: "Dashboard", vergelijk: "de kaarten bovenaan (projecten in uitvoering, te controleren, materiaal CA, gepasseerde en niet ingeplande dagen, open vorderingsstaten, goed te keuren facturen), Omzet per maand, Projectie plaatsing en de drie Workload-grafieken", anders: ["jaar", "omzet", "uren", "nietingepland", "goedkeur"], bmMig: true,
+    bm: ["Dashboard", "en 36 dashboards per persoon of team (bv. Dashboard Binnen, Dashboard Buitenwerk, Dashboard Care, Dashboard IPL Buiten)"] },
+  { groep: "Dashboards", id: "dashboard-floorz", naam: "Dashboard Floorz", verborgen: true, vergelijk: "zoals Dashboard, maar dan voor Floorz", anders: ["jaar", "omzet", "uren"], bmMig: true,
+    bm: ["Floorz", "Floorz - JA", "Floorz - JVL", "Floorz - PW", "Floorz - SB", "Floorz - SV"] },
+  { groep: "Projecten en budget", id: "status-project", naam: "Status / Project", vergelijk: "de matrix: berekende marge PL, budget kosten, budget marge en budgetoverschrijding per project", anders: ["verloren", "uren", "marge"],
+    bm: ["Grootste budgetoverschreiding", "Projectstatus", "Projectstatus - Lopende projecten", "Projectstatus alle", "Projectstatus met plaatsing", "Voorschot factuur"] },
+  { groep: "Projecten en budget", id: "te-controleren", naam: "Overzicht Te controleren projecten", vergelijk: "de lijst met projecten en het aantal", anders: ["verloren"], bm: ["Overzicht AFW te bepalen"] },
+  { groep: "Projecten en budget", id: "ono", naam: "Overzicht ONO", vergelijk: "de lijst met projecten per status", anders: ["verloren"],
+    bm: ["ONO begin 6 weken", "ONO Herstellingen", "ONO Verloren", "Ono Verstuurd", "Open Ono's", "Opvolging Ono's"] },
+  { groep: "Projecten en budget", id: "kbg-closed", naam: "KBG Closed", vergelijk: "de lijst met projecten", anders: [] },
+  { groep: "Projecten en budget", id: "commercieel-afgesloten", naam: "Commercieel Afgesloten", vergelijk: "de matrix: marge PL, budget kosten, NC en totaal kosten", anders: ["marge"] },
+  { groep: "Projecten en budget", id: "nacalculatie", naam: "Nacalculatie", vergelijk: "aandeel eigen plaatsing, berekende marge PL, budget kosten en nominale marge", anders: ["marge", "dubbel"] },
+  { groep: "Projecten en budget", id: "projectposten", naam: "Projectposten", vergelijk: "de posten van enkele projecten: totaal kosten, totaal gefactureerd en aantallen", anders: [], bm: ["Projectposten"] },
+  { groep: "Projecten en budget", id: "extra-opvolging-wip", naam: "Extra Opvolging WIP", vergelijk: "beide tabellen: budget, budgetoverschrijding (ook materiaal), extra factuur en gefactureerd + open vorderingen", anders: [],
+    bm: ["Aangepaste Marge", "Budgetoverschrijding", "Opvolging"] },
+  { groep: "Projecten en budget", id: "materiaal-ca", naam: "Overzicht Materiaal - CA", vergelijk: "de lijst met materiaal en bedragen", anders: [], bm: ["Overzicht materiaal CA"] },
+  { groep: "Projecten en budget", id: "kosten-budget", naam: "Overzicht Kosten / Budget", vergelijk: "budget, gerealiseerd, nominaal verschil en voortgang %", anders: [],
+    bm: ["Budgetcontrole Materiaal", "Budgetcontrole Plaatsing", "Kosten/Budget"] },
+  { groep: "Projecten en budget", id: "vooruitgang", naam: "Vooruitgang Kosten / Budget", vergelijk: "voortgang % per project", anders: [] },
+  { groep: "Projecten en budget", id: "budgetposten", naam: "Budgetposten", vergelijk: "de budgetposten van enkele projecten", anders: [], bm: ["Budgetposten"] },
+  { groep: "Projecten en budget", id: "klanten", naam: "Overzicht klanten", vergelijk: "marge PL, budget kosten, budget marge en totaal kosten per klant", anders: [],
+    bm: ["Overzicht klanten - Afgesloten", "Overzicht klanten - Alle", "Overzicht klanten - lopend"] },
+  { groep: "Projecten en budget", id: "locatie", naam: "Locatie projecten", vergelijk: "de kaart: staan de projecten op de juiste plaats?", anders: [] },
+  { groep: "Planning en uitvoering", id: "plaatsing", naam: "Overzicht Plaatsing", vergelijk: "de grafiek Projectie + gepresteerde dagen per maand, de matrix met gepresteerde dagen en de tabel met voorziene dagen", anders: ["projectie", "jaar", "dubbel", "uren"] },
+  { groep: "Planning en uitvoering", id: "workload", naam: "Workload", vergelijk: "de vier grafieken: plaatsers/OA ingepland per maand, projecten in uitvoering, gepresteerde dagen per maand en opstarten per maand", anders: ["workload", "uren", "dubbel"], bmMig: true,
+    bm: ["Gepresteerd", "In uitvoering", "Opstarten", "Planning"] },
+  { groep: "Planning en uitvoering", id: "planning-trappen", naam: "Overzicht Planning Trappen", vergelijk: "de planning van de trappen", anders: ["vp"] },
+  { groep: "Planning en uitvoering", id: "trappen", naam: "Overzicht Trappen", vergelijk: "de lijst met trappen", anders: [] },
+  { groep: "Planning en uitvoering", id: "onderaanneming", naam: "Opvolging onderaanneming", vergelijk: "aandeel eigen plaatsing, gepresteerde en resterende uren, totaal onderaanneming", anders: ["uren", "dubbel"],
+    bm: ["Opvolging Overheid", "Overzicht OA", "Status werfmeldingen"] },
+  { groep: "Planning en uitvoering", id: "mobiliteit", naam: "Overzicht mobiliteit", vergelijk: "de grafiek en de matrix", anders: [] },
+  { groep: "Facturatie en aankoop", id: "vorderingsstaten", naam: "Overzicht vorderingsstaten", vergelijk: "bedrag, doorlooptijd, leeftijd en penaliteit per vorderingsstaat", anders: [], bm: ["Overzicht VS", "Penaliteit VS"] },
+  { groep: "Facturatie en aankoop", id: "openstaande-facturen", naam: "Openstaande facturen", vergelijk: "het aantal openstaande facturen, de leeftijd en de vervaldatum", anders: ["openfact"], bm: ["Penaliteit Facturatie"] },
+  { groep: "Facturatie en aankoop", id: "inkooporders", naam: "Openstaande inkooporders", vergelijk: "de lijst met openstaande inkooporders en bedragen", anders: [],
+    bm: ["Alle orders", "Openstaande inkooporders", "Openstaande inkooporders CA"] },
+  { groep: "Facturatie en aankoop", id: "bankwaarborgen", naam: "Overzicht bankwaarborgen", vergelijk: "gepresteerde dagen en totaal bestelbon", anders: ["dubbel"], bm: ["zBankwaarborgen"] },
+  { groep: "Facturatie en aankoop", id: "goed-te-keuren", naam: "Goed te keuren Facturen", verborgen: true, vergelijk: "de tabel met goed te keuren facturen", anders: ["goedkeur"],
+    let: "Deze tabel werkte in het huidige rapport al niet meer: ze gebruikte velden die niet bestonden. We herstellen ze graag, maar willen eerst weten of de pagina nog gebruikt wordt en welke kolommen jullie nodig hebben (bv. factuurnummer, project, leverancier, bedrag, vervaldatum).",
+    bm: ["Goed te keuren facturen - vervallen"] },
+  { groep: "Parket en outlet", id: "parket-ono", naam: "Overzicht Parket ONO", vergelijk: "de lijst met parketprojecten", anders: [],
+    bm: ["Garage", "Opvolging Parket KL", "Overzicht Parket", "Overzicht Parket - Floorz", "Overzicht parket - Trappen"] },
+  { groep: "Parket en outlet", id: "parket-ovo", naam: "Overzicht Parket OVO", vergelijk: "de lijst met parketprojecten", anders: [], bm: ["OVO", "OVO custom"] },
+  { groep: "Parket en outlet", id: "parket-kl", naam: "Overzicht Parket KL", vergelijk: "marge PL en voortgang", anders: [] },
+  { groep: "Parket en outlet", id: "parket-ke", naam: "Overzicht Parket KE", vergelijk: "marge PL en voortgang kosten %", anders: [] },
+  { groep: "Parket en outlet", id: "outlet", naam: "Overzicht Outlet", vergelijk: "de lijst met outletprojecten", anders: [] },
+  { groep: "Care", id: "care", naam: "Overzicht Care", vergelijk: "de lijst met Care-tickets", anders: [] },
+  { groep: "Care", id: "care-offertes", naam: "Care Offertes", vergelijk: "de kaart en de lijst met offertes", anders: ["verloren"],
+    bm: ["Care - afgesloten offertes", "Care - Gewonnen offertes", "Care - lopende offertes", "Care - verloren offertes"] },
+  { groep: "Care", id: "care-projecten", naam: "Care Projecten", vergelijk: "marge PL, budget kosten, budget marge en budgetoverschrijding", anders: [],
+    bm: ["Care - Afgesloten projecten", "Care - lopende projecten"] },
+  { groep: "Bonus", id: "bonus", naam: "Overzicht Bonus", vergelijk: "Potentieel, Omzet en de drie tabellen (commercieel afgesloten projecten, afgesloten herstellingen, openstaande facturen)", anders: ["bonus", "omzet"] },
+  { groep: "Bonus", id: "bonus-bum", naam: "Overzicht Bonus BUM", verborgen: true, bum: true, vergelijk: "de bonusberekening per projectleider", anders: ["bonus"], bmMig: true,
+    bm: ["Bonus RN - Calculator", "Bonus RN - EPL"] },
+  { groep: "Bonus", id: "totaal-projectleider", naam: "Totaal Projectleider", verborgen: true, bum: true, vergelijk: "de totalen per projectleider en het verschil tussen marge en nacalculatie", anders: ["marge"], bm: ["Totaal Projectleider"] },
+];
+
+const ALGEMEEN = [
+  { id: "datumweergave", naam: "Datumweergave", vraag: "Verschijnen de datums bij jou in het Nederlands?" },
+  { id: "snelheid", naam: "Snelheid", vraag: "Openen de pagina's en filters even snel als in het huidige rapport?" },
+  { id: "verborgen", naam: "Pagina 1", vraag: "De verborgen 'Pagina 1' staat ook in het huidige rapport verborgen en geen enkele bladwijzer verwijst ernaar. Mag ze weg?" },
+  { id: "overig", naam: "Andere opmerkingen", vraag: "Iets wat niet bij één pagina past, of iets wat je mist." },
+];
+
+const STATUS = [["", "Nog niet nagekeken"], ["ok", "Klopt"], ["nok", "Klopt niet (zie opmerking)"], ["nvt", "Niet meer nodig"]];
+const BMSTATUS = [["", "Nog niet getest"], ["ok", "Werken"], ["nok", "Probleem (zie opmerking)"]];
+const ALGSTATUS = [["", "Nog niet bekeken"], ["ok", "In orde / ja"], ["nok", "Niet in orde / nee (zie opmerking)"]];
+
+const state = {}; // docpad -> {status, bladwijzers, opmerking, door}
+let db = null, kanSchrijven = true;
+const wachtrij = {}, timers = {};
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+function opslagStatus(tekst, soort) { const s = document.getElementById("saveState"); s.textContent = tekst; s.className = "save " + soort; }
+function v(pad) { return state[pad] || {}; }
+
+function telling() {
+  let klaar = 0, nok = 0;
+  const filter = document.getElementById("alleenOpen").checked;
+  for (const p of PAGINAS) {
+    const s = v("paginas/" + p.id).status || "";
+    if (s) klaar++;
+    if (s === "nok") nok++;
+    const kaart = document.getElementById("k-" + p.id);
+    kaart.className = "card" + (s ? " s-" + s : "");
+    kaart.hidden = filter && !!s;
+  }
+  for (const g of document.querySelectorAll("[data-groep]")) {
+    g.hidden = filter && [...g.querySelectorAll(".card")].every((k) => k.hidden);
+  }
+  for (const a of ALGEMEEN) {
+    const s = v("algemeen/" + a.id).status || "";
+    document.getElementById("k-a-" + a.id).className = "card" + (s ? " s-" + s : "");
+  }
+  document.getElementById("nKlaar").textContent = klaar;
+  document.getElementById("nTotaal").textContent = PAGINAS.length;
+  document.getElementById("meter").style.width = (100 * klaar / PAGINAS.length) + "%";
+  document.getElementById("nNok").textContent = nok ? nok + (nok === 1 ? " pagina klopt niet" : " pagina's kloppen niet") : "";
+}
+
+function bewaar(pad) {
+  if (!db || !kanSchrijven) { lokaalBewaren(); return; }
+  const data = { ...v(pad), bijgewerkt: new Date().toISOString() };
+  const vorige = wachtrij[pad] || Promise.resolve();
+  opslagStatus("Bewaren…", "busy");
+  wachtrij[pad] = vorige.then(() => db.doc(pad).set(data)).then(
+    () => opslagStatus("Alles bewaard", "ok"),
+    (e) => {
+      if (e && (e.code === "invalid_argument" || e.code === "permission_denied" || e.code === "not_granted")) { kanSchrijven = false; geenOpslag(); }
+      else opslagStatus("Niet bewaard: probeer opnieuw", "warn");
+    });
+}
+function plan(pad) { clearTimeout(timers[pad]); timers[pad] = setTimeout(() => bewaar(pad), 700); }
+
+function keuze(id, opties, waarde) {
+  const s = el("select", { id });
+  for (const [w, t] of opties) s.append(el("option", { value: w, text: t }));
+  s.value = waarde || "";
+  return s;
+}
+
+function velden(pad, idp, metBm, opties) {
+  const w = v(pad);
+  const st = keuze(idp + "-st", opties, w.status);
+  const opm = el("textarea", { id: idp + "-opm", rows: "2", placeholder: "Welk project, welk cijfer, wat verwacht je?" });
+  opm.value = w.opmerking || "";
+  const wijzig = (veld, el2, ev) => el2.addEventListener(ev, () => { state[pad] = { ...v(pad), [veld]: el2.value }; telling(); plan(pad); });
+  wijzig("status", st, "change"); wijzig("opmerking", opm, "input");
+  const rij = el("div", { class: metBm ? "pair" : "fields" },
+    el("label", { class: "field", for: idp + "-st" }, el("span", { class: "lbl", text: "Cijfers" }), st));
+  if (metBm) {
+    const bm = keuze(idp + "-bm", BMSTATUS, w.bladwijzers);
+    wijzig("bladwijzers", bm, "change");
+    rij.append(el("label", { class: "field", for: idp + "-bm" }, el("span", { class: "lbl", text: "Bladwijzers" }), bm));
+  }
+  return el("div", { class: "fields" }, rij,
+    el("label", { class: "field", for: idp + "-opm" }, el("span", { class: "lbl", text: "Opmerking" }), opm));
+}
+
+function paginaKaart(p) {
+  const titel = el("div", { class: "titel" }, el("h3", { text: p.naam }));
+  if (p.verborgen) titel.append(el("span", { class: "chip hid", text: "verborgen pagina, via bladwijzer" }));
+  if (p.bum) titel.append(el("span", { class: "chip bum", text: "alleen BUM" }));
+  const info = el("div", { class: "info" }, titel,
+    el("p", {}, el("span", { class: "lbl", text: "Vergelijk: " }), document.createTextNode(p.vergelijk)));
+  if (p.let) info.append(el("p", { class: "bmwarn", text: p.let }));
+  if (p.anders.length) {
+    const ul = el("ul", { class: "anders" });
+    for (const a of p.anders) ul.append(el("li", { text: VERSCHIL[a] }));
+    info.append(el("div", {}, el("span", { class: "lbl", text: "Bewust anders dan nu" }), ul));
+  } else {
+    info.append(el("p", { class: "zelfde", text: "Geen bewuste verschillen: de cijfers horen gelijk te zijn." }));
+  }
+  if (p.bm && p.bm.length) {
+    const n = p.id === "dashboard" ? 37 : p.bm.length;
+    const d = el("details", { class: "bm" }, el("summary", { text: n + (n === 1 ? " bladwijzer" : " bladwijzers") }), el("p", { text: p.bm.join(", ") }));
+    info.append(d);
+    if (p.bmMig) info.append(el("p", { class: "bmwarn", text: "Deze bladwijzers verwijzen nog naar de oude datumfilters. We passen ze aan voor je ze test; tot dan kunnen ze een verkeerde selectie of een fout tonen." }));
+  }
+  return el("div", { class: "card", id: "k-" + p.id }, info, velden("paginas/" + p.id, "p-" + p.id, !!(p.bm && p.bm.length), STATUS));
+}
+
+function algemeenKaart(a) {
+  const info = el("div", { class: "info" }, el("h3", { text: a.naam }), el("p", { text: a.vraag }));
+  return el("div", { class: "card", id: "k-a-" + a.id }, info, velden("algemeen/" + a.id, "a-" + a.id, false, ALGSTATUS));
+}
+
+function vul(pad, idp) {
+  const w = v(pad);
+  const zet = (id, waarde) => { const e = document.getElementById(id); if (e && document.activeElement !== e) e.value = waarde || ""; };
+  zet(idp + "-st", w.status); zet(idp + "-bm", w.bladwijzers); zet(idp + "-opm", w.opmerking);
+}
+
+// opbouw
+const alg = document.getElementById("algemeen");
+for (const a of ALGEMEEN) alg.append(algemeenKaart(a));
+const groepen = document.getElementById("groepen");
+const perGroep = new Map();
+for (const p of PAGINAS) { if (!perGroep.has(p.groep)) perGroep.set(p.groep, []); perGroep.get(p.groep).push(p); }
+for (const [g, lijst] of perGroep) {
+  const sec = el("section", { "data-groep": g }, el("h2", { text: g }));
+  const l = el("div", { class: "list" });
+  for (const p of lijst) l.append(paginaKaart(p));
+  sec.append(l);
+  groepen.append(sec);
+}
+document.getElementById("alleenOpen").addEventListener("change", telling);
+telling();
+
+// kopiëren als tekst (werkt ook zonder gedeelde opslag)
+const LABEL = (lijst, w) => (lijst.find(([k]) => k === (w || "")) || ["", ""])[1];
+document.getElementById("kopieer").addEventListener("click", () => {
+  const r = ["Pagina\tCijfers\tBladwijzers\tOpmerking"];
+  for (const p of PAGINAS) { const w = v("paginas/" + p.id);
+    r.push([p.naam, LABEL(STATUS, w.status), p.bm ? LABEL(BMSTATUS, w.bladwijzers) : "", (w.opmerking || "").replace(/\s+/g, " ")].join("\t")); }
+  r.push("", "Algemeen\tAntwoord\tOpmerking");
+  for (const a of ALGEMEEN) { const w = v("algemeen/" + a.id); r.push([a.naam, LABEL(ALGSTATUS, w.status), (w.opmerking || "").replace(/\s+/g, " ")].join("\t")); }
+  const tekst = r.join("\n"), knop = document.getElementById("kopieer");
+  navigator.clipboard.writeText(tekst).then(() => { knop.textContent = "Gekopieerd"; setTimeout(() => (knop.textContent = "Kopieer als tekst"), 2000); },
+    () => { const t = el("textarea", { rows: "8", readonly: "" }); t.value = tekst; knop.after(t); t.select(); knop.textContent = "Selecteer en kopieer de tekst"; });
+});
+
+// lokale kopie als er geen gedeelde opslag is
+const LOKAAL = "checklist-projectstatus-v1";
+function lokaalBewaren() {
+  try { localStorage.setItem(LOKAAL, JSON.stringify(state)); opslagStatus("Alleen in deze browser bewaard", "warn"); }
+  catch (e) { opslagStatus("Niet bewaard: gebruik Kopieer als tekst", "warn"); }
+}
+function lokaal() { try { return JSON.parse(localStorage.getItem(LOKAAL) || "null") || {}; } catch (e) { return {}; } }
+function geenOpslag() {
+  const u = document.getElementById("opslagUitleg");
+  u.textContent = "Let op: met jouw toegang kan deze pagina niet gedeeld bewaren. Wat je invult, blijft alleen in deze browser staan en komt niet bij ons aan. Klik als je klaar bent op \"Kopieer als tekst\" en stuur de tekst per mail door, of vraag ons om toegang met invulrechten.";
+  u.style.color = "var(--warn)";
+  lokaalBewaren();
+}
+function vulAlles() {
+  for (const p of PAGINAS) vul("paginas/" + p.id, "p-" + p.id);
+  for (const a of ALGEMEEN) vul("algemeen/" + a.id, "a-" + a.id);
+  telling();
+}
+
+(async () => {
+  try { db = await (window.claude && window.claude.use ? window.claude.use("db") : null); } catch (e) { db = null; }
+  if (!db) { Object.assign(state, lokaal()); vulAlles(); geenOpslag(); return; }
+  try { const user = await window.claude.use("user"); const w = user ? await user.can("data.write") : null; if (w === false) kanSchrijven = false; } catch (e) {}
+  const eigen = kanSchrijven ? {} : lokaal();
+  const timer = setTimeout(() => opslagStatus("Gegevens nog niet bereikbaar", "warn"), 10000);
+  const luister = (col) => db.collection(col).onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    for (const d of snap.docs) {
+      const pad = col + "/" + d.id, x = d.data() || {};
+      const uitDb = { status: x.status || "", bladwijzers: x.bladwijzers || "", opmerking: x.opmerking || "" };
+      state[pad] = eigen[pad] ? { ...uitDb, ...eigen[pad] } : uitDb;
+    }
+    for (const pad of Object.keys(eigen)) if (pad.startsWith(col + "/") && !state[pad]) state[pad] = eigen[pad];
+    vulAlles();
+    if (!snap.metadata.fromCache) opslagStatus(kanSchrijven ? "Alles bewaard" : "Alleen lezen", kanSchrijven ? "ok" : "warn");
+  }, () => { clearTimeout(timer); opslagStatus("Verbinding verbroken: herlaad de pagina", "warn"); });
+  luister("paginas");
+  luister("algemeen");
+  if (!kanSchrijven) geenOpslag();
+})();
+</script>
