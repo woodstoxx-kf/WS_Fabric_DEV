@@ -1,0 +1,41 @@
+{
+  "name": "Woodstoxx voorstel",
+  "dataColors": [
+    "#FF6300",
+    "#242320",
+    "#8C8A86",
+    "#CC4F00",
+    "#C9C7CC",
+    "#FFB27F",
+    "#4A545B",
+    "#974200"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#242320",
+  "tableAccent": "#FF6300",
+  "good": "#007E4E",
+  "bad": "#C20017",
+  "neutral": "#FF9900",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#242320"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#242320"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#242320"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#242320"
+    }
+  }
+}
