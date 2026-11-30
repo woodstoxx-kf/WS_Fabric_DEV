@@ -52,6 +52,7 @@ table Klantenposten
 
 	column 'Resterend bedrag'
 		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		summarizeBy: sum
 		lineageTag: 9fbceee9-879f-5e7a-9715-e1ebe210e58c
 		sourceColumn: resterend_bedrag

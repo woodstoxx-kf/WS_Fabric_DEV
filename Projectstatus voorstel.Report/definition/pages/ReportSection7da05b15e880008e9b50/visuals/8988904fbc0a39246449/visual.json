@@ -120,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aantal projecten te controleren'"
+                  "Value": "'Projecten te controleren'"
                 }
               }
             },

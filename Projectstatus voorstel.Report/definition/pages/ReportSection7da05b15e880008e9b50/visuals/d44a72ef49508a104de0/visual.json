@@ -107,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bedrag materiaal - CA'"
+                  "Value": "'Materiaal CA nog te verwerken'"
                 }
               }
             },

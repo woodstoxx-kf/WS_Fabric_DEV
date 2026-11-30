@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "56d4875fe86981e033cc",
   "position": {
-    "x": 16,
-    "y": 392,
+    "x": 288,
+    "y": 320,
     "z": 28000,
-    "height": 284,
-    "width": 180,
+    "height": 56,
+    "width": 260,
     "tabOrder": 31000
   },
   "visual": {
@@ -28,7 +28,8 @@
               },
               "queryRef": "ProjectenNAV.maand_ca_hoofdproject",
               "nativeQueryRef": "Datum CA Hoofdproject Maand",
-              "active": true
+              "active": true,
+              "displayName": "Maand commercieel afgesloten"
             }
           ]
         }
@@ -41,7 +42,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
