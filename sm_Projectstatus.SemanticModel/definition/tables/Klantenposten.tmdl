@@ -17,7 +17,8 @@ table Klantenposten
 
 	column betalingstermijn
 		dataType: int64
-		summarizeBy: sum
+		isHidden
+		summarizeBy: none
 		lineageTag: 244e5779-f680-52f5-a314-9d9d34641f5b
 		sourceColumn: betalingstermijn
 
@@ -29,19 +30,22 @@ table Klantenposten
 
 	column 'Open/Afgesloten'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5a5834f7-88ea-592a-95b9-ea5a769e833e
 		sourceColumn: open_afgesloten
 
 	column 'Dagen tot penaliteit'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: e5ce0707-d5b5-5953-b658-e6fcd75ba283
 		sourceColumn: dagen_tot_penaliteit
 
 	column Bedrijf
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 7a6167f2-47bd-5a37-9cfc-1217c2ecb610
 		sourceColumn: bedrijf
@@ -60,12 +64,14 @@ table Klantenposten
 
 	column Betalingsconditie
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 1b706ddc-078a-5020-a552-12b91f23c5e3
 		sourceColumn: betalingsconditie
 
 	column Entry
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: a1147c53-c90e-53be-97b5-fd21578b5455
@@ -73,6 +79,7 @@ table Klantenposten
 
 	column Klantnummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 0e0ffe51-510e-5638-b1a8-cc7874cdd8c1
 		sourceColumn: klantnummer
@@ -86,6 +93,7 @@ table Klantenposten
 
 	column 'Document Type'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d5b0a918-5fc5-589b-b464-3c82a7cc2096
 		sourceColumn: document_type
@@ -98,6 +106,7 @@ table Klantenposten
 
 	column Omschrijving
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: e208aa52-510c-52e6-b0a8-9a76e42277d8
 		sourceColumn: omschrijving
@@ -110,24 +119,28 @@ table Klantenposten
 
 	column Verkoopbedrag
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 83dc971b-82d1-5458-ba0d-2bdf0c111fff
 		sourceColumn: verkoopbedrag
 
 	column Klantgroep
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 42481ce1-9aff-551b-91ba-3b19de88e5d7
 		sourceColumn: klantgroep
 
 	column Productgroep
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 68e18d26-5f1b-51cb-b8d8-d7601c60783e
 		sourceColumn: productgroep
 
 	column Verkoper
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: c49eb5c7-d76c-5ff9-8609-39f3e5888dbd
 		sourceColumn: verkoper
@@ -167,6 +180,7 @@ table Klantenposten
 
 	column Documentdatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 37cffad3-ef79-55d8-ab71-025e913d5cb9
@@ -175,12 +189,13 @@ table Klantenposten
 	column Aanmaningsniveau
 		dataType: int64
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 27534bed-7f3f-59d1-89c4-b1df6dfa378b
 		sourceColumn: aanmaningsniveau
 
 	column Vooruitbetaling
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		summarizeBy: none
 		lineageTag: 87761088-56b5-5152-b9ba-cdf32e8a44a0
@@ -200,24 +215,28 @@ table Klantenposten
 
 	column DocumentKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 084e0ff9-3048-5741-b21a-5a2aa781d85e
 		sourceColumn: document_key
 
 	column Betalingskey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a529e599-76b3-572d-904c-eb8fb00b3d21
 		sourceColumn: betalingskey
 
 	column KlantKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 98df8f69-657f-5e18-98e5-e4c37cb35e23
 		sourceColumn: klant_key
 
 	column peildatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: b21deff8-1a37-513a-a2b9-590e5ec17271

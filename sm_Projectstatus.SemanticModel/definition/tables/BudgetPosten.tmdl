@@ -5,18 +5,21 @@ table BudgetPosten
 
 	column BudgetKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 28eb4c59-d7e7-5a11-94f6-c1423e817602
 		sourceColumn: budget_key
 
 	column Bedrijf
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b5fc1350-c2e0-512a-8cf3-f90c48a1e418
 		sourceColumn: bedrijf
 
 	column Hoofdproject
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 781e7664-bd46-5daa-a183-8ae5d63f89d4
 		sourceColumn: hoofdproject
@@ -30,6 +33,7 @@ table BudgetPosten
 
 	column Budgetsleutel
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 8b2f8b27-6fe2-5323-8bc7-a5c757537bfb
 		sourceColumn: budgetsleutel
@@ -42,6 +46,7 @@ table BudgetPosten
 
 	column Projectnummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 1ad79e88-0ad4-5f43-b664-4d0799df333a
 		sourceColumn: projectnummer
@@ -60,6 +65,7 @@ table BudgetPosten
 
 	column 'Document Nr'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ff36b665-5d34-5144-8c55-5878db184ced
 		sourceColumn: document_nr
@@ -90,18 +96,21 @@ table BudgetPosten
 
 	column Type
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: f479417c-0262-564e-9c23-c77584b57099
 		sourceColumn: type
 
 	column 'Omschrijving 2'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 02edc43d-013c-5ecd-982b-02f2bff9eab5
 		sourceColumn: omschrijving_2
 
 	column 'Meetstaat regel'
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: c074e8e1-9437-5196-bb8a-dc3e9d8bcd44
@@ -109,12 +118,14 @@ table BudgetPosten
 
 	column Meetstaatpost
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 49302b1b-cfae-5321-829d-7cb05fe4f2a7
 		sourceColumn: meetstaatpost
 
 	column Boekingsdatum
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		summarizeBy: none
 		lineageTag: 1864deb7-4153-5859-97cb-cced6d5a5f4c
@@ -122,6 +133,7 @@ table BudgetPosten
 
 	column Key
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 69f148a6-d883-5d2e-ad67-c28b8c8d5650
 		sourceColumn: key
@@ -134,6 +146,7 @@ table BudgetPosten
 
 	column Deelproject
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		summarizeBy: none
 		lineageTag: 13461d11-db33-5228-8b61-af05e3611f9d
@@ -141,6 +154,7 @@ table BudgetPosten
 
 	column cmfrtJONo
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5938a66f-b51f-5a8d-a8f5-88642e16cfae
 		sourceColumn: cmfrtjono

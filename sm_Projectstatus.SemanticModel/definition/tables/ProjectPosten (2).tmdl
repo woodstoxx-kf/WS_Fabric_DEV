@@ -6,48 +6,56 @@ table 'ProjectPosten (2)'
 
 	column JobKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d8163b5a-203d-5444-a7ba-5d3e250e1abf
 		sourceColumn: job_key
 
 	column Bedrijf
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 2e98619e-3e5d-5fb1-8203-050cefe7afe2
 		sourceColumn: bedrijf
 
 	column Omschrijving
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 45c912f0-3ccc-557f-8e53-ce4ba85e37af
 		sourceColumn: omschrijving
 
 	column Hoofdproject
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 4bfb57c6-c47d-5a19-837b-610a0aa0d096
 		sourceColumn: hoofdproject
 
 	column Projecttype
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 59eb7a98-9654-50ee-8e1c-9702e453c147
 		sourceColumn: projecttype
 
 	column Productgroep
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 42570c24-c260-57bc-990b-2342ce4b6ac2
 		sourceColumn: productgroep
 
 	column BudgetKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b39e1dc9-87a8-5d7f-91e1-bd8ef430f4cc
 		sourceColumn: budget_key
 
 	column Artikelcategorie
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 467d1447-22d0-5988-861a-df806f19dff0
 		sourceColumn: artikelcategorie
@@ -67,36 +75,42 @@ table 'ProjectPosten (2)'
 
 	column 'Document Nr'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: cf0b7ba9-12ad-5acd-a7a8-ad4c495493d7
 		sourceColumn: document_nr
 
 	column Type
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: c0809043-15cd-5744-aadc-f9e9cb1f5f2f
 		sourceColumn: type
 
 	column Nummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: c652131e-be2c-5ca2-b8d5-c1565993d6b3
 		sourceColumn: nummer
 
 	column 'Omschrijving 1'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 827efb5e-ec26-550b-a946-d9a124856f18
 		sourceColumn: omschrijving_1
 
 	column Aantal
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: d3e7f826-f3f6-54c6-a202-04434ed8a807
 		sourceColumn: aantal
 
 	column Kostprijs
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: f650e1ef-c7ed-5003-97a5-f8ec43f30ceb
 		sourceColumn: kostprijs
@@ -115,6 +129,7 @@ table 'ProjectPosten (2)'
 
 	column Eenheid
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: c21ec846-b9b6-5d97-adbf-0deb2a83226a
 		sourceColumn: eenheid
@@ -127,48 +142,56 @@ table 'ProjectPosten (2)'
 
 	column 'Product Boekingsgroep'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 70ef24a7-8382-57e8-8ba1-60682539b571
 		sourceColumn: product_boekingsgroep
 
 	column Bewakingscode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5990a851-4c5b-51e8-9580-ade78b07ce6a
 		sourceColumn: bewakingscode
 
 	column 'Omschrijving 2'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5dc500f2-e0cf-56a9-8072-3b0ac8af64c2
 		sourceColumn: omschrijving_2
 
 	column Leveranciersnaam
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: cdd61f0f-d073-5b18-a466-fdc96b919f4c
 		sourceColumn: leveranciersnaam
 
 	column Leverancier
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b64e3d1f-1906-56b0-8647-7d6e5446a87d
 		sourceColumn: leverancier
 
 	column ItemKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 0be0d47d-2ee8-5825-a2ec-c20c69a56806
 		sourceColumn: item_key
 
 	column DocumentKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 82e07698-daa8-5e78-8cc3-556612d2c222
 		sourceColumn: document_key
 
 	column plaatser
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 564400dd-28ce-5775-9f87-a2b3580e208e

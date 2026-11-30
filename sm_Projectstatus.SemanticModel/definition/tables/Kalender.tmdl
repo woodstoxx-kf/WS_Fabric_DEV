@@ -15,6 +15,7 @@ table Kalender
 
 	column DateAsInteger
 		dataType: int64
+		isHidden
 		summarizeBy: none
 		lineageTag: 4aef793b-ce5b-56d1-bbb8-16f7d9428d47
 		sourceColumn: DateAsInteger
@@ -22,12 +23,13 @@ table Kalender
 	column Year
 		dataType: int64
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 27ac723d-cbe6-5bf8-a8b5-775c1e103718
 		sourceColumn: Year
 
 	column Monthnumber
 		dataType: int64
+		isHidden
 		summarizeBy: none
 		lineageTag: d5689028-d476-5615-a100-88cf2eb54e45
 		sourceColumn: Monthnumber
@@ -40,12 +42,14 @@ table Kalender
 
 	column YearMonthShort
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 1eee2772-7691-5c8a-b74d-28e7b9ff7ea9
 		sourceColumn: YearMonthShort
 
 	column MonthNameShort
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: bbe1ddc9-a76b-59f4-9f6b-5146e8cd44ce
 		sourceColumn: MonthNameShort
@@ -59,37 +63,43 @@ table Kalender
 
 	column DayOfWeekNumber
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 4f15983c-3d48-57ec-a27b-d611fda35d45
 		sourceColumn: DayOfWeekNumber
 
 	column DayOfWeek
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: bb666d5d-fafd-5304-b0a8-173660242f6f
 		sourceColumn: DayOfWeek
 
 	column DayOfWeekShort
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 6a0fa8c2-df8f-5c44-8c9e-8075cfa38a5d
 		sourceColumn: DayOfWeekShort
 
 	column Quarter
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 80e98731-5b7e-5685-a880-404e3c02bfdd
 		sourceColumn: Quarter
 
 	column YearQuarter
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: edb26ad2-2683-5d4c-8698-dfcd62351a77
 		sourceColumn: YearQuarter
 
 	column 'Datum DDMMYYY'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a7e1c227-61ef-5cd5-9dc8-95b575e8afc5
 		sourceColumn: Datum_DDMMYYYY
@@ -102,6 +112,7 @@ table Kalender
 
 	column YearMonthLink
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 91f17f08-20ed-5f0f-9813-437d542122e6
 		sourceColumn: YearMonthLink
@@ -115,6 +126,7 @@ table Kalender
 
 	column is_feestdag
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 996e8975-6f46-5145-9aff-2df81012115b
@@ -122,6 +134,7 @@ table Kalender
 
 	column is_feestdag_verweerde_kleuren
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: c0f6b564-7edc-5a6e-856d-964e315f2ca6
@@ -129,6 +142,7 @@ table Kalender
 
 	column is_weekend
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 2afcf671-90f4-5227-87be-12a0d58928a6
@@ -136,6 +150,7 @@ table Kalender
 
 	column is_werkdag
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: f4d77436-2b10-5994-92c2-f67eaf2b1a2e
@@ -143,6 +158,7 @@ table Kalender
 
 	column is_werkdag_verweerde_kleuren
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: ce053d91-c55a-525e-80dc-1a8d655d235b

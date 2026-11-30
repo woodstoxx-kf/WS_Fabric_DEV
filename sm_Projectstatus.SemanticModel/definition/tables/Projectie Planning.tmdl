@@ -24,6 +24,7 @@ table 'Projectie Planning'
 
 	column taak_vp
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 2686076a-e099-589e-92ce-e524e7714234
@@ -31,6 +32,7 @@ table 'Projectie Planning'
 
 	column pl
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: a1085456-a2d3-59e6-b54a-08862ceccf8d
@@ -38,6 +40,7 @@ table 'Projectie Planning'
 
 	column start_date
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7c8a82a4-35f6-50d7-abc2-82263ee8a6b0
@@ -45,6 +48,7 @@ table 'Projectie Planning'
 
 	column end_date
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: d6c1d0c6-94b7-5b1a-b38e-960b90773a05
