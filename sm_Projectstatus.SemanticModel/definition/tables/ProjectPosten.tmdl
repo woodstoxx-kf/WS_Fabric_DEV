@@ -6,18 +6,21 @@ table ProjectPosten
 
 	column JobKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a1b7ba0f-ac54-5d78-ad1d-7022950e7ff5
 		sourceColumn: job_key
 
 	column BudgetKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 71e6b13c-66ae-5a0d-8b39-b255ef1bc992
 		sourceColumn: budget_key
 
 	column Bedrijf
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a84d0d22-55b1-5d23-a3bb-da6e3fd74c3f
 		sourceColumn: bedrijf
@@ -30,24 +33,28 @@ table ProjectPosten
 
 	column Hoofdproject
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a202f792-69ed-53dc-89ec-7ecdb71aa98d
 		sourceColumn: hoofdproject
 
 	column Projecttype
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b42fe95b-4703-5cc5-9fce-b8030c9ef081
 		sourceColumn: projecttype
 
 	column Productgroep
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 6b9ae65c-deec-577d-8688-af993af7476c
 		sourceColumn: productgroep
 
 	column Artikelcategorie
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: edd28611-1956-5d52-af1f-8e275cf37716
 		sourceColumn: artikelcategorie
@@ -60,6 +67,7 @@ table ProjectPosten
 
 	column Projectnummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 90db0043-b583-563e-a6bf-0feaebe9be54
 		sourceColumn: projectnummer
@@ -91,6 +99,7 @@ table ProjectPosten
 
 	column 'Omschrijving 1'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: cf188e41-4547-50bb-a544-7ccb54035134
 		sourceColumn: omschrijving_1
@@ -103,6 +112,7 @@ table ProjectPosten
 
 	column Kostprijs
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: e7cfea7b-42de-59a0-99fd-1b01d81b7ad5
 		sourceColumn: kostprijs
@@ -133,6 +143,7 @@ table ProjectPosten
 
 	column 'Product Boekingsgroep'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 9b63aa70-4b36-50b2-9958-b3bb0a5aae8f
 		sourceColumn: product_boekingsgroep
@@ -145,30 +156,35 @@ table ProjectPosten
 
 	column 'Omschrijving 2'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d0270e27-d120-5a51-8921-73b6a47aacb6
 		sourceColumn: omschrijving_2
 
 	column Leveranciersnaam
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 8c17ea16-2519-5424-94ab-3dee9a52f2ba
 		sourceColumn: leveranciersnaam
 
 	column Leverancier
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ddfbb98f-8aba-54a0-8c66-2f75b257c49e
 		sourceColumn: leverancier
 
 	column ItemKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: de387181-4bc8-598d-bf1b-d2af442898bf
 		sourceColumn: item_key
 
 	column DocumentKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: f52f18f6-580b-5c31-b6cf-8fc24f8ca57a
 		sourceColumn: document_key
@@ -225,7 +241,7 @@ table ProjectPosten
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: dbfb42fa-3f8c-59fd-ae8b-c8449a7b3d12
 
-	measure 'Mobiliteit vs werkuren' = [Totaal mobiliteit]/[Werkuren]
+	measure 'Mobiliteit vs werkuren' = DIVIDE([Totaal mobiliteit],[Werkuren])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: a50b73b6-8aea-5595-a3a1-cfa15d44404d
 

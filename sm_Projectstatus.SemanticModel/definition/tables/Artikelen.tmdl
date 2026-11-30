@@ -5,12 +5,14 @@ table Artikelen
 
 	column Bedrijf
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 86df3c45-a237-5fa0-9ee5-413d1c4a93a0
 		sourceColumn: bedrijf
 
 	column Key
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 35a55db7-9ed7-5a3f-a757-f11ea25dc3dd
 		sourceColumn: key
@@ -47,6 +49,7 @@ table Artikelen
 
 	column type
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 8e586f9f-31df-5b55-b374-e9207f0009f2
 		sourceColumn: type
@@ -59,18 +62,21 @@ table Artikelen
 
 	column Kostprijs
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: a3f79ca8-1785-51e2-be10-2f3a3a47b514
 		sourceColumn: kostprijs
 
 	column Leverancier
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 066c0f20-3ecc-5446-bf52-574fb8c67a5e
 		sourceColumn: leverancier
 
 	column Geblokkeerd
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		summarizeBy: none
 		lineageTag: 96603798-04db-50bf-bd86-0c6f6bdadb01
@@ -78,6 +84,7 @@ table Artikelen
 
 	column 'Datum Laatste wijziging'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 1df19d4e-4690-5a6c-ae3d-58127c5b6f61
@@ -85,6 +92,7 @@ table Artikelen
 
 	column 'Logistieke Eenheid'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b67df0f5-5bae-57a0-83b0-0443f88da82c
 		sourceColumn: logistieke_eenheid
@@ -109,6 +117,7 @@ table Artikelen
 
 	column systemModifiedBy
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 13a4d04e-3ab8-5fdc-a1c8-d4ed79655f3a
 		sourceColumn: system_modified_by
@@ -121,6 +130,7 @@ table Artikelen
 
 	column 'Gewijzigd Door'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: bf88658e-8111-512e-bc67-52a619561d08
 		sourceColumn: gewijzigd_door

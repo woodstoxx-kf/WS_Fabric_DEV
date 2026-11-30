@@ -11,24 +11,28 @@ table 'Open goedkeuringsposten'
 
 	column amount
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: a6edb350-b435-5193-9395-bdd620d84c7d
 		sourceColumn: amount
 
 	column amountLCY
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 18b9835d-3a57-558d-b29c-0c42ed3edc8c
 		sourceColumn: amount_lcy
 
 	column approvalCode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 352ef4df-ff90-540f-8227-5f3f6e4f9be8
 		sourceColumn: approval_code
 
 	column approvalType
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b9ef5d51-4812-552f-b87b-e797179ed3ec
 		sourceColumn: approval_type
@@ -41,18 +45,21 @@ table 'Open goedkeuringsposten'
 
 	column availableCreditLimitLCY
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 2485eb0f-c887-5dcf-b3e3-60bbe7ed16ef
 		sourceColumn: available_credit_limit_lcy
 
 	column currencyCode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: caed3c73-2c3f-58b5-af09-f57420a7e192
 		sourceColumn: currency_code
 
 	column dateTimeSentForApproval
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		summarizeBy: none
 		lineageTag: 0ab86004-f319-59e9-bef7-7c34c7bdf027
@@ -60,6 +67,7 @@ table 'Open goedkeuringsposten'
 
 	column delegationDateFormula
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: fb51a1bf-e250-5597-8b17-fb398b7fb238
 		sourceColumn: delegation_date_formula
@@ -72,12 +80,14 @@ table 'Open goedkeuringsposten'
 
 	column documentType
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: cd1e3d6d-9aa2-5fb1-89a9-991452886843
 		sourceColumn: document_type
 
 	column dueDate
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: ddb15977-6f44-5d2e-bc62-667fc540817c
@@ -85,6 +95,7 @@ table 'Open goedkeuringsposten'
 
 	column entryNo
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 86932fd5-392d-592d-868b-70973b7e5962
@@ -92,6 +103,7 @@ table 'Open goedkeuringsposten'
 
 	column lastDateTimeModified
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		summarizeBy: none
 		lineageTag: 5a9ad1b9-c00a-5172-b5db-d782e797ede0
@@ -99,36 +111,42 @@ table 'Open goedkeuringsposten'
 
 	column lastModifiedByUserID
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 512e0a27-6961-5464-b4ad-8fe2550fabed
 		sourceColumn: last_modified_by_user_id
 
 	column limitType
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 36b9aee1-e0ff-5e81-9d57-ae7e9a8eb927
 		sourceColumn: limit_type
 
 	column recordIDToApprove
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: bff0d0bb-d090-5935-87c5-abfff3c5922b
 		sourceColumn: record_id_to_approve
 
 	column salespersPurchCode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 3ccf421c-45df-5cdb-afda-01368adc123c
 		sourceColumn: salespers_purch_code
 
 	column senderID
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 6061341b-618a-5365-8ffb-83597950432c
 		sourceColumn: sender_id
 
 	column sequenceNo
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 943ec3b4-b27b-56d3-897f-76abcd207389
@@ -136,12 +154,14 @@ table 'Open goedkeuringsposten'
 
 	column status
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 773243b9-d74d-50af-bf73-d0f2758fcf52
 		sourceColumn: status
 
 	column systemCreatedAt
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		summarizeBy: none
 		lineageTag: 2e7bd1ec-e471-5d11-9e0f-84ece775ef2e
@@ -149,18 +169,21 @@ table 'Open goedkeuringsposten'
 
 	column systemCreatedBy
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 1b063b33-4cf5-5f95-996c-c7d34b32b8cf
 		sourceColumn: system_created_by
 
 	column systemId
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 66cafb7f-9d84-588a-8668-b42098f26806
 		sourceColumn: system_id
 
 	column systemModifiedAt
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		summarizeBy: none
 		lineageTag: fe06f464-4eaa-557b-8f0f-dd60e9dc9af6
@@ -168,12 +191,14 @@ table 'Open goedkeuringsposten'
 
 	column systemModifiedBy
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d230e3c3-4cb2-54cf-9818-dadb14e92165
 		sourceColumn: system_modified_by
 
 	column tableID
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: count
 		lineageTag: 4e32f166-aeda-52be-8e45-ed06e6d4671b
@@ -181,12 +206,14 @@ table 'Open goedkeuringsposten'
 
 	column workflowStepInstanceID
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 0abb728d-825d-5721-a4c9-2d764fdcfbb1
 		sourceColumn: workflow_step_instance_id
 
 	column comment
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		summarizeBy: none
 		lineageTag: b54a1f47-9889-5355-b9a5-003412b5b720
@@ -194,6 +221,7 @@ table 'Open goedkeuringsposten'
 
 	column numberOfApprovedRequests
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: c4a68926-d815-5e52-8565-64f225dc86a4
@@ -201,6 +229,7 @@ table 'Open goedkeuringsposten'
 
 	column numberOfRejectedRequests
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: acce2178-c551-5980-8e21-aec923c5bc4c
@@ -208,6 +237,7 @@ table 'Open goedkeuringsposten'
 
 	column pendingApprovals
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: bd19b829-8d8d-59a6-98c3-749e72d016b2
@@ -215,6 +245,7 @@ table 'Open goedkeuringsposten'
 
 	column relatedToChange
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		summarizeBy: none
 		lineageTag: df5aae34-75fe-5880-9ab8-703df534c35e
@@ -222,12 +253,14 @@ table 'Open goedkeuringsposten'
 
 	column ETag
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: e818ef6d-5266-5664-85ee-e926598bfa2e
 		sourceColumn: etag
 
 	column omgeving
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: e6525dc2-001f-5296-a549-f3131c91fca6
@@ -235,6 +268,7 @@ table 'Open goedkeuringsposten'
 
 	column bedrijf
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7cb07f8b-ae54-524f-8edb-4cb3c5863769
@@ -242,6 +276,7 @@ table 'Open goedkeuringsposten'
 
 	column peildatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 6d8b67a4-c338-570a-b2b4-f4c29e7dfdad

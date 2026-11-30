@@ -11,6 +11,7 @@ table Offertecalculatie
 
 	column Lijn
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 01402464-dfbb-50b1-8008-7bb9a8aaae9a
@@ -18,30 +19,35 @@ table Offertecalculatie
 
 	column Lijnsoort
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 9ebabe10-15b4-55eb-a33f-c7f61b14ac63
 		sourceColumn: lijnsoort
 
 	column Nummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 9f5f3245-fad7-5ae4-8400-b12db6c9c026
 		sourceColumn: nummer
 
 	column Omschrijving
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 7b6e53f7-471f-59f6-8690-f89e077a9b55
 		sourceColumn: omschrijving
 
 	column Aantal
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: b1fc867e-cde8-5b66-9de5-876af17596ee
 		sourceColumn: aantal
 
 	column Eenheidsprijs
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 27b5df26-6a1b-593d-a80c-ecede736d026
 		sourceColumn: eenheidsprijs
@@ -54,6 +60,7 @@ table Offertecalculatie
 
 	column Kostprijs
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: b2306852-113f-5bf7-a981-9b94c680c7bd
 		sourceColumn: kostprijs
@@ -66,12 +73,14 @@ table Offertecalculatie
 
 	column 'Optie/Variant'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 27525b20-7039-5af7-b97d-f1b441b11831
 		sourceColumn: optie_variant
 
 	column Bewakingscode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 55fe577c-becb-558f-9a5d-d846b96b55e5
 		sourceColumn: bewakingscode

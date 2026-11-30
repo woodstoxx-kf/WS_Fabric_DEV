@@ -12,6 +12,7 @@ table Bonusprojecten
 
 	column Projectstatus
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ade593c6-5e93-5aed-b140-d457f73031f9
 		sourceColumn: projectstatus
@@ -25,18 +26,21 @@ table Bonusprojecten
 
 	column 'Marge NC'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: eb6ec4c7-58fb-5c55-8ae1-5dd9e4fde22d
 		sourceColumn: marge_nc
 
 	column 'Verschil Marge'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: f6fa5157-b6fe-506c-87da-5b59c92e42ab
 		sourceColumn: verschil_marge
 
 	column 'Marge PL hoofdproject'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 908d6281-537d-5bf6-9f8f-cc2c7f104f83
 		sourceColumn: marge_pl_hoofdproject
@@ -82,6 +86,7 @@ table Bonusprojecten
 
 	column Key
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 4f8cad5d-6f16-53a4-aba0-c7f068e98a98
 		sourceColumn: key
@@ -113,18 +118,21 @@ table Bonusprojecten
 
 	column Contactkey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 966ecf82-7ff0-5932-b5a1-d5679466f987
 		sourceColumn: contact_key
 
 	column Verkoperkey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d5313359-10c8-5a32-b7b6-90cfc835f458
 		sourceColumn: verkoper_key
 
 	column 'Begindatum Hoofdproject'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 12e217cb-dcdc-5555-bae9-4873bff45925
@@ -132,6 +140,7 @@ table Bonusprojecten
 
 	column 'Einddatum Hoofdproject'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 48157870-e931-5ef4-8173-b106c1aa4d74
@@ -165,30 +174,35 @@ table Bonusprojecten
 
 	column 'Omschrijving Hoofdproject'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: fe88e980-9fc9-550b-8eaf-fb81482289a0
 		sourceColumn: omschrijving_hoofdproject
 
 	column 'Klant Hoofdproject'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a5bd6ef5-0245-5115-bc69-60367da2b505
 		sourceColumn: klant_hoofdproject
 
 	column 'Contact Hoofdproject'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 66076093-37e5-537f-967d-2ad3ecb5df7e
 		sourceColumn: contact_hoofdproject
 
 	column 'Herstelling Hoofdproject'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 6b5a0e08-5d7c-5bd4-bf5b-79eb93b61e8b
 		sourceColumn: herstelling_hoofdproject
 
 	column 'Commentaar VP'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: dedd5221-e28e-5d51-9fcb-acd6b9c73da5
 		sourceColumn: commentaar_vp
@@ -207,12 +221,14 @@ table Bonusprojecten
 
 	column 'Omschrijving 2'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 370438b3-c822-54e3-afb3-4482ab4cd07a
 		sourceColumn: omschrijving_2
 
 	column Creatiedatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: be0b446f-42e0-5d15-8e6a-2a52b0a96c1e
@@ -220,6 +236,7 @@ table Bonusprojecten
 
 	column Begindatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 55331879-6fb9-5bb6-b275-6cc6ab029bb3
@@ -227,6 +244,7 @@ table Bonusprojecten
 
 	column Einddatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 923dbbfc-687e-5a74-8d7e-3e22254ccb95
@@ -234,6 +252,7 @@ table Bonusprojecten
 
 	column StatusEN
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 9816828e-4822-588f-99ad-2778d7913740
 		sourceColumn: status_en
@@ -246,18 +265,21 @@ table Bonusprojecten
 
 	column Klantgroep
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 749be00f-e47f-5a41-b3ca-2be5a85777b7
 		sourceColumn: klantgroep
 
 	column Productgroep
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5362fdea-628f-5094-a346-b17d6a2c40d9
 		sourceColumn: productgroep
 
 	column Klantnummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b6fd3a22-509e-5b56-92c3-4bff3e7fadc4
 		sourceColumn: klantnummer
@@ -270,60 +292,70 @@ table Bonusprojecten
 
 	column Contactnummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 1efbe056-b236-5684-806a-a96e7cbbc62d
 		sourceColumn: contactnummer
 
 	column 'Werf Adres'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 6cda6f0e-59e0-5098-a6e7-72bfdc182b5e
 		sourceColumn: werf_adres
 
 	column 'Werf Stad'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 72aa17c0-9033-50b9-a81b-8849ae4e9bb9
 		sourceColumn: werf_stad
 
 	column 'Werf Contact'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 0ae58eec-418a-5b09-9fae-f70017fd924e
 		sourceColumn: werf_contact
 
 	column 'Werf Postcode'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 697e66fe-4407-5f44-a85d-2a37f911fd99
 		sourceColumn: werf_postcode
 
 	column 'Werf Land'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b67fad3c-0d9c-526d-afa8-113a39af349c
 		sourceColumn: werf_land
 
 	column 'Referentie klant'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 3da06265-3d9c-503a-acaa-a43aae8c8b0d
 		sourceColumn: referentie_klant
 
 	column 'BTW Bedrijfsboekingsgroep'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b5d4b253-c9f3-5ce9-995f-7561aaa83950
 		sourceColumn: btw_bedrijfsboekingsgroep
 
 	column Hoofdproject
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d2bd430d-35b4-5966-8b52-fab58f2537d0
 		sourceColumn: hoofdproject
 
 	column Deelproject
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		summarizeBy: none
 		lineageTag: 6b6b4ff7-31b2-5b5f-b175-8e423b62ae9b
@@ -331,8 +363,9 @@ table Bonusprojecten
 
 	column Niveau
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: aed19e31-4603-5dc7-92e9-14af6b5b6dd1
 		sourceColumn: niveau
 
@@ -344,12 +377,14 @@ table Bonusprojecten
 
 	column Overdracht
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: af49abd2-14e6-57c4-9280-a91c65275388
 		sourceColumn: overdracht
 
 	column Werfdoek
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 22396cef-323f-5c02-beba-5cd93f02759e
 		sourceColumn: werfdoek
@@ -362,6 +397,7 @@ table Bonusprojecten
 
 	column Facturatiemethode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ebe5ebb1-8aff-5b6f-aaec-b2f5d3a9615d
 		sourceColumn: facturatiemethode
@@ -374,12 +410,14 @@ table Bonusprojecten
 
 	column 'Verrekening Meerwaarde'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 274a7a98-cfc3-526e-976b-af1b762da294
 		sourceColumn: verrekening_meerwaarde
 
 	column 'Extra status'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 192c10b1-95e6-540f-af9c-6a78b7a49966
 		sourceColumn: extra_status
@@ -404,12 +442,14 @@ table Bonusprojecten
 
 	column MainKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 381d18c8-e6ae-57cc-884a-325931e0b08d
 		sourceColumn: main_key
 
 	column 'Datum Commercieel Afgesloten'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 496204a8-3fba-5e63-aeac-b4af8e58916e
@@ -417,24 +457,28 @@ table Bonusprojecten
 
 	column Klantenbegeleider
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 345481b4-54f8-55e3-b164-eddba45a4924
 		sourceColumn: klantenbegeleider
 
 	column Bankwaarborg
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: f573b78a-bfc1-5115-9bc3-a4bae1129bc9
 		sourceColumn: bankwaarborg
 
 	column 'Aangepaste Marge'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 259252b8-b2d7-5a4c-a2e3-f61478f4d41a
 		sourceColumn: aangepaste_marge
 
 	column 'Marge zonder Comissie'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 51179a90-6e5c-5dbf-9d33-89cc8575b433
 		sourceColumn: marge_zonder_comissie
@@ -447,12 +491,14 @@ table Bonusprojecten
 
 	column Verkoper
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: eae32254-e2ff-5f66-9ccd-affdb9d9aa03
 		sourceColumn: verkoper
 
 	column is_rapport_project
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: c995cc27-ad32-585b-86af-eb35a046df63
@@ -460,6 +506,7 @@ table Bonusprojecten
 
 	column is_bonus_project
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 715bda9b-a118-5d91-81e2-44b22a76a7fa
@@ -467,6 +514,7 @@ table Bonusprojecten
 
 	column is_workload_project
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7da1e31a-27a3-5f9e-9821-e47acee19f30
@@ -474,6 +522,7 @@ table Bonusprojecten
 
 	column is_projectie_project
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 5f03ad63-cedf-5214-8ba3-20a4737f77c9
@@ -481,6 +530,7 @@ table Bonusprojecten
 
 	column status_h
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 357c65e2-d3ce-50e1-b1c5-0c46ee2bec54
@@ -488,6 +538,7 @@ table Bonusprojecten
 
 	column te_controleren
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 5499e023-e613-5d90-a9e2-ee2e7ec40a13
@@ -495,6 +546,7 @@ table Bonusprojecten
 
 	column looptijd
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: eaa76bd3-e5e9-5174-bd4e-ad93eda1b595
@@ -502,6 +554,7 @@ table Bonusprojecten
 
 	column contact_adres
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: e02410b1-e789-509c-b3bf-afb0be512a75
@@ -509,6 +562,7 @@ table Bonusprojecten
 
 	column contact_stad
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 6a0ad48b-2d61-5f2b-a8ee-84e22e99008d
@@ -516,6 +570,7 @@ table Bonusprojecten
 
 	column contact_postcode
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7667403f-099c-56e4-9ab5-89a8ecd8f7db
@@ -523,6 +578,7 @@ table Bonusprojecten
 
 	column werf_provincie
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 393d7284-a427-53ab-952a-c7437ee5b9c7
@@ -530,6 +586,7 @@ table Bonusprojecten
 
 	column marge_sales
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 09dde0dd-1582-5abb-89b6-2591633db46f
@@ -537,6 +594,7 @@ table Bonusprojecten
 
 	column opmerkingen_marge
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 602e6cbb-754f-59b1-b805-fb57c475c1c6
@@ -544,6 +602,7 @@ table Bonusprojecten
 
 	column opmerkingen_marge_pl
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 5d386f68-d6d8-58b0-a07a-bc93b5acd320
@@ -551,6 +610,7 @@ table Bonusprojecten
 
 	column mail_epl
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 1b9d0b91-8baf-503e-b693-560978e5c230
@@ -558,6 +618,7 @@ table Bonusprojecten
 
 	column email_pl
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 9e7ec982-a854-5410-a04b-3d374ae81151
@@ -565,6 +626,7 @@ table Bonusprojecten
 
 	column binnenwerk
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: b49bb48c-684b-516d-b33b-3bc0e6b4d4ca
@@ -572,6 +634,7 @@ table Bonusprojecten
 
 	column buitenwerk
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 2c27284b-8264-515c-8908-8b377e15dae7
@@ -579,6 +642,7 @@ table Bonusprojecten
 
 	column combinatie
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: ab91c25e-9b81-5b54-9a6f-8ceef13842a0
@@ -586,6 +650,7 @@ table Bonusprojecten
 
 	column werfbezoek_nodig_vanaf
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 3c9433bb-e86b-52d2-b9e8-2c2e333ed932
@@ -593,6 +658,7 @@ table Bonusprojecten
 
 	column leidraad_kbg
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 66ca7d7b-f3c7-56a1-a75c-60077f4a2e97
@@ -600,6 +666,7 @@ table Bonusprojecten
 
 	column afwerking_te_bepalen
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 31356647-7b0a-5090-b4c4-f8c9d2dbce76
@@ -607,6 +674,7 @@ table Bonusprojecten
 
 	column aantal_subprojecten
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 3d4d7de5-bd42-5b2b-86a8-c1e6ee45fe82
@@ -614,6 +682,7 @@ table Bonusprojecten
 
 	column spurl
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: f73ee418-a9a0-5cd6-a679-715150d61934
@@ -621,6 +690,7 @@ table Bonusprojecten
 
 	column nacalculatie_ok
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: de6baf2c-0534-5fe9-a32a-759848b55d11
@@ -628,6 +698,7 @@ table Bonusprojecten
 
 	column aangepaste_marge_hoofdproject
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 17a84b63-e9f5-5473-a9d1-80904d37eea8
@@ -635,6 +706,7 @@ table Bonusprojecten
 
 	column projectencategorie
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 045632c7-f25d-54ee-856c-9251198e0d58
@@ -642,6 +714,7 @@ table Bonusprojecten
 
 	column kleur_onvolledig
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 21dc8f79-2050-505e-9792-f1f48d413852
@@ -649,6 +722,7 @@ table Bonusprojecten
 
 	column kleur_overdracht
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: cadcdb91-0773-56ac-9a4e-83d65b7ea99a
@@ -656,6 +730,7 @@ table Bonusprojecten
 
 	column kleur_contacteren
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 632e608c-c274-5353-846f-47edaa3b2c13
@@ -663,6 +738,7 @@ table Bonusprojecten
 
 	column kleur_begindatum
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 3203d35c-63f6-5c64-8625-767e6ff0c178
@@ -670,6 +746,7 @@ table Bonusprojecten
 
 	column kleur_afwerking_te_bepalen
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 37058767-ceda-5c53-88df-b7cf9e6c537f
@@ -677,6 +754,7 @@ table Bonusprojecten
 
 	column kleur_bankwaarborg
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7f84eb77-0347-543e-a5a8-e571d25ea6c5
@@ -684,6 +762,7 @@ table Bonusprojecten
 
 	column kleur_ipl
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 6c4c0bb9-8b8c-5188-8c8b-bc2145515eb4
@@ -691,6 +770,7 @@ table Bonusprojecten
 
 	column kleur_verkoper
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 0fab8c6f-266e-5e78-9c30-06852a85aa7b
@@ -698,6 +778,7 @@ table Bonusprojecten
 
 	column kleur_leidraad
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7d2ef349-c325-5316-bc69-a11ecc92712e
@@ -705,6 +786,7 @@ table Bonusprojecten
 
 	column begindatum_bron
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 21cba698-bf01-5c1d-8fe3-baccc799bbbf
@@ -712,6 +794,7 @@ table Bonusprojecten
 
 	column einddatum_bron
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: baa1b1c2-8c09-55c7-814c-596cb98398d3
@@ -719,6 +802,7 @@ table Bonusprojecten
 
 	column omzet_gefactureerd
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 2f9c8ebc-281e-5424-91e2-98a7ecd8da90
@@ -726,6 +810,7 @@ table Bonusprojecten
 
 	column totaal_kosten_hoofdproject
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 75e1bfcf-da41-53a3-a6c3-de4569ba8b60
@@ -733,6 +818,7 @@ table Bonusprojecten
 
 	column backorder
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: e9cbf489-4348-5ff1-98cd-0126fb1381aa
@@ -740,6 +826,7 @@ table Bonusprojecten
 
 	column nominale_marge_uitvoering
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 3b796e8a-335f-53c8-9386-21d4bedb3176
@@ -747,6 +834,7 @@ table Bonusprojecten
 
 	column nominale_marge_sales
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 341d01d0-53d1-5b45-9f5b-7afcff6e2964
@@ -754,6 +842,7 @@ table Bonusprojecten
 
 	column delta_orderentry_budget
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: c0a5fe8a-3665-5769-973a-4a124d2bc1dd
@@ -761,6 +850,7 @@ table Bonusprojecten
 
 	column te_factureren
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: d12e4e70-c003-5da6-afef-ce2ed395f879
@@ -768,6 +858,7 @@ table Bonusprojecten
 
 	column voorziene_uren
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: b210705b-a41b-5c1a-94bf-237cd06b3dee
@@ -775,6 +866,7 @@ table Bonusprojecten
 
 	column gepresteerde_uren
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 2198ed7c-5fb0-5602-8672-be53c7abba71
@@ -782,6 +874,7 @@ table Bonusprojecten
 
 	column resterende_uren
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: c789cb88-1f4f-5581-b917-43a59ad107a3
@@ -789,6 +882,7 @@ table Bonusprojecten
 
 	column optelling
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 649d261f-28fa-550b-9133-14106305a8cd
@@ -796,6 +890,7 @@ table Bonusprojecten
 
 	column resterende_dagen2
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 828cf12a-788d-5448-a07b-d5720eb9d3b3
@@ -803,6 +898,7 @@ table Bonusprojecten
 
 	column niet_ingeplande_dagen
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 65eed26c-2bb7-5ac1-a417-9a09ee983fb8
@@ -810,6 +906,7 @@ table Bonusprojecten
 
 	column datum_opstart
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: a276d339-2675-57f7-b975-57c8d8735c20
@@ -817,6 +914,7 @@ table Bonusprojecten
 
 	column datum_einde
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: af74ffa2-79cd-5343-a2d2-0a80c45b0ad7
@@ -824,6 +922,7 @@ table Bonusprojecten
 
 	column maand_opstart
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: b2fcbae0-d32a-50f5-9417-731ab6315b4c
@@ -831,6 +930,7 @@ table Bonusprojecten
 
 	column maand_einde
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 797ce200-6eae-5fd3-b34c-3f38d2ffc6c6
@@ -838,6 +938,7 @@ table Bonusprojecten
 
 	column aantal_middellijsten
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: d8f651ce-8053-54aa-8ef3-57d1e52f6cef
@@ -845,6 +946,7 @@ table Bonusprojecten
 
 	column openstaand_saldo_klant
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 1ce5b6a6-d010-57b9-ba45-2549181f7c72
@@ -852,6 +954,7 @@ table Bonusprojecten
 
 	column aandeel_eigen_plaatsing_pct
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 96b68ffe-ff74-52de-be58-e5fd8ba6c6ac
@@ -859,6 +962,7 @@ table Bonusprojecten
 
 	column aandeel_eigen_plaatsing
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: db108c02-877c-5b56-93c9-0f7193512cc4
@@ -866,6 +970,7 @@ table Bonusprojecten
 
 	column gestart
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: ede6d96a-e1c6-5aa9-bd74-5443a234163e
@@ -873,6 +978,7 @@ table Bonusprojecten
 
 	column peildatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7467b4c3-a3dd-5ec1-9bd1-f554bf510b80
@@ -880,6 +986,7 @@ table Bonusprojecten
 
 	column resterende_dagen
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: d2507754-31a6-583f-9765-a04f27c009f2
@@ -887,6 +994,7 @@ table Bonusprojecten
 
 	column resterende_aantal_dagen
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 5a86cb04-9138-5917-9820-af7fc4525435
@@ -894,6 +1002,7 @@ table Bonusprojecten
 
 	column gepasseerde_dagen
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 1bf12504-622f-5cb5-83e8-1df5751b990b
@@ -901,6 +1010,7 @@ table Bonusprojecten
 
 	column verschil_marge_bonus
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: b6584a64-0d36-5cbd-84fd-598e7d458be6
@@ -908,6 +1018,7 @@ table Bonusprojecten
 
 	column marge
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: cae944b9-2f9d-5193-b26f-8d412a574c55
@@ -922,6 +1033,7 @@ table Bonusprojecten
 
 	column maandnr_ca_hoofdproject
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: b6acfda3-18be-52d4-8a20-fca7b22abbfc
@@ -937,6 +1049,7 @@ table Bonusprojecten
 
 	column jaar_begindatum_hoofdproject
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 825b7b0c-e404-5ff5-982d-752532081353
@@ -944,6 +1057,7 @@ table Bonusprojecten
 
 	column jaar_opstart
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 3e109d2d-99c6-5327-a43e-81b3f04c7b25
@@ -951,6 +1065,7 @@ table Bonusprojecten
 
 	column maandnr_opstart
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: bd23092d-c2bf-5688-a1d7-9cf7c2e7e0f6
@@ -959,17 +1074,18 @@ table Bonusprojecten
 	column maandnaam_opstart
 		sortByColumn: maandnr_opstart
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 78708640-a7f8-57df-8961-87e5eeff48ff
 		sourceColumn: maandnaam_opstart
 
-	measure 'Berekende marge PL2' = SUM(Bonusprojecten[Nominale Marge PL])/calculate(SUM(Bonusprojecten[Budget]),Bonusprojecten[Nominale Marge PL]<>0)
+	measure 'Berekende marge PL2' = DIVIDE(SUM(Bonusprojecten[Nominale Marge PL]),calculate(SUM(Bonusprojecten[Budget]),Bonusprojecten[Nominale Marge PL]<>0))
 		formatString: 0.00%;-0.00%;0.00%
 
 		lineageTag: 78627f80-686f-53ab-b8a1-fa5e127ff710
 
-	measure 'Berekende marge Verkoper2' = SUM(Bonusprojecten[Nominale Marge Verkoper])/calculate(SUM(Bonusprojecten[Omzet Sales]),Bonusprojecten[Nominale Marge Verkoper]<>0)
+	measure 'Berekende marge Verkoper2' = DIVIDE(SUM(Bonusprojecten[Nominale Marge Verkoper]),calculate(SUM(Bonusprojecten[Omzet Sales]),Bonusprojecten[Nominale Marge Verkoper]<>0))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 99ac27aa-09ee-53ee-a6ce-4a765969cfd7
 

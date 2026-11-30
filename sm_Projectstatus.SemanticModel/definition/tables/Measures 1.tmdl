@@ -19,7 +19,7 @@ table 'Measures 1'
 		formatString: #,0.00
 		lineageTag: c0fb06a0-45ab-597c-a3fd-50555bc43ddf
 
-	measure 'Facturatie voor' = ([Totaal Kosten]/(1-[Budget Marge PL Totaal]))
+	measure 'Facturatie voor' = DIVIDE([Totaal Kosten],1-[Budget Marge PL Totaal])
 
 		lineageTag: 15352ce7-670f-5397-8b76-3ecdc888d724
 
@@ -33,7 +33,7 @@ table 'Measures 1'
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f9b3a50f-88a3-53fe-999d-ded40d350614
 
-	measure Winstmarge = ([Marge Nominaal]/[Totaal gefactureerd])
+	measure Winstmarge = DIVIDE([Marge Nominaal],[Totaal gefactureerd])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 3c6cf979-cd34-5b35-8b0b-c1a7e4d0343b
 
@@ -117,11 +117,11 @@ table 'Measures 1'
 
 		lineageTag: 8fafa37b-2078-56e7-98c2-be697eb2c678
 
-	measure 'Budget Marge PL Initieel' = CALCULATE([Budget Winst]/[Totaal bestelbon],BudgetPosten[Bronsoort]=0)
+	measure 'Budget Marge PL Initieel' = CALCULATE(DIVIDE([Budget Winst],[Totaal bestelbon]),BudgetPosten[Bronsoort]=0)
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f89ed9ea-88a5-59d6-8f90-6a8eed9a1ce6
 
-	measure 'Budget Marge PL Totaal' = [Budget Winst]/[Totaal bestelbon]
+	measure 'Budget Marge PL Totaal' = DIVIDE([Budget Winst],[Totaal bestelbon])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 1b852c8d-0421-5e1d-bfae-1fd06bccaada
 
@@ -141,7 +141,7 @@ table 'Measures 1'
 
 		lineageTag: 3ed00413-5521-501a-aa01-f00e9f579739
 
-	measure 'mFict%NC tot' = [Fict Winst]/[Totaal gefactureerd]
+	measure 'mFict%NC tot' = DIVIDE([Fict Winst],[Totaal gefactureerd])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 0da821d0-662b-5396-b299-edbb64458750
 
@@ -157,7 +157,7 @@ table 'Measures 1'
 
 		lineageTag: 256a83fa-f169-58d6-b305-19be41654529
 
-	measure 'Voortgang kosten' = ([Totaal Kosten]/[Budget Kosten])*100
+	measure 'Voortgang kosten' = DIVIDE([Totaal Kosten],[Budget Kosten])*100
 
 		lineageTag: 627e5ebb-1b68-5276-be68-ced7b14b82d4
 
@@ -256,7 +256,7 @@ table 'Measures 1'
 
 		lineageTag: c184d1e4-01b3-54a1-86ca-abe225a43e92
 
-	measure Voortgang = [Gepresteerde uren]/[Voorziene Uren]
+	measure Voortgang = DIVIDE([Gepresteerde uren],[Voorziene Uren])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 0d7854cc-0e08-5981-8e4e-6c209a77ebbe
 
@@ -264,7 +264,7 @@ table 'Measures 1'
 
 		lineageTag: 4179480a-f5a5-5414-b70a-8434e95c33b6
 
-	measure 'Berekende marge PL' = SUM(ProjectenNAV[Nominale Marge PL])/calculate(SUM(ProjectenNAV[Budget]),ProjectenNAV[Nominale Marge PL]<>0)
+	measure 'Berekende marge PL' = DIVIDE(SUM(ProjectenNAV[Nominale Marge PL]),calculate(SUM(ProjectenNAV[Budget]),ProjectenNAV[Nominale Marge PL]<>0))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f6918000-5f74-5f9c-8829-b5e1cb536263
 
@@ -322,7 +322,7 @@ table 'Measures 1'
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: df7a1cc9-b3a5-558b-8831-a96fe42904c0
 
-	measure 'Aandeel Eigen plaatsing %' = IF(AND([Totaal Uren]=0,[Totaal Onderaanneming]<>0),0,[Totaal Uren]/([Totaal Uren]+[Totaal Onderaanneming]))
+	measure 'Aandeel Eigen plaatsing %' = IF(AND([Totaal Uren]=0,[Totaal Onderaanneming]<>0),0,DIVIDE([Totaal Uren],[Totaal Uren]+[Totaal Onderaanneming]))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 171ea0be-a69c-5241-bc72-0891051dc1fe
 

@@ -19,6 +19,7 @@ table 'Visual Planning'
 
 	column 'Event type'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ddb75ab1-40a2-557a-b2ff-216562ad2f82
 		sourceColumn: event_type
@@ -37,6 +38,7 @@ table 'Visual Planning'
 
 	column Projecttype
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: e05dd387-5a82-5ffb-a4a1-1007cfdc709a
 		sourceColumn: projecttype
@@ -49,12 +51,14 @@ table 'Visual Planning'
 
 	column 'PL(Naam)'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: fd01b9d0-7f48-5399-909f-3cb3cb34fe89
 		sourceColumn: pl_naam
 
 	column Resource
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a48642fe-4157-512a-9cb4-2cd239fefd26
 		sourceColumn: resource
@@ -67,6 +71,7 @@ table 'Visual Planning'
 
 	column 'Resource Group'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 946e1ebf-d458-564d-9217-6da3ccee7549
 		sourceColumn: resource_group

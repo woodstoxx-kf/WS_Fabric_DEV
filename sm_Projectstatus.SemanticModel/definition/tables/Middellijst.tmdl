@@ -18,6 +18,7 @@ table Middellijst
 
 	column Creatiedatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: ac5828f3-e6c7-50cb-bb51-41eb3bb81ac2
@@ -25,12 +26,14 @@ table Middellijst
 
 	column Projecttype
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5fc6eff6-012e-5673-af5d-8ad5729c2abb
 		sourceColumn: projecttype
 
 	column Deelproject
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		summarizeBy: none
 		lineageTag: 2a62d14f-fc68-5302-b1aa-8ece71f9d823
@@ -38,24 +41,28 @@ table Middellijst
 
 	column Hoofdproject
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 7cfa2a72-8544-56b3-aba8-15ab2c3790c1
 		sourceColumn: hoofdproject
 
 	column 'Extra Status'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 37f49aed-d254-5ba7-965c-1a6efae8b289
 		sourceColumn: extra_status
 
 	column Projectomschrijving
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 04c81ec3-c76c-56f2-824a-8b61d3da3c8e
 		sourceColumn: projectomschrijving
 
 	column Begindatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 42d77ccc-34ae-5a15-a78d-f84b59373e8f
@@ -89,6 +96,7 @@ table Middellijst
 
 	column Type
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: e8928ad2-3cd3-5c55-9f84-883872cc0213
 		sourceColumn: type
@@ -125,12 +133,14 @@ table Middellijst
 
 	column Eenheidsprijs
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 5e91a84b-0cbe-5f1e-8816-2e7b49dcfb55
 		sourceColumn: eenheidsprijs
 
 	column 'Totale verkoopprijs'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 08184024-374f-5620-a81a-eda8837e0782
 		sourceColumn: totale_verkoopprijs
@@ -143,6 +153,7 @@ table Middellijst
 
 	column Vestiging
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 8a9f5fd1-9fda-5aae-a931-d5b632546d86
 		sourceColumn: vestiging
@@ -155,6 +166,7 @@ table Middellijst
 
 	column Regelsoort
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d9c29b7a-89cc-5095-b6da-047af1570657
 		sourceColumn: regelsoort
@@ -167,18 +179,21 @@ table Middellijst
 
 	column 'Status Project'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 8bb2c795-6437-5292-81ae-ad08815ca751
 		sourceColumn: status_project
 
 	column 'Te verwerken aantal'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: bec4bc7d-93d9-546f-a02b-2ea1b1d0da91
 		sourceColumn: te_verwerken_aantal
 
 	column 'Te verwerken aantal (Basis)'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 28db97c2-61a8-51c6-b1b1-cd5451e17884
 		sourceColumn: te_verwerken_aantal_basis
@@ -191,6 +206,7 @@ table Middellijst
 
 	column 'Aantal (Basis)'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 91314f7a-8925-508a-8cfc-0876dc3de863
 		sourceColumn: aantal_basis
@@ -209,6 +225,7 @@ table Middellijst
 
 	column Leverancier
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: a96ac1c2-4eaa-5218-9a53-713521f9283f
 		sourceColumn: leverancier
@@ -227,12 +244,14 @@ table Middellijst
 
 	column Meetstaatcode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 794c8796-0ebf-5879-ad3b-2a5ff024ea78
 		sourceColumn: meetstaatcode
 
 	column Meetstaatlijn
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 234946dc-3bcd-5b82-a0e1-5d98222df24a

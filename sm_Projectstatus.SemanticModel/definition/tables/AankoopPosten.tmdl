@@ -5,12 +5,14 @@ table AankoopPosten
 
 	column JobKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 980349fe-2ff0-5a39-984e-961dfbbcf460
 		sourceColumn: job_key
 
 	column BudgetKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 47b6e87c-e6ed-573e-931f-bcf8b6a28947
 		sourceColumn: budget_key
@@ -30,18 +32,21 @@ table AankoopPosten
 
 	column Middellijst
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 39f5a82b-48e4-5a26-8317-d15b357d139b
 		sourceColumn: middellijst
 
 	column Bedrijf
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 63624527-e43b-585b-b30c-88f333342913
 		sourceColumn: bedrijf
 
 	column Key
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ac083c8b-1f7f-5e82-a4f8-cea03c5e600e
 		sourceColumn: key
@@ -96,6 +101,7 @@ table AankoopPosten
 
 	column 'Openstaand Bedrag'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 9739141d-654b-55ad-bd15-697bf28debb8
 		sourceColumn: openstaand_bedrag
@@ -108,37 +114,43 @@ table AankoopPosten
 
 	column 'Aantal Ontvangen niet Gefactureerd'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: c6275909-8dd0-52b5-87cc-52055a11043c
 		sourceColumn: aantal_ontvangen_niet_gefactureerd
 
 	column 'Aantal Gefactureerd'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: f24c73a6-6af9-5c3b-b9a2-f588dcc44d81
 		sourceColumn: aantal_gefactureerd
 
 	column 'Aantal Te Factureren'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: f7599cae-d7d7-5cd2-bf42-0e0a78113706
 		sourceColumn: aantal_te_factureren
 
 	column 'Openstaand Aantal'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 0db4b36e-684b-59c4-b90b-c73062b5f580
 		sourceColumn: openstaand_aantal
 
 	column 'Middellijst Regelnr'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: d0561da2-5511-5c57-89ac-df06a5ccb552
 		sourceColumn: middellijst_regelnr
 
 	column Verkoopdocument
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b046ecef-3236-5697-a425-9d5a569d6022
 		sourceColumn: verkoopdocument
@@ -152,24 +164,28 @@ table AankoopPosten
 
 	column Vestiging
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 976b43ab-f21b-58e6-a5ce-6dfc7e1ea052
 		sourceColumn: vestiging
 
 	column 'Identifier 1'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: cf55ad41-d9c7-5569-8573-d58c8d1f6c3c
 		sourceColumn: identifier_1
 
 	column 'Identifier 2'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 4a525e72-e5cb-5fb2-98f3-581b27a16a5d
 		sourceColumn: identifier_2
 
 	column Regel
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 480e0841-c12c-5b47-a2cf-b4e33ac4fa2b
@@ -177,6 +193,7 @@ table AankoopPosten
 
 	column Leveranciersnr
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 8564a581-1aa3-5a3b-a3bd-aada71c5a7af
 		sourceColumn: leveranciersnr
@@ -189,6 +206,7 @@ table AankoopPosten
 
 	column Referentie
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 85dd1c66-beee-5de5-9011-e7c2ee175ae8
 		sourceColumn: referentie
@@ -202,6 +220,7 @@ table AankoopPosten
 
 	column 'Verwachte ontvangstdatum'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: c294d054-3290-5dd4-9519-8a19f827bf53
@@ -209,12 +228,14 @@ table AankoopPosten
 
 	column Betalingsconditie
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 340498c6-aa95-50ef-9cae-bebdfe2d13cb
 		sourceColumn: betalingsconditie
 
 	column 'Laatste ontvangst'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 346cc057-3cb0-5195-8cbc-d1b776df449d
 		sourceColumn: laatste_ontvangst
@@ -227,6 +248,7 @@ table AankoopPosten
 
 	column 'Document Datum'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 93da53da-2f7e-5432-8bdd-cad19d34baf8
@@ -234,6 +256,7 @@ table AankoopPosten
 
 	column 'Toegezegde ontvangstdatum'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 0d541922-6c21-5adf-b4e0-e1f9220117f2
@@ -241,30 +264,35 @@ table AankoopPosten
 
 	column 'Document Bedrag'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: f9d4703d-3d24-5e77-bbcd-fc5521ea82a3
 		sourceColumn: document_bedrag
 
 	column Meerwerk
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5c47c2f2-2262-59ed-acd8-0a4c9366a6d5
 		sourceColumn: meerwerk
 
 	column 'VO Regel'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b81a72c6-bd9c-50fe-a609-1f10f7887239
 		sourceColumn: vo_regel
 
 	column 'Project Ref'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5b751c14-534a-5d0c-a52c-966fc8cdd70f
 		sourceColumn: project_ref
 
 	column Creatiedatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: feedcc1f-8f8d-57f2-85e9-44d15930e575
@@ -296,12 +324,14 @@ table AankoopPosten
 
 	column 'Aantal te ontvangen'
 		dataType: double
+		isHidden
 		summarizeBy: sum
 		lineageTag: 32e16253-a864-5f60-864e-18b50b084814
 		sourceColumn: aantal_te_ontvangen
 
 	column 'Bedrijf.1'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d6233790-1727-5945-814d-5380f1810689
 		sourceColumn: bedrijf_1

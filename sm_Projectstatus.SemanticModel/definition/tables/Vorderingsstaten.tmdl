@@ -12,14 +12,14 @@ table Vorderingsstaten
 	column Leeftijd
 		dataType: int64
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: c2aa904d-2c3d-53a8-9e88-fabefb712d4d
 		sourceColumn: leeftijd
 
 	column Doorlooptijd
 		dataType: int64
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 55db5529-ec3a-5d2c-ba09-8186cf564408
 		sourceColumn: doorlooptijd
 
@@ -31,12 +31,14 @@ table Vorderingsstaten
 
 	column Bedrijf
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 9c6aeea3-eb64-5373-b92a-7e615d431a68
 		sourceColumn: bedrijf
 
 	column Key
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: cf50ece8-5b63-5ebe-9870-7c21abf02962
 		sourceColumn: key
@@ -49,6 +51,7 @@ table Vorderingsstaten
 
 	column IPL
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 8075c781-05af-52ef-bf52-3de175424724
 		sourceColumn: ipl
@@ -67,6 +70,7 @@ table Vorderingsstaten
 
 	column Hoofdproject
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d2374480-6169-54d5-8c4e-f587af835523
 		sourceColumn: hoofdproject
@@ -93,8 +97,9 @@ table Vorderingsstaten
 
 	column Volgnummer
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 72907dc3-d48e-5833-9efc-38717a61ab10
 		sourceColumn: volgnummer
 
@@ -107,8 +112,9 @@ table Vorderingsstaten
 
 	column Nummer
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: a6c486e0-e530-5e21-a435-5f6ea10d29af
 		sourceColumn: nummer
 
@@ -120,6 +126,7 @@ table Vorderingsstaten
 
 	column Versie
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 458c5b24-09bb-5a10-b7d0-152cf80a7b46
@@ -133,6 +140,7 @@ table Vorderingsstaten
 
 	column cmfrtMSCreditMemos
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: a1be4d47-1138-5d5d-bc9e-ea0ca16c0815
@@ -140,6 +148,7 @@ table Vorderingsstaten
 
 	column cmfrtMSInvoices
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 1ad8b28d-22b9-5071-be0e-c1087ea4a85f
@@ -147,12 +156,14 @@ table Vorderingsstaten
 
 	column 'Project omschrijving'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 4bcf401a-920a-56d7-a480-d754aa7dd750
 		sourceColumn: project_omschrijving
 
 	column 'Geboekte factuur'
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: 446054a1-34e1-5fe5-9749-5dcf4290f84e
@@ -160,12 +171,14 @@ table Vorderingsstaten
 
 	column PSKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 6c49ac04-29e5-5e7f-9dd4-670a8f2aa62a
 		sourceColumn: ps_key
 
 	column Boekingsdatum
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		summarizeBy: none
 		lineageTag: 226a6427-4726-5bb8-9026-e1e0cf42fbdc
@@ -179,6 +192,7 @@ table Vorderingsstaten
 
 	column peildatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 3bfe0a99-9e4f-5477-a2c2-5314fc576208

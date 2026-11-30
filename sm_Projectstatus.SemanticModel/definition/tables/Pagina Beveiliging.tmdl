@@ -1,6 +1,7 @@
 /// Origineel: tabel 'Pagina Beveiliging'
 /// Bron: lh_gold.projectstatus.pagina_beveiliging (Direct Lake)
 table 'Pagina Beveiliging'
+	isHidden
 	lineageTag: 036c2f24-a0e7-5163-90f6-4425138d1f58
 
 	column Pagina

@@ -12,6 +12,7 @@ table ProjectenNAV
 
 	column Projectstatus
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: b9e204f7-2ba6-5a26-af26-1180084b2b02
 		sourceColumn: projectstatus
@@ -45,6 +46,7 @@ table ProjectenNAV
 
 	column 'Marge NC'
 		dataType: double
+		isHidden
 		formatString: 0.00%;-0.00%;0.00%
 		summarizeBy: sum
 		lineageTag: 8afd0924-1814-5a8e-a042-f9b9de3827df
@@ -52,6 +54,7 @@ table ProjectenNAV
 
 	column 'Verschil Marge'
 		dataType: double
+		isHidden
 		formatString: 0.00%;-0.00%;0.00%
 		summarizeBy: sum
 		lineageTag: 9a108f4a-0dec-594d-9e01-0d45c278276d
@@ -98,6 +101,7 @@ table ProjectenNAV
 
 	column 'Extra EPL'
 		dataType: double
+		isHidden
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		summarizeBy: sum
 		lineageTag: 8b87babd-dc28-512b-8a18-f8be420e7a46
@@ -105,6 +109,7 @@ table ProjectenNAV
 
 	column 'Extra IPL'
 		dataType: double
+		isHidden
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		summarizeBy: sum
 		lineageTag: 719c1d94-1a17-5fb6-8d3e-cb75fefa5563
@@ -112,6 +117,7 @@ table ProjectenNAV
 
 	column 'Voorziene Uren'
 		dataType: double
+		isHidden
 		formatString: 0.00
 		summarizeBy: sum
 		lineageTag: 7d852d18-e4a6-5d55-9e23-01b9b4f3375d
@@ -119,6 +125,7 @@ table ProjectenNAV
 
 	column 'Resterende dagen'
 		dataType: int64
+		isHidden
 		summarizeBy: sum
 		lineageTag: 7723204e-d419-53d1-b924-6e0636380ace
 		sourceColumn: resterende_dagen
@@ -131,6 +138,7 @@ table ProjectenNAV
 
 	column Key
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 94b489bb-949f-5711-a563-3aa2965fe70d
 		sourceColumn: key
@@ -162,12 +170,14 @@ table ProjectenNAV
 
 	column Contactkey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 3d487820-a3a3-5e79-9ccc-4b0deb452413
 		sourceColumn: contact_key
 
 	column Verkoperkey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ec70aa60-552f-5d18-a3af-13dc417e0ff6
 		sourceColumn: verkoper_key
@@ -194,30 +204,35 @@ table ProjectenNAV
 
 	column 'Email PL'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 44a122d2-7765-5ef4-901a-3787af1671e5
 		sourceColumn: email_pl
 
 	column 'Mail EPL'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 59a65a5e-868e-530a-885a-482165d17142
 		sourceColumn: mail_epl
 
 	column 'Contacten.Address'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: ef2460fa-5e4f-58ed-ba22-70f583273bb5
 		sourceColumn: contact_adres
 
 	column 'Contacten.City'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: f5363b10-575f-5dcf-9494-00697c6d005d
 		sourceColumn: contact_stad
 
 	column 'Contacten.Post_Code'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 4d201b43-f96e-51f3-bd3d-738b21100159
 		sourceColumn: contact_postcode
@@ -244,6 +259,7 @@ table ProjectenNAV
 
 	column Looptijd
 		dataType: int64
+		isHidden
 		formatString: 0
 		summarizeBy: sum
 		lineageTag: e687a116-f1f2-5fd8-87cc-9ecadebb3bf7
@@ -263,43 +279,49 @@ table ProjectenNAV
 
 	column 'Kleur Onvolledig'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 4fc18e9b-4d39-5f09-868f-b32e5941b2cf
 		sourceColumn: kleur_onvolledig
 
 	column 'Kleur Overdracht'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 87ffa250-b052-5c89-ac62-f335d6aae171
 		sourceColumn: kleur_overdracht
 
 	column 'Kleur Contacteren'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 67d7c021-d274-5196-bb9b-074bb0d921b5
 		sourceColumn: kleur_contacteren
 
 	column 'Kleur Begindatum'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 6edb3d77-e4a6-53ff-b162-b78dc3126ea2
 		sourceColumn: kleur_begindatum
 
 	column 'Kleur Afwerking te bepalen'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: d3fd97bb-9c8d-5486-a5d9-1f1373689ac5
 		sourceColumn: kleur_afwerking_te_bepalen
 
 	column 'Kleur Bankwaarborg'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 58cd58eb-3700-515c-8443-14283d94dbeb
 		sourceColumn: kleur_bankwaarborg
 
@@ -312,12 +334,14 @@ table ProjectenNAV
 
 	column Binnenwerk
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: eaa4ddf1-5454-5d54-9733-9c5c58a7a50c
 		sourceColumn: binnenwerk
 
 	column Buitenwerk
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: f7a403c8-7688-5424-aeb3-7948b4049c62
 		sourceColumn: buitenwerk
@@ -330,8 +354,9 @@ table ProjectenNAV
 
 	column 'Kleur IPL'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 3b1c46dd-8e04-5f01-ab2a-34ba89450535
 		sourceColumn: kleur_ipl
 
@@ -344,8 +369,9 @@ table ProjectenNAV
 
 	column 'Kleur Verkoper'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: bf64f644-7abc-5e71-936a-d347767c3171
 		sourceColumn: kleur_verkoper
 
@@ -387,6 +413,7 @@ table ProjectenNAV
 
 	column 'Contact Hoofdproject'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 5a9095ab-0bd0-5542-93ae-b250964016df
 		sourceColumn: contact_hoofdproject
@@ -444,6 +471,7 @@ table ProjectenNAV
 
 	column StatusEN
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: e2e4f346-fa56-5d43-9f1f-bc2a65fd8a8e
 		sourceColumn: status_en
@@ -480,6 +508,7 @@ table ProjectenNAV
 
 	column Contactnummer
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 99f6a30c-b9b0-5395-98db-485900591e54
 		sourceColumn: contactnummer
@@ -498,6 +527,7 @@ table ProjectenNAV
 
 	column 'Werf Contact'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 28e7c47d-e013-5977-9f9e-33cf62f84d31
 		sourceColumn: werf_contact
@@ -516,12 +546,14 @@ table ProjectenNAV
 
 	column 'Referentie klant'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: fc9ca58f-daec-5c6f-ab72-fe0afee0fb9f
 		sourceColumn: referentie_klant
 
 	column 'BTW Bedrijfsboekingsgroep'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: d7bd0521-c471-5255-91f8-f60e88522758
 		sourceColumn: btw_bedrijfsboekingsgroep
@@ -541,8 +573,9 @@ table ProjectenNAV
 
 	column Niveau
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 5e141b33-f5b4-55d3-97a7-901ca6c2897c
 		sourceColumn: niveau
 
@@ -560,12 +593,14 @@ table ProjectenNAV
 
 	column Werfdoek
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: c224d008-67cb-5658-9184-693bf17c45e8
 		sourceColumn: werfdoek
 
 	column Calculator
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 11fe08e1-cc51-5bfc-897a-b80b47bd89b7
 		sourceColumn: calculator
@@ -578,6 +613,7 @@ table ProjectenNAV
 
 	column Facturatiemethode
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 4c47695d-fedc-56cb-b592-017122227707
 		sourceColumn: facturatiemethode
@@ -591,6 +627,7 @@ table ProjectenNAV
 
 	column 'Verrekening Meerwaarde'
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: 7a0b8a2d-ca4e-58d6-9de9-43d9bd3b9614
 		sourceColumn: verrekening_meerwaarde
@@ -622,6 +659,7 @@ table ProjectenNAV
 
 	column MainKey
 		dataType: string
+		isHidden
 		summarizeBy: none
 		lineageTag: fb0e6378-22d3-57d3-8f55-a62897277e75
 		sourceColumn: main_key
@@ -648,6 +686,7 @@ table ProjectenNAV
 
 	column 'Marge zonder Comissie'
 		dataType: double
+		isHidden
 		summarizeBy: none
 		lineageTag: 1a6579fa-81b5-572f-b38e-9d1707c853b4
 		sourceColumn: marge_zonder_comissie
@@ -724,8 +763,9 @@ table ProjectenNAV
 
 	column 'Kleur leidraad'
 		dataType: int64
+		isHidden
 		formatString: 0
-		summarizeBy: sum
+		summarizeBy: none
 		lineageTag: 625e658e-5264-548a-a37a-0ce6e90451ee
 		sourceColumn: kleur_leidraad
 
@@ -750,6 +790,7 @@ table ProjectenNAV
 
 	column is_rapport_project
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 92586053-dad5-5265-8842-71b832f8e124
@@ -757,6 +798,7 @@ table ProjectenNAV
 
 	column is_bonus_project
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 5449aeb1-c2c9-5069-aa1c-2bcc8c84c532
@@ -771,6 +813,7 @@ table ProjectenNAV
 
 	column is_projectie_project
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: d1d40eb8-271d-5040-a4af-fee5c5ee9fe3
@@ -778,6 +821,7 @@ table ProjectenNAV
 
 	column begindatum_bron
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 1e6c09ba-3ca7-5324-ba81-34abc50d3e4d
@@ -785,6 +829,7 @@ table ProjectenNAV
 
 	column einddatum_bron
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 73fb0e26-0bf5-5702-b07f-1740b925297e
@@ -792,6 +837,7 @@ table ProjectenNAV
 
 	column omzet_gefactureerd
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 2c0ad43a-b1f0-5d27-a95b-45bf45f2bcf4
@@ -799,6 +845,7 @@ table ProjectenNAV
 
 	column totaal_kosten_hoofdproject
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 333bcd3d-b602-57ee-a794-f41a8e186d17
@@ -806,6 +853,7 @@ table ProjectenNAV
 
 	column backorder
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: c2b70cde-026e-58ba-a0c7-64e00c415e79
@@ -813,6 +861,7 @@ table ProjectenNAV
 
 	column optelling
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 9f6bfe04-f132-5382-9b76-6f915fde0ccb
@@ -820,6 +869,7 @@ table ProjectenNAV
 
 	column datum_opstart
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 7f4233af-2ef8-580e-8bab-3c63b2fe7cf2
@@ -827,6 +877,7 @@ table ProjectenNAV
 
 	column datum_einde
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 6a45f2bf-319c-5bfd-a9a7-efd967323b84
@@ -848,6 +899,7 @@ table ProjectenNAV
 
 	column aandeel_eigen_plaatsing_pct
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 5dcc1a0b-8659-5f0d-8cca-96baac411594
@@ -855,6 +907,7 @@ table ProjectenNAV
 
 	column peildatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 51ae5807-820c-5702-9f79-ce16bb91103e
@@ -862,6 +915,7 @@ table ProjectenNAV
 
 	column verschil_marge_bonus
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: b595703b-b6a8-540e-abd1-d5fee6f45119
@@ -869,6 +923,7 @@ table ProjectenNAV
 
 	column bum
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 0d2b9f70-111a-5fce-8725-98a3bbe9157a
@@ -876,6 +931,7 @@ table ProjectenNAV
 
 	column bonus_bum
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 60d87ab2-793f-5b5d-af89-b417d9bbb7e7
@@ -883,6 +939,7 @@ table ProjectenNAV
 
 	column variabel_loon_calculator_deel_epl
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 50bbfc4d-2b10-505d-97cd-6c165483050b
@@ -890,6 +947,7 @@ table ProjectenNAV
 
 	column nominale_marge_verkoper
 		dataType: double
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 14ed7824-1634-5dbb-9008-a70e34f00c21
@@ -904,6 +962,7 @@ table ProjectenNAV
 
 	column maandnr_ca_hoofdproject
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: fe25b4df-8712-52eb-b71d-a62453cf5848
@@ -933,6 +992,7 @@ table ProjectenNAV
 
 	column maandnr_opstart
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 0ae247a2-d124-555a-8231-f2cf18809177
@@ -946,11 +1006,11 @@ table ProjectenNAV
 		lineageTag: ecce133c-ae9f-5d85-ba02-cb313b614bb3
 		sourceColumn: maandnaam_opstart
 
-	measure 'berekende marge verkoper' = sum(ProjectenNAV[Nominale Marge sales])/sum(ProjectenNAV[Omzet Sales])
+	measure 'berekende marge verkoper' = DIVIDE(sum(ProjectenNAV[Nominale Marge sales]),sum(ProjectenNAV[Omzet Sales]))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: d6e067bf-6b8d-5323-909a-94061ffd5543
 
-	measure 'Berekende aangepaste marge' = CALCULATE(SUM(ProjectenNAV[Nominale Marge uitvoering])/sum(ProjectenNAV[Budget]),ProjectenNAV[Aangepaste Marge]<>0)
+	measure 'Berekende aangepaste marge' = CALCULATE(DIVIDE(SUM(ProjectenNAV[Nominale Marge uitvoering]),sum(ProjectenNAV[Budget])),ProjectenNAV[Aangepaste Marge]<>0)
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 9b240d11-37da-5134-93fc-31de7dae170d
 
@@ -958,7 +1018,7 @@ table ProjectenNAV
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 53b7dd1c-7b8a-5997-984e-c1a8bce4e93c
 
-	measure 'Aangepaste marge v2' = (SUM(ProjectenNAV[Te factureren])-[Totaal Kosten])/SUM(ProjectenNAV[Te factureren])
+	measure 'Aangepaste marge v2' = DIVIDE(SUM(ProjectenNAV[Te factureren])-[Totaal Kosten],SUM(ProjectenNAV[Te factureren]))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 0c45e733-1a61-51f3-9941-000b07eec122
 
@@ -978,7 +1038,7 @@ table ProjectenNAV
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 9441f1b0-3b94-5401-a0a8-5fcb18ea6481
 
-	measure 'Gemiddelde Staffel' = SUM(ProjectenNAV[Bonus EPL])/[Gefactureerd + Open vorderingen]
+	measure 'Gemiddelde Staffel' = DIVIDE(SUM(ProjectenNAV[Bonus EPL]),[Gefactureerd + Open vorderingen])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: d766bf0f-7671-5430-9f73-8ad561a27766
 
@@ -986,7 +1046,7 @@ table ProjectenNAV
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 722f0624-d92a-5e83-8b36-d86bd37d3443
 
-	measure 'Delta omzet sales %' = ([Gefactureerd + Open vorderingen]/SUM(ProjectenNAV[Omzet Sales]))-1
+	measure 'Delta omzet sales %' = DIVIDE([Gefactureerd + Open vorderingen]-SUM(ProjectenNAV[Omzet Sales]),SUM(ProjectenNAV[Omzet Sales]))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 35491756-4d48-527e-8e64-7cbec262bac4
 

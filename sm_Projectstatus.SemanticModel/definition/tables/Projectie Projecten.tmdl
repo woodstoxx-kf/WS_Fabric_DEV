@@ -32,6 +32,7 @@ table 'Projectie Projecten'
 
 	column key
 		dataType: string
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 2709180d-2e6e-5658-97cb-5f95ee6d9c65
@@ -39,6 +40,7 @@ table 'Projectie Projecten'
 
 	column is_achterstallig
 		dataType: boolean
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 0b4a5ebc-5edd-5b15-8fc2-8d8f6a6f836d
@@ -46,6 +48,7 @@ table 'Projectie Projecten'
 
 	column startdatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: a3506684-0da3-5aae-92aa-81311c3ba277
@@ -53,6 +56,7 @@ table 'Projectie Projecten'
 
 	column stopdatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 827bad9c-5439-5f60-8c6c-158ecd545013
@@ -60,6 +64,7 @@ table 'Projectie Projecten'
 
 	column aantal_dagen
 		dataType: int64
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: 3308ead9-8aad-5ece-80c2-285a89a7672c
@@ -67,6 +72,7 @@ table 'Projectie Projecten'
 
 	column peildatum
 		dataType: dateTime
+		isHidden
 		displayFolder: Nieuw in Fabric
 		summarizeBy: none
 		lineageTag: a25fab55-5bb7-56b4-bf06-5e7b93cb5303
