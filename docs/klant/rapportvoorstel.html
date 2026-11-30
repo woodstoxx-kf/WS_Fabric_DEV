@@ -91,6 +91,30 @@ header .lead{font-size:18px;color:var(--muted);margin-top:14px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .panel ul,.panel ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
 .note{font-size:13px;color:var(--muted)}
+.use{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.ub{display:grid;gap:3px}
+.ur{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em 3.2em;gap:8px;align-items:center;font-size:14px}
+.ur i{display:block;height:14px;border-radius:2px;background:var(--accent)}
+.ur.lo i{background:var(--gone)}
+.ur .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ur .u{text-align:right;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ur.h{font-size:12.5px;color:var(--muted);font-weight:600}
+.pg .vw{display:block;font-size:12px;color:var(--accent);font-weight:600;margin-top:3px}
+.pg .vw.lo{color:var(--gone)}
+@media (max-width:900px){.use{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.ur{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.6em}.ur .u{display:none}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tw table{border-collapse:collapse;width:100%;font-size:15px}
+.tw th,.tw td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tw th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg)}
+.tw tr:last-child td{border-bottom:none}
+.tw td:first-child{font-weight:600;white-space:nowrap}
+.tw td.o{color:var(--muted)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cards3 div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.cards3 p{font-size:15px;color:var(--muted)}
+.done{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+@media (max-width:900px){.cards3{grid-template-columns:minmax(0,1fr)}.tw td:first-child{white-space:normal}}
 @media (max-width:1100px){.map{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:900px){header,.sketches,.two{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.c12{grid-template-columns:minmax(0,1fr)}}
@@ -103,7 +127,7 @@ header .lead{font-size:18px;color:var(--muted);margin-top:14px}
   <div>
     <span class="tag">Voorstel – om op te reageren</span>
     <h1>Projectstatus: dezelfde cijfers, een rustiger rapport</h1>
-    <p class="lead">Het gemigreerde rapport blijft ongewijzigd in gebruik. Daarnaast stellen we een nieuwe versie voor: minder pagina's, één vaste opbouw per pagina en navigatie in groepen. Dit is een schets; we bouwen pas na jullie reactie.</p>
+    <p class="lead">Het gemigreerde rapport blijft ongewijzigd in gebruik. Daarnaast stellen we een nieuwe versie voor: minder pagina's, één vaste opbouw per pagina en navigatie in groepen. De eerste pagina, het Dashboard, is intussen gebouwd als apart rapport "Projectstatus voorstel" (zie hieronder); de rest is nog een schets.</p>
   </div>
   <div class="figs">
     <div class="fig1"><div class="n"><s>39</s><b>30</b></div><p>pagina's, in 7 groepen in plaats van één lange rij tabbladen</p></div>
@@ -114,8 +138,51 @@ header .lead{font-size:18px;color:var(--muted);margin-top:14px}
 </header>
 
 <section class="sec">
+  <span class="done">Gebouwd op 30/11/2026</span>
+  <h2>Eerste pagina klaar: het Dashboard in het rapport "Projectstatus voorstel"</h2>
+  <p>Het Dashboard is de meest bekeken pagina (65% van de weergaven in november). Het staat als apart rapport "Projectstatus voorstel" in de ontwikkelwerkruimte, naast het huidige rapport, dat ongewijzigd blijft.</p>
+  <div class="cards3">
+    <div><h3>Hoe het opgebouwd is</h3><p>Hetzelfde semantisch model en dezelfde beveiliging als het huidige rapport. De visuals van het huidige Dashboard zijn overgenomen met hun berekeningen en filters, en daarna herschikt. De huisstijl komt van woodstoxx.be: oranje als accent, antraciet voor tekst, lichtgrijs als achtergrond; het lettertype van de website bestaat niet in Power BI, daarom Segoe UI. Na een eerste blik in Fabric volgden twee rondes bijsturing.</p></div>
+    <div><h3>Wat niet veranderd is</h3><p>Alle cijfers, berekeningen, filters en de beveiliging per gebruiker. Wat je op het huidige Dashboard ziet, zie je ook hier; alleen de schikking, titels, notatie en kleuren verschillen.</p></div>
+    <div><h3>Wat beter is</h3><p>Sneller lezen: de belangrijkste cijfers staan in twee vaste rijen bovenaan, rood alleen waar actie nodig is. Minder onderhoud: geen knoppen en bladwijzers per persoon meer; een nieuwe medewerker toevoegen is alleen nog een kwestie van rechten. Rustiger: geen overlappende labels of afgekapte tabellen. En het is de sjabloon voor de volgende pagina's.</p></div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Onderdeel</th><th>Huidig Dashboard</th><th>Voorstel</th></tr></thead>
+      <tbody>
+        <tr><td>Selectie per persoon</td><td class="o">36 knoppen met elk een bladwijzer</td><td>De beveiliging toont iedereen de eigen projecten; keuzelijsten EPL en IPL voor wie meer mag zien</td></tr>
+        <tr><td>Kerncijfers</td><td class="o">Verspreid in drie kolommen, wisselende grootte en kleuren</td><td>Twee rijen van vijf, zelfde grootte; rood alleen bij vorderingsstaten &gt; 8 dagen, niet ingeplande en gepasseerde dagen</td></tr>
+        <tr><td>Notatie bedragen</td><td class="o">"310.313.77" zonder €; openstaande facturen zonder €</td><td>€ met twee decimalen (geldt nu ook in het huidige rapport)</td></tr>
+        <tr><td>Commercieel afgesloten en garanties</td><td class="o">Jaar- en maandlijst links, tabel te smal met schuifbalk</td><td>Jaar en maand als keuzelijst bovenaan, beide tabellen op halve breedte met alle kolommen zichtbaar</td></tr>
+        <tr><td>Titels</td><td class="o">Technisch of kort: "Workload - Backorder", "jaar_ca_hoofdproject", "Count of DocNr"</td><td>Beschrijvend: "Workload: backorder per EPL", "Jaar commercieel afgesloten", "Aantal orders"</td></tr>
+        <tr><td>Grafieken omzet en projectie</td><td class="o">Een label op elke staaf en elk lijnpunt, over elkaar heen</td><td>Alleen de projectielijn van het huidige jaar heeft labels (werkelijk voor voorbije maanden, projectie voor de komende); de rest via de tooltip</td></tr>
+        <tr><td>Kop van de pagina</td><td class="o">Rij met persoonsknoppen</td><td>Logo, titel, korte uitleg over de gegevens en de rechten, en de twee keuzelijsten</td></tr>
+        <tr><td>Kleuren</td><td class="o">Standaardthema (blauw, oranje, groen door elkaar)</td><td>Huisstijl van Woodstoxx; het huidige jaar valt op in oranje</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Nog te doen: reactie van de gebruikers op het Dashboard; daarna Status / Project (11% van de weergaven) met de projectfiche, volgens dezelfde stijl. De fijne afwerking gebeurt telkens na een blik in Fabric.</p>
+</section>
+
+<section class="sec">
+  <h2>Twee pagina's dragen driekwart van het gebruik</h2>
+  <div class="use">
+    <div>
+      <div class="ub" id="usage"></div>
+      <p class="note" style="margin-top:8px">Paginaweergaven en aantal gebruikers per pagina, 2/11 – 29/11/2026, uit het gebruiksrapport van Power BI. Grijs: minder dan 10 weergaven in die maand.</p>
+    </div>
+    <div class="panel" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+      <h3>Wat dat betekent voor het voorstel</h3>
+      <p class="small">Dashboard (65%) en Status / Project (11%) zijn het rapport voor de meeste gebruikers. Daar gaat de meeste zorg naartoe: het nieuwe Dashboard en een projectenlijst met doorklik naar de projectfiche.</p>
+      <p class="small">Geen enkele andere pagina komt boven 3%. Vijftien pagina's hebben minder dan 10 weergaven per maand; vijf werden maar één keer geopend. Die vragen we jullie na: nog nodig, samenvoegen of weglaten?</p>
+      <p class="small">Overzicht Bonus wordt door 13 personen gebruikt en blijft een eigen pagina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
   <h2>De nieuwe indeling: zeven groepen, elke pagina met één doel</h2>
-  <p>Elke kaart is een pagina in het voorstel. Daaronder staat welke pagina's van vandaag erin opgaan. Pagina's die bijna hetzelfde tonen, worden één pagina met een keuze bovenaan.</p>
+  <p>Elke kaart is een pagina in het voorstel. Daaronder staat welke pagina's van vandaag erin opgaan, en hoeveel weergaven die samen hadden in november. Pagina's die bijna hetzelfde tonen, worden één pagina met een keuze bovenaan.</p>
   <div class="map" id="map"></div>
   <div class="gone"><span>Vervalt:</span><s>Dashboard Floorz</s><s>Pagina 1</s><s>knoppen en bladwijzers per persoon</s><span class="small">Dashboard Floorz is ook in het origineel stuk en toont geen gegevens.</span></div>
 </section>
@@ -209,7 +276,7 @@ header .lead{font-size:18px;color:var(--muted);margin-top:14px}
     <h2>Hoe we verder gaan</h2>
     <ol>
       <li>Jullie reactie op deze schets.</li>
-      <li>We bouwen de vier voorbeeldpagina's als apart rapport "Projectstatus – voorstel" naast het huidige.</li>
+      <li>We bouwen de voorbeeldpagina's in het aparte rapport "Projectstatus voorstel" naast het huidige. Het Dashboard is klaar (30/11); daarna volgen Status / Project en de projectfiche.</li>
       <li>Een paar gebruikers proberen het een week uit.</li>
       <li>Na akkoord bouwen we de overige pagina's volgens dezelfde sjabloon en vervangt het voorstel het huidige rapport.</li>
     </ol>
@@ -222,6 +289,11 @@ header .lead{font-size:18px;color:var(--muted);margin-top:14px}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VW={"Dashboard":[25,4149],"Status / Project":[17,715],"Overzicht vorderingsstaten":[12,162],"Overzicht Te controleren projecten":[7,144],"Openstaande facturen":[7,113],"Overzicht Bonus":[13,113],"Overzicht Plaatsing":[8,101],"Overzicht Parket KL":[10,86],"Nacalculatie":[6,81],"Overzicht Parket ONO":[11,75],"Projectposten":[8,68],"Overzicht ONO":[7,61],"Extra Opvolging WIP":[8,54],"KBG Closed":[6,46],"Overzicht Kosten / Budget":[6,45],"Opvolging onderaanneming":[7,33],"Commercieel Afgesloten":[11,31],"Openstaande inkooporders":[4,31],"Overzicht Parket OVO":[6,30],"Overzicht Parket KE":[5,24],"Overzicht klanten":[3,17],"Overzicht bankwaarborgen":[4,16],"Budgetposten":[6,11],"Locatie projecten":[4,10],"Care Offertes":[3,9],"Overzicht Planning Trappen":[4,9],"Vooruitgang Kosten / Budget":[5,8],"Overzicht Trappen":[3,7],"Care Projecten":[3,6],"Overzicht Materiaal - CA":[5,6],"Workload":[4,6],"Overzicht Care":[3,5],"Overzicht mobiliteit":[3,4],"Overzicht Outlet":[2,3],"Dashboard Floorz":[1,1],"Goed te keuren Facturen":[1,1],"Overzicht Bonus BUM":[1,1],"Pagina 1":[1,1],"Totaal Projectleider":[1,1]};
+const TOT=Object.values(VW).reduce((a,v)=>a+v[1],0);
+{const rows=Object.entries(VW);const mxv=rows[0][1][1];
+document.getElementById("usage").innerHTML=`<div class="ur h"><span>Pagina</span><span></span><span class="v">Weerg.</span><span class="u">Gebr.</span></div>`+rows.map(([n,[u,v]])=>`<div class="ur${v<10?" lo":""}"><span>${esc(n)}</span><i style="width:${Math.max(.6,v/mxv*100).toFixed(1)}%"></i><span class="v">${v.toLocaleString("nl-BE")}</span><span class="u">${u}</span></div>`).join("");}
+function views(txt){const parts=txt.split(/[,;]/).map(x=>x.replace(/\(.*\)/,"").trim().toLowerCase());let t=0;for(const n of Object.keys(VW)){if(parts.includes(n.toLowerCase()))t+=VW[n][1];}return t;}
 const groups=[
  {t:"Overzicht",p:[["Startpagina","nieuw: kerncijfers en tegels per groep",1],["Dashboard","Dashboard; persoonlijke dashboards via beveiliging"],["Projectfiche","nieuw: alles over één project (doorklikken)",1]]},
  {t:"Projecten",p:[["Projectenlijst","Status / Project, Care Projecten"],["Te controleren","Overzicht Te controleren projecten"],["Commercieel afgesloten","Commercieel Afgesloten"],["Nacalculatie","Nacalculatie"],["Extra opvolging WIP","Extra Opvolging WIP"],["Locatie projecten","Locatie projecten"]]},
@@ -231,7 +303,7 @@ const groups=[
  {t:"Care",p:[["Care-tickets","Overzicht Care"],["Care-offertes","Care Offertes"]]},
  {t:"Bonus",lock:1,p:[["Bonus","Overzicht Bonus"],["Bonus BUM","Overzicht Bonus BUM, Totaal Projectleider"]]}
 ];
-document.getElementById("map").innerHTML=groups.map(g=>`<div class="grp${g.lock?" lock":""}"><h3>${esc(g.t)}<span>${g.lock?"afgeschermd · ":""}${g.p.length}</span></h3>${g.p.map(p=>`<div class="pg${p[2]?" new":""}"><strong>${esc(p[0])}</strong><em>${esc(p[1])}</em></div>`).join("")}</div>`).join("");
+document.getElementById("map").innerHTML=groups.map(g=>`<div class="grp${g.lock?" lock":""}"><h3>${esc(g.t)}<span>${g.lock?"afgeschermd · ":""}${g.p.length}</span></h3>${g.p.map(p=>{const v=p[2]?0:views(p[1]);return `<div class="pg${p[2]?" new":""}"><strong>${esc(p[0])}</strong><em>${esc(p[1])}</em>${p[2]?"":`<span class="vw${v<10?" lo":""}">${v.toLocaleString("nl-BE")} weergaven</span>`}</div>`}).join("")}</div>`).join("");
 
 const tiles=[["Projecten","105 te controleren","307 in uitvoering"],["Financieel","€ 310.314 vorderingen > 8 dagen","115 facturen goed te keuren"],["Uitvoering","161 niet ingeplande dagen","Workload per EPL"],["Parket","Open artikelregels","Klantenbegeleiding"],["Care","201 open tickets","Offertes"],["Bonus","alleen voor BUM","afgeschermd"]];
 document.getElementById("tiles").innerHTML=tiles.map(t=>`<div class="tile"><b>${esc(t[0])}</b><span>${esc(t[1])}</span><small>${esc(t[2])}</small></div>`).join("");

@@ -132,6 +132,7 @@ th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-botto
 th { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); white-space: nowrap; }
 tr:last-child td { border-bottom: none; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td code { font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
 .code { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 .t-dec { min-width: 760px; }
 .t-dec td:nth-child(3), .t-dec td:nth-child(4) { min-width: 200px; }
@@ -159,7 +160,7 @@ a { color: var(--accent); }
   <h1>Van Power BI-bestand naar Microsoft Fabric</h1>
   <p class="lead">Stand van zaken van de overstap van het rapport Projectstatus naar een medallion-architectuur in Microsoft Fabric: wat er gebouwd en gecontroleerd is, wat anders werkt dan in het oorspronkelijke rapport, welke aannames we deden en wat nog bekeken moet worden.</p>
   <div class="meta">
-    <span>Stand op <b>26 november 2026</b></span>
+    <span>Stand op <b>30 november 2026</b></span>
     <span>Werkruimte <b>WS_Fabric_DEV</b> (ontwikkeling)</span>
     <span>Referentie voor de controles: het originele rapport, gegevens van <b>20/11/2026</b></span>
   </div>
@@ -167,11 +168,59 @@ a { color: var(--accent); }
 
 <section>
   <div class="sec-head">
+    <span class="eyebrow">Opdracht</span>
+    <h2>Het doel: één rapport end-to-end naar Fabric in 10 dagen</h2>
+    <p class="lead">Afgesproken bij de start: niet meteen alles migreren, maar één belangrijk en veel gebruikt rapport volledig naar Fabric brengen. Zo kunnen we de architectuur en de prestaties beoordelen voordat we beslissen over de verdere migratie en over incrementeel laden. Het gekozen rapport is Projectstatus: in november 4.511 keer geopend door 29 personen, het op één na meest gebruikte rapport van de organisatie.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Afgesproken in de eerste 10 dagen</th><th>Stand</th><th>Toelichting</th></tr></thead>
+      <tbody>
+        <tr><td>De benodigde tabellen identificeren</td><td><span class="chip ok">Klaar</span></td><td>Alle bronnen en tabellen van het rapport in kaart gebracht (Business Central, Salesforce, SharePoint, Excel, Visual Planning).</td></tr>
+        <tr><td>De ingestion naar de Bronze-laag</td><td><span class="chip ok">Klaar</span></td><td>Eén lakehouse lh_bronze voor alle bronnen, in plaats van een lakehouse per bronsysteem.</td></tr>
+        <tr><td>De transformaties in Silver en Gold</td><td><span class="chip ok">Klaar</span></td><td>De logica uit het rapport is nagebouwd en de cijfers zijn vergeleken met het origineel; verschillen zijn verklaard of bewust gekozen.</td></tr>
+        <tr><td>Een eerste semantisch model</td><td><span class="chip ok">Klaar</span></td><td>Direct Lake op de gold-laag, met de beveiliging per gebruiker (25 van 25 personen getest).</td></tr>
+        <tr><td>Het rapport koppelen aan het nieuwe model</td><td><span class="chip busy">Gekoppeld, controle bij jullie</span></td><td>Alle 39 pagina's werken op het nieuwe model; jullie lopen ze na met de checklist.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="list cols" style="margin-top:12px">
+    <li><strong>Afgesproken keuzes</strong><p>De huidige werkruimte dient als ontwikkelomgeving (DEV); een aparte productieomgeving komt later. Medallion-structuur met één centraal lakehouse per laag. Geen volledige uitrol van het Lytix-framework, om binnen de beperkte tijd te blijven.</p></li>
+    <li><strong>Incrementeel laden: eerst meten</strong><p>Eerst bekijken welke winst het werken op Fabric-data al oplevert, en daarna beslissen of en waar incrementeel laden nodig is. Een volledige run duurt nu ± 35 minuten, waarvan ± 16 voor Business Central; daarvoor ligt een voorstel klaar (bc2adls, verderop).</p></li>
+    <li><strong>Te beslissen na deze fase</strong><p>Hoe de verdere migratie aanpakken (welke rapporten volgen), de productieomgeving, incrementeel laden, en de voorstellen voor een vernieuwd rapport en Copilot.</p></li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Documenten</span>
+    <h2>Alle pagina's voor jullie op een rij</h2>
+    <p class="lead">Naast deze statuspagina kregen jullie een aantal aparte pagina's. Een kopie van elke pagina staat ook in de repository (map docs/klant), zodat niets verloren gaat.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Pagina</th><th>Waarvoor</th><th>Stand</th><th>Wat jullie doen</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://claude.ai/artifact/2Rn9voqzaXBxpYPpgBzFTF" target="_blank" rel="noopener">Projectstatus naar Fabric</a> (deze pagina)</td><td>Stand van zaken: wat gebouwd en gecontroleerd is, wat anders is dan vroeger, open punten, voorstellen en volgende stappen.</td><td><span class="chip ok">Actueel</span></td><td>Lezen; open punten en beslissingen opvolgen.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/7ZZQDPfDbmSddg2wv9rAMZ" target="_blank" rel="noopener">Toegang Projectstatus</a></td><td>Formulier om per persoon e-mailadres, naam en rechten te bevestigen.</td><td><span class="chip ok">Afgerond 26/11</span></td><td>Niets meer; de bevestigde rechten zitten in het model.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/HifVyGfxGioc7cVnnyRFuF" target="_blank" rel="noopener">Toegang instellen</a></td><td>Stappenplan voor de app-registratie, de groep, de verbinding van het model en de test van de rechten.</td><td><span class="chip ok">Uitgevoerd 27/11</span></td><td>Vervaldatum van het client secret opvolgen.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/CHb1W7Rjyq3YARutfZDVsx" target="_blank" rel="noopener">Checklist Projectstatus</a></td><td>Per pagina van het rapport nakijken of de cijfers en bladwijzers kloppen, naast het huidige rapport.</td><td><span class="chip busy">Klaar om in te vullen</span></td><td>Per pagina aanduiden: klopt, klopt niet, of vraag.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/Xt3TY8848dfejjjb6avpYv" target="_blank" rel="noopener">Verschillen Dashboard verklaard</a></td><td>Vergelijking van het Dashboard huidig en nieuw op dezelfde dag, met uitleg bij de bewuste verschillen.</td><td><span class="chip ok">Gedeeld 30/11</span></td><td>De twee bewuste verschillen bevestigen.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/8rV8kPov8voQjEU4WpLJZi" target="_blank" rel="noopener">Rapportvoorstel Projectstatus</a></td><td>Voorstel voor een overzichtelijker rapport op basis van het gebruik; de eerste pagina (Dashboard) is gebouwd in het rapport &quot;Projectstatus voorstel&quot;.</td><td><span class="chip busy">Dashboard klaar, rest schets</span></td><td>Reageren op de indeling en het nieuwe Dashboard.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz" target="_blank" rel="noopener">Definities voor Copilot</a></td><td>Omschrijvingen van velden en begrippen, vaste vragen en bedrijfscontext, voor Copilot op het model.</td><td><span class="chip busy">In invulling</span></td><td>Velden en begrippen aanvullen; reacties van Lytix lezen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">De pagina's staan op een account van Lytix. Bij de overdracht (zie verder) worden de kopieën in de repository de referentie, en worden de ingevulde antwoorden van de checklist en de definities daar bewaard.</p>
+</section>
+
+<section>
+  <div class="sec-head">
     <span class="eyebrow">Samenvatting</span>
     <h2>Waar staan we</h2>
   </div>
   <div class="status-grid">
-    <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Bronze: ruwe data</h3><p>Alle bronnen worden ruw ingeladen: Business Central, Salesforce, SharePoint, Excel en Visual Planning. De hoofdpipeline heeft voorlopig nog geen planning; welke frequentie nodig is, bekijken we later.</p></div>
+    <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Bronze: ruwe data</h3><p>Alle bronnen worden ruw ingeladen: Business Central, Salesforce, SharePoint, Excel en Visual Planning. De hoofdpipeline loopt elke werkdag om 8:05.</p></div>
     <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Silver: opgekuiste data</h3><p>32 tabellen. De Power Query-logica van het rapport is nagebouwd en de cijfers zijn vergeleken met het origineel.</p></div>
     <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Gold: projecten, bonus, projectie</h3><p>De rapporttabel per project (marges, uren, bonus) en de projectie per dag komen overeen met het origineel of het verschil is verklaard.</p></div>
     <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Gold: overige tabellen</h3><p>Klantenposten, vorderingsstaten, productietermijn, Care en de kopieën van de overige tabellen, met de kolommen die dagelijks herberekend worden.</p></div>
@@ -206,7 +255,7 @@ a { color: var(--accent); }
         <li><b>Silver</b> zet om naar de juiste types en bouwt de Power Query-logica na</li>
         <li><b>Gold</b> bevat de rapportklare tabellen, inclusief wat vroeger berekende DAX-kolommen waren</li>
         <li>Eén projecttabel met vlaggen in plaats van vier kopieën</li>
-        <li>Eén hoofdpipeline voor bronze, silver en gold (nog zonder planning; de frequentie bepalen we later)</li>
+        <li>Eén hoofdpipeline voor bronze, silver en gold, elke werkdag om 8:05</li>
         <li>Straks: een Direct Lake-model zonder aparte refresh van de data</li>
       </ul>
     </div>
@@ -233,14 +282,14 @@ a { color: var(--accent); }
       <div class="stage layer">
         <span class="tag">lh_gold</span>
         <h3>Gold</h3>
-        <ul><li>dim_project (met bonus)</li><li>fct_projectie_dag, fct_planning_dag</li><li>kalender met feestdagen</li><li>feiten met dagelijkse kolommen</li></ul>
+        <ul><li>dim_project (met bonus)</li><li>fct_projectie_dag, fct_planning_dag</li><li>kalender met feestdagen</li><li>feiten met dagelijkse kolommen</li><li>beveiligingstabellen</li></ul>
         <span class="chip ok">Klaar</span>
       </div>
       <div class="stage">
         <span class="tag">semantisch model</span>
         <h3>Model en rapport</h3>
-        <ul><li>Direct Lake op gold</li><li>Measures en beveiliging</li><li>Rapport opnieuw koppelen</li></ul>
-        <span class="chip todo">Te doen</span>
+        <ul><li>Direct Lake op gold</li><li>Measures en beveiliging (getest)</li><li>Rapport gekoppeld; nazicht met de checklist</li></ul>
+        <span class="chip busy">Klaar, nazicht bij jullie</span>
       </div>
     </div>
   </div>
@@ -305,7 +354,7 @@ flowchart LR
     <div class="orch-master">
       <span class="tag">hoofdpipeline</span>
       <strong>pl_MASTER</strong>
-      <span class="chip todo">Nog geen planning</span>
+      <span class="chip ok">Werkdagen 8:05</span>
     </div>
     <div class="orch-steps">
       <div class="orch-step">
@@ -358,7 +407,7 @@ flowchart LR
       </tbody>
     </table>
   </div>
-  <p class="note">Een run duurt ± 35 à 40 minuten. Wanneer en hoe vaak de pipeline kan lopen, hangt vooral af van de uren waarop de capaciteit aan staat (zie hieronder).</p>
+  <p class="note">Een run duurt ± 35 à 40 minuten. Sinds 30/11 loopt pl_MASTER elke werkdag (maandag tot vrijdag) om 8:05, tijdzone Brussel; de gegevens zijn dan rond 8:45 bijgewerkt. Een tweede run per dag of een vroeger uur hangt af van de uren waarop de capaciteit aan staat (zie hieronder).</p>
 
   <div class="sec-head" style="margin-top:12px">
     <h3>Verbruik van de capaciteit (gemeten 30/11)</h3>
@@ -388,7 +437,7 @@ flowchart LR
     <li><strong>En OPTIMIZE</strong><p>Door veel kleine wijzigingen bestaat een tabel na verloop van tijd uit veel kleine bestanden. OPTIMIZE voegt die samen tot enkele grote bestanden, zodat het rapport en de notebooks sneller lezen. OPTIMIZE en VACUUM samen noemen we tabelonderhoud.</p></li>
     <li><strong>Voorstel</strong><p>Een notebook voor tabelonderhoud dat één keer per week OPTIMIZE en VACUUM (7 dagen bewaren) uitvoert op alle tabellen van bronze, silver en gold, als laatste stap van de pipeline op een vaste werkdag. Dat kost enkele minuten rekentijd. De opslag blijft dan ongeveer op het huidige niveau. De kost van opslag is laag (enkele cent per GB per maand); het gaat vooral om orde en snelheid. Voor de andere werkruimte (26 GB) raden we dezelfde aanpak aan.</p></li>
   </ul>
-  <p class="note"><strong>Gevolgen van de pauze.</strong> (1) Het rapport is niet bereikbaar zolang de capaciteit gepauzeerd is. (2) De pipeline kan alleen lopen als de capaciteit aan staat; met de huidige uren zijn de gegevens pas rond 9:00 klaar. (3) Bij elke pauze wordt het nog gespreide verbruik van die dag in één keer aangerekend. In de week van 24/11 kwam dat neer op 8 à 14 uur F4 per dag, waardoor het pauzeren 's nachts bijna niets opleverde. In productie valt het testwerk weg en ligt dat lager; het weekend levert wel volledige besparing op.</p>
+  <p class="note"><strong>Gevolgen van de pauze.</strong> (1) Het rapport is niet bereikbaar zolang de capaciteit gepauzeerd is. (2) De pipeline kan alleen lopen als de capaciteit aan staat; met de huidige uren en de planning om 8:05 zijn de gegevens rond 8:45 klaar. (3) Bij elke pauze wordt het nog gespreide verbruik van die dag in één keer aangerekend. In de week van 24/11 kwam dat neer op 8 à 14 uur F4 per dag, waardoor het pauzeren 's nachts bijna niets opleverde. In productie valt het testwerk weg en ligt dat lager; het weekend levert wel volledige besparing op.</p>
   <div class="table-scroll">
     <table>
       <thead><tr><th>Optie</th><th>Werking</th><th>Voordeel</th><th>Nadeel</th></tr></thead>
@@ -458,6 +507,9 @@ flowchart LR
         <tr><td><span class="code">B27</span></td><td>Datums vóór 1900</td><td>Business Central gebruikt 01/01/0001 als "geen datum" (o.a. 33.806 klantenposten zonder afsluitdatum) en één project heeft een datum CA in 1899.</td><td>Het nieuwe model (Direct Lake) kan geen datums vóór 30/12/1899 verwerken; zulke datums worden leeg. Kolommen die erop steunen (penaliteit, betalingstermijn, bonus) worden eerst berekend, zodat hun uitkomst niet verandert.</td><td>De measure "Open Facturen" telt een post zonder afsluitdatum nu als open; in het huidige rapport viel ze erbuiten. Wordt bij de validatie vergeleken.</td></tr>
         <tr><td><span class="code">B28</span></td><td>Kapotte filters en visuals</td><td>Filters en visuals op 27 pagina's verwezen naar velden die in het model niet (meer) bestonden; ze filterden niets of toonden een foutmelding.</td><td>Filters verwijderd; visuals met een duidelijke tegenhanger hersteld.</td><td>Gedrag van de filters ongewijzigd; enkele visuals tonen weer gegevens. Zie "Rapport".</td></tr>
         <tr><td><span class="code">G3</span></td><td>Measures met een jaartal</td><td>"Projectie + omzet 2024–2027", "Totaal kosten 2024–2026", "Gemiddelde vorig/huidig jaar" met een vast jaar in de formule (B20).</td><td>Relatieve measures: 2 jaar terug, vorig jaar, huidig jaar, volgend jaar.</td><td>Ze lopen niet meer vast op 1 januari; de visuals krijgen een titel met het jaartal.</td></tr>
+        <tr><td><span class="code">B29</span></td><td>Filters met een verkeerd type</td><td>Filters vergeleken een tekst- of ja/nee-kolom met een getal (bv. Status Hoofdproject "niet 3", Deelproject = 0) en één jaarfilter stond nog op de datumkolom. Het huidige rapport verdraagt dat; Fabric toont "Can't display this visual".</td><td>Waarden in het juiste type (getal als tekst, 0/1 als onwaar/waar, jaar CA ≥ 2020). Status Hoofdproject heeft geen waarde "3" of "4": die filter sluit niets uit, zoals in het origineel.</td><td>Floorz-, Wolf-, Doran BW- en enkele andere bladwijzers laden weer zonder fout.</td></tr>
+        <tr><td><span class="code">B30</span></td><td>Delen door nul</td><td>17 berekeningen deelden met "/" (bv. Marge PL, Marge Sales, Marge Calculatie, Voortgang). Bij een noemer 0 toonde het rapport "NaN" of oneindig.</td><td>DIVIDE: bij een noemer 0 blijft de cel leeg.</td><td>Geen "NaN" meer, bv. bij Marge PL op Status / Project voor projecten zonder nominale marge PL. Totalen veranderen niet.</td></tr>
+        <tr><td><span class="code">—</span></td><td>Notatie Resterende dagen</td><td>Kolom was een geheel getal.</td><td>Kommagetal uit gold, weergegeven als geheel getal.</td><td>Labels bij Workload – Resterende dagen tonen gehele getallen, zoals vroeger.</td></tr>
         <tr><td><span class="code">—</span></td><td>Bronnen geschrapt</td><td>BetaaldeBonussen.xlsx en factuurdata 18-19.xlsx (persoonlijke OneDrive).</td><td>Niet meer ingeladen, op vraag van de klant.</td><td>De omzet bevat geen factuurdata 2018–2019 meer; één visual met BetaaldeBonus verdwijnt.</td></tr>
         <tr><td><span class="code">—</span></td><td>Weggelaten kolommen</td><td>Staffel, Marge gecorrigeerd, Potentiële bonus, Plaatsing-maandkolommen e.a.</td><td>Niet overgenomen.</td><td>Niet gebruikt in het rapport of vervangen; Staffel gaf bovendien bijna altijd de minimumwaarde.</td></tr>
       </tbody>
@@ -478,7 +530,7 @@ flowchart LR
         <li><b>Rapport</b>: welke projecten iemand ziet (op projectleider, interne projectleider of projecttype). Projectposten, klantenposten, vorderingsstaten, middellijst en offertes volgen automatisch.</li>
         <li><b>Bonuspagina's</b>: een apart bereik, omdat veel personen daar andere projecten zien dan in de rest van het rapport.</li>
         <li><b>Care</b>: alleen de eigen tickets voor 13 personen; de anderen zien alle tickets, zoals nu.</li>
-        <li><b>BUM-pagina's</b> (Totaal Projectleider, Overzicht Bonus BUM): alleen voor Anthony, Robbe en Vincent L, zoals nu.</li>
+        <li><b>BUM-pagina's</b> (Totaal Projectleider, Overzicht Bonus BUM): alleen voor Anthony en Robbe (Vincent L niet meer, bevestigd 26/11).</li>
         <li><b>Leden van de Fabric-werkruimte</b> zien altijd alles; dat is geschikt voor directie en BI-team.</li>
       </ul>
     </div>
@@ -486,7 +538,7 @@ flowchart LR
       <h3>Beheer van de lijst</h3>
       <ul>
         <li>De lijst met personen en rechten staat voorlopig in de code van het project: elke wijziging is gecontroleerd en terug te vinden.</li>
-        <li><b>Optie voor later</b>: de lijst verhuizen naar een SharePoint-lijst die HR of de directie zelf bijhoudt. Dan is geen ontwikkelaar meer nodig voor een nieuwe medewerker, maar wie de lijst kan bewerken bepaalt wie wat ziet: de toegang tot die lijst moet dan beperkt worden.</li>
+        <li><b>Verbeterpunt</b>: een wijziging vraagt vandaag een ontwikkelaar en de regels zijn moeilijk leesbaar. Zie "Verbeterpunt: rechten eenvoudiger beheren" hieronder.</li>
         <li>Iemand zonder e-mailadres in de lijst ziet niets.</li>
       </ul>
     </div>
@@ -542,6 +594,17 @@ flowchart LR
       <li><div class="row"><span class="chip busy">Aanvullen</span><strong>Wie ziet alles en wie ontbreekt</strong></div><p>Wie van de directie of het BI-team moet alles zien? Zijn er projectleiders die nog geen rol hebben, of personen die niet meer in de lijst horen?</p></li>
     </ul>
   </div>
+  <div class="sec-head" style="gap:10px;margin-top:12px">
+    <h3>Verbeterpunt: rechten eenvoudiger beheren</h3>
+    <p class="note">Een nieuwe medewerker toevoegen of iemands rechten wijzigen is vandaag omslachtig: het vraagt een ontwikkelaar, een aanpassing in de code, een controle en een nieuwe run. De regels zelf zijn ook moeilijk te lezen.</p>
+  </div>
+  <ul class="list cols">
+    <li><strong>Waarom het nu zo is</strong><p>Het huidige rapport heeft 25 rollen, elk met een eigen filter vol namen en uitzonderingen (twee personen samen als EPL, een vaste lijst projecttypes voor het team buitenwerk, iemand zonder filter, aparte regels voor bonus en Care). Om binnen de 10 dagen exact hetzelfde resultaat te garanderen, zijn die rollen letterlijk overgenomen: per persoon, met alle uitzonderingen, als lijsten in een notebook dat ook andere vaste lijsten bevat. Het resultaat is correct en getest (25 van 25), maar het is een vertaling van een rommelige regelset, geen ontwerp.</p></li>
+    <li><strong>Oplossing 1: aparte, leesbare tabel</strong><p>De rechten uit het notebook halen naar één eigen tabel: één rij per persoon en per regel (wie, wat: projecten/bonus/Care, hoe: als EPL, als IPL, projecttype of alles, waarde). Blijft in de code met dezelfde controle, maar is in één oogopslag te lezen en te wijzigen.<br><b>Inschatting</b>: Lytix 0,5 – 1 dag.</p></li>
+    <li><strong>Oplossing 2: SharePoint-lijst die jullie zelf bijhouden</strong><p>Twee lijsten: Personen (e-mail, naam, actief, BUM-pagina's) en Rechten (persoon, wat, hoe, waarde), met keuzelijsten zodat er geen tikfouten insluipen. Een notebook leest ze in bij elke run. SharePoint bewaart de versiegeschiedenis, dus wijzigingen blijven terug te vinden. Wie de lijst mag bewerken, bepaalt wie wat ziet: de toegang moet beperkt blijven.<br><b>Inschatting</b>: Lytix 1,5 – 2,5 dagen (lijsten, inlezen, controles, test); Woodstoxx 0,5 – 1 dag (beheerder aanduiden, lijst nakijken).</p></li>
+    <li><strong>Oplossing 3: de regels zelf vereenvoudigen</strong><p>De meeste personen zien "de projecten waar ik EPL of IPL ben". Dat kan automatisch uit Business Central komen (naam van de projectleider gekoppeld aan het e-mailadres), zonder lijst per persoon. Alleen de echte uitzonderingen blijven over, en "alles zien" kan via een groep in Entra (bv. SG_projectstatus_alles). Dit verandert wat sommige personen zien ten opzichte van vandaag, dus jullie moeten de nieuwe regels vastleggen en goedkeuren.<br><b>Inschatting</b>: Woodstoxx 1 – 2 dagen (regels bepalen en goedkeuren); Lytix 2 – 3 dagen.</p></li>
+  </ul>
+  <p class="note"><strong>Advies.</strong> Oplossing 3 en 2 samen bij de overgang naar productie: eerst de regels vereenvoudigen, dan blijft er een korte lijst uitzonderingen over die jullie zelf in SharePoint bijhouden. Wie snel wat meer overzicht wil zonder andere werking, kiest eerst oplossing 1. Na elke wijziging aan de regels draaien we de bestaande test (nb_test_rls) die per persoon controleert wat die ziet.</p>
 </section>
 
 <section id="rapport">
@@ -562,7 +625,7 @@ flowchart LR
     <ul class="list">
       <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Goed te keuren Facturen</strong></div><p>De tabel op deze pagina gebruikt velden die niet bestaan in de goedkeuringsposten (bedrag, project, leverancier, vervaldatum factuur/contantkorting). Welke gegevens horen hier? Wellicht moet de bron uitgebreid worden met de facturen zelf (B22).</p></li>
       <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Verwijderde filters</strong></div><p>O.a. op "Verwachte kosten", "Terugkerende klanten", "Inkoopstatus" en "Klantnaam": deze filters verwezen naar velden die niet bestonden en filterden dus niets. Moet er op die pagina's toch iets gefilterd worden?</p></li>
-      <li><div class="row"><span class="chip todo">Opvolgen</span><strong>Bladwijzers</strong></div><p>Bladwijzers zijn niet aangepast. Ze verwijzen soms nog naar oude velden; Power BI negeert die. Bij de controle van de pagina's kijken we of elke bladwijzer nog het juiste toont.</p></li>
+      <li><div class="row"><span class="chip busy">Wordt getest</span><strong>Bladwijzers</strong></div><p>De 99 bladwijzers zijn omgezet naar het nieuwe model (27/11) en filters met een verkeerd type zijn hersteld (30/11). Dashboard werkt zoals het origineel. De Floorz-bladwijzers tonen geen gegevens, maar zijn ook in het huidige rapport stuk (pagina Dashboard Floorz, 1 weergave in november): voorstel om ze te schrappen. Nog te testen: een persoonlijk dashboard en Workload.</p></li>
     </ul>
   </div>
 </section>
@@ -628,6 +691,105 @@ flowchart LR
 
 <section>
   <div class="sec-head">
+    <span class="eyebrow">Voorstel voor later</span>
+    <h2>Het model klaarmaken voor Copilot</h2>
+    <p class="lead">Met Copilot kunnen gebruikers vragen stellen in gewone taal ("welke van mijn projecten liggen over budget?"). Copilot staat vandaag nog niet aan: de knop in het rapport is grijs. Aanzetten is een keuze van Woodstoxx. Daarnaast heeft het model een opkuis nodig om bruikbare antwoorden te geven: het is gebouwd om het bestaande rapport te laten werken, niet om vragen te beantwoorden.</p>
+    <p><strong>Stand op 30/11.</strong> De technische opkuis (stap 2) is klaar: 560 ongebruikte of technische kolommen en de hulptabel Pagina Beveiliging verborgen, 24 codes en jaartallen worden niet meer opgeteld, 17 berekeningen gebruiken DIVIDE (geen "NaN" meer). Voor stap 3 en 4b staat een <a href="https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz" target="_blank" rel="noopener">invulpagina</a> klaar met 51 velden, 22 begrippen, vaste vragen en bedrijfscontext; per veld staat al een voorstel. Wat daar ingevuld wordt, zetten wij in het model en in de instellingen voor Copilot.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>In het model vóór de opkuis</th><th>Wat het betekent voor Copilot</th></tr></thead>
+      <tbody>
+        <tr><td>30 tabellen, 868 kolommen, waarvan 15 verborgen (na de opkuis: 575 verborgen, 293 zichtbaar)</td><td>Copilot moet kiezen tussen honderden technische velden: sleutels, velden uit Business Central, kleur- en hulpkolommen.</td></tr>
+        <tr><td>20 beschrijvingen op ± 1.000 velden en berekeningen</td><td>Copilot moet raden wat EPL, IPL, CA, ONO of "Gestart" betekent.</td></tr>
+        <tr><td>Namen als 'Measures 1' en 'ProjectPosten (2)'</td><td>Dubbelzinnig: welke tabel of berekening hoort bij de vraag?</td></tr>
+        <tr><td>Hulptabel 'Pagina Beveiliging' was zichtbaar (de security-tabellen waren al verborgen)</td><td>Hoort niet in antwoorden thuis; verborgen bij de opkuis.</td></tr>
+        <tr><td>Kalender als datumtabel, beveiliging per gebruiker</td><td>In orde: Copilot respecteert de beveiliging, iedereen krijgt alleen antwoorden over de eigen projecten.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sec-head" style="margin-top:12px"><h3>Stappen en inschatting</h3></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Stap</th><th>Wie</th><th>Tijd</th><th>Inhoud</th></tr></thead>
+      <tbody>
+        <tr><td>1. Copilot aanzetten</td><td>Woodstoxx (IT)</td><td>± 0,5 dag</td><td>Tenantinstellingen → Copilot: aanzetten voor de hele organisatie of een groep (bv. SG_projectstatus_gebruikers); bewust kiezen of gegevens buiten de regio verwerkt mogen worden.</td></tr>
+        <tr><td>2. Model opkuisen <span class="chip ok">Klaar 30/11</span></td><td>Lytix</td><td>1,5 – 2 dagen</td><td>Technische en ongebruikte kolommen en de hulptabel Pagina Beveiliging verbergen, ID's en jaartallen niet laten optellen, verouderde berekeningen opruimen. Ook: delingen veilig maken (DIVIDE), zodat bv. Marge PL geen "NaN" meer toont bij projecten zonder marge.</td></tr>
+        <tr><td>3. Beschrijvingen <span class="chip busy">Invulpagina klaar</span></td><td>Woodstoxx</td><td>1 – 2 dagen</td><td>Voor de ± 30 belangrijkste berekeningen en kolommen: wat betekent het, in welke eenheid, wanneer gebruik je het. Lytix levert de lijst met de huidige formules en zet de teksten in het model.</td></tr>
+        <tr><td>4a. Prep data for AI instellen</td><td>Lytix</td><td>0,5 – 1 dag</td><td>AI-schema (welke tabellen en velden Copilot mag gebruiken) en de instellingen op het model.</td></tr>
+        <tr><td>4b. Bedrijfscontext en vaste vragen <span class="chip busy">Invulpagina klaar</span></td><td>Woodstoxx</td><td>± 1 dag</td><td>AI-instructies (wat zijn EPL, IPL, CA, ONO, hoofd- en deelprojecten, hoe lees je de statussen) en de meest gestelde vragen met het juiste antwoord (geverifieerde antwoorden).</td></tr>
+        <tr><td>5. Testen met echte vragen</td><td>Woodstoxx, bijsturen door Lytix</td><td>1 – 1,5 dag</td><td>Gebruikers stellen een tiental echte vragen en controleren de antwoorden; Lytix stuurt het model en de instellingen bij.</td></tr>
+        <tr><td><strong>Totaal</strong></td><td></td><td><strong>± 5,5 – 8 dagen</strong></td><td>Waarvan Lytix ± 2,5 – 3,5 dagen en Woodstoxx ± 3 – 4,5 dagen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Aandachtspunten.</strong> Copilot verbruikt rekenkracht van de F4 (als interactief gebruik): veel vragen tegelijk kunnen het rapport vertragen, en Copilot werkt niet wanneer de capaciteit gepauzeerd is. Antwoorden van Copilot kunnen fout zijn; geverifieerde antwoorden en goede beschrijvingen beperken dat, maar belangrijke cijfers blijven best via het rapport gecontroleerd. De opkuis van stap 2 en 3 maakt het model ook overzichtelijker voor het voorgestelde nieuwe rapport; we plannen beide best samen.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Overdracht</span>
+    <h2>Wat als de ontwikkelaar er niet meer is?</h2>
+    <p class="lead">Veel onderdelen draaien vandaag onder het persoonlijke account van de ontwikkelaar (Kris Franckx). Valt dat account weg, dan stoppen de verversing, de meldingen en de koppeling met Git. Daarom zetten we vóór de overdracht alles onder accounts van Woodstoxx: een service-account of app-registratie voor wat automatisch loopt, en minstens twee beheerders bij Woodstoxx voor de rest.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Onderdeel</th><th>Vandaag</th><th>Wat er moet gebeuren</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><td>Git-repository</td><td>GitHub-repository WS_Fabric_DEV onder het GitHub-account woodstoxx-kf (van Kris). De koppeling van de werkruimte met Git gebruikt zijn GitHub-aanmelding.</td><td>Repository overzetten naar een GitHub-organisatie van Woodstoxx met minstens twee beheerders; in de werkruimte (Source control) de Git-verbinding opnieuw instellen met een account of token van Woodstoxx.</td><td><span class="chip todo">Te doen</span></td></tr>
+        <tr><td>Rollen in de werkruimte</td><td>Kris is beheerder van WS_Fabric_DEV.</td><td>Minstens twee beheerders bij Woodstoxx; daarna Kris verwijderen of een lagere rol geven.</td><td><span class="chip todo">Na te kijken</span></td></tr>
+        <tr><td>Eigenaar van de items</td><td>Notebooks, pipelines, dataflows, lakehouses, model en rapporten zijn aangemaakt door Kris en staan op zijn naam.</td><td>Per item &quot;Overnemen&quot; (Take over) door een account van Woodstoxx, vooral voor de items die automatisch lopen.</td><td><span class="chip todo">Te doen</span></td></tr>
+        <tr><td>Planning van pl_MASTER</td><td>De geplande run (werkdagen 8:05) loopt onder het account dat de planning instelde (Kris); de notebooks draaien met die identiteit.</td><td>Planning opnieuw opslaan onder het account van Woodstoxx dat de pipeline overneemt, en een run testen.</td><td><span class="chip todo">Te doen</span></td></tr>
+        <tr><td>Verbindingen van de dataflows</td><td>Vijf dataflows halen gegevens op met verbindingen: Business Central (API en OData), Salesforce, SharePoint (Care), Excel via webadres, plus de verbinding naar de lakehouse. Alle verbindingen staan op naam van Kris (nagekeken 30/11, zie de bijlage hieronder).</td><td>Per verbinding aanmelden met een service-account of app-registratie van Woodstoxx en beheerders van Woodstoxx als eigenaar toevoegen. Daarna een volledige run testen.</td><td><span class="chip todo">Na te kijken</span></td></tr>
+        <tr><td>Verbinding van het model</td><td>Het model leest met de app-registratie app-fabric-projectstatus (geen persoonlijk account). De verbinding zelf is wel door Kris aangemaakt.</td><td>Beheerders van Woodstoxx als eigenaar van de verbinding toevoegen; vervaldatum van het client secret noteren en opvolgen.</td><td><span class="chip busy">Grotendeels in orde</span></td></tr>
+        <tr><td>Teams-melding bij een fout</td><td>De Activator-regel is ingesteld onder het account van Kris en stuurt de melding vanuit dat account.</td><td>Regel opnieuw aanmaken of overnemen onder een account van Woodstoxx.</td><td><span class="chip todo">Te doen</span></td></tr>
+        <tr><td>Rechten en lijst met personen</td><td>Staan in de code (nb_statische_lijsten); wijzigen vraagt een ontwikkelaar.</td><td>Zie het verbeterpunt &quot;Rechten eenvoudiger beheren&quot;: een lijst die Woodstoxx zelf bijhoudt.</td><td><span class="chip todo">Te beslissen</span></td></tr>
+        <tr><td>Documenten en antwoorden</td><td>De pagina's voor jullie staan op een account van Lytix; de antwoorden van de checklist en de definities voor Copilot staan bij die pagina's.</td><td>Antwoorden exporteren en in de repository bewaren; de kopieën in docs/klant bijwerken.</td><td><span class="chip todo">Bij de oplevering</span></td></tr>
+        <tr><td>Hulpscripts en kennis</td><td>Enkele hulpscripts voor de controles en het bouwen van het rapportvoorstel staan nog lokaal bij de ontwikkelaar.</td><td>Scripts in de repository zetten (map tools) en een README schrijven: opbouw, dagelijkse run, wat te doen bij een fout.</td><td><span class="chip todo">Te doen</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Aanpak.</strong> Best samen met de overgang naar productie: dan worden de werkruimte, de verbindingen en de planning toch opnieuw ingericht. Na elke wijziging een volledige run en de test van de rechten (nb_test_rls). Een service-account (zonder persoonlijke mailbox, met een wachtwoord dat niet verloopt) of een app-registratie voorkomt dat het probleem terugkomt bij een volgende personeelswissel.</p>
+  <div class="sec-head" style="margin-top:16px">
+    <h3>Bijlage: verbindingen in Fabric (stand 30/11/2026)</h3>
+    <p class="note">Uit &quot;Verbindingen en gateways beheren&quot;. Alle 17 verbindingen staan vandaag op naam van Kris. Negen worden door dit project gebruikt en moeten omgezet worden; zes zijn niet meer in gebruik en kunnen weg na een laatste controle; twee horen bij opvolgingsapps, niet bij het project.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Verbinding</th><th>Soort</th><th>Gebruikt door</th><th>Wat er moet gebeuren</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><td><code>Dynamics365BusinessCentral</code></td><td>Business Central</td><td>df_BC_API (± 24 tabellen)</td><td>Service-account met een Business Central-gebruiker (licentie, leesrechten). De connector ondersteunt geen app-registratie.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>api.businesscentral.dynamics.com/…/ODataV4/</code></td><td>OData</td><td>df_BC_OData (PBI_Users)</td><td>Idem; op termijn vervangen door een API-pagina of bc2adls.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>login.salesforce.com</code></td><td>Salesforce</td><td>df_SF (5 objecten)</td><td>Aangemaakt 19/11/2026. Aangemeld met vermoedelijk <code>woodstoxx@cloudinnovation.be</code>: een account op het domein van de Salesforce-partner, niet persoonlijk (aanwijzing uit het aanmeldvenster; zekerheid via Salesforce, Setup → Users → Login History). Na te vragen: wie beheert dat account en blijft het bestaan? Op termijn beter een eigen integratiegebruiker van Woodstoxx (licentie Integration User) met leesrechten.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>woodstoxx.sharepoint.com</code></td><td>SharePoint</td><td>df_sharepnt_woodstock_care (Care-lijst)</td><td>Service-account met leesrechten op de site, of een app-registratie met rechten op die site.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>woodstoxx.sharepoint.com/sites/Projectleiding/Data/Projectl…</code></td><td>Web</td><td>df_excel (levertermijnen, feestdagen)</td><td>Service-account met leesrechten op de bibliotheek Projectleiding.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>Lakehouse</code></td><td>Lakehouse</td><td>alle dataflows (schrijven naar lh_bronze)</td><td>Service-account met rechten op de werkruimte.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>FabricDataPipelines</code></td><td>Fabric-pipelines</td><td>pl_MASTER en de deelpipelines (starten van dataflows en notebooks)</td><td>Service-account dat ook eigenaar wordt van de pipelines en de planning.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>lh_gold_projectstatus_model2</code></td><td>Azure Data Lake Storage Gen2</td><td>sm_Projectstatus (Direct Lake)</td><td>Meldt al aan met de app-registratie; beheerders van Woodstoxx als eigenaar of gebruiker toevoegen, vervaldatum secret opvolgen.</td><td><span class="chip busy">Eigenaar toevoegen</span></td></tr>
+        <tr><td><code>woodstoxx-kf</code></td><td>GitHub</td><td>Git-koppeling van de werkruimte</td><td>Meldt aan met een token (personal access token) van het GitHub-account woodstoxx-kf. <strong>Aandachtspunt: vervaldatum van het token nog te noteren</strong> (GitHub, Settings → Developer settings → Personal access tokens); vervalt het, dan stopt de synchronisatie met Git (rapport en pipeline blijven werken). Bij de overdracht: repository naar een GitHub-organisatie van Woodstoxx (Transfer ownership), nieuw token van een apart account voor automatisering met alleen toegang tot deze repository, verbinding aanpassen en de Git-koppeling van de werkruimte omzetten (eerst alles committen).</td><td><span class="chip todo">Omzetten</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:12px"><strong>Niet meer in gebruik</strong> (verwijderen na controle dat geen dataflow ze nog gebruikt; in de instellingen van elke dataflow staat welke verbinding gekoppeld is):</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Verbinding</th><th>Soort</th><th>Laatst gebruikt</th><th>Waarom niet meer nodig</th></tr></thead>
+      <tbody>
+        <tr><td><code>https://fr02.visual-planning.com/…/eventexport.do</code></td><td>Web</td><td>Laatst 27/11</td><td>Was van de dataflow df_visual_planning (verwijderd); de notebooks halen de export nu zelf op.</td></tr>
+        <tr><td><code>ODataV4/Company('Belgiqa Sales')/PBI_Users</code></td><td>OData</td><td>Laatst 20/11</td><td>Oudere verbinding naar dezelfde webservice; vervangen door de algemene OData-verbinding.</td></tr>
+        <tr><td><code>woodstoxx.sharepoint.com/ (met slash)</code></td><td>SharePoint</td><td>Laatst 23/11</td><td>Dubbel met de SharePoint-verbinding die nu gebruikt wordt.</td></tr>
+        <tr><td><code>…/sites/Projectleiding/Data/Proj… (2)</code></td><td>Web</td><td>Laatst 23/11</td><td>Dubbel met de webverbinding naar Projectleiding die nu gebruikt wordt.</td></tr>
+        <tr><td><code>///levertermijnen_Afwerkingen_Parket_Versie4…</code></td><td>Web</td><td>Laatst 23/11</td><td>Vermoedelijk een eerdere koppeling naar het Excel-bestand met levertermijnen.</td></tr>
+        <tr><td><code>lh_gold_projectstatus_model</code></td><td>ADLS Gen2</td><td>Laatst 27/11</td><td>Eerste versie van de verbinding van het model; vervangen door …_model2.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:12px"><strong>Niet van dit project</strong>: <code>CapacityMetricsCES</code> (App Fabric Capacity Metrics (opvolging van de capaciteit).); <code>UsageMetricsDataConnector</code> (Gebruiksrapporten van Power BI.) Die mogen bij een persoon blijven of naar een beheerder van Woodstoxx gaan.</p>
+  <p class="note"><strong>Daarnaast, zonder verbinding in deze lijst:</strong> de exportlinks van Visual Planning in de notebooks (nagaan wie ze in Visual Planning beheert) en de Teams-melding (Activator), die onder het account van Kris loopt.</p>
+</section>
+
+<section>
+  <div class="sec-head">
     <span class="eyebrow">Na te kijken</span>
     <h2>Open punten</h2>
   </div>
@@ -651,9 +813,11 @@ flowchart LR
       <h3>Technisch</h3>
       <ul class="list">
         <li><div class="row"><span class="chip ok">Opgelost</span><strong>Visual Planning-export</strong></div><p>De export gaf tijdelijk een time-out bij de server van Visual Planning. Sinds 26/11 werkt ze weer: 13.862 planningsregels staan opnieuw in bronze, met dezelfde kolommen als voorheen. Silver en gold volgen bij de volgende run.</p></li>
-        <li><div class="row"><span class="chip todo">Model</span><strong>Measures met vaste jaartallen (B20)</strong></div><p>Projectie 2024–2027, Totaal kosten 2024–2026, Gemiddelde vorig/huidig jaar worden relatief ten opzichte van vandaag.</p></li>
+        <li><div class="row"><span class="chip ok">Opgelost</span><strong>Measures met vaste jaartallen (B20)</strong></div><p>Projectie 2024–2027, Totaal kosten 2024–2026 en Gemiddelde vorig/huidig jaar zijn nu relatief ten opzichte van vandaag (2 jaar terug, vorig, huidig en volgend jaar). Ze schuiven op 1 januari vanzelf mee.</p></li>
         <li><div class="row"><span class="chip todo">Rapport</span><strong>Kapotte velden in het huidige rapport</strong></div><p>Terugkerende klanten (B11), Verkopercode op Nacalculatie (B7), Open goedkeuringsposten (B22), BetaaldeBonus.</p></li>
-        <li><div class="row"><span class="chip todo">Beheer</span><strong>Planning en capaciteit</strong></div><p>De hoofdpipeline heeft nog geen planning: bepalen welke frequentie nodig is (dagelijks of vaker) en die instellen, en de eigen planning van de dataflows uitzetten. Herhaalpogingen en de vernieuwing van het model zitten intussen in de pipeline. De F4-capaciteit wordt gedeeld met een andere werkruimte.</p></li>
+        <li><div class="row"><span class="chip todo">Beslissing</span><strong>Gebruikers zonder rechten in de lijst</strong></div><p>Volgens het gebruiksrapport (november) bekeken 8 personen het huidige rapport die niet in de lijst met rechten staan: Yves Comptdaer (53 keer geopend), Arne Casteleyn (70), Charlie Dharmadi (8), Matthijs Keersebilck (3), Stijn Gevaert (2), Robbert Desmet (1) en Ward Loyson (1); daarnaast Anke Mertens (7), die als niet meer actief is opgegeven. In het nieuwe rapport zien zij niets, tenzij ze lid worden van de werkruimte of in de lijst met rechten komen. Per persoon te beslissen: lid van de werkruimte (ziet alles), opnemen in de lijst met rechten (met welke projecten), of geen toegang meer. Dirk Notebaert staat wel in de lijst maar opende het rapport in november niet.</p></li>
+        <li><div class="row"><span class="chip todo">Verbeterpunt</span><strong>Rechten eenvoudiger beheren</strong></div><p>Wijzigen vraagt nu een ontwikkelaar en de regels zijn een letterlijke vertaling van de 25 oude rollen. Drie oplossingen (leesbare tabel, SharePoint-lijst, eenvoudiger regels); zie "Wie mag wat zien".</p></li>
+        <li><div class="row"><span class="chip todo">Beheer</span><strong>Planning en capaciteit</strong></div><p>Ingesteld op 30/11: pl_MASTER elke werkdag om 8:05. Na te kijken: de eerste geplande runs (de capaciteit wordt 's ochtends rond die tijd aangezet; staat ze om 8:05 nog op pauze, dan verschuift de run naar 8:30), en de eigen planning van de dataflows uitzetten. De planning staat nu onder het account van Lytix; bij de overgang naar productie onder een account van Woodstoxx zetten.</p></li>
         <li><div class="row"><span class="chip todo">Beslissing</span><strong>Pauze van de capaciteit</strong></div><p>Gemeten op 30/11: F4 volstaat ruim (± 31% gemiddeld, piek 29% tijdens een run, geen vertraging). De capaciteit wordt wel elke avond en in het weekend gepauzeerd; daardoor is het rapport dan niet bereikbaar en kan de pipeline pas na ± 8:15 lopen. Kiezen tussen optie A (pauze behouden, vroeger starten) en optie B (altijd aan, met reservering); zie Verbruik van de capaciteit.</p></li>
         <li><div class="row"><span class="chip ok">Opgelost</span><strong>Visual Planning (CSV) via notebook</strong></div><p>De eerste volledige run liep op 27/11 vast op de dataflow voor de CSV-export van Visual Planning: de verbinding had haar aanmelding verloren. Die dataflow is vervangen door een notebook dat de export rechtstreeks ophaalt, zoals al gebeurde voor de Excel-export. Er is daardoor geen verbinding meer die kan vervallen. De tabel en de inhoud blijven dezelfde.</p></li>
       </ul>
@@ -683,10 +847,14 @@ flowchart LR
         <tr><td>Cijfers per pagina vergelijken</td><td><span class="chip todo">Gepland</span></td><td>Lytix + jullie</td><td>Checklist per pagina naast het huidige rapport, inclusief de bladwijzers.</td></tr>
         <tr><td>Open vragen beantwoorden</td><td><span class="chip todo">Gepland</span></td><td>Jullie</td><td>Zie "Na te kijken" en "Rapport": o.a. Goed te keuren Facturen, factor Extra EPL, feestdagen 2027, datakwaliteit in BC.</td></tr>
         <tr><td>Verbruik van CU en opslag per werkruimte</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>30/11: ± 31% van F4, opslag 29,6 GB, geen vertraging. De capaciteit wordt 's nachts en in het weekend gepauzeerd.</td></tr>
+        <tr><td>Toegang voor gebruikers buiten de lijst met rechten</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx</td><td>8 personen uit het gebruiksrapport: werkruimte, lijst met rechten of geen toegang. Vóór de overstap.</td></tr>
+        <tr><td>Overdracht voorbereiden</td><td><span class="chip todo">Te doen</span></td><td>Woodstoxx, Lytix</td><td>Alles wat onder het account van de ontwikkelaar draait, onder accounts van Woodstoxx zetten: Git, werkruimte, items, planning, verbindingen, Teams-melding. Zie &quot;Overdracht&quot;.</td></tr>
+        <tr><td>Rechten eenvoudiger beheren (verbeterpunt)</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx, Lytix</td><td>Advies: regels vereenvoudigen en een SharePoint-lijst voor de uitzonderingen, bij de overgang naar productie. Lytix ± 3,5 – 5,5 dagen, Woodstoxx ± 1,5 – 3 dagen.</td></tr>
+        <tr><td>Model klaarmaken voor Copilot</td><td><span class="chip busy">Bezig</span></td><td>Woodstoxx, Lytix</td><td>30/11: opkuis klaar, invulpagina voor de definities gedeeld. Nog: Copilot aanzetten (Woodstoxx); daarna ± 2,5 – 3,5 dagen Lytix (opkuis, instellingen) en ± 3 – 4,5 dagen Woodstoxx (beschrijvingen, bedrijfscontext, testen); samen te plannen met het nieuwe rapport.</td></tr>
         <tr><td>Business Central via bc2adls (voorstel)</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx, Lytix</td><td>Na de ingebruikname; ± 8 – 12 werkdagen. Zie Business Central via bc2adls.</td></tr>
         <tr><td>Wekelijks tabelonderhoud (OPTIMIZE en VACUUM)</td><td><span class="chip todo">Gepland</span></td><td>Lytix</td><td>Houdt de opslag op peil en de tabellen snel; zie Opslag: historiek van tabellen.</td></tr>
         <tr><td>Keuze: pauze behouden of altijd aan</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx</td><td>Bepaalt het uur van de pipeline en of het rapport buiten de kantooruren bereikbaar is.</td></tr>
-        <tr><td>Frequentie en planning van de pipeline</td><td><span class="chip todo">Beslissing</span></td><td>Jullie</td><td>Dagelijks 's nachts of vaker; daarna instellen.</td></tr>
+        <tr><td>Frequentie en planning van de pipeline</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>30/11: elke werkdag om 8:05 (Brussel). Een vroeger uur of een tweede run hangt af van de keuze over de pauze van de capaciteit.</td></tr>
         <tr><td>Opruimen en technische documentatie</td><td><span class="chip todo">Gepland</span></td><td>Lytix</td><td>Testnotebooks opruimen, README in de repository.</td></tr>
         <tr><td>Naar productie</td><td><span class="chip todo">Gepland</span></td><td>Lytix + jullie</td><td>Productiewerkruimte en deployment pipeline, verspreiding via een app, periode waarin oud en nieuw naast elkaar draaien, daarna het oude rapport en de Excel-bronnen uitschakelen.</td></tr>
       </tbody>
