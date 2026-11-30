@@ -134,6 +134,7 @@ table Vorderingsstaten
 
 	column Bedrag
 		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		summarizeBy: sum
 		lineageTag: e9728b4b-cae8-5f5d-a7eb-fcc2fb249d6b
 		sourceColumn: bedrag
