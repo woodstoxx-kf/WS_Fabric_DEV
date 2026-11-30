@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aantal projecten in uitvoering'"
+                  "Value": "'Projecten in uitvoering'"
                 }
               }
             },

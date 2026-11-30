@@ -5,8 +5,8 @@
     "x": 16,
     "y": 320,
     "z": 46000,
-    "height": 60,
-    "width": 180,
+    "height": 56,
+    "width": 260,
     "tabOrder": 45000
   },
   "visual": {
@@ -28,7 +28,8 @@
               },
               "queryRef": "ProjectenNAV.jaar_ca_hoofdproject1",
               "nativeQueryRef": "Datum CA Hoofdproject Jaar",
-              "active": true
+              "active": true,
+              "displayName": "Jaar commercieel afgesloten"
             }
           ]
         }

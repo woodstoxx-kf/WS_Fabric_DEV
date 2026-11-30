@@ -32,7 +32,8 @@
                 }
               },
               "queryRef": "AankoopPosten.DocNr",
-              "nativeQueryRef": "Totaal van DocNr"
+              "nativeQueryRef": "Totaal van DocNr",
+              "displayName": "Aantal orders"
             },
             {
               "field": {
@@ -50,7 +51,8 @@
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(AankoopPosten.Openstaand Bedrag)"
+              "queryRef": "Sum(AankoopPosten.Openstaand Bedrag)",
+              "displayName": "Openstaand bedrag"
             }
           ]
         }
@@ -93,7 +95,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Openstaande inkooporders - Bedrag'"
+                  "Value": "'Openstaande inkooporders'"
                 }
               }
             },

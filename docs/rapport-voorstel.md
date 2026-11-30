@@ -15,7 +15,13 @@ Apart rapport op hetzelfde model (sm_Projectstatus), om een overzichtelijker rap
 - Rood alleen voor cijfers die actie vragen (vorderingsstaten > 8 dagen, niet ingeplande en gepasseerde dagen).
 
 ## Model
-- Vorderingsstaten[Bedrag] krijgt de euronotatie (was zonder notatie: "310.313.77"). Geldt ook voor Projectstatus.
+- Vorderingsstaten[Bedrag] en Klantenposten[Resterend bedrag] krijgen de euronotatie (waren zonder notatie). Geldt ook voor Projectstatus.
 
 Opgebouwd met een script (scratchpad bouw_voorstel.py) dat het Dashboard uit Projectstatus.Report kopieert en herschikt.
 Fijne afwerking (uitlijning, lettergroottes) gebeurt na een eerste blik in Fabric.
+
+## Verfijning 1 (30/11, na eerste blik in Fabric)
+Kortere titels van de kerncijfers; keuzelijsten jaar en maand commercieel afgesloten met leesbare naam, als keuzelijst
+boven de twee tabellen (die elk de halve breedte krijgen, geen schuifbalk meer); labels van de inkooporderkaarten
+(Aantal orders, Openstaand bedrag); kortere uitleg in de kop; keuzelijst Jaar - Begindatum hoger.
+Gegevenslabels in 'Omzet per maand' en 'Projectie plaatsing' uitgezet (overlappende bedragen); waarden via tooltip.

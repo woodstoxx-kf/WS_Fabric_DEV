@@ -22,7 +22,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gegevens van vandaag, bijgewerkt elke werkdag rond 8:45. Je ziet de projecten waarvoor je rechten hebt; kies rechts een EPL of IPL om te filteren.",
+                    "value": "Gegevens van vandaag, bijgewerkt elke werkdag rond 8:45. Je ziet je eigen projecten; filter rechts op EPL of IPL.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#5A6762"
@@ -83,7 +83,7 @@
     "x": 212,
     "y": 12,
     "z": 300,
-    "width": 760,
+    "width": 780,
     "height": 64,
     "tabOrder": 300
   }
