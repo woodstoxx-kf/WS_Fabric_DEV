@@ -1,0 +1,166 @@
+<title>Verschillen Dashboard verklaard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: uitleg voor de klant, rustig en precies, zelfde familie als de statuspagina
+   IDEA een vergelijkingsblad naast elkaar: origineel links, nieuw rechts, met per kaart een oordeel
+   PICTURE de vergelijkingstabel van het Dashboard; per verschil een kleine tekening van hoe de formule rekent
+   COLOUR lichtgrijze grond, inkt, Woodstoxx-groen voor in orde, amber voor nog na te kijken
+   TYPE Manrope (titels) + Inter (tekst)
+   LAYOUT titel en besluit bovenaan, tabel over de volle breedte, daarna twee uitlegblokken met tekst links en tekening rechts */
+:root{--bg:#f6f7f6;--surface:#fff;--fg:#1b2420;--muted:#5a6762;--line:#dde3df;--accent:#1f6b57;--accent-soft:#e3efea;--amber:#9a6a12;--amber-soft:#f7eed9;--old:#8a9590;--old-soft:#eceeed;--red:#b23a26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;--amber:#e2b45c;--amber-soft:#33291a;--old:#7d8883;--old-soft:#232a27;--red:#f0937e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;--amber:#e2b45c;--amber-soft:#33291a;--old:#7d8883;--old-soft:#232a27;--red:#f0937e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 "Inter","Segoe UI",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:40px 72px;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{font-family:"Manrope","Segoe UI",system-ui,sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:800}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:68ch}
+.lead{font-size:18px;color:var(--muted);margin-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sum b{display:block;font-family:"Manrope",sans-serif;font-size:30px;font-weight:800;line-height:1.1}
+.sum span{font-size:14px;color:var(--muted)}
+.sum .ok b{color:var(--accent)}.sum .am b{color:var(--amber)}
+.sec{display:flex;flex-direction:column;gap:18px}
+.sec>p{color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.o{color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-ok{color:var(--accent);background:var(--accent-soft)}
+.c-be{color:var(--accent);background:var(--accent-soft);outline:1px dashed var(--accent)}
+.c-am{color:var(--amber);background:var(--amber-soft)}
+.why{font-size:14px;color:var(--muted)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ex .txt{display:flex;flex-direction:column;gap:12px}
+.ex .txt p{font-size:16px}
+.ex .txt p.q{font-size:15px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.flow{display:flex;flex-direction:column;gap:8px}
+.lane{font-size:13px;font-weight:600;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.st{border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.3;background:var(--old-soft)}
+.st.new{background:var(--accent-soft)}
+.st.res{font-weight:700;font-family:"Manrope",sans-serif}
+.st.bad{color:var(--red)}
+.ar{color:var(--muted);font-size:14px}
+.cmp{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}
+.cmp i{display:block;height:22px;border-radius:4px;background:var(--old)}
+.cmp i.new{background:var(--accent)}
+.cmp span:last-child{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines{display:grid;gap:4px;font-size:14px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 5.5em;gap:8px;padding:6px 8px;border-radius:6px;background:var(--bg)}
+.ln.h{background:none;font-weight:600;color:var(--muted);font-size:13px}
+.ln span:not(:first-child){text-align:center}
+.y{color:var(--accent);font-weight:700}.x{color:var(--red);font-weight:700}
+.note{font-size:14px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.panel ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.hide-s{display:none}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="tag">Vergelijking Dashboard · gegevens van 30/11/2026</span>
+  <h1>Waarom twee cijfers op het Dashboard bewust anders zijn</h1>
+  <p class="lead">We vergeleken het Dashboard van het nieuwe rapport in Fabric met het huidige rapport, met gegevens van dezelfde dag. De meeste cijfers zijn identiek. Twee verschillen zijn bewust: daar rekende de formule in het huidige rapport niet wat ze bedoelde. Enkele kleine verschillen komen van het tijdstip van vernieuwen en kijken we nog na.</p>
+  <div class="sum">
+    <div class="ok"><b>3</b><span>kaarten identiek</span></div>
+    <div class="ok"><b>2</b><span>bewust anders: de bedoeling van de formule wordt nu uitgevoerd</span></div>
+    <div class="am"><b>4</b><span>kleine verschillen, waarschijnlijk tijdstip van vernieuwen</span></div>
+  </div>
+</header>
+
+<section class="sec">
+  <h2>Kaart per kaart</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kaart</th><th class="n" style="text-align:right">Huidig rapport</th><th class="n" style="text-align:right">Nieuw rapport</th><th>Oordeel</th><th class="hide-s">Toelichting</th></tr></thead>
+      <tbody>
+        <tr><td>Open vorderingsstaten &gt; 8 dagen</td><td class="n o">310.313.77</td><td class="n">310.313.77</td><td><span class="chip c-ok">Identiek</span></td><td class="why hide-s"></td></tr>
+        <tr><td>Open vorderingsstaten &lt; 8 dagen</td><td class="n o">318.954.82</td><td class="n">318.954.82</td><td><span class="chip c-ok">Identiek</span></td><td class="why hide-s"></td></tr>
+        <tr><td>Openstaande inkooporders – CA</td><td class="n o">73 · € 67.903,38</td><td class="n">73 · € 67.903,38</td><td><span class="chip c-ok">Identiek</span></td><td class="why hide-s"></td></tr>
+        <tr><td>Niet ingeplande dagen</td><td class="n o">(Leeg)</td><td class="n">160,52</td><td><span class="chip c-be">Bewust anders</span></td><td class="why hide-s">Zie uitleg 1</td></tr>
+        <tr><td>Gepasseerde dagen</td><td class="n o">729,99</td><td class="n">637,31</td><td><span class="chip c-be">Bewust anders</span></td><td class="why hide-s">Zie uitleg 2</td></tr>
+        <tr><td>Goed te keuren facturen</td><td class="n o">133</td><td class="n">115</td><td><span class="chip c-am">Na te kijken</span></td><td class="why hide-s">Goedkeuringen veranderen de hele dag; we vergelijken opnieuw op hetzelfde tijdstip.</td></tr>
+        <tr><td>Openstaande inkooporders – bedrag</td><td class="n o">1300 · € 1.300.126,43</td><td class="n">1298 · € 1.312.864,82</td><td><span class="chip c-am">Na te kijken</span></td><td class="why hide-s">Waarschijnlijk tijdstip van vernieuwen.</td></tr>
+        <tr><td>Bedrag materiaal – CA</td><td class="n o">€ 424.527,43</td><td class="n">€ 424.441,43</td><td><span class="chip c-am">Na te kijken</span></td><td class="why hide-s">Verschil € 86; waarschijnlijk tijdstip van vernieuwen.</td></tr>
+        <tr><td>Open care-tickets, status Nieuw</td><td class="n o">21</td><td class="n">22</td><td><span class="chip c-am">Na te kijken</span></td><td class="why hide-s">Eén ticket; waarschijnlijk tijdstip van vernieuwen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">De notatie "310.313.77" (punt als decimaalteken) staat zo ook in het huidige rapport; ze komt van de kaart zelf, niet van de overstap. In het voorstel voor een vernieuwd rapport wordt dat € 310.313,77.</p>
+</section>
+
+<section class="sec">
+  <h2>1. Niet ingeplande dagen: het huidige rapport bleef altijd leeg</h2>
+  <div class="ex">
+    <div class="txt">
+      <p><strong>Wat het cijfer bedoelt.</strong> Het aantal voorziene werkdagen van projecten die nog geen begin- of einddatum hebben: werk dat nog niet in de planning zit.</p>
+      <p><strong>Waarom het huidige rapport leeg is.</strong> Business Central bewaart een lege datum als 1/1/1753. De formule zoekt projecten met die datum. Maar eerder in de verwerking worden die datums al omgezet naar "leeg". De formule vindt dus nooit een project, en de kaart toont voor iedereen en op elke dag (Leeg).</p>
+      <p><strong>Nu.</strong> We zoeken naar projecten waarvan de begin- of einddatum ontbreekt. Vandaag gaat dat om ± 160 dagen werk dat nog niet ingepland is. Dat is het cijfer dat de kaart altijd had moeten tonen.</p>
+      <p class="q">Te bevestigen: klopt het dat dit cijfer de voorziene dagen van niet-ingeplande projecten moet tonen?</p>
+    </div>
+    <div class="box">
+      <div class="flow">
+        <div class="lane">Huidig rapport</div>
+        <div class="steps"><span class="st">Lege datum in Business Central = 1/1/1753</span><span class="ar">→</span><span class="st">verwerking maakt er "leeg" van</span><span class="ar">→</span><span class="st">formule zoekt 1/1/1753</span><span class="ar">→</span><span class="st res bad">niets gevonden: (Leeg)</span></div>
+      </div>
+      <div class="flow">
+        <div class="lane">Nieuw rapport</div>
+        <div class="steps"><span class="st new">Lege datum in Business Central = 1/1/1753</span><span class="ar">→</span><span class="st new">verwerking maakt er "leeg" van</span><span class="ar">→</span><span class="st new">formule zoekt "leeg"</span><span class="ar">→</span><span class="st new res">160,52 dagen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>2. Gepasseerde dagen: trappenwerk telde ten onrechte mee</h2>
+  <div class="ex">
+    <div class="txt">
+      <p><strong>Wat het cijfer bedoelt.</strong> Voor projecten waarvan de einddatum voorbij is: hoeveel voorziene dagen nog niet gepresteerd zijn. Werk dat eigenlijk al klaar had moeten zijn.</p>
+      <p><strong>Waarom het lager is.</strong> De voorziene dagen komen uit de budgetregels. Regels voor trappen en treden horen niet mee te tellen, want trappen volgen een eigen traject. Dat was ook de bedoeling van de formule in het huidige rapport, maar die zegt in feite: "tel de regel mee als ze <em>niet</em> 'trap' bevat <em>of</em> als ze <em>niet</em> 'trede' bevat". Een regel bevat zelden beide woorden, dus bijna alles telde toch mee.</p>
+      <p><strong>Nu.</strong> Regels met "trap" of "trede" tellen niet mee, behalve als het om plaatsing gaat. Daarnaast rekenen Workload, de projectie en de projectenlijst voortaan met dezelfde definitie van uren; in het huidige rapport waren dat drie varianten. Het verschil van ± 93 dagen is vooral trappenwerk dat vroeger meetelde.</p>
+      <p class="q">Te bevestigen: moeten budgetregels voor trappen en treden (zonder plaatsing) inderdaad uit de voorziene dagen?</p>
+    </div>
+    <div class="box">
+      <div class="lines">
+        <div class="ln h"><span>Budgetregel (voorbeelden)</span><span>Huidig</span><span>Nieuw</span></div>
+        <div class="ln"><span>Plaatsing parket</span><span class="y">telt</span><span class="y">telt</span></div>
+        <div class="ln"><span>Trap eik massief</span><span class="y">telt</span><span class="x">niet</span></div>
+        <div class="ln"><span>Treden afwerking</span><span class="y">telt</span><span class="x">niet</span></div>
+        <div class="ln"><span>Plaatsing trap</span><span class="y">telt</span><span class="y">telt</span></div>
+        <div class="ln"><span>Trap en treden</span><span class="x">niet</span><span class="x">niet</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="cmp"><span>Huidig</span><i style="width:100%"></i><span>729,99</span></div>
+        <div class="cmp"><span>Nieuw</span><i class="new" style="width:87.3%"></i><span>637,31</span></div>
+      </div>
+      <p class="note">Omschrijvingen van budgetregels zijn voorbeelden. Ook andere cijfers met voorziene of resterende uren en dagen (Workload, Resterende dagen) liggen daardoor lager.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="panel">
+    <h2>Hoe we verder gaan</h2>
+    <ul>
+      <li>De twee bewuste verschillen staan ook in de checklist (onder "bewust anders"), zodat jullie ze kunnen bevestigen of afwijzen.</li>
+      <li>Voor de vier kleine verschillen laten we het nieuwe rapport vernieuwen vlak na het huidige en vergelijken we opnieuw. Blijft er een verschil bij de goed te keuren facturen, dan zoeken we uit welke facturen het zijn.</li>
+    </ul>
+  </div>
+</section>
+
+</div>

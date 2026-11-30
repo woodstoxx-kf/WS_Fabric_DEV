@@ -1,0 +1,195 @@
+<title>Toegang instellen Projectstatus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: een draaiboek in één kolom; per stap een genummerd blok met wie het doet, de handelingen en het controlepunt. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1b2420; --muted: #5a6762; --line: #dde3df;
+  --accent: #1f6b57; --accent-soft: #e3efea; --warn: #a5402d; --warn-soft: #f8e6e1; --ok: #2f7d4a; --ok-soft: #e4f2e8;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+    --accent: #6cc3a5; --accent-soft: #1d3029; --warn: #f0937e; --warn-soft: #3a221d; --ok: #7fcf98; --ok-soft: #1c3124;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+  --accent: #6cc3a5; --accent-soft: #1d3029; --warn: #f0937e; --warn-soft: #3a221d; --ok: #7fcf98; --ok-soft: #1c3124;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; }
+h2 { font-size: 20px; font-weight: 800; }
+h3 { font-size: 15px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 10px; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.summary ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; }
+.nr { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 800; }
+.step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.who { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ol.acts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.ui { font-weight: 600; }
+code, .mono { font-family: var(--font-mono); font-size: 13px; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.check { border-left: 3px solid var(--ok); background: var(--ok-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 14px; }
+.why { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 14px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.copyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; font-size: 13px; font-weight: 600; border-radius: 7px; padding: 5px 12px; cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--accent); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; font-family: var(--font-mono); font-size: 12px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 8px; }
+a { color: var(--accent); }
+@media (max-width: 560px) { .step { grid-template-columns: 1fr; } .nr { grid-row: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Rapport Projectstatus in Microsoft Fabric</span>
+    <h1>Toegang instellen: wat jullie IT-beheerder moet doen</h1>
+    <p class="muted">Het nieuwe rapport toont elke gebruiker alleen de projecten waar hij recht op heeft. De rechten per persoon zijn ingesteld en door jullie bevestigd. Om het in gebruik te nemen, zijn nog vier handelingen nodig in jullie Microsoft 365- en Fabric-omgeving. Daarvoor zijn beheerrechten nodig die wij niet hebben.</p>
+  </header>
+
+  <div class="summary">
+    <h3>Wat er nodig is</h3>
+    <ul>
+      <li><b>Stap 1</b> (Microsoft 365-beheer): een vast account of een app-registratie waarmee het model de gegevens leest.</li>
+      <li><b>Stap 2</b> (Fabric, eigenaar van het model): het model met dat account aan de gegevens koppelen.</li>
+      <li><b>Stap 3</b> (Microsoft 365-beheer): een beveiligingsgroep met de 21 gebruikers.</li>
+      <li><b>Stap 4</b> (Fabric, eigenaar van het model): die groep in de rol "Gebruiker" zetten en testen.</li>
+    </ul>
+    <p class="muted">Werkruimte: <span class="mono">WS_Fabric_DEV</span> · semantisch model: <span class="mono">sm_Projectstatus</span> · lakehouse: <span class="mono">lh_gold</span></p>
+  </div>
+
+  <section class="step" aria-labelledby="s1">
+    <span class="nr">1</span>
+    <div class="step-head"><h2 id="s1">Een vast account voor het model</h2><span class="who">Microsoft 365-beheerder</span></div>
+    <div class="body">
+      <p>Het model leest de gegevens uit de lakehouse <span class="mono">lh_gold</span>. Dat moet met één vast account gebeuren, niet met het account van elke gebruiker.</p>
+      <div class="why"><b>Waarom:</b> als het model leest met de identiteit van de gebruiker, heeft elke gebruiker leesrechten op de lakehouse nodig. Met die rechten kan hij de tabellen ook rechtstreeks openen, buiten de beveiliging van het rapport om. Met een vast account hebben gebruikers alleen toegang tot het rapport.</div>
+      <p>Kies één van beide:</p>
+      <ol class="acts">
+        <li><b>Aanbevolen: een app-registratie (service principal).</b> In Microsoft Entra ID → <span class="ui">App registrations</span> → <span class="ui">New registration</span>, bv. <span class="mono">app-fabric-projectstatus</span>. Maak een <span class="ui">client secret</span> aan en noteer <span class="ui">Tenant ID</span>, <span class="ui">Client ID</span> en het secret. Zorg dat de Fabric-instelling <span class="ui">Service principals can use Fabric APIs</span> (Fabric admin portal → Tenant settings) voor deze app of haar groep aan staat.</li>
+        <li><b>Of: een vast gebruikersaccount</b> zonder persoonlijke mailbox, bv. <span class="mono">svc-fabric@woodstoxx.be</span>, met een wachtwoord dat niet verloopt en zonder MFA-prompt voor deze aanmelding (volgens jullie beleid).</li>
+      </ol>
+      <p>Geef dit account of deze app daarna toegang tot de werkruimte <span class="mono">WS_Fabric_DEV</span>, met de rol <span class="ui">Viewer</span> (werkruimte → <span class="ui">Manage access</span> → <span class="ui">Add people or groups</span>).</p>
+      <p>Geef het account of de app daarnaast leesrecht op de lakehouse: werkruimte → <span class="ui">…</span> naast <span class="mono">lh_gold</span> → <span class="ui">Share</span>, en vink alleen <span class="ui">Read all Apache Spark and subscribe to events</span> aan (de andere vinkjes en de e-mailmelding uit). De rol Viewer alleen geeft geen leesrecht op de bestanden in OneLake, en het model leest de gegevens daar rechtstreeks.</p>
+      <p>Noteer bij een app-registratie wanneer het client secret vervalt: op die dag stopt het vernieuwen van het rapport, tot er een nieuw secret in de verbinding (stap 2) staat. Bezorg het secret niet via chat of gewone mail.</p>
+      <div class="check"><b>Klaar als:</b> het account of de app in <span class="ui">Manage access</span> van de werkruimte staat als Viewer en lh_gold met hem gedeeld is.</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <span class="nr">2</span>
+    <div class="step-head"><h2 id="s2">Het model met dat account koppelen</h2><span class="who">Eigenaar van het model in Fabric</span></div>
+    <div class="body">
+      <ol class="acts">
+        <li>Open de werkruimte <span class="mono">WS_Fabric_DEV</span>, klik op <span class="ui">…</span> naast <span class="mono">sm_Projectstatus</span> en kies <span class="ui">Settings</span>.</li>
+        <li>Open <span class="ui">Gateway and cloud connections</span>. Onder <span class="ui">Cloud connections</span> staat één bron: <span class="mono">AzureDataLakeStorage … onelake.dfs.fabric.microsoft.com …</span>, nu met <span class="ui">Maps to: Default: Single Sign-On</span>.</li>
+        <li>Open het keuzemenu <span class="ui">Maps to</span> en kies <span class="ui">Create a connection</span>.</li>
+        <li>Vul in: naam <span class="mono">lh_gold_projectstatus_model</span>, type <span class="ui">Azure Data Lake Storage Gen2</span> (adres en pad zijn ingevuld), authenticatie <span class="ui">Service principal</span> met de gegevens uit stap 1, of <span class="ui">OAuth 2.0</span> met het vaste account. Privacy level: <span class="ui">Organizational</span>.</li>
+        <li><b>Zet single sign-on uit:</b> het vinkje <span class="ui">Use SSO via Microsoft Entra ID for DirectQuery/Direct Lake queries</span> mag niet aangevinkt zijn.</li>
+        <li>Klik <span class="ui">Create</span>, kies de nieuwe verbinding in <span class="ui">Maps to</span> en klik <span class="ui">Apply</span>.</li>
+        <li>Ga terug naar de werkruimte en kies bij <span class="mono">sm_Projectstatus</span> <span class="ui">…</span> → <span class="ui">Refresh now</span>.</li>
+      </ol>
+      <div class="check"><b>Klaar als:</b> in <span class="ui">Refresh history</span> van het model een nieuwe regel met status <span class="ui">Completed</span> staat.</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <span class="nr">3</span>
+    <div class="step-head"><h2 id="s3">Een groep met de gebruikers</h2><span class="who">Microsoft 365-beheerder</span></div>
+    <div class="body">
+      <p>Maak in Microsoft Entra ID (of in het Microsoft 365-beheercentrum) een <span class="ui">Security</span>-groep, bv. <span class="mono">SG-Projectstatus-Gebruikers</span>, met de 21 actieve personen hieronder. Een nieuwe medewerker krijgt later toegang door hem aan deze groep toe te voegen; daarnaast moeten wij zijn rechten in de lijst zetten.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Naam</th><th>E-mailadres</th></tr></thead>
+          <tbody id="lijst"></tbody>
+        </table>
+      </div>
+      <div class="copyrow">
+        <button type="button" id="kopieer">Kopieer de e-mailadressen</button>
+        <span class="muted" id="kopieerStatus" aria-live="polite"></span>
+      </div>
+      <textarea id="adressen" rows="4" readonly hidden></textarea>
+      <p class="muted">Niet opnemen (niet meer actief, bevestigd op 26/11): Anke Mertens, Frederic Van Asten, Jef Driesen, Ludovic Baekeland. Directie en BI-team horen niet in deze groep: zij krijgen een rol in de werkruimte en zien alles.</p>
+      <div class="check"><b>Klaar als:</b> de groep bestaat met 21 leden.</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <span class="nr">4</span>
+    <div class="step-head"><h2 id="s4">De groep in de rol zetten en testen</h2><span class="who">Eigenaar van het model in Fabric</span></div>
+    <div class="body">
+      <ol class="acts">
+        <li>Werkruimte <span class="mono">WS_Fabric_DEV</span> → <span class="ui">…</span> naast <span class="mono">sm_Projectstatus</span> → <span class="ui">Security</span>.</li>
+        <li>Klik op de rol <span class="ui">Gebruiker</span>, vul bij <span class="ui">Members</span> de groep <span class="mono">SG-Projectstatus-Gebruikers</span> in, klik <span class="ui">Add</span> en daarna <span class="ui">Save</span>.</li>
+        <li>Testen: klik bij de rol op <span class="ui">…</span> → <span class="ui">Test as role</span>. Klik bovenaan op de balk <span class="ui">Now viewing as</span> → <span class="ui">Select a person</span>, vul een e-mailadres in en klik <span class="ui">Apply</span>.</li>
+      </ol>
+      <p>Wat een testrapport met het aantal projecten moet tonen:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Bekijken als</th><th>Projecten (rapport)</th><th>Projecten (bonuspagina's)</th><th>BUM-pagina's</th></tr></thead>
+          <tbody>
+            <tr><td>elya.delanote@woodstoxx.be</td><td class="num">394</td><td class="num">394</td><td>nee</td></tr>
+            <tr><td>robbe.naudts@woodstoxx.be</td><td class="num">4.086</td><td class="num">2.259</td><td>ja</td></tr>
+            <tr><td>doran.vancoillie@woodstoxx.be</td><td class="num">2.741</td><td class="num">1.997</td><td>nee</td></tr>
+            <tr><td>anke.mertens@woodstoxx.be</td><td class="num">0</td><td class="num">0</td><td>nee</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Aantallen op 26/11/2026; ze schuiven licht mee met nieuwe projecten.</p>
+      <div class="check"><b>Klaar als:</b> de aantallen overeenkomen. Wijkt er iets af, stuur ons een schermafbeelding.</div>
+    </div>
+  </section>
+
+  <p class="muted">Toegang tot het rapport zelf (via een app of door het te delen) volgt bij de ingebruikname. Wie geen lid is van de werkruimte en niet in de rol "Gebruiker" zit, ziet niets.</p>
+</div>
+
+<script>
+const GEBRUIKERS = [
+  ["Alexander Reynaert", "alexander.reynaert@woodstoxx.be"], ["Anthony Verhamme", "anthony.verhamme@woodstoxx.be"],
+  ["Broos Verlinde", "broos.verlinde@woodstoxx.be"], ["Camille Roelens", "camille.roelens@woodstoxx.be"],
+  ["Celine Depoortere", "celine.depoortere@woodstoxx.be"], ["Dirk Notebaert", "dirk.notebaert@woodstoxx.be"],
+  ["Doran Vancoillie", "doran.vancoillie@woodstoxx.be"], ["Elya Delanote", "elya.delanote@woodstoxx.be"],
+  ["Guilian Herst", "guilian.herst@woodstoxx.be"], ["Jens Van Loon", "jens.vanloon@woodstoxx.be"],
+  ["Josefien Vanderstraeten", "josefien.vanderstraeten@woodstoxx.be"], ["Jurgen Lagrange", "jurgen.lagrange@woodstoxx.be"],
+  ["Mégane Mollen", "megane.mollen@woodstoxx.be"], ["Patrik Perremans", "patrik.perremans@woodstoxx.be"],
+  ["Pieter Winne", "pieter.winne@woodstoxx.be"], ["Rafaël Sabbe", "rafael.sabbe@woodstoxx.be"],
+  ["Robbe Naudts", "robbe.naudts@woodstoxx.be"], ["Samie Boudry", "samie.boudry@woodstoxx.be"],
+  ["Stijn Vanfleteren", "stijn.vanfleteren@woodstoxx.be"], ["Timon Rieberghs", "timon.rieberghs@woodstoxx.be"],
+  ["Vincent Lanssens", "vincent.lanssens@woodstoxx.be"],
+];
+const tbody = document.getElementById("lijst");
+for (const [naam, mail] of GEBRUIKERS) {
+  const tr = document.createElement("tr");
+  const a = document.createElement("td"); a.textContent = naam;
+  const b = document.createElement("td"); b.textContent = mail;
+  tr.append(a, b); tbody.append(tr);
+}
+const tekst = GEBRUIKERS.map((g) => g[1]).join("; ");
+document.getElementById("kopieer").addEventListener("click", () => {
+  const status = document.getElementById("kopieerStatus");
+  navigator.clipboard.writeText(tekst).then(
+    () => { status.textContent = "21 adressen gekopieerd, gescheiden door een puntkomma."; },
+    () => { const t = document.getElementById("adressen"); t.value = tekst; t.hidden = false; t.select(); status.textContent = "Selecteer en kopieer de adressen hieronder."; });
+});
+</script>

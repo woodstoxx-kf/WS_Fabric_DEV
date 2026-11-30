@@ -1,0 +1,697 @@
+<title>Projectstatus naar Fabric</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: één leeskolom met brede tabellen en een stroomschema; statuschips en beslissingscodes als vaste ankers. */
+:root {
+  --bg: #f6f7f6;
+  --surface: #ffffff;
+  --fg: #1b2420;
+  --muted: #5a6762;
+  --line: #dde3df;
+  --accent: #1f6b57;
+  --accent-soft: #e3efea;
+  --ok: #2f7d4a;
+  --ok-soft: #e4f2e8;
+  --busy: #9a6a12;
+  --busy-soft: #f7eed9;
+  --todo: #5b6470;
+  --todo-soft: #eceef1;
+  --warn: #a5402d;
+  --warn-soft: #f8e6e1;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+    --accent: #6cc3a5; --accent-soft: #1d3029;
+    --ok: #7fcf98; --ok-soft: #1c3124; --busy: #e2b45c; --busy-soft: #33291a;
+    --todo: #a9b2bd; --todo-soft: #262b31; --warn: #f0937e; --warn-soft: #3a221d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+  --accent: #6cc3a5; --accent-soft: #1d3029;
+  --ok: #7fcf98; --ok-soft: #1c3124; --busy: #e2b45c; --busy-soft: #33291a;
+  --todo: #a9b2bd; --todo-soft: #262b31; --warn: #f0937e; --warn-soft: #3a221d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+}
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+  display: flex; flex-direction: column; gap: 48px;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 24px; font-weight: 800; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 17px; color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 18px; }
+.sec-head { display: flex; flex-direction: column; gap: 6px; }
+header { display: flex; flex-direction: column; gap: 12px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 13px; }
+.meta b { color: var(--fg); font-weight: 600; }
+
+/* Statusoverzicht */
+.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tile h3 { font-size: 16px; }
+.tile p { color: var(--muted); font-size: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; width: fit-content; white-space: nowrap; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ok { color: var(--ok); background: var(--ok-soft); }
+.busy { color: var(--busy); background: var(--busy-soft); }
+.todo { color: var(--todo); background: var(--todo-soft); }
+.warn { color: var(--warn); background: var(--warn-soft); }
+
+/* Stroomschema */
+.flow-scroll { overflow-x: auto; }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 0; min-width: 780px; align-items: stretch; }
+.stage { position: relative; background: var(--surface); border: 1px solid var(--line); padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.stage + .stage { border-left: none; }
+.stage:first-child { border-radius: 10px 0 0 10px; }
+.stage:last-child { border-radius: 0 10px 10px 0; }
+.stage .tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.stage h3 { font-size: 15px; }
+.stage ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--muted); }
+.stage.layer { background: var(--accent-soft); }
+.stage .chip { margin-top: auto; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.compare > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.compare ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.diagram pre.mermaid { margin: 0; background: transparent; font-family: var(--font-body); }
+
+/* Orkestratie */
+.orch { display: flex; flex-direction: column; gap: 0; }
+.orch-master { align-self: center; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: var(--accent); color: var(--bg); border-radius: 10px; padding: 10px 16px; }
+.orch-master .tag { font-family: var(--font-mono); font-size: 11px; opacity: 0.85; }
+.orch-master strong { font-family: var(--font-display); font-size: 16px; }
+.orch-master .chip { background: var(--bg); color: var(--fg); }
+.orch-steps { position: relative; display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: stretch; margin-top: 22px; }
+.orch-steps::before { content: ""; position: absolute; top: -22px; left: 50%; width: 2px; height: 22px; background: var(--line); }
+.orch-step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.orch-head { display: flex; gap: 10px; align-items: flex-start; }
+.orch-head > div { display: flex; flex-direction: column; min-width: 0; }
+.orch-head strong { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.orch-nr { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 800; font-size: 13px; }
+.orch-mode { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+.acts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.acts li { font-family: var(--font-mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
+.acts li span { font-family: var(--font-body); font-size: 12px; color: var(--muted); }
+.acts.seq { counter-reset: a; }
+.acts.seq li { counter-increment: a; position: relative; padding-left: 28px; }
+.acts.seq li::before { content: counter(a); position: absolute; left: 8px; top: 6px; font-family: var(--font-display); font-weight: 800; color: var(--accent); }
+.orch-arrow { position: relative; }
+.orch-arrow::before { content: ""; position: absolute; top: 50%; left: 4px; right: 8px; height: 2px; background: var(--accent); }
+.orch-arrow::after { content: ""; position: absolute; top: calc(50% - 5px); right: 3px; border-left: 7px solid var(--accent); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+@media (max-width: 760px) {
+  .orch-steps { grid-template-columns: 1fr; grid-template-rows: auto 26px auto 26px auto; }
+  .orch-arrow::before { top: 3px; bottom: 8px; left: 50%; right: auto; width: 2px; height: auto; }
+  .orch-arrow::after { top: auto; bottom: 2px; right: auto; left: calc(50% - 5px); border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--accent); border-bottom: none; }
+}
+
+/* Tabellen */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.code { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.t-dec { min-width: 760px; }
+.t-dec td:nth-child(3), .t-dec td:nth-child(4) { min-width: 200px; }
+
+/* Lijsten */
+.list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.list li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.list li .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.list li p { color: var(--muted); font-size: 14px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.note { font-size: 13px; color: var(--muted); }
+.steps { counter-reset: s; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; font-size: 14px; }
+.steps li div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.steps li p { color: var(--muted); font-size: 14px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Migratie rapport Projectstatus</span>
+  <h1>Van Power BI-bestand naar Microsoft Fabric</h1>
+  <p class="lead">Stand van zaken van de overstap van het rapport Projectstatus naar een medallion-architectuur in Microsoft Fabric: wat er gebouwd en gecontroleerd is, wat anders werkt dan in het oorspronkelijke rapport, welke aannames we deden en wat nog bekeken moet worden.</p>
+  <div class="meta">
+    <span>Stand op <b>26 november 2026</b></span>
+    <span>Werkruimte <b>WS_Fabric_DEV</b> (ontwikkeling)</span>
+    <span>Referentie voor de controles: het originele rapport, gegevens van <b>20/11/2026</b></span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Samenvatting</span>
+    <h2>Waar staan we</h2>
+  </div>
+  <div class="status-grid">
+    <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Bronze: ruwe data</h3><p>Alle bronnen worden ruw ingeladen: Business Central, Salesforce, SharePoint, Excel en Visual Planning. De hoofdpipeline heeft voorlopig nog geen planning; welke frequentie nodig is, bekijken we later.</p></div>
+    <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Silver: opgekuiste data</h3><p>32 tabellen. De Power Query-logica van het rapport is nagebouwd en de cijfers zijn vergeleken met het origineel.</p></div>
+    <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Gold: projecten, bonus, projectie</h3><p>De rapporttabel per project (marges, uren, bonus) en de projectie per dag komen overeen met het origineel of het verschil is verklaard.</p></div>
+    <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Gold: overige tabellen</h3><p>Klantenposten, vorderingsstaten, productietermijn, Care en de kopieën van de overige tabellen, met de kolommen die dagelijks herberekend worden.</p></div>
+    <div class="tile"><span class="chip ok">Bevestigd</span><h3>Beveiliging per gebruiker</h3><p>De rechten van de 25 rollen zijn overgenomen in één lijst, per persoon gecontroleerd tegen het huidige rapport en door jullie bevestigd (26/11), met de e-mailadressen.</p></div>
+    <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Semantisch model</h3><p>Nieuw model rechtstreeks op de gold-laag (Direct Lake), met de originele tabel- en kolomnamen, de measures en de beveiliging per gebruiker. Gefactureerd, kosten en uren 2019–2025 identiek aan het huidige rapport; alle verschillen verklaard.</p></div>
+    <div class="tile"><span class="chip busy">Gekoppeld, controle volgt</span><h3>Rapport</h3><p>Het rapport is gekoppeld aan het nieuwe model en aangepast waar dat nodig was. Nu de 39 pagina's nalopen naast het huidige rapport.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Architectuur</span>
+    <h2>Van één Power BI-bestand naar vier lagen</h2>
+    <p>Het oorspronkelijke rapport haalde alles zelf op en rekende alles zelf uit. In Fabric gebeurt dat in afzonderlijke stappen, die elk apart te controleren en te beheren zijn. Alle code staat in Git.</p>
+  </div>
+  <div class="compare">
+    <div>
+      <h3>Origineel: Projectstatus.pbix</h3>
+      <ul>
+        <li>Import-model met Power Query rechtstreeks op de Business Central-API's, OData, Salesforce, SharePoint-lijsten, Excel-bestanden en de Visual Planning-export</li>
+        <li>Dezelfde BC-tabellen tot vijf keer opgehaald (bv. projecten, projectposten, planningsregels)</li>
+        <li>Vier bijna identieke projecttabellen (ProjectenNAV, Bonusprojecten, Projecten, Projecten (4))</li>
+        <li>134 berekende DAX-kolommen en 4 berekende tabellen, waarvan ±35 hard gecodeerde maandkolommen</li>
+        <li>25 vaste beveiligingsrollen met namen in de filters</li>
+        <li>Twee Excel-bestanden op een persoonlijke OneDrive</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Nieuw: Microsoft Fabric</h3>
+      <ul>
+        <li>Elke bron één keer ingeladen in <b>bronze</b> (ruwe kopie, alles als tekst waar nodig)</li>
+        <li><b>Silver</b> zet om naar de juiste types en bouwt de Power Query-logica na</li>
+        <li><b>Gold</b> bevat de rapportklare tabellen, inclusief wat vroeger berekende DAX-kolommen waren</li>
+        <li>Eén projecttabel met vlaggen in plaats van vier kopieën</li>
+        <li>Eén hoofdpipeline voor bronze, silver en gold (nog zonder planning; de frequentie bepalen we later)</li>
+        <li>Straks: een Direct Lake-model zonder aparte refresh van de data</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flow-scroll" role="region" aria-label="Datastroom van bron tot rapport">
+    <div class="flow">
+      <div class="stage">
+        <span class="tag">bronnen</span>
+        <h3>Bronsystemen</h3>
+        <ul><li>Business Central (23 API's, OData)</li><li>Salesforce (5 objecten)</li><li>SharePoint (Care, Onderhoud)</li><li>Excel levertermijnen</li><li>Visual Planning</li></ul>
+      </div>
+      <div class="stage layer">
+        <span class="tag">lh_bronze</span>
+        <h3>Bronze</h3>
+        <ul><li>5 dataflows</li><li>2 notebooks (Visual Planning)</li><li>Ruwe kopie, geen logica</li></ul>
+        <span class="chip ok">Klaar</span>
+      </div>
+      <div class="stage layer">
+        <span class="tag">lh_silver</span>
+        <h3>Silver</h3>
+        <ul><li>29 notebooks, samen in één Spark-sessie</li><li>32 tabellen</li><li>Types, sleutels, Power Query-logica</li></ul>
+        <span class="chip ok">Klaar</span>
+      </div>
+      <div class="stage layer">
+        <span class="tag">lh_gold</span>
+        <h3>Gold</h3>
+        <ul><li>dim_project (met bonus)</li><li>fct_projectie_dag, fct_planning_dag</li><li>kalender met feestdagen</li><li>feiten met dagelijkse kolommen</li></ul>
+        <span class="chip ok">Klaar</span>
+      </div>
+      <div class="stage">
+        <span class="tag">semantisch model</span>
+        <h3>Model en rapport</h3>
+        <ul><li>Direct Lake op gold</li><li>Measures en beveiliging</li><li>Rapport opnieuw koppelen</li></ul>
+        <span class="chip todo">Te doen</span>
+      </div>
+    </div>
+  </div>
+  <div class="sec-head" style="margin-top:12px">
+    <h3>Datastroom in detail</h3>
+    <p class="note">Van elke bron naar het rapport: welke dataflow of welk notebook de data verplaatst, en waar ze terechtkomt.</p>
+  </div>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  subgraph BRON["Bronnen"]
+    BC["Business Central<br/>23 API's"]
+    OD["Business Central OData<br/>gebruikers"]
+    SF["Salesforce<br/>5 objecten"]
+    SP["SharePoint-lijsten<br/>Care en Onderhoud"]
+    XL["Excel op SharePoint<br/>levertermijnen en feestdagen"]
+    VP["Visual Planning<br/>CSV- en Excel-export"]
+  end
+  subgraph BRONZE["Bronze (lh_bronze): ruwe kopie"]
+    D1["df_BC_API"]
+    D2["df_BC_OData"]
+    D3["df_SF"]
+    D4["df_sharepnt_woodstock_care"]
+    D5["df_excel"]
+    D6["nb_bronze_visual_planning"]
+    N0["nb_bronze_planning_werk"]
+    BT[("ruwe tabellen")]
+  end
+  subgraph SILVER["Silver (lh_silver): opgekuist"]
+    RS["nb_run_silver<br/>29 notebooks in één sessie"]
+    ST[("32 tabellen<br/>projecten, posten, klanten,<br/>referentielijsten")]
+  end
+  subgraph GOLD["Gold (lh_gold): rapportklaar"]
+    G1["nb_create_calendar<br/>kalender met feestdagen"]
+    G2["nb_gold_dim_project<br/>projecten, uren, marges, bonus"]
+    G3["nb_gold_fct_projectie<br/>projectie en planning per dag"]
+    G4["nb_gold_feiten<br/>dagelijkse kolommen en kopieën"]
+    G5["nb_gold_security<br/>rechten per gebruiker"]
+    GT[("tabellen voor het model")]
+  end
+  M["Semantisch model sm_Projectstatus<br/>Direct Lake, vernieuwd door nb_refresh_model"]
+  R["Rapport Projectstatus"]
+  BC --> D1
+  OD --> D2
+  SF --> D3
+  SP --> D4
+  XL --> D5
+  VP --> D6
+  VP --> N0
+  D1 & D2 & D3 & D4 & D5 & D6 & N0 --> BT
+  BT --> RS --> ST
+  ST --> G1 --> G2 --> G3 --> G4 --> G5
+  G1 & G2 & G3 & G4 & G5 --> GT
+  GT --> M --> R
+</pre>
+  </div>
+  <div class="sec-head" style="margin-top:12px">
+    <h3>Orkestratie</h3>
+    <p class="note">De hoofdpipeline start drie pipelines na elkaar; elke stap begint pas als de vorige gelukt is. Binnen een stap staat of de onderdelen tegelijk of na elkaar draaien. Elk onderdeel wordt bij een tijdelijke fout tot twee keer opnieuw geprobeerd, met 5 minuten tussentijd. Faalt de hoofdpipeline definitief, dan krijgt de verantwoordelijke bij Woodstoxx een Teams-bericht van "Fabric Activator" (regel alert_fail_pl_master in act_projectstatus_alerts). Het rapport toont dan de gegevens van de vorige geslaagde run.</p>
+  </div>
+  <div class="orch" role="figure" aria-label="Orkestratie van de pipelines">
+    <div class="orch-master">
+      <span class="tag">hoofdpipeline</span>
+      <strong>pl_MASTER</strong>
+      <span class="chip todo">Nog geen planning</span>
+    </div>
+    <div class="orch-steps">
+      <div class="orch-step">
+        <div class="orch-head"><span class="orch-nr">1</span><div><strong>pl_load_data_bronze</strong><span class="note">Bronnen naar bronze</span></div></div>
+        <span class="orch-mode">tegelijk</span>
+        <ul class="acts">
+          <li>df_BC_API <span>Business Central</span></li>
+          <li>df_BC_OData <span>gebruikers</span></li>
+          <li>df_SF <span>Salesforce</span></li>
+          <li>df_sharepnt_woodstock_care <span>Care en Onderhoud</span></li>
+          <li>df_excel <span>levertermijnen, feestdagen</span></li>
+          <li>nb_bronze_planning_werk <span>Visual Planning (Excel)</span></li>
+          <li>nb_bronze_visual_planning <span>Visual Planning (CSV), na planning werk</span></li>
+        </ul>
+      </div>
+      <div class="orch-arrow" aria-hidden="true"></div>
+      <div class="orch-step">
+        <div class="orch-head"><span class="orch-nr">2</span><div><strong>pl_bronze_to_silver</strong><span class="note">Bronze naar silver</span></div></div>
+        <span class="orch-mode">één notebook</span>
+        <ul class="acts">
+          <li>nb_run_silver <span>start de 29 silver-notebooks in één Spark-sessie, met hun onderlinge volgorde</span></li>
+        </ul>
+      </div>
+      <div class="orch-arrow" aria-hidden="true"></div>
+      <div class="orch-step">
+        <div class="orch-head"><span class="orch-nr">3</span><div><strong>pl_silver_to_gold</strong><span class="note">Silver naar gold</span></div></div>
+        <span class="orch-mode">één notebook: nb_run_gold</span>
+        <ol class="acts seq">
+          <li>nb_create_calendar <span>kalender met feestdagen</span></li>
+          <li>nb_gold_dim_project <span>projecten, uren, marges, bonus</span></li>
+          <li>nb_gold_fct_projectie, nb_gold_feiten, nb_gold_security <span>tegelijk: projectie en planning per dag, dagelijkse kolommen en kopieën, rechten per gebruiker</span></li>
+          <li>nb_refresh_model <span>vernieuwt het model, zodat het rapport de nieuwe gegevens toont</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <p class="note">Orkestratie: pl_MASTER start pl_load_data_bronze, daarna pl_bronze_to_silver en pl_silver_to_gold. Silver en gold draaien elk als één Spark-sessie, omdat de F4-capaciteit gedeeld wordt met een andere werkruimte en niet veel sessies tegelijk aankan, en omdat elke extra sessie 1 à 2 minuten opstarttijd kost.</p>
+  <div class="sec-head" style="margin-top:12px">
+    <h3>Doorlooptijd</h3>
+    <p class="note">Gemeten op 27/11 en 30/11. Na de eerste run is gold omgebouwd tot één Spark-sessie (nb_run_gold); de volgende runs zijn daardoor <strong>13 à 16 minuten sneller</strong>. Alle stappen geslaagd. Na de run toont het rapport de boekingen van dezelfde dag (nagekeken op de pagina Projectposten).</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Stap</th><th>Run 1 (27/11 9:36)</th><th>Run 2 (27/11 10:41)</th><th>Run 3 (30/11 9:06)</th><th>Toelichting</th></tr></thead>
+      <tbody>
+        <tr><td>1. Bronze</td><td>18 min 50 s</td><td>19 min 49 s</td><td>16 min 45 s</td><td>Bepaald door Business Central (df_BC_API, ± 16 à 19 min). Alle andere bronnen zijn binnen 2,5 min klaar; Visual Planning (CSV) ± 50 s.</td></tr>
+        <tr><td>2. Silver</td><td>4 min 42 s</td><td>7 min 17 s</td><td>7 min 18 s</td><td>29 notebooks in één sessie. Het verschil komt van de gedeelde capaciteit (opstarttijd en drukte), niet van de gegevens.</td></tr>
+        <tr><td>3. Gold en model</td><td>25 min 23 s</td><td><strong>8 min 32 s</strong></td><td><strong>8 min 17 s</strong></td><td>Run 1: elk notebook in een eigen sessie. Run 2: alles in één sessie, projectie, feiten en rechten tegelijk; de vernieuwing van het model zelf duurt ± 30 s.</td></tr>
+        <tr><td><strong>Totaal</strong></td><td>50 min 21 s</td><td><strong>37 min 27 s</strong></td><td><strong>34 min 7 s</strong></td><td>Ruim de helft is de levering door Business Central; dat is ook in het huidige rapport zo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Een run duurt ± 35 à 40 minuten. Wanneer en hoe vaak de pipeline kan lopen, hangt vooral af van de uren waarop de capaciteit aan staat (zie hieronder).</p>
+
+  <div class="sec-head" style="margin-top:12px">
+    <h3>Verbruik van de capaciteit (gemeten 30/11)</h3>
+    <p class="note">Met de app Microsoft Fabric Capacity Metrics, over de periode 16/11 – 30/11, voor de gedeelde capaciteit wdsfabriccapacity (F4).</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Wat</th><th>Resultaat</th><th>Toelichting</th></tr></thead>
+      <tbody>
+        <tr><td>Rekenkracht (CU), 14 dagen</td><td>± 31% van F4</td><td>1,49 miljoen CU(s) van de 4,84 miljoen beschikbaar. Geen enkele bewerking geweigerd, geen vertraging voor gebruikers.</td></tr>
+        <tr><td>Piek tijdens een run</td><td>± 29%</td><td>Run van 30/11 (9:06–9:40): het achtergrondverbruik stijgt van 2% naar ± 23%, met rapportgebruik erbij 29%. Fabric spreidt achtergrondwerk over 24 uur.</td></tr>
+        <tr><td>Grootste verbruikers</td><td>2 items = 60%</td><td>De ophaling uit Salesforce in de andere werkruimte en die uit Business Central in deze werkruimte. Beide werkruimtes halen grotendeels dezelfde bronnen op.</td></tr>
+        <tr><td>Opslag</td><td>29,6 GB</td><td>Andere werkruimte 26,2 GB, deze werkruimte 3,4 GB. De kost is verwaarloosbaar (enkele euro per maand). De opslag groeide van 20 naar 30 GB in twee weken, vooral door oude versies van tabellen; periodiek opruimen (VACUUM) houdt dat in toom.</td></tr>
+        <tr><td>Uren waarop de capaciteit aan staat</td><td>werkdagen ± 8:15 – 18:00</td><td>Afgeleid uit de metingen: 's nachts en in het weekend is de capaciteit gepauzeerd.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sec-head" style="margin-top:12px">
+    <h3>Opslag: historiek van tabellen en opruimen (VACUUM)</h3>
+    <p class="note">Waarom de opslag groeit, ook al blijft de hoeveelheid gegevens ongeveer gelijk, en hoe we dat beheersen.</p>
+  </div>
+  <ul class="list cols" style="margin-bottom:12px">
+    <li><strong>Elke tabel houdt haar historiek bij</strong><p>Alle tabellen in Fabric zijn zogenaamde Delta-tabellen. Bij elke verversing schrijft Fabric de nieuwe gegevens in nieuwe bestanden en laat het de oude bestanden staan. Een logboek bij de tabel onthoudt welke bestanden bij welke versie horen. Wie de tabel leest, ziet altijd alleen de laatste versie.</p></li>
+    <li><strong>Waarom dat nuttig is</strong><p>Je kan een tabel opvragen zoals ze gisteren of vorige week was ("time travel"), een tabel terugzetten naar een vorige versie na een foute verwerking, en nagaan wat er tussen twee versies veranderd is.</p></li>
+    <li><strong>Waarom de opslag groeit</strong><p>De meeste tabellen worden bij elke run volledig vervangen. Elke run laat zo een volledige kopie van de vorige versie achter. Zonder opruimen groeit de opslag dus met elke run, ook als er nauwelijks nieuwe gegevens bijkomen. Dat verklaart de groei van 20 naar 30 GB in twee weken.</p></li>
+    <li><strong>Wat VACUUM doet</strong><p>VACUUM verwijdert de oude bestanden die niet meer bij een recente versie horen en ouder zijn dan de bewaartermijn (standaard 7 dagen). De actuele gegevens blijven onaangeroerd. Daarna kan je nog 7 dagen terug in de tijd, niet verder.</p></li>
+    <li><strong>En OPTIMIZE</strong><p>Door veel kleine wijzigingen bestaat een tabel na verloop van tijd uit veel kleine bestanden. OPTIMIZE voegt die samen tot enkele grote bestanden, zodat het rapport en de notebooks sneller lezen. OPTIMIZE en VACUUM samen noemen we tabelonderhoud.</p></li>
+    <li><strong>Voorstel</strong><p>Een notebook voor tabelonderhoud dat één keer per week OPTIMIZE en VACUUM (7 dagen bewaren) uitvoert op alle tabellen van bronze, silver en gold, als laatste stap van de pipeline op een vaste werkdag. Dat kost enkele minuten rekentijd. De opslag blijft dan ongeveer op het huidige niveau. De kost van opslag is laag (enkele cent per GB per maand); het gaat vooral om orde en snelheid. Voor de andere werkruimte (26 GB) raden we dezelfde aanpak aan.</p></li>
+  </ul>
+  <p class="note"><strong>Gevolgen van de pauze.</strong> (1) Het rapport is niet bereikbaar zolang de capaciteit gepauzeerd is. (2) De pipeline kan alleen lopen als de capaciteit aan staat; met de huidige uren zijn de gegevens pas rond 9:00 klaar. (3) Bij elke pauze wordt het nog gespreide verbruik van die dag in één keer aangerekend. In de week van 24/11 kwam dat neer op 8 à 14 uur F4 per dag, waardoor het pauzeren 's nachts bijna niets opleverde. In productie valt het testwerk weg en ligt dat lager; het weekend levert wel volledige besparing op.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Optie</th><th>Werking</th><th>Voordeel</th><th>Nadeel</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A. Pauze behouden, vroeger starten</strong></td><td>Capaciteit om ± 6:00 aan, pipeline om 6:15, eventueel een tweede run om 12:00.</td><td>Laagste kost. Rapport elke werkdag om ± 7:00 actueel.</td><td>Rapport niet bereikbaar 's avonds en in het weekend.</td></tr>
+        <tr><td><strong>B. Altijd aan, met reservering</strong></td><td>Capaciteit voor een jaar gereserveerd (± 40% goedkoper dan per uur betalen); pipeline op elk gewenst uur.</td><td>Rapport altijd bereikbaar; geen verrekening bij pauzes.</td><td>Ongeveer evenveel of iets duurder dan nu; verbintenis voor een jaar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Rekenkracht is in beide gevallen voldoende: een tweede run per dag brengt het verbruik op ± 45 à 50% van F4. Te beslissen door Woodstoxx: moet het rapport ook buiten de kantooruren bereikbaar zijn, en wie beheert de pauze?</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Controle</span>
+    <h2>Gecontroleerd tegen het originele rapport</h2>
+    <p>Elke laag is vergeleken met de cijfers uit het originele rapport (DAX-query's op het model, gegevens van 20/11). Kleine verschillen komen door data die sindsdien in Business Central gewijzigd is.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Wat</th><th class="num">Origineel</th><th class="num">Fabric</th><th>Toelichting</th></tr></thead>
+      <tbody>
+        <tr><td>Projectposten 2025: kosten / omzet</td><td class="num">20.065.992,83 / 28.969.591,53</td><td class="num">identiek</td><td>2019–2025 identiek</td></tr>
+        <tr><td>Rapportprojecten (ProjectenNAV)</td><td class="num">18.046</td><td class="num">18.075</td><td>Nieuwe projecten sinds 20/11</td></tr>
+        <tr><td>Budget afgesloten hoofdprojecten</td><td class="num">139,42 mln</td><td class="num">139,41 mln</td><td>Gelijk</td></tr>
+        <tr><td>Nominale marge PL / sales (afgesloten)</td><td class="num">44,88 / 35,13 mln</td><td class="num">44,88 / 35,13 mln</td><td>Gelijk</td></tr>
+        <tr><td>Gepresteerde uren per boekingsjaar 2019–2025</td><td class="num">bv. 2024: 162.800</td><td class="num">identiek</td><td>Definitie bevestigd</td></tr>
+        <tr><td>Bonus EPL / IPL / Extra / BUM per jaar 2020–2025</td><td class="num">bv. 2024: 192.091 / 64.030</td><td class="num">identiek</td><td>Alle jaren exact gelijk</td></tr>
+        <tr><td>Combinatie "Ja"</td><td class="num">137</td><td class="num">137</td><td>Gelijk</td></tr>
+        <tr><td>Open klantenposten</td><td class="num">536</td><td class="num">536</td><td>Verdeling per leeftijd schuift met de dag</td></tr>
+        <tr><td>Penaliteit vorderingsstaten</td><td class="num">−3.987.200</td><td class="num">−3.987.150</td><td>Eén vorderingsstaat verschoven</td></tr>
+        <tr><td>Care-tickets langer dan 6 maanden open</td><td class="num">498</td><td class="num">499</td><td>Eén dag later gemeten</td></tr>
+        <tr><td>Leverdatum WXX (bv. BQU, Miva)</td><td class="num">28/01 en 14/01/2027</td><td class="num">identiek</td><td>Werkdagen met de feestdagenlijst</td></tr>
+        <tr><td>Nieuw model: gefactureerd, kosten, gepresteerde uren per jaar 2019–2025</td><td class="num">bv. 2025: 28.969.591,53</td><td class="num">identiek</td><td>Gecontroleerd met dezelfde DAX-query's op beide modellen</td></tr>
+        <tr><td>Nieuw model: Omzet</td><td class="num">198,49 mln</td><td class="num">169,11 mln</td><td>−29,4 mln: factuurdata 2018–2019 geschrapt (op vraag van de klant)</td></tr>
+        <tr><td>Projectie 2029 / 2030</td><td class="num">1.128.870 / 237.690</td><td class="num">identiek</td><td>2026–2027 verschilt door nieuwe facturen en minder trapuren</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Verschillen</span>
+    <h2>Wat nu anders is dan in het origineel</h2>
+    <p>Waar het originele rapport een fout bevatte, hebben we samen met jullie beslist om die te verbeteren in plaats van na te bouwen. Daardoor kunnen sommige cijfers afwijken van het huidige rapport. De codes verwijzen naar de beslissingen in de notebooks.</p>
+    <p>Deze wijzigingen moeten nog door jullie op correctheid nagekeken worden. Blijkt een aanpassing niet juist of niet gewenst, dan kan ze later teruggedraaid worden: elke wijziging staat apart en gedocumenteerd in de code.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="t-dec">
+      <thead><tr><th>Code</th><th>Onderwerp</th><th>Origineel</th><th>Nu in Fabric</th><th>Gevolg in het rapport</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">B6</span></td><td>Status "Verloren"</td><td>Vergeleek hoofdlettergevoelig met "12-Verloren"; BC bevat "12-VERLOREN", dus geen enkel project kreeg "5. Verloren".</td><td>Hoofdletterongevoelig.</td><td>±1.980 projecten verschuiven van Afgesloten/Order/Offerte naar "5. Verloren".</td></tr>
+        <tr><td><span class="code">B7</span></td><td>Verkopersleutel</td><td>Verwees naar een kolom die niet bestaat.</td><td>Sleutel op de verkoper.</td><td>Eén visual op Nacalculatie moet hersteld worden.</td></tr>
+        <tr><td><span class="code">B8</span> <span class="code">B15</span></td><td>Voorziene en gepresteerde uren</td><td>Twee verschillende definities (Workload vs. ProjectenNAV); de trapfilter sloot vrijwel niets uit.</td><td>Eén definitie overal, ook in de measure "Voorziene Uren" van het model: trap/trede telt niet mee, tenzij het om plaatsing gaat; budgetsleutel toegepast (de oude measure gebruikte de kost zonder budgetsleutel); uren op eenheid UUR.</td><td>Minder voorziene en resterende uren; Workload en Projectstatus tonen dezelfde uren.</td></tr>
+        <tr><td><span class="code">A2</span></td><td>Uren per hoofdproject</td><td>Gepresteerde uren van het hoofdproject herhaald op elk deelproject (dubbel geteld).</td><td>Uren en aggregaten alleen op de rij van het hoofdproject.</td><td>Geen dubbeltelling meer (o.a. 20.696 uren bij 69 projecten).</td></tr>
+        <tr><td><span class="code">B13</span></td><td>E-mail projectleider</td><td>Zocht op bedrijfsnaam en was altijd leeg.</td><td>Gekoppeld op de naam van de resource.</td><td>E-mail is ingevuld waar de resource er een heeft.</td></tr>
+        <tr><td><span class="code">B14</span></td><td>Combinatie binnen-/buitenwerk</td><td>"JA" hoofdlettergevoelig.</td><td>Hoofdletterongevoelig.</td><td>Momenteel geen verschil.</td></tr>
+        <tr><td><span class="code">B16</span> <span class="code">B18</span></td><td>Nominale marges</td><td>Marges twee keer door 100 gedeeld.</td><td>Eén keer.</td><td>Nominale marge uitvoering en de marges PL2/Verkoper2 op de bonuspagina tonen ±33% in plaats van ±0,33%.</td></tr>
+        <tr><td><span class="code">B17</span></td><td>Niet ingeplande dagen</td><td>Altijd leeg (testte op een datum die al leeggemaakt was).</td><td>Voorziene dagen van hoofdprojecten zonder begin- of einddatum.</td><td>Kolom bevat nu waarden.</td></tr>
+        <tr><td><span class="code">C1</span>–<span class="code">C3</span></td><td>Bonus</td><td>Twee varianten van de bonusregels; namen en schijven hard gecodeerd in formules.</td><td>Eén set regels (die van Bonusprojecten); uitzonderingen en schijven in referentielijsten.</td><td>Bonusbedragen 2020–2025 identiek. Een regel aanpassen is één lijn in een lijst.</td></tr>
+        <tr><td><span class="code">D1</span></td><td>Projectie</td><td>Twee projectiemethodes; de maandkolommen stopten na 12/2025 en "Gepresteerd" na 2024 (fouten B1–B5, B19).</td><td>Eén projectie per project per dag, zonder hard gecodeerde maanden.</td><td>Dashboard en Overzicht Plaatsing tonen weer projectie voor 2026 en verder.</td></tr>
+        <tr><td><span class="code">D3</span></td><td>Achterstallige projecten</td><td>Alles van een project met verstreken einddatum valt op vandaag.</td><td>Zelfde gedrag, plus een vlag om die piek apart te tonen.</td><td>Op 25/11: 140 projecten, 710 dagen, 1,32 mln op één dag.</td></tr>
+        <tr><td><span class="code">B22</span></td><td>Open goedkeuringsposten</td><td>Kolom "Vervallen" en de visual verwijzen naar velden die niet meer bestaan.</td><td>"Vervallen" op de vervaldatum van de goedkeuringspost.</td><td>Visual moet herbouwd worden.</td></tr>
+        <tr><td><span class="code">B25</span></td><td>Kolom Marge (ProjectenNAV)</td><td>Marge twee keer door 100 gedeeld: 0,35% waar 35% bedoeld is. Projecten zonder marge kregen de standaardwaarde 33% van de What-if.</td><td>Eén keer gedeeld; projecten zonder marge krijgen 33%, zoals voorheen.</td><td>De kolom Marge toont ±35% in plaats van ±0,35% (15 visuals).</td></tr>
+        <tr><td><span class="code">B26</span></td><td>Measure "mTe Boeken"</td><td>Verwees naar een measure die niet bestaat en gaf dus altijd een fout.</td><td>Niet overgenomen.</td><td>Geen: de measure werd in het rapport niet gebruikt.</td></tr>
+        <tr><td><span class="code">B27</span></td><td>Datums vóór 1900</td><td>Business Central gebruikt 01/01/0001 als "geen datum" (o.a. 33.806 klantenposten zonder afsluitdatum) en één project heeft een datum CA in 1899.</td><td>Het nieuwe model (Direct Lake) kan geen datums vóór 30/12/1899 verwerken; zulke datums worden leeg. Kolommen die erop steunen (penaliteit, betalingstermijn, bonus) worden eerst berekend, zodat hun uitkomst niet verandert.</td><td>De measure "Open Facturen" telt een post zonder afsluitdatum nu als open; in het huidige rapport viel ze erbuiten. Wordt bij de validatie vergeleken.</td></tr>
+        <tr><td><span class="code">B28</span></td><td>Kapotte filters en visuals</td><td>Filters en visuals op 27 pagina's verwezen naar velden die in het model niet (meer) bestonden; ze filterden niets of toonden een foutmelding.</td><td>Filters verwijderd; visuals met een duidelijke tegenhanger hersteld.</td><td>Gedrag van de filters ongewijzigd; enkele visuals tonen weer gegevens. Zie "Rapport".</td></tr>
+        <tr><td><span class="code">G3</span></td><td>Measures met een jaartal</td><td>"Projectie + omzet 2024–2027", "Totaal kosten 2024–2026", "Gemiddelde vorig/huidig jaar" met een vast jaar in de formule (B20).</td><td>Relatieve measures: 2 jaar terug, vorig jaar, huidig jaar, volgend jaar.</td><td>Ze lopen niet meer vast op 1 januari; de visuals krijgen een titel met het jaartal.</td></tr>
+        <tr><td><span class="code">—</span></td><td>Bronnen geschrapt</td><td>BetaaldeBonussen.xlsx en factuurdata 18-19.xlsx (persoonlijke OneDrive).</td><td>Niet meer ingeladen, op vraag van de klant.</td><td>De omzet bevat geen factuurdata 2018–2019 meer; één visual met BetaaldeBonus verdwijnt.</td></tr>
+        <tr><td><span class="code">—</span></td><td>Weggelaten kolommen</td><td>Staffel, Marge gecorrigeerd, Potentiële bonus, Plaatsing-maandkolommen e.a.</td><td>Niet overgenomen.</td><td>Niet gebruikt in het rapport of vervangen; Staffel gaf bovendien bijna altijd de minimumwaarde.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="beveiliging">
+  <div class="sec-head">
+    <span class="eyebrow">Beveiliging</span>
+    <h2>Wie mag wat zien</h2>
+    <p>Het huidige rapport heeft 25 vaste beveiligingsrollen, één per persoon, met namen, codes en projecttypes in de formules. In Fabric komt er één rol die kijkt wie aangemeld is (op e-mailadres) en de rechten uit een lijst leest. De rechten zelf hebben we letterlijk uit de 25 rollen overgenomen, op twee verbeteringen na.</p>
+  </div>
+  <div class="compare">
+    <div>
+      <h3>Hoe het werkt</h3>
+      <ul>
+        <li><b>Rapport</b>: welke projecten iemand ziet (op projectleider, interne projectleider of projecttype). Projectposten, klantenposten, vorderingsstaten, middellijst en offertes volgen automatisch.</li>
+        <li><b>Bonuspagina's</b>: een apart bereik, omdat veel personen daar andere projecten zien dan in de rest van het rapport.</li>
+        <li><b>Care</b>: alleen de eigen tickets voor 13 personen; de anderen zien alle tickets, zoals nu.</li>
+        <li><b>BUM-pagina's</b> (Totaal Projectleider, Overzicht Bonus BUM): alleen voor Anthony, Robbe en Vincent L, zoals nu.</li>
+        <li><b>Leden van de Fabric-werkruimte</b> zien altijd alles; dat is geschikt voor directie en BI-team.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Beheer van de lijst</h3>
+      <ul>
+        <li>De lijst met personen en rechten staat voorlopig in de code van het project: elke wijziging is gecontroleerd en terug te vinden.</li>
+        <li><b>Optie voor later</b>: de lijst verhuizen naar een SharePoint-lijst die HR of de directie zelf bijhoudt. Dan is geen ontwikkelaar meer nodig voor een nieuwe medewerker, maar wie de lijst kan bewerken bepaalt wie wat ziet: de toegang tot die lijst moet dan beperkt worden.</li>
+        <li>Iemand zonder e-mailadres in de lijst ziet niets.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec-head" style="gap:10px">
+    <h3>Controle per persoon</h3>
+    <p class="note">Aantal zichtbare projecten en Care-tickets per persoon: in het huidige rapport (rollen, gegevens van 20/11) en in Fabric (26/11). Kleine verschillen komen door projecten en tickets die sindsdien bijgekomen zijn; de twee verbeteringen zijn gemarkeerd. "Alle" = geen Care-filter (689 tickets in het huidige rapport, 698 nu).</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Persoon</th><th class="num">Rapport nu</th><th class="num">Rapport Fabric</th><th class="num">Bonus nu</th><th class="num">Bonus Fabric</th><th class="num">Care nu</th><th class="num">Care Fabric</th><th>Toelichting</th></tr></thead>
+      <tbody>
+        <tr><td>Alexander</td><td class="num">2.738</td><td class="num">2.741</td><td class="num">606</td><td class="num">608</td><td class="num">10</td><td class="num">11</td><td>Nieuwe data</td></tr>
+        <tr><td>Anke</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">alle</td><td class="num">alle</td><td>Gelijk</td></tr>
+        <tr><td>Anthony</td><td class="num">15.122</td><td class="num">15.152</td><td class="num">12.577</td><td class="num">12.591</td><td class="num">alle</td><td class="num">alle</td><td>Nieuwe data; ook BUM-pagina's</td></tr>
+        <tr><td>Broos</td><td class="num">2.738</td><td class="num">2.741</td><td class="num">599</td><td class="num">599</td><td class="num">10</td><td class="num">10</td><td>Nieuwe data</td></tr>
+        <tr><td>Camille</td><td class="num">12.979</td><td class="num">13.002</td><td class="num">2.023</td><td class="num">2.028</td><td class="num">alle</td><td class="num">alle</td><td>Nieuwe data</td></tr>
+        <tr><td>Celine</td><td class="num">12.378</td><td class="num">12.400</td><td class="num">3.889</td><td class="num">3.892</td><td class="num">alle</td><td class="num">alle</td><td>Nieuwe data</td></tr>
+        <tr><td>Dirk</td><td class="num">1.194</td><td class="num">1.196</td><td class="num">617</td><td class="num">618</td><td class="num">alle</td><td class="num">alle</td><td>Nieuwe data</td></tr>
+        <tr><td><b>Doran</b></td><td class="num">2.738</td><td class="num">2.741</td><td class="num">2.412</td><td class="num"><b>4.545</b></td><td class="num">alle</td><td class="num">alle</td><td><span class="code">B24</span> verbeterd: bonusprojecten van Alexander Reynaert, Frederic Van Asten, Robbe Naudts en Pieter Winne nu zichtbaar</td></tr>
+        <tr><td>Elya</td><td class="num">394</td><td class="num">394</td><td class="num">394</td><td class="num">394</td><td class="num">alle</td><td class="num">alle</td><td>Gelijk</td></tr>
+        <tr><td>Frederic</td><td class="num">436</td><td class="num">436</td><td class="num">444</td><td class="num">444</td><td class="num">4</td><td class="num">4</td><td>Gelijk</td></tr>
+        <tr><td>Guilian</td><td class="num">10.518</td><td class="num">10.538</td><td class="num">1.664</td><td class="num">1.664</td><td class="num">18</td><td class="num">18</td><td>Nieuwe data</td></tr>
+        <tr><td>Jef</td><td class="num">79</td><td class="num">79</td><td class="num">79</td><td class="num">79</td><td class="num">4</td><td class="num">4</td><td>Gelijk</td></tr>
+        <tr><td>Jens</td><td class="num">1.045</td><td class="num">1.045</td><td class="num">1.046</td><td class="num">1.046</td><td class="num">6</td><td class="num">6</td><td>Gelijk</td></tr>
+        <tr><td>Josefien</td><td class="num">13.141</td><td class="num">13.167</td><td class="num">601</td><td class="num">602</td><td class="num">alle</td><td class="num">alle</td><td>Nieuwe data</td></tr>
+        <tr><td>Jurgen</td><td class="num">2.738</td><td class="num">2.741</td><td class="num">22</td><td class="num">22</td><td class="num">0</td><td class="num">0</td><td>Nieuwe data; geen tickets op zijn naam</td></tr>
+        <tr><td>Ludovic</td><td class="num">2.548</td><td class="num">2.550</td><td class="num">290</td><td class="num">290</td><td class="num">13</td><td class="num">13</td><td>Nieuwe data</td></tr>
+        <tr><td>Mégane</td><td class="num">12.378</td><td class="num">12.400</td><td class="num">1.933</td><td class="num">1.933</td><td class="num">alle</td><td class="num">alle</td><td>Nieuwe data</td></tr>
+        <tr><td>Patrik</td><td class="num">1.070</td><td class="num">1.083</td><td class="num">1.072</td><td class="num">1.085</td><td class="num">16</td><td class="num">16</td><td>Nieuwe data</td></tr>
+        <tr><td>Pieter</td><td class="num">2.089</td><td class="num">2.091</td><td class="num">1.920</td><td class="num">1.921</td><td class="num">6</td><td class="num">6</td><td>Nieuwe data</td></tr>
+        <tr><td>Rafael</td><td class="num">12.979</td><td class="num">13.002</td><td class="num">588</td><td class="num">599</td><td class="num">alle</td><td class="num">alle</td><td>Nieuwe data</td></tr>
+        <tr><td><b>Robbe</b></td><td class="num">3.629</td><td class="num"><b>4.086</b></td><td class="num">2.255</td><td class="num">2.259</td><td class="num">alle</td><td class="num">alle</td><td><span class="code">B23</span> verbeterd: +457 projecten van Alexander Reynaert (typfout in de rol); ook BUM-pagina's</td></tr>
+        <tr><td>Samie</td><td class="num">4.452</td><td class="num">4.457</td><td class="num">3.843</td><td class="num">3.847</td><td class="num">26</td><td class="num">26</td><td>Nieuwe data</td></tr>
+        <tr><td>Stijn</td><td class="num">1.486</td><td class="num">1.486</td><td class="num">1.495</td><td class="num">1.495</td><td class="num">29</td><td class="num">29</td><td>Gelijk</td></tr>
+        <tr><td>Timon</td><td class="num">843</td><td class="num">843</td><td class="num">844</td><td class="num">844</td><td class="num">8</td><td class="num">8</td><td>Gelijk</td></tr>
+        <tr><td>Vincent L</td><td class="num">18.046</td><td class="num">18.075</td><td class="num">583</td><td class="num">586</td><td class="num">alle</td><td class="num">alle</td><td>Alle projecten (geen filter); ook BUM-pagina's</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sec-head" style="gap:10px">
+    <h3>Bevestigd door jullie (26/11)</h3>
+    <ul class="list">
+      <li><div class="row"><span class="chip ok">Verwerkt</span><strong>E-mailadressen en namen</strong></div><p>Alle 25 adressen nagekeken via het formulier <a href="https://claude.ai/artifact/7ZZQDPfDbmSddg2wv9rAMZ" target="_blank" rel="noopener">Toegang Projectstatus</a>; de volledige namen van Camille, Celine, Josefien, Mégane en Rafaël zijn aangevuld.</p></li>
+      <li><div class="row"><span class="chip ok">Verwerkt</span><strong>Niet meer actief: geen toegang</strong></div><p>Anke Mertens, Frederic Van Asten, Jef Driesen en Ludovic Baekeland. Ze blijven in de lijst ter documentatie, maar krijgen geen toegang meer.</p></li>
+      <li><div class="row"><span class="chip ok">Verwerkt</span><strong>Aangepaste rechten</strong></div><p>Dirk en Samie zien op de bonuspagina's ook de projecten van "Dirk en Samie". Doran ziet op de bonuspagina's enkel IPL DV (de vertaling van B24 vervalt daarmee). Vincent L ziet de BUM-pagina's niet meer. Alle andere rechten, ook de verbetering B23 bij Robbe, zijn bevestigd zoals ze waren.</p></li>
+    </ul>
+  </div>
+  <div class="sec-head" style="gap:10px">
+    <h3>Nog na te kijken</h3>
+    <ul class="list">
+      <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Tabellen zonder filter</strong></div><p>Tabellen zonder koppeling met de projecten (o.a. Calculatie, Visual Planning en planning) worden voor niemand gefilterd, zoals nu. Personen zonder Care-filter zien alle Care-tickets.</p></li>
+      <li><div class="row"><span class="chip busy">Aanvullen</span><strong>Wie ziet alles en wie ontbreekt</strong></div><p>Wie van de directie of het BI-team moet alles zien? Zijn er projectleiders die nog geen rol hebben, of personen die niet meer in de lijst horen?</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="rapport">
+  <div class="sec-head">
+    <span class="eyebrow">Rapport</span>
+    <h2>Hoe het rapport naar het nieuwe model verhuist</h2>
+    <p>Het rapport zelf (39 pagina's, 552 visuals, bladwijzers, thema en logo) wordt niet opnieuw gebouwd. We nemen het bestaande rapport over en koppelen het aan het nieuwe model. Omdat het nieuwe model de originele tabel- en kolomnamen gebruikt, blijven de meeste visuals ongewijzigd werken.</p>
+  </div>
+  <ol class="steps">
+    <li><div><h3>Kopie naast het huidige rapport</h3><p>Een ongewijzigde kopie van het rapport staat in de Git-repository van het project, gekoppeld aan het nieuwe model. Het huidige rapport blijft ongemoeid draaien, zodat beide naast elkaar vergeleken kunnen worden. De naam blijft "Projectstatus".</p></div></li>
+    <li><div><h3>Aanpassingen door de migratie</h3><p>Visuals op onderdelen die in het nieuwe model anders opgebouwd zijn: de projectie (Projectie v2 → projectie per dag), de measures met een vast jaartal (nu "vorig/huidig/volgend jaar", ook in de legende), Workload (tabel Projecten → ProjectenNAV met de workload-vlag) en de automatische datumhiërarchieën (jaar en maand worden nu aparte kolommen; de vaste kleuren per jaar blijven behouden).</p></div></li>
+    <li><div><h3>Herstel van wat al kapot was (B28)</h3><p>Op 27 pagina's verwezen filters en visuals naar velden die ook in het huidige model niet (meer) bestaan. Filters op zulke velden deden niets en zijn verwijderd, dus het gedrag van die pagina's verandert niet. Visuals met een duidelijke tegenhanger zijn hersteld (bv. JobKey → Key, Extra_Status_Hoofdproject → Extra Status Hoofdproject, StatusID → Status, Approver_ID → approverID, Verkopercode → Verkoper).</p></div></li>
+    <li><div><h3>Elke wijziging traceerbaar</h3><p>De kopie (stap 1) en de aanpassingen (stap 2 en 3) zijn aparte versies in Git: elke wijziging is per visual terug te vinden en terug te draaien. Een lijst per pagina staat in de repository (docs/rapport-wijzigingen.md): 97 aanpassingen op 27 pagina's.</p></div></li>
+    <li><div><h3>Controle pagina per pagina</h3><p>Samen met jullie lopen we de pagina's na naast het huidige rapport. Verschillen moeten verklaard worden door de beslissingen op deze pagina.</p></div></li>
+  </ol>
+  <div class="sec-head" style="gap:10px">
+    <h3>Nog na te kijken in het rapport</h3>
+    <ul class="list">
+      <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Goed te keuren Facturen</strong></div><p>De tabel op deze pagina gebruikt velden die niet bestaan in de goedkeuringsposten (bedrag, project, leverancier, vervaldatum factuur/contantkorting). Welke gegevens horen hier? Wellicht moet de bron uitgebreid worden met de facturen zelf (B22).</p></li>
+      <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Verwijderde filters</strong></div><p>O.a. op "Verwachte kosten", "Terugkerende klanten", "Inkoopstatus" en "Klantnaam": deze filters verwezen naar velden die niet bestonden en filterden dus niets. Moet er op die pagina's toch iets gefilterd worden?</p></li>
+      <li><div class="row"><span class="chip todo">Opvolgen</span><strong>Bladwijzers</strong></div><p>Bladwijzers zijn niet aangepast. Ze verwijzen soms nog naar oude velden; Power BI negeert die. Bij de controle van de pagina's kijken we of elke bladwijzer nog het juiste toont.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Aannames</span>
+    <h2>Bewust nagebouwd zoals het origineel</h2>
+    <p>Op deze punten gedraagt het origineel zich opvallend, maar we hebben het zo overgenomen omdat er geen beslissing over genomen is. Ze staan als commentaar in de notebooks.</p>
+  </div>
+  <div class="cols">
+    <ul class="list">
+      <li><h3>Spreiding van de projectie</h3><p>Over kalenderdagen, weekends en verlof inbegrepen (beslissing D2).</p></li>
+      <li><h3>Extra EPL met factor</h3><p>De halveringsfactor voor één projectleider wordt bij Extra EPL twee keer toegepast. Speelt alleen voor projecten afgesloten vóór 1/9/2024.</p></li>
+      <li><h3>Openstaand saldo klant</h3><p>Toont het saldo van de hele klant, herhaald op elk project van die klant (ook deelprojecten), zonder de posten van deelprojecten.</p></li>
+      <li><h3>Penaliteit facturatie</h3><p>De voorwaarde in de formule is altijd waar; leeftijd en penaliteit tellen ook voor afgesloten posten.</p></li>
+    </ul>
+    <ul class="list">
+      <li><h3>Doorlooptijd vorderingsstaten</h3><p>Aantal weekgrenzen (week vanaf zondag), niet het aantal dagen gedeeld door 7.</p></li>
+      <li><h3>Planning per dag</h3><p>De startdag van een taak telt alleen mee als de taak om middernacht begint (gedrag van het origineel, mogelijke fout B21).</p></li>
+      <li><h3>Decimale komma</h3><p>Marges in BC staan als tekst met een decimale komma ("38,75") en worden zo gelezen.</p></li>
+      <li><h3>"Vandaag"</h3><p>Kolommen die met de datum van vandaag rekenen, gebruiken de dag waarop de pipeline draait, net zoals het origineel bij een refresh.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Voorstel voor later</span>
+    <h2>Business Central via bc2adls in plaats van API's en OData</h2>
+    <p class="lead">Vandaag haalt Fabric bij elke run alle gegevens opnieuw op uit Business Central, via ± 24 eigen API's (cmfrtAPI…, cmfrtWDS…) en één OData-webservice (PBI_Users). Met bc2adls, een open-source extensie van GitHub, schrijft Business Central zelf alleen de wijzigingen weg naar Fabric. Dat is sneller en goedkoper, maar het is een apart project.</p>
+  </div>
+  <ul class="list cols">
+    <li><strong>Hoe het werkt</strong><p>In Business Central wordt een extensie geïnstalleerd waarin je kiest welke tabellen en velden meegaan. Een taak in de wachtrij van Business Central schrijft op vaste tijdstippen de gewijzigde en verwijderde records als bestanden naar OneLake. Een notebook voegt die samen tot de bronze-tabellen.</p></li>
+    <li><strong>Waarom</strong><p>De ophaling uit Business Central is de traagste stap (± 16 min per run) en de op één na grootste verbruiker van de capaciteit. Na een eerste volledige lading gaan alleen wijzigingen over: enkele minuten in plaats van een kwartier. Geen time-outs of beperkingen van de API's meer, geen verbindingen die vervallen. OData-webservices worden door Microsoft afgebouwd; bij ons gaat dat alleen over PBI_Users.</p></li>
+    <li><strong>Wat er verandert</strong><p>Alleen bronze en silver. Gold, het model, de beveiliging en het rapport blijven ongewijzigd: daarvoor dient de opbouw in lagen. De silver-notebooks van Business Central moeten wel opnieuw gekoppeld worden, omdat de ruwe tabellen andere veldnamen hebben dan de API's.</p></li>
+  </ul>
+  <div class="sec-head" style="margin-top:12px"><h3>Bedenkingen</h3></div>
+  <ul class="list cols">
+    <li><strong>Logica in de eigen API's</strong><p>De cmfrt-API's zijn door de partner gebouwd en kunnen tabellen combineren of velden berekenen. Om dat in silver na te bouwen, hebben we hun definitie (AL-broncode) nodig van de partner.</p></li>
+    <li><strong>Berekende velden (FlowFields)</strong><p>bc2adls exporteert alleen velden die in de tabel bewaard worden. Berekende velden, zoals het resterend bedrag van een klantenpost, moeten in silver opnieuw berekend worden uit de detailtabellen.</p></li>
+    <li><strong>Open-source</strong><p>Geen officiële ondersteuning van Microsoft; de extensie wordt door de community onderhouden. Na grote updates van Business Central moet de werking nagekeken worden.</p></li>
+    <li><strong>Rechten en beheer</strong><p>Business Central krijgt schrijfrechten op de werkruimte (via een app-registratie). De extensie wordt per bedrijf ingesteld en vraagt beheerrechten op Business Central (klant of partner).</p></li>
+    <li><strong>Pauze van de capaciteit</strong><p>Een gepauzeerde capaciteit aanvaardt geen bestanden. De export moet dus lopen wanneer de capaciteit aan staat (zie Verbruik van de capaciteit).</p></li>
+    <li><strong>Dubbel werk vermijden</strong><p>De andere werkruimte haalt ook gegevens uit Business Central. Als daar al een export bestaat (bv. bc2adls), kunnen beide werkruimtes die delen in plaats van twee keer op te halen.</p></li>
+  </ul>
+  <div class="sec-head" style="margin-top:12px"><h3>Inschatting van de migratietijd</h3><p class="note">Ruwe inschatting voor ± 25 tabellen; hangt vooral af van hoeveel logica in de eigen API's zit.</p></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Stap</th><th>Wie</th><th>Tijd</th><th>Inhoud</th></tr></thead>
+      <tbody>
+        <tr><td>1. Voorbereiding</td><td>Klant / partner, Lytix</td><td>0,5 – 1 dag</td><td>Extensie installeren, tabellen en velden kiezen, toegang tot de werkruimte, definitie van de cmfrt-API's bezorgen.</td></tr>
+        <tr><td>2. Bronze</td><td>Lytix</td><td>1 – 1,5 dag</td><td>Eerste volledige lading, notebook dat de wijzigingen samenvoegt, opnemen in de pipeline.</td></tr>
+        <tr><td>3. Silver opnieuw koppelen</td><td>Lytix</td><td>3 – 5 dagen</td><td>± 24 entiteiten van API-velden naar tabelvelden, berekende velden en logica van de API's nabouwen.</td></tr>
+        <tr><td>4. Vergelijken</td><td>Lytix</td><td>2 – 3 dagen</td><td>Elke silver-tabel vergelijken met de huidige versie, zoals bij de migratie; verschillen verklaren.</td></tr>
+        <tr><td>5. Parallel draaien en overschakelen</td><td>Lytix, klant</td><td>1 dag + 1 week parallel</td><td>Beide ophalingen een week naast elkaar, daarna de dataflows uitzetten.</td></tr>
+        <tr><td><strong>Totaal</strong></td><td></td><td><strong>± 8 – 12 werkdagen</strong></td><td>Doorlooptijd ± 3 à 4 weken, inclusief de parallelle week.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Advies.</strong> Pas starten na de ingebruikname van het gemigreerde rapport, zodat niet twee dingen tegelijk getest worden. Is PBI_Users eerder dan dat getroffen door het afbouwen van OData, dan vervangen we alleen die ene bron door een API-pagina; dat is een kleine aanpassing. Na te vragen bij de klant: welke aankondiging van Microsoft bedoeld wordt en tegen wanneer.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Na te kijken</span>
+    <h2>Open punten</h2>
+  </div>
+  <div class="cols">
+    <div class="sec-head" style="gap:10px">
+      <h3>Voor de business</h3>
+      <ul class="list">
+        <li><div class="row"><span class="chip warn">Beslissing</span><strong>Extra EPL met dubbele factor</strong></div><p>Is de dubbele toepassing van de factor bedoeld?</p></li>
+        <li><div class="row"><span class="chip warn">Beslissing</span><strong>Startdag in de planning (B21)</strong></div><p>Moet de startdag van een taak altijd meetellen?</p></li>
+        <li><div class="row"><span class="chip warn">Beslissing</span><strong>Achterstallige projecten</strong></div><p>Hoe tonen we de piek van projecten met een verstreken einddatum op het dashboard?</p></li>
+        <li><div class="row"><span class="chip busy">Data in BC</span><strong>7 projecten vallen uit de projectie</strong></div><p>Hun einddatum ligt vóór een toekomstige startdatum.</p></li>
+        <li><div class="row"><span class="chip busy">Data in BC</span><strong>Resources opkuisen</strong></div><p>6 resources zonder naam en één resource die dubbel voorkomt.</p></li>
+        <li><div class="row"><span class="chip busy">Data in BC</span><strong>69 projecten met dubbele rol</strong></div><p>Niet aangeduid als deelproject, maar verwijzen wel naar een ander hoofdproject.</p></li>
+        <li><div class="row"><span class="chip busy">Data in BC</span><strong>Datum CA in 1899</strong></div><p>Eén project heeft een onwaarschijnlijke datum commercieel afgesloten. In het nieuwe model wordt die datum leeg (B27); beter is ze in BC te corrigeren.</p></li>
+        <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Klantenposten zonder afsluitdatum</strong></div><p>33.806 klantenposten hebben in BC als afsluitdatum 01/01/0001. In het nieuwe model is die datum leeg (B27), waardoor "Open Facturen" ze als open meetelt. Graag bevestigen dat dat de bedoeling is.</p></li>
+        <li><div class="row"><span class="chip busy">Data in Excel</span><strong>Feestdagen 2027</strong></div><p>De feestdagenlijst in het Excel-bestand met levertermijnen bevat 1 en 2 april 2027, maar niet paasmaandag 29 maart 2027. Dat beïnvloedt de leverdatums rond Pasen.</p></li>
+        <li><div class="row"><span class="chip busy">Na te kijken</span><strong>Open goedkeuringsposten</strong></div><p>Alle 143 open goedkeuringsposten staan nu op "vervallen". Bevestigen of de vervaldatum van de goedkeuringspost de juiste datum is (zie B22).</p></li>
+      </ul>
+    </div>
+    <div class="sec-head" style="gap:10px">
+      <h3>Technisch</h3>
+      <ul class="list">
+        <li><div class="row"><span class="chip ok">Opgelost</span><strong>Visual Planning-export</strong></div><p>De export gaf tijdelijk een time-out bij de server van Visual Planning. Sinds 26/11 werkt ze weer: 13.862 planningsregels staan opnieuw in bronze, met dezelfde kolommen als voorheen. Silver en gold volgen bij de volgende run.</p></li>
+        <li><div class="row"><span class="chip todo">Model</span><strong>Measures met vaste jaartallen (B20)</strong></div><p>Projectie 2024–2027, Totaal kosten 2024–2026, Gemiddelde vorig/huidig jaar worden relatief ten opzichte van vandaag.</p></li>
+        <li><div class="row"><span class="chip todo">Rapport</span><strong>Kapotte velden in het huidige rapport</strong></div><p>Terugkerende klanten (B11), Verkopercode op Nacalculatie (B7), Open goedkeuringsposten (B22), BetaaldeBonus.</p></li>
+        <li><div class="row"><span class="chip todo">Beheer</span><strong>Planning en capaciteit</strong></div><p>De hoofdpipeline heeft nog geen planning: bepalen welke frequentie nodig is (dagelijks of vaker) en die instellen, en de eigen planning van de dataflows uitzetten. Herhaalpogingen en de vernieuwing van het model zitten intussen in de pipeline. De F4-capaciteit wordt gedeeld met een andere werkruimte.</p></li>
+        <li><div class="row"><span class="chip todo">Beslissing</span><strong>Pauze van de capaciteit</strong></div><p>Gemeten op 30/11: F4 volstaat ruim (± 31% gemiddeld, piek 29% tijdens een run, geen vertraging). De capaciteit wordt wel elke avond en in het weekend gepauzeerd; daardoor is het rapport dan niet bereikbaar en kan de pipeline pas na ± 8:15 lopen. Kiezen tussen optie A (pauze behouden, vroeger starten) en optie B (altijd aan, met reservering); zie Verbruik van de capaciteit.</p></li>
+        <li><div class="row"><span class="chip ok">Opgelost</span><strong>Visual Planning (CSV) via notebook</strong></div><p>De eerste volledige run liep op 27/11 vast op de dataflow voor de CSV-export van Visual Planning: de verbinding had haar aanmelding verloren. Die dataflow is vervangen door een notebook dat de export rechtstreeks ophaalt, zoals al gebeurde voor de Excel-export. Er is daardoor geen verbinding meer die kan vervallen. De tabel en de inhoud blijven dezelfde.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Planning</span>
+    <h2>Volgende stappen</h2>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Onderdeel</th><th>Status</th><th>Wie</th><th>Toelichting</th></tr></thead>
+      <tbody>
+        <tr><td>Bronze, silver, gold</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Gebouwd en gecontroleerd tegen het huidige rapport.</td></tr>
+        <tr><td>Semantisch model</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Direct Lake, originele namen, measures; 2019–2025 identiek.</td></tr>
+        <tr><td>Rapport gekoppeld</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Opent zonder foutmeldingen; 97 aanpassingen gedocumenteerd.</td></tr>
+        <tr><td>Rechten per gebruiker</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Door jullie bevestigd op 26/11.</td></tr>
+        <tr><td>Pipeline: herhaalpogingen en vernieuwing van het model</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Getest in de volledige run van 27/11.</td></tr>
+        <tr><td>Toegang instellen (vast account, groep)</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>27/11: app-registratie app-fabric-projectstatus en groep SG_projectstatus_gebruikers aangemaakt. Vervaldatum van het client secret opvolgen.</td></tr>
+        <tr><td>Toegang koppelen en rol testen</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>27/11: het model leest met de app (single sign-on uit), lh_gold is met de app gedeeld (alleen leesrecht), de groep zit in de rol Gebruiker. Getest met nb_test_rls op 30/11: alle 21 actieve gebruikers zien precies hun projecten, bonusprojecten, Care-tickets en BUM-pagina's; de 4 inactieve personen hebben geen toegang (25 van 25 in orde). Eén e-mailadres bevatte een typfout; dat is verbeterd.</td></tr>
+        <tr><td>Volledige run van begin tot eind</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>27/11: 50 min 21 s, alles geslaagd (zie Doorlooptijd).</td></tr>
+        <tr><td>Gold in één sessie (nb_run_gold)</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Gold van 25 naar 8,5 min; hele run 37 min 27 s (27/11) en 34 min 7 s (30/11).</td></tr>
+        <tr><td>Teams-melding bij een fout</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Ingesteld en getest op 27/11 (testbericht ontvangen). Bij de overgang naar productie de regel onder een account van Woodstoxx zetten.</td></tr>
+        <tr><td>Cijfers per pagina vergelijken</td><td><span class="chip todo">Gepland</span></td><td>Lytix + jullie</td><td>Checklist per pagina naast het huidige rapport, inclusief de bladwijzers.</td></tr>
+        <tr><td>Open vragen beantwoorden</td><td><span class="chip todo">Gepland</span></td><td>Jullie</td><td>Zie "Na te kijken" en "Rapport": o.a. Goed te keuren Facturen, factor Extra EPL, feestdagen 2027, datakwaliteit in BC.</td></tr>
+        <tr><td>Verbruik van CU en opslag per werkruimte</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>30/11: ± 31% van F4, opslag 29,6 GB, geen vertraging. De capaciteit wordt 's nachts en in het weekend gepauzeerd.</td></tr>
+        <tr><td>Business Central via bc2adls (voorstel)</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx, Lytix</td><td>Na de ingebruikname; ± 8 – 12 werkdagen. Zie Business Central via bc2adls.</td></tr>
+        <tr><td>Wekelijks tabelonderhoud (OPTIMIZE en VACUUM)</td><td><span class="chip todo">Gepland</span></td><td>Lytix</td><td>Houdt de opslag op peil en de tabellen snel; zie Opslag: historiek van tabellen.</td></tr>
+        <tr><td>Keuze: pauze behouden of altijd aan</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx</td><td>Bepaalt het uur van de pipeline en of het rapport buiten de kantooruren bereikbaar is.</td></tr>
+        <tr><td>Frequentie en planning van de pipeline</td><td><span class="chip todo">Beslissing</span></td><td>Jullie</td><td>Dagelijks 's nachts of vaker; daarna instellen.</td></tr>
+        <tr><td>Opruimen en technische documentatie</td><td><span class="chip todo">Gepland</span></td><td>Lytix</td><td>Testnotebooks opruimen, README in de repository.</td></tr>
+        <tr><td>Naar productie</td><td><span class="chip todo">Gepland</span></td><td>Lytix + jullie</td><td>Productiewerkruimte en deployment pipeline, verspreiding via een app, periode waarin oud en nieuw naast elkaar draaien, daarna het oude rapport en de Excel-bronnen uitschakelen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
