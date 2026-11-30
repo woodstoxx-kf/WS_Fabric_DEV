@@ -25,3 +25,9 @@ Kortere titels van de kerncijfers; keuzelijsten jaar en maand commercieel afgesl
 boven de twee tabellen (die elk de halve breedte krijgen, geen schuifbalk meer); labels van de inkooporderkaarten
 (Aantal orders, Openstaand bedrag); kortere uitleg in de kop; keuzelijst Jaar - Begindatum hoger.
 Gegevenslabels in 'Omzet per maand' en 'Projectie plaatsing' uitgezet (overlappende bedragen); waarden via tooltip.
+
+## Labels huidig jaar (30/11)
+In 'Omzet per maand' en 'Projectie plaatsing' alleen labels op de staven van het huidige jaar en op de lijn
+'Projectie + … huidig jaar' (omzet in miljoen met 1 decimaal, dagen zonder decimalen). De jaren 2024 en 2025 en de
+andere lijnen zijn per reeks uitgezet. Aandachtspunt: bij een nieuw jaar (2027) het vorige jaar (2026) aan de lijst
+met uitgezette jaren toevoegen. Tooltip toont Maand en Jaar in plaats van MonthNameLong en Year.
