@@ -228,8 +228,10 @@ table ProjectenNAV
 		lineageTag: e581c021-1283-554f-b467-bc96ce75ab63
 		sourceColumn: gepasseerde_dagen
 
+	/// 30/11: in het origineel een geheel getal (int64); gold levert een kommagetal, dus als geheel getal weergeven
 	column 'Resterende dagen2'
 		dataType: double
+		formatString: 0
 		summarizeBy: sum
 		lineageTag: 317da15f-c3a8-53ca-a099-808a5abd3450
 		sourceColumn: resterende_dagen2
