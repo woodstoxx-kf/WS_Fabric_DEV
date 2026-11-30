@@ -216,7 +216,7 @@
                                     "Source": "b"
                                   }
                                 },
-                                "Property": "Datum CA Hoofdproject"
+                                "Property": "jaar_ca_hoofdproject"
                               }
                             },
                             "Right": {
@@ -236,7 +236,7 @@
                           "Entity": "Bonusprojecten"
                         }
                       },
-                      "Property": "Datum CA Hoofdproject"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   },
                   "howCreated": 0

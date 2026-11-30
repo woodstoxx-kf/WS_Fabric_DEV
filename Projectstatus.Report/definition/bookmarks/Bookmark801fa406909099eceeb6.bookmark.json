@@ -736,7 +736,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "0L"
+                                    "Value": "false"
                                   }
                                 }
                               ]
@@ -3682,7 +3682,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "0L"
+                                    "Value": "false"
                                   }
                                 }
                               ]

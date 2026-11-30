@@ -554,7 +554,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "1L"
+                          "Value": "true"
                         }
                       }
                     ]

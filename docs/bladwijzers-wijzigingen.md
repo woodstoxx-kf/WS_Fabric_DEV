@@ -1607,3 +1607,79 @@ Een bewaarde selectie op een vast jaartal blijft dat jaartal.
 ### zBankwaarborgen
 - Klanten[Custom_Field_5]
 
+
+## Herstel 30/11/2026: filterwaarde past niet bij het type van de kolom
+
+Fabric toonde 'Can't display this visual' (Broken_Filters). Deze filters stonden zo ook in het origineel:
+- ja/nee-kolommen met 0/1: vervangen door false/true (zelfde betekenis).
+- Status Hoofdproject en Document Type (tekst) met een getal: het getal als tekst geschreven. Er is geen
+  waarde '3' of '4', dus de filter sluit niets uit; zo werkte hij ook in het origineel (aanname).
+- Datum CA Hoofdproject >= 2020: onvolledig omgezet van de automatische datumtabel; nu jaar_ca_hoofdproject >= 2020.
+
+### bladwijzer Bonus RN - Calculator
+- Bonusprojecten[Datum CA Hoofdproject] >= 2020 -> Bonusprojecten[jaar_ca_hoofdproject] >= 2020
+
+### bladwijzer Bonus RN - EPL
+- Bonusprojecten[Datum CA Hoofdproject] >= 2020 -> Bonusprojecten[jaar_ca_hoofdproject] >= 2020
+
+### bladwijzer Dashboard Doran BW
+- ProjectenNAV[Deelproject]: 0 -> false
+
+### bladwijzer Dashboard Wolf
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- ProjectenNAV[Datum CA Hoofdproject] >= 2020 -> ProjectenNAV[jaar_ca_hoofdproject] >= 2020
+- ProjectenNAV[Deelproject]: 0 -> false
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+
+### bladwijzer Floorz
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- Klantenposten[Open]: 1 -> true
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+
+### bladwijzer Floorz - JA
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- Klantenposten[Open]: 1 -> true
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+
+### bladwijzer Floorz - JVL
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- Klantenposten[Open]: 1 -> true
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+
+### bladwijzer Floorz - PW
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- Klantenposten[Open]: 1 -> true
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+
+### bladwijzer Floorz - SB
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- Klantenposten[Open]: 1 -> true
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+
+### bladwijzer Floorz - SV
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- Klantenposten[Open]: 1 -> true
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+
+### bladwijzer Openstaande inkooporders CA
+- AankoopPosten[Document Type]: getal 1 -> tekst '1'
+
+### bladwijzer zBankwaarborgen
+- ProjectenNAV[Deelproject]: 0 -> false
+
+### pagina ReportSection3ea3d6a0dda6e6368516
+- Bonusprojecten[Datum CA Hoofdproject] >= 2020 -> Bonusprojecten[jaar_ca_hoofdproject] >= 2020
+
+### pagina ReportSection654e407b6545a50ac350
+- ProjectenNAV[Status Hoofdproject]: getal 4 -> tekst '4'
+- ProjectenNAV[Status Hoofdproject]: getal 3 -> tekst '3'
+- AankoopPosten[Volledig ontvangen]: 0 -> false
+- Klantenposten[Open]: 1 -> true
+

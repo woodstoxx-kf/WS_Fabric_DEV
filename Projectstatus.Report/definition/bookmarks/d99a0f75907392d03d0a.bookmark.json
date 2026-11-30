@@ -712,14 +712,14 @@
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "4L"
+                                        "Value": "'4'"
                                       }
                                     }
                                   ],
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "3L"
+                                        "Value": "'3'"
                                       }
                                     }
                                   ]
@@ -927,14 +927,14 @@
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "4L"
+                                        "Value": "'4'"
                                       }
                                     }
                                   ],
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "3L"
+                                        "Value": "'3'"
                                       }
                                     }
                                   ]
@@ -1406,7 +1406,7 @@
                                     "Source": "p"
                                   }
                                 },
-                                "Property": "Datum CA Hoofdproject"
+                                "Property": "jaar_ca_hoofdproject"
                               }
                             },
                             "Right": {
@@ -1684,14 +1684,14 @@
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "4L"
+                                        "Value": "'4'"
                                       }
                                     }
                                   ],
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "3L"
+                                        "Value": "'3'"
                                       }
                                     }
                                   ]
@@ -1747,7 +1747,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "0L"
+                                    "Value": "false"
                                   }
                                 }
                               ]
@@ -2997,7 +2997,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "0L"
+                                    "Value": "false"
                                   }
                                 }
                               ]
@@ -3738,7 +3738,7 @@
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "4L"
+                                        "Value": "'4'"
                                       }
                                     }
                                   ]
@@ -4014,7 +4014,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "0L"
+                                    "Value": "false"
                                   }
                                 }
                               ]
@@ -4378,7 +4378,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "0L"
+                                    "Value": "false"
                                   }
                                 }
                               ]
