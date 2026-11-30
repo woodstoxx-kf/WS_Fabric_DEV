@@ -1,0 +1,289 @@
+<title>Definities voor Copilot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: invulformulier voor de klant, rustig, zelfde familie als de statuspagina
+   IDEA een woordenboek van het rapport dat de klant zelf aanvult: per veld een voorstel, nakijken, goedkeuren
+   PICTURE de voortgang bovenaan (hoeveel velden en begrippen klaar) en daaronder de kaarten per groep
+   COLOUR lichtgrijze grond, inkt, Woodstoxx-groen voor klaar, amber voor twijfel
+   TYPE Manrope (titels) + Inter (tekst)
+   LAYOUT titel, uitleg en voortgang; tabs voor velden / begrippen / vragen / algemeen; kaarten in één kolom met velden naast elkaar op breed scherm */
+:root{--bg:#f6f7f6;--surface:#fff;--fg:#1b2420;--muted:#5a6762;--line:#dde3df;--accent:#1f6b57;--accent-soft:#e3efea;--amber:#9a6a12;--amber-soft:#f7eed9;--warn:#a5402d;--warn-soft:#f8e6e1;--field:#fbfcfb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;--amber:#e2b45c;--amber-soft:#33291a;--warn:#f0937e;--warn-soft:#3a221d;--field:#151b18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;--amber:#e2b45c;--amber-soft:#33291a;--warn:#f0937e;--warn-soft:#3a221d;--field:#151b18;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 "Inter","Segoe UI",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:36px 72px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:"Manrope","Segoe UI",system-ui,sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,40px);font-weight:800}
+h2{font-size:22px;font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:70ch}
+.lead{font-size:17px;color:var(--muted);margin-top:12px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--muted)}
+.how b{display:block;color:var(--fg);font-size:15px;margin-bottom:2px}
+.prog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:16px;align-items:center}
+.prog .n{font-family:"Manrope",sans-serif;font-weight:800;font-size:24px;white-space:nowrap}
+.prog .n small{font-size:14px;color:var(--muted);font-weight:600}
+.prog .l{font-size:13px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--accent);width:0}
+.save{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}
+.save.busy{background:var(--amber-soft);color:var(--amber)}.save.warn{background:var(--warn-soft);color:var(--warn)}
+.banner{display:none;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2;padding-top:8px}
+.tabs button{font:600 14px "Inter",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:38px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs .flt{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.tabs select{font:14px "Inter",sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.grp{display:flex;flex-direction:column;gap:12px}
+.grp>h2{margin-top:10px}
+.grp>p{color:var(--muted);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card.s-klaar{border-left-color:var(--accent)}.card.s-twijfel{border-left-color:var(--amber)}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.top h3{margin-right:4px}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--bg);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.where{font-size:13px;color:var(--muted)}
+.calc{font-size:14px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px}
+.calc b{color:var(--fg);font-weight:600}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;background:var(--accent-soft);border-radius:8px;padding:8px 10px}
+.prop span{flex:1}
+.prop button,.btn{font:600 13px "Inter",sans-serif;border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap;min-height:34px}
+.btn.pri{background:var(--accent);color:#fff}
+.fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.fields.three{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+textarea,input[type=text],select.in{font:16px/1.45 "Inter",sans-serif;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:64px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.empty{color:var(--muted);font-size:15px;padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.foot{font-size:13px;color:var(--muted)}
+.uitleg{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.uitleg dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px 18px;margin:0}
+.uitleg dt{font-weight:700;font-size:15px}
+.uitleg dd{margin:0;font-size:15px;color:var(--muted)}
+.uitleg dd b{color:var(--fg)}
+.lytix{display:none;border:1px solid var(--amber);background:var(--amber-soft);border-radius:8px;padding:8px 10px;font-size:14.5px}
+.lytix.on{display:block}
+.lytix b{color:var(--amber)}
+.hint{font-weight:400;font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.uitleg dl{grid-template-columns:minmax(0,1fr)}.uitleg dd{margin-bottom:6px}}
+@media (max-width:760px){.how{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:repeat(2,minmax(0,1fr))}.fields,.fields.three{grid-template-columns:minmax(0,1fr)}.tabs .flt{margin-left:0}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Definities voor Copilot</h1>
+  <p class="lead">Copilot beantwoordt vragen over Projectstatus op basis van wat er in het model staat. Hoe beter elk veld en elk begrip omschreven is, hoe betere antwoorden. Wij hebben per veld een voorstel gemaakt op basis van de formule; jullie kennen de betekenis. Kijk na, pas aan, en zet op klaar.</p>
+</header>
+
+<div class="how">
+  <div><b>1. Velden</b>De ± 50 belangrijkste velden en berekeningen uit Dashboard, Status / Project en de meest gebruikte lijsten. Neem het voorstel over of schrijf een betere omschrijving.</div>
+  <div><b>2. Begrippen</b>Afkortingen en vaktermen die in de vragen van gebruikers zullen opduiken: EPL, CA, ONO, bestelbon, … Vul de betekenis aan.</div>
+  <div><b>3. Vragen en algemeen</b>Vragen die gebruikers vaak stellen, met waar het antwoord staat, en wat Copilot in het algemeen over Woodstoxx moet weten.</div>
+</div>
+
+<details class="uitleg" open>
+  <summary><h2 style="display:inline">Wat vul je in, en waarom?</h2></summary>
+  <p>Copilot kent Woodstoxx niet. Het ziet alleen de namen van tabellen en velden en de tekst die wij erbij zetten. Als een gebruiker vraagt "welke projecten liggen over budget?", kiest Copilot het veld waarvan de omschrijving het best bij die vraag past. Zonder omschrijving raadt het op basis van de naam, en namen als "Marge PL", "Marge Sales" en "huidige marge" lijken voor Copilot sterk op elkaar.</p>
+  <dl>
+    <dt>Voorstel en "Overnemen"</dt><dd>Ons voorstel, afgeleid uit de formule. Klopt het, klik dan op <b>Overnemen</b> en pas waar nodig aan. Het voorstel zelf wordt niet gebruikt; alleen wat in "Omschrijving voor Copilot" staat.</dd>
+    <dt>Omschrijving voor Copilot</dt><dd>De belangrijkste tekst. <b>Wat betekent het veld voor jullie, in welke eenheid (euro, uren, dagen, procent), en wanneer gebruik je het?</b> Schrijf zoals je het aan een nieuwe collega zou uitleggen. Vermeld ook verwarring die je wil vermijden, bv. "dit is de marge volgens de projectleider, niet die van de offerte". Eén tot drie zinnen volstaat.</dd>
+    <dt>Andere woorden die gebruikers gebruiken</dt><dd>Hoe mensen er in een vraag naar verwijzen: bv. bij Omzet "verkoop, facturatie, gefactureerd". Zo herkent Copilot de vraag ook als die andere woorden gebruikt. Gescheiden door komma's; mag leeg blijven.</dd>
+    <dt>Copilot gebruiken?</dt><dd><b>Ja</b>: Copilot mag dit veld gebruiken om vragen te beantwoorden. <b>Nee, verbergen</b>: Copilot ziet het veld niet, zodat het niet per ongeluk een verkeerd of intern veld kiest (bv. een hulpveld of een dubbele versie van hetzelfde cijfer). Het rapport zelf blijft werken. <b>Weet niet</b>: wij beslissen, en vragen het na als we twijfelen.</dd>
+    <dt>Status</dt><dd><b>Klaar</b> als de omschrijving goed is; <b>Twijfel, bespreken</b> als je het niet zeker weet of het met iemand anders wil afstemmen. De teller bovenaan toont hoeveel er klaar zijn; met "Toon" filter je op wat nog te doen is.</dd>
+    <dt>Reactie van Lytix</dt><dd>Een geel vak bij een veld of begrip: onze reactie op wat jullie invulden, bv. een bevestiging of een vraag. Alleen om te lezen; antwoorden kan in "Vraag of opmerking". Met "Toon: met reactie van Lytix" zie je ze allemaal.</dd>
+    <dt>Vraag of opmerking</dt><dd>Voor ons, niet voor Copilot. Noteer twijfels, uitzonderingen of iets wat niet klopt (bv. "dit cijfer is altijd te hoog bij herstellingen" of "dit veld gebruikt niemand meer"). Wij lezen het en komen erop terug.</dd>
+  </dl>
+  <p class="hint" style="font-size:14px">Je hoeft niet alles in één keer te doen: alles wordt automatisch bewaard, en anderen met toegang zien jullie aanvullingen meteen. Begin gerust met de velden die jullie het vaakst gebruiken.</p>
+</details>
+
+<div class="prog">
+  <div><div class="n" id="pV">0 <small>/ 0</small></div><div class="l">velden klaar</div><div class="meter"><i id="mV"></i></div></div>
+  <div><div class="n" id="pB">0 <small>/ 0</small></div><div class="l">begrippen klaar</div><div class="meter"><i id="mB"></i></div></div>
+  <div><div class="n" id="pQ">0</div><div class="l">vragen toegevoegd</div><div class="l" id="pR" style="color:var(--amber);font-weight:600;margin-top:4px"></div></div>
+  <span class="save" id="save">Laden…</span>
+</div>
+<div class="banner" id="banner">Wijzigingen worden alleen in deze browser bewaard en zijn niet zichtbaar voor anderen. Vraag een link met recht om te bewerken.</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="velden">Velden</button>
+  <button role="tab" aria-selected="false" data-t="begrippen">Begrippen</button>
+  <button role="tab" aria-selected="false" data-t="vragen">Vragen</button>
+  <button role="tab" aria-selected="false" data-t="algemeen">Algemeen</button>
+  <span class="flt"><label for="fStatus">Toon</label><select id="fStatus"><option value="">alles</option><option value="open">nog te doen</option><option value="twijfel">twijfel</option><option value="klaar">klaar</option><option value="reactie">met reactie van Lytix</option></select></span>
+</nav>
+
+<main id="main"></main>
+
+<p class="foot">Alles wordt automatisch bewaard. Lytix neemt de goedgekeurde omschrijvingen over in het model en in de instellingen voor Copilot. Velden waarbij "Copilot gebruiken" op nee staat, worden voor Copilot verborgen.</p>
+</div>
+
+<script>
+{
+const V=[
+ {g:"Projecten",id:"projectnummer",t:"ProjectenNAV",n:"Projectnummer",s:"kolom",w:"Dashboard, Status / Project, lijsten",c:"Nummer van het project uit Business Central.",p:"Nummer van het project in Business Central. Een hoofdproject kan deelprojecten hebben; elk deelproject heeft een eigen nummer."},
+ {g:"Projecten",id:"hoofdproject",t:"ProjectenNAV",n:"Hoofdproject",s:"kolom",w:"Dashboard, Status / Project",c:"Nummer van het hoofdproject; bij een hoofdproject het eigen nummer.",p:"Nummer van het hoofdproject waartoe dit project behoort. Uren en marges per hoofdproject staan alleen op de rij van het hoofdproject zelf, zodat ze niet dubbel geteld worden."},
+ {g:"Projecten",id:"omschrijving",t:"ProjectenNAV",n:"Omschrijving",s:"kolom",w:"Status / Project, lijsten",c:"Omschrijving uit Business Central.",p:"Korte omschrijving van het project, meestal soort werk, gemeente en naam van de werf."},
+ {g:"Projecten",id:"klant",t:"ProjectenNAV",n:"Klant",s:"kolom",w:"Status / Project",c:"Naam van de klant van het project.",p:"Naam van de klant (opdrachtgever) van het project."},
+ {g:"Projecten",id:"klantgroep",t:"ProjectenNAV",n:"Klantgroep",s:"kolom",w:"Status / Project",c:"Groep waartoe de klant behoort.",p:"Indeling van de klant in een groep (bv. particulier, aannemer, …)."},
+ {g:"Projecten",id:"epl",t:"ProjectenNAV",n:"EPL",s:"kolom",w:"Dashboard, lijsten, beveiliging",c:"Naam van de EPL van het project.",p:"Externe projectleider: de projectleider die het project op de werf en bij de klant opvolgt. Gebruikers zien standaard de projecten waar zij EPL of IPL zijn."},
+ {g:"Projecten",id:"ipl",t:"ProjectenNAV",n:"IPL",s:"kolom",w:"Lijsten, beveiliging",c:"Naam of code van de IPL van het project.",p:"Interne projectleider: de projectleider die het project intern opvolgt (bestellingen, planning, facturatie)."},
+ {g:"Projecten",id:"status",t:"ProjectenNAV",n:"Status",s:"kolom",w:"Status / Project",c:"Genummerde status: 1. Prijsaanvraag, 2. Offerte, 3. Order, … , 5. Verloren.",p:"Fase van het project: 1. Prijsaanvraag, 2. Offerte, 3. Order, Afgesloten of 5. Verloren. Projecten met extra status 12-VERLOREN krijgen 5. Verloren."},
+ {g:"Projecten",id:"statush",t:"ProjectenNAV",n:"Status H",s:"kolom",w:"Status / Project, filters",c:"Status van het hoofdproject in woorden: Prijsaanvraag, Offerte, Order, Afgesloten, Verloren.",p:"Status van het hoofdproject: Prijsaanvraag, Offerte, Order, Afgesloten of Verloren. Gebruik dit veld om lopende projecten (Order) te tonen."},
+ {g:"Projecten",id:"gestart",t:"ProjectenNAV",n:"Gestart",s:"kolom",w:"Dashboard (Workload)",c:"Status met Order opgesplitst: 3.2 Order - Gestart als er kosten of nog te factureren aankopen op de budgetposten voor plaatsing (bewakingscode 100 en 300) staan, anders 3.1 Order - Niet gestart.",p:"Zoals Status, maar orders opgesplitst in 3.1 Order - Niet gestart en 3.2 Order - Gestart: er zijn al kosten voor plaatsing geboekt."},
+ {g:"Projecten",id:"extrastatus",t:"ProjectenNAV",n:"Extra status",s:"kolom",w:"Status / Project",c:"Code uit Business Central, bv. 4-GETEKEND, 7-DEELS BESTELD, 8-VOLL BESTELD, 9-COMM. AFGESLOTEN, 12-VERLOREN.",p:"Detailfase van het project volgens de opvolging, met een nummer: bv. 4-GETEKEND, 7-DEELS BESTELD, 8-VOLL BESTELD, 9-COMM. AFGESLOTEN, 12-VERLOREN."},
+ {g:"Projecten",id:"projecttype",t:"ProjectenNAV",n:"Project type",s:"kolom",w:"Status / Project, Dashboard",c:"Soort project, bv. PARKET, GEVEL, TERRAS, MIX PT, TRAP.",p:"Soort werk van het project, bv. PARKET, PARKET KL, GEVEL, TERRAS, MIX PT, TRAP. 'Project type hoofdproject' is het type van het hoofdproject."},
+ {g:"Projecten",id:"productgroep",t:"ProjectenNAV",n:"Productgroep",s:"kolom",w:"Dashboard, Workload",c:"Productgroep van het project.",p:"Groep van producten waartoe het project behoort; gebruikt om de workload per groep te tonen."},
+ {g:"Projecten",id:"combinatie",t:"ProjectenNAV",n:"Combinatie",s:"kolom",w:"Status / Project",c:"Ja als binnenwerk én buitenwerk aangeduid zijn.",p:"Ja als het project zowel binnenwerk als buitenwerk omvat."},
+ {g:"Projecten",id:"herstelling",t:"ProjectenNAV",n:"Herstelling Hoofdproject",s:"kolom",w:"Status / Project, Bonus",c:"Ja als het hoofdproject een herstelling is.",p:"Ja als het hoofdproject een herstelling (garantie of service) is in plaats van een nieuw project."},
+ {g:"Projecten",id:"datumca",t:"ProjectenNAV",n:"Datum CA Hoofdproject",s:"kolom",w:"Dashboard, Status / Project, Bonus",c:"Afsluitdatum (Closing Date) van het hoofdproject in Business Central.",p:"Datum waarop het hoofdproject commercieel afgesloten werd (CA): het project is afgewerkt (extra status 9-COMM. AFGESLOTEN). Basis voor 'Commercieel afgesloten projecten per jaar' en de bonus."},
+ {g:"Projecten",id:"begindatum",t:"ProjectenNAV",n:"Begindatum / Einddatum Hoofdproject",s:"kolom",w:"Status / Project",c:"Geplande begin- en einddatum van het hoofdproject.",p:"Geplande start en einde van de werken van het hoofdproject. Zonder datum telt het project als niet ingepland."},
+ {g:"Projecten",id:"tecontroleren",t:"ProjectenNAV",n:"Te Controleren",s:"kolom",w:"Dashboard",c:"Waarden o.a. Nee en Prior.",p:"Geeft aan of het project nagekeken moet worden; 'Prior' betekent … (aan te vullen)."},
+ {g:"Projecten",id:"werfland",t:"ProjectenNAV",n:"Werf Land",s:"kolom",w:"Status / Project",c:"Land van de werf.",p:"Land waar de werf ligt."},
+ {g:"Geld en marge",id:"omzet",t:"Measures 1",n:"Omzet",s:"berekening",w:"Dashboard, Bonus",c:"Som van de projectposten van soort verkoop (Sale).",p:"Gefactureerde omzet in euro: alle verkoopposten op de projecten. Gelijk aan 'Totaal gefactureerd'."},
+ {g:"Geld en marge",id:"totaalgefactureerd",t:"Measures 1",n:"Totaal gefactureerd",s:"berekening",w:"Dashboard, Status / Project",c:"Som van de projectposten van soort verkoop (Sale).",p:"Wat al gefactureerd is aan de klant, in euro."},
+ {g:"Geld en marge",id:"totaalkosten",t:"Measures 1",n:"Totaal Kosten",s:"berekening",w:"Dashboard, Status / Project",c:"Som van de projectposten van soort verbruik (Usage).",p:"Alle geboekte kosten op het project in euro: materiaal, uren en onderaanneming."},
+ {g:"Geld en marge",id:"margenominaal",t:"Measures 1",n:"Marge Nominaal",s:"berekening",w:"Dashboard, Status / Project",c:"(Gefactureerd + open vorderingen) − totaal kosten.",p:"Marge in euro: wat gefactureerd is of in een open vorderingsstaat staat, min de kosten."},
+ {g:"Geld en marge",id:"huidigemarge",t:"Measures 1",n:"huidige marge",s:"berekening",w:"Dashboard, Status / Project",c:"Marge nominaal ÷ (gefactureerd + open vorderingen).",p:"Marge in procent op basis van wat tot nu toe gefactureerd of gevorderd is."},
+ {g:"Geld en marge",id:"margepl",t:"Measures 1",n:"Berekende marge PL (Marge PL)",s:"berekening",w:"Dashboard, Status / Project",c:"Nominale marge PL ÷ budget, alleen projecten met een nominale marge PL.",p:"Marge volgens de projectleider in procent: verwachte marge van de projectleider gedeeld door het budget."},
+ {g:"Geld en marge",id:"margesales",t:"ProjectenNAV",n:"berekende marge verkoper (Marge Sales)",s:"berekening",w:"Dashboard, Status / Project",c:"Nominale marge sales ÷ omzet sales.",p:"Marge volgens de verkoop in procent, zoals berekend bij de offerte."},
+ {g:"Geld en marge",id:"margecalc",t:"Measures 1",n:"Budget Marge PL Totaal (Marge Calculatie)",s:"berekening",w:"Status / Project",c:"Budgetwinst ÷ totaal bestelbon.",p:"Marge volgens de calculatie in procent: gebudgetteerde winst gedeeld door de waarde van de bestelbon."},
+ {g:"Geld en marge",id:"omzetsales",t:"ProjectenNAV",n:"Omzet Sales",s:"kolom",w:"Status / Project",c:"Omzet volgens de verkoop.",p:"Verkoopwaarde van het project volgens de offerte."},
+ {g:"Geld en marge",id:"budgetkosten",t:"Measures 1",n:"Budget Kosten",s:"berekening",w:"Status / Project",c:"Budgetregels behalve bewakingscode 950.",p:"Gebudgetteerde kosten van het project in euro."},
+ {g:"Geld en marge",id:"bestelbon",t:"Measures 1",n:"Totaal bestelbon",s:"berekening",w:"Status / Project",c:"Budgetregels met bewakingscode 950.",p:"Waarde van de bestelbon (orderwaarde) in euro: wat de klant besteld heeft."},
+ {g:"Geld en marge",id:"budgetoverschrijding",t:"Measures 1",n:"Budgetoverschrijding",s:"berekening",w:"Status / Project",c:"Budget kosten − (totaal kosten + nog te factureren inkoop).",p:"Hoeveel budget er nog over is in euro; negatief betekent over budget, rekening houdend met inkopen die nog gefactureerd moeten worden."},
+ {g:"Geld en marge",id:"backorders",t:"Measures 1",n:"Openstaande backorders",s:"berekening",w:"Dashboard",c:"Totaal bestelbon − totaal gefactureerd.",p:"Wat van de bestelde waarde nog gefactureerd moet worden, in euro."},
+ {g:"Geld en marge",id:"openvs",t:"Measures 1",n:"Totaal Open vorderingsstaten",s:"berekening",w:"Status / Project",c:"Som van vorderingsstaten met status Open of Send.",p:"Bedrag van de vorderingsstaten die opgemaakt zijn maar nog niet gefactureerd, in euro."},
+ {g:"Geld en marge",id:"extrafactuur",t:"Measures 1",n:"Extra factuur",s:"berekening",w:"Status / Project",c:"(Gefactureerd + open vorderingen) − facturatie vóór, voor bepaalde extra statussen.",p:"Facturatie bovenop … (aan te vullen: wat telt als extra factuur?)."},
+ {g:"Uren en planning",id:"voorzieneuren",t:"Measures 1",n:"Voorziene Uren",s:"berekening",w:"Status / Project",c:"Budgetregels met bewakingscode 100 en 300, gecorrigeerd bedrag ÷ 40; trap en trede tellen niet mee, behalve plaatsing.",p:"Gebudgetteerde uren voor het project (eigen uitvoering en plaatsing)."},
+ {g:"Uren en planning",id:"gepresteerdeuren",t:"Measures 1",n:"Gepresteerde uren / dagen",s:"berekening",w:"Dashboard, Status / Project",c:"Uit de projectposten: code 100 het aantal als eenheid UUR, anders kost ÷ 40; code 300 kost ÷ 40. Dagen = uren ÷ 8.",p:"Uren (of dagen van 8 uur) die al op het project gewerkt zijn."},
+ {g:"Uren en planning",id:"resterend",t:"ProjectenNAV",n:"Resterende uren / Resterende dagen",s:"kolom",w:"Dashboard (Workload), Status / Project",c:"Voorzien − gepresteerd, nooit onder 0; dagen = uren ÷ 8.",p:"Werk dat nog uitgevoerd moet worden volgens het budget, in uren of dagen."},
+ {g:"Uren en planning",id:"voortgang",t:"Measures 1",n:"Voortgang",s:"berekening",w:"Status / Project",c:"Gepresteerde uren ÷ voorziene uren.",p:"Hoeveel procent van de voorziene uren al gepresteerd is."},
+ {g:"Uren en planning",id:"gepasseerd",t:"ProjectenNAV",n:"Gepasseerde dagen",s:"kolom",w:"Dashboard",c:"Voorziene − gepresteerde dagen van projecten waarvan de einddatum voorbij is.",p:"Werkdagen die nog openstaan op projecten die volgens de planning al klaar hadden moeten zijn."},
+ {g:"Uren en planning",id:"nietingepland",t:"ProjectenNAV",n:"Niet ingeplande dagen",s:"kolom",w:"Dashboard",c:"Voorziene dagen van projecten zonder begin- of einddatum.",p:"Werkdagen van projecten die nog geen datum in de planning hebben."},
+ {g:"Uren en planning",id:"projectie",t:"Measures 1",n:"Projectie + omzet / gepresteerd (huidig en volgend jaar)",s:"berekening",w:"Dashboard",c:"Gefactureerd of gepresteerd plus de projectie van lopende projecten, verdeeld over kalenderdagen.",p:"Verwachte omzet of werkdagen voor het jaar: wat al gefactureerd of gepresteerd is, plus wat lopende projecten volgens hun planning nog opleveren."},
+ {g:"Uren en planning",id:"productietermijn",t:"Productietermijn",n:"Productietermijn in werkdagen",s:"kolom",w:"Dashboard",c:"Levertermijn per afwerking uit het Excel-bestand met levertermijnen.",p:"Aantal werkdagen productie per soort afwerking (bv. Miva, BQU), zonder weekends en feestdagen."},
+ {g:"Facturen en inkoop",id:"klrest",t:"Klantenposten",n:"Resterend bedrag",s:"kolom",w:"Dashboard, Openstaande facturen",c:"Openstaand bedrag van de klantenpost.",p:"Bedrag van een factuur dat de klant nog moet betalen, in euro."},
+ {g:"Facturen en inkoop",id:"klleeftijd",t:"Klantenposten",n:"Leeftijd",s:"kolom",w:"Dashboard, Openstaande facturen",c:"Indeling: 1. Niet vervallen, 2. ≤ 30d, 3. 31–60d, 4. 61–90d, 5. > 90d.",p:"Hoe lang een factuur over de vervaldatum is, in vijf klassen van niet vervallen tot meer dan 90 dagen."},
+ {g:"Facturen en inkoop",id:"klvervallen",t:"Klantenposten",n:"Vervallen / On Hold / Aanmaningsniveau",s:"kolom",w:"Openstaande facturen",c:"Vervaldatum voorbij; factuur tijdelijk geblokkeerd; aantal herinneringen.",p:"Vervallen: de vervaldatum is voorbij. On Hold: de factuur staat tijdelijk niet ter invordering. Aanmaningsniveau: hoeveel herinneringen al verstuurd zijn."},
+ {g:"Facturen en inkoop",id:"vsbedrag",t:"Vorderingsstaten",n:"Bedrag / Status / Leeftijd",s:"kolom",w:"Dashboard, Overzicht vorderingsstaten",c:"Bedrag van de vorderingsstaat; status (o.a. Open, Send); leeftijd in dagen (< 8 of > 8 dagen).",p:"Vorderingsstaat: tussentijdse afrekening van uitgevoerde werken. 'Open vorderingsstaten > 8d' zijn er die langer dan 8 dagen openstaan."},
+ {g:"Facturen en inkoop",id:"aankoop",t:"AankoopPosten",n:"Openstaand Bedrag2",s:"kolom",w:"Dashboard",c:"Openstaand bedrag van inkooporders.",p:"Bedrag van inkooporders dat nog niet ontvangen of gefactureerd is, in euro."},
+ {g:"Facturen en inkoop",id:"goedkeuring",t:"Open goedkeuringsposten",n:"Goed te keuren facturen",s:"tabel",w:"Dashboard",c:"Aantal documenten in de goedkeuringsposten.",p:"Inkoopfacturen die op goedkeuring wachten in Business Central."},
+ {g:"Facturen en inkoop",id:"materiaalca",t:"Middellijst",n:"Nog te verwerken kost - CA (Bedrag materiaal - CA)",s:"kolom",w:"Dashboard",c:"Kost van materiaal op de middellijst dat nog verwerkt moet worden.",p:"Waarde van materiaal (middellijst) voor commercieel afgesloten projecten dat nog niet verwerkt is (aan te vullen)."},
+ {g:"Bonus en Care",id:"bonus",t:"Bonusprojecten",n:"Bonus EPL / Bonus IPL",s:"kolom",w:"Overzicht Bonus",c:"Bonus per project volgens de bonusregels (vanaf datum CA na 31/08/2024).",p:"Bonus die de EPL of IPL verdient op dit project volgens de bonusregels. Alleen zichtbaar voor wie daar recht op heeft."},
+ {g:"Bonus en Care",id:"care",t:"Woodstoxx Care",n:"Status (Care-ticket)",s:"kolom",w:"Dashboard",c:"Status van het ticket, bv. 1 Nieuw, 2 Wacht op feedback klant, 3 Wacht op feedback leverancier, 4 In te plannen, 5 Wordt uitgevoerd.",p:"Fase van een Care-ticket (klacht of serviceaanvraag) van nieuw tot afgehandeld."}
+];
+const B=[
+ ["epl","EPL","Externe projectleider (voorstel: na te kijken)"],["ipl","IPL","Interne projectleider (voorstel: na te kijken)"],["pl","PL","Projectleider"],["bum","BUM",""],["ca","CA","Commercieel afgesloten: het project is afgewerkt, extra status 9-COMM. AFGESLOTEN (voorstel)"],["hoofd","Hoofdproject en deelproject",""],["ono","ONO",""],["ovo","OVO",""],["kl","KL",""],["ke","KE",""],["kbg","KBG",""],["wip","WIP",""],["care","Woodstoxx Care",""],["gs","Garantie & Service",""],["vs","Vorderingsstaat","Tussentijdse afrekening van uitgevoerde werken (voorstel)"],["bb","Bestelbon",""],["bo","Backorder","Besteld maar nog niet gefactureerd (voorstel)"],["bw","Bewakingscode (100, 300, 950)",""],["ml","Middellijst",""],["extra","Extra status (genummerde codes)",""],["buiten","Binnenwerk en buitenwerk",""],["prior","Prior (bij Te controleren)",""]
+];
+const ST=[["","Nog te doen"],["klaar","Klaar"],["twijfel","Twijfel, bespreken"]];
+const CP=[["","Weet niet"],["ja","Ja"],["nee","Nee, verbergen"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={},timers={},queue={};
+let db=null,canWrite=true,tab="velden";
+const $=id=>document.getElementById(id);
+const get=p=>state[p]||{};
+function saveState(t,c){const s=$("save");s.textContent=t;s.className="save"+(c?" "+c:"");}
+function local(){try{return JSON.parse(localStorage.getItem("defs-copilot")||"{}")}catch(e){return {}}}
+function saveLocal(){try{localStorage.setItem("defs-copilot",JSON.stringify(state))}catch(e){}}
+function noStore(){$("banner").style.display="block";saveState("Alleen in deze browser","warn");}
+function store(p){
+  if(!db||!canWrite){saveLocal();return;}
+  const data={...get(p),bijgewerkt:new Date().toISOString()};
+  saveState("Bewaren…","busy");
+  queue[p]=(queue[p]||Promise.resolve()).then(()=>db.doc(p).set(data)).then(()=>saveState("Alles bewaard"),e=>{
+    if(e&&["invalid_argument","permission_denied","not_granted"].includes(e.code)){canWrite=false;saveLocal();noStore();}
+    else saveState("Niet bewaard: probeer opnieuw","warn");});
+}
+function later(p){clearTimeout(timers[p]);timers[p]=setTimeout(()=>store(p),700);}
+function setVal(p,k,v){state[p]={...get(p),[k]:v};later(p);count();}
+function opts(list,val){return list.map(([v,t])=>`<option value="${v}"${v===(val||"")?" selected":""}>${esc(t)}</option>`).join("");}
+function count(){
+  const kv=V.filter(f=>get("velden/"+f.id).status==="klaar").length,kb=B.filter(b=>get("begrippen/"+b[0]).status==="klaar").length;
+  const nq=Object.keys(state).filter(k=>k.startsWith("vragen/")&&(get(k).vraag||"").trim()).length;
+  $("pV").innerHTML=`${kv} <small>/ ${V.length}</small>`;$("mV").style.width=(100*kv/V.length)+"%";
+  $("pB").innerHTML=`${kb} <small>/ ${B.length}</small>`;$("mB").style.width=(100*kb/B.length)+"%";
+  $("pQ").textContent=nq;
+  const nr=Object.keys(state).filter(k=>k.startsWith("reacties/")&&(get(k).tekst||"").trim()).length;$("pR").textContent=nr?nr+(nr===1?" reactie":" reacties")+" van Lytix":"";
+  document.querySelectorAll(".card[data-p]").forEach(c=>{const s=get(c.dataset.p).status||"";c.className="card"+(s?" s-"+s:"");});
+}
+const rk=p=>"reacties/"+p.replace("/","__");
+function show(p){const f=$("fStatus").value,s=get(p).status||"";if(f==="reactie")return !!(get(rk(p)).tekst||"").trim();return !f||(f==="open"?!s:s===f);}
+function rbox(p){const r=get(rk(p)),on=!!(r.tekst||"").trim();return `<div class="lytix${on?" on":""}" data-r="${p}"><b>Reactie van Lytix${r.datum?" ("+esc(r.datum)+")":""}:</b> ${esc(r.tekst)}</div>`;}
+function refreshReacties(){document.querySelectorAll("[data-r]").forEach(el=>{const p=el.dataset.r,r=get(rk(p)),on=!!(r.tekst||"").trim();el.className="lytix"+(on?" on":"");el.innerHTML=`<b>Reactie van Lytix${r.datum?" ("+esc(r.datum)+")":""}:</b> ${esc(r.tekst)}`;});count();}
+function renderVelden(){
+  const groups=[...new Set(V.map(f=>f.g))];
+  return groups.map(g=>{const list=V.filter(f=>f.g===g&&show("velden/"+f.id));if(!list.length)return "";
+    return `<section class="grp"><h2>${esc(g)}</h2>${list.map(f=>{const p="velden/"+f.id,x=get(p);
+    return `<div class="card" data-p="${p}"><div class="top"><h3>${esc(f.n)}</h3><span class="chip">${esc(f.s)}</span><span class="chip">${esc(f.t)}</span></div>
+    <div class="where">Gebruikt op: ${esc(f.w)}</div>
+    ${rbox(p)}
+    <div class="calc"><b>Hoe het nu berekend wordt:</b> ${esc(f.c)}</div>
+    <div class="prop"><span><b>Voorstel:</b> ${esc(f.p)}</span><button type="button" data-copy="${p}" data-text="${esc(f.p)}">Overnemen</button></div>
+    <div class="fields"><label class="f" for="${f.id}-b">Omschrijving voor Copilot <span class="hint">betekenis, eenheid, wanneer gebruiken</span><textarea id="${f.id}-b" data-p="${p}" data-k="beschrijving" rows="3" placeholder="Wat betekent dit veld voor jullie? Wanneer gebruik je het?">${esc(x.beschrijving)}</textarea></label>
+    <label class="f" for="${f.id}-o">Vraag of opmerking <span class="hint">voor Lytix, niet voor Copilot</span><textarea id="${f.id}-o" data-p="${p}" data-k="opmerking" rows="3" placeholder="Twijfel, uitzondering, iets wat niet klopt">${esc(x.opmerking)}</textarea></label></div>
+    <div class="fields three"><label class="f" for="${f.id}-sy">Andere woorden die gebruikers gebruiken <span class="hint">gescheiden door komma's</span><input type="text" id="${f.id}-sy" data-p="${p}" data-k="synoniemen" value="${esc(x.synoniemen)}" placeholder="bv. verkoop, facturatie"></label>
+    <label class="f" for="${f.id}-c">Copilot gebruiken? <span class="hint">nee = verbergen voor Copilot</span><select class="in" id="${f.id}-c" data-p="${p}" data-k="copilot">${opts(CP,x.copilot)}</select></label>
+    <label class="f" for="${f.id}-s">Status<select class="in" id="${f.id}-s" data-p="${p}" data-k="status">${opts(ST,x.status)}</select></label></div></div>`}).join("")}</section>`}).join("")||`<p class="empty">Geen velden met deze status.</p>`;
+}
+function renderBegrippen(){
+  const list=B.filter(b=>show("begrippen/"+b[0]));
+  return `<section class="grp"><p>Afkortingen en vaktermen. Een voorstel staat er alleen waar we het vermoeden; de rest kennen alleen jullie.</p>${list.map(([id,n,pr])=>{const p="begrippen/"+id,x=get(p);
+  return `<div class="card" data-p="${p}"><div class="top"><h3>${esc(n)}</h3></div>${rbox(p)}${pr?`<div class="prop"><span><b>Voorstel:</b> ${esc(pr)}</span><button type="button" data-copy="${p}" data-text="${esc(pr)}">Overnemen</button></div>`:""}
+  <div class="fields"><label class="f" for="b-${id}">Betekenis<textarea id="b-${id}" data-p="${p}" data-k="beschrijving" rows="2" placeholder="Wat betekent het, en hoe gebruiken jullie het?">${esc(x.beschrijving)}</textarea></label>
+  <label class="f" for="b-${id}-s">Status<select class="in" id="b-${id}-s" data-p="${p}" data-k="status">${opts(ST,x.status)}</select></label></div></div>`}).join("")||`<p class="empty">Geen begrippen met deze status.</p>`}</section>`;
+}
+function renderVragen(){
+  const ids=Object.keys(state).filter(k=>k.startsWith("vragen/")&&!get(k).verwijderd).sort((a,b)=>(get(a).aangemaakt||"").localeCompare(get(b).aangemaakt||""));
+  return `<section class="grp"><p>Welke vragen stellen gebruikers vaak aan het rapport? Voor elke vraag: waar staat het antwoord vandaag (pagina en visual)? Wij maken er "geverifieerde antwoorden" van, zodat Copilot daar altijd het juiste antwoord geeft. Voorbeelden: "Welke van mijn projecten liggen over budget?", "Hoeveel facturen staan langer dan 60 dagen open?".</p>
+  ${ids.map(p=>{const x=get(p),id=p.split("/")[1];return `<div class="card" data-p="${p}"><div class="fields"><label class="f" for="q-${id}">Vraag<textarea id="q-${id}" data-p="${p}" data-k="vraag" rows="2">${esc(x.vraag)}</textarea></label>
+  <label class="f" for="q-${id}-a">Waar staat het antwoord?<textarea id="q-${id}-a" data-p="${p}" data-k="antwoord" rows="2" placeholder="Pagina, visual, filter">${esc(x.antwoord)}</textarea></label></div>
+  <div><button type="button" class="btn" data-del="${p}">Verwijderen</button></div></div>`}).join("")||`<p class="empty">Nog geen vragen.</p>`}
+  <div><button type="button" class="btn pri" id="addQ">Vraag toevoegen</button></div></section>`;
+}
+function renderAlgemeen(){
+  const p="algemeen/context",x=get(p);
+  return `<section class="grp"><p>Wat moet Copilot in het algemeen weten om vragen goed te begrijpen? Bv. wat Woodstoxx doet, hoe een project verloopt van prijsaanvraag tot afsluiting, wie welke rol heeft, welke cijfers het belangrijkst zijn, wat Copilot nooit mag doen.</p>
+  <div class="card" data-p="${p}"><label class="f" for="ctx">Bedrijfscontext<textarea id="ctx" data-p="${p}" data-k="beschrijving" rows="10" placeholder="Woodstoxx plaatst … Een project start als prijsaanvraag, wordt een offerte en na ondertekening een order …">${esc(x.beschrijving)}</textarea></label>
+  <label class="f" for="ctx-s">Status<select class="in" id="ctx-s" data-p="${p}" data-k="status">${opts(ST,x.status)}</select></label></div></section>`;
+}
+function render(){
+  $("main").innerHTML=tab==="velden"?renderVelden():tab==="begrippen"?renderBegrippen():tab==="vragen"?renderVragen():renderAlgemeen();
+  $("fStatus").parentElement.style.visibility=(tab==="velden"||tab==="begrippen")?"visible":"hidden";
+  count();
+}
+function refreshFields(){ // werk velden bij zonder de focus te verliezen
+  document.querySelectorAll("[data-k]").forEach(el=>{if(el===document.activeElement)return;const v=get(el.dataset.p)[el.dataset.k]||"";if(el.value!==v)el.value=v;});
+  count();
+}
+$("main").addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.k)setVal(el.dataset.p,el.dataset.k,el.value);});
+$("main").addEventListener("change",e=>{const el=e.target;if(el.tagName==="SELECT"&&el.dataset.k)setVal(el.dataset.p,el.dataset.k,el.value);});
+$("main").addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]");if(c){const p=c.dataset.copy;setVal(p,"beschrijving",c.dataset.text);const ta=c.closest(".card").querySelector('[data-k="beschrijving"]');if(ta)ta.value=c.dataset.text;return;}
+  const d=e.target.closest("[data-del]");if(d){setVal(d.dataset.del,"verwijderd",true);render();return;}
+  if(e.target.id==="addQ"){const id="q"+Date.now().toString(36);state["vragen/"+id]={vraag:"",antwoord:"",aangemaakt:new Date().toISOString()};store("vragen/"+id);render();const t=$("q-"+id);if(t)t.focus();}
+});
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));render();}));
+$("fStatus").addEventListener("change",render);
+render();
+(async()=>{
+  try{db=await(window.claude&&window.claude.use?window.claude.use("db"):null)}catch(e){db=null}
+  if(!db){Object.assign(state,local());render();noStore();return;}
+  try{const u=await window.claude.use("user");const w=u?await u.can("data.write"):null;if(w===false)canWrite=false;}catch(e){}
+  const timer=setTimeout(()=>saveState("Gegevens nog niet bereikbaar","warn"),10000);
+  let first={};
+  const listen=col=>db.collection(col).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache)clearTimeout(timer);
+    let nieuw=false;
+    for(const d of snap.docs){const p=col+"/"+d.id;if(!state[p])nieuw=true;state[p]={...(d.data()||{}),...(timers[p]&&state[p]?state[p]:{})};}
+    if(col==="reacties"){refreshReacties();}else if(!first[col]||nieuw){first[col]=true;render();}else refreshFields();
+    if(!snap.metadata.fromCache)saveState(canWrite?"Alles bewaard":"Alleen lezen",canWrite?"":"warn");
+  },()=>{clearTimeout(timer);saveState("Verbinding verbroken: herlaad de pagina","warn");});
+  ["velden","begrippen","vragen","algemeen","reacties"].forEach(listen);
+  if(!canWrite)noStore();
+})();
+}
+</script>

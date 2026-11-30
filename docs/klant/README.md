@@ -1,18 +1,19 @@
 # Documenten voor de klant (Projectstatus naar Fabric)
 
 Kopieën van de pagina's die met Woodstoxx gedeeld worden. **De link is altijd de actuele versie**; deze map is een
-archief met versiebeheer (stand 30/11/2026). Na een wijziging aan een pagina de kopie hier bijwerken.
+archief met versiebeheer (laatst bijgewerkt 30/11/2026, statuspagina versie 41). Na een wijziging aan een pagina de kopie hier bijwerken.
 
 | Bestand | Link (actuele versie) | Inhoud |
 |---|---|---|
-| statuspagina.html | https://claude.ai/artifact/2Rn9voqzaXBxpYPpgBzFTF | Stand van zaken: architectuur, controles, bewuste verschillen, beveiliging, doorlooptijd, capaciteit en opslag, bc2adls-voorstel, open punten en volgende stappen |
+| statuspagina.html | https://claude.ai/artifact/2Rn9voqzaXBxpYPpgBzFTF | Stand van zaken: doel, overzicht van alle pagina's, architectuur, controles, bewuste verschillen, beveiliging, capaciteit en opslag, voorstellen (bc2adls, Copilot, rechten), overdracht met verbindingen, open punten en volgende stappen |
 | toegang-instellen.html | https://claude.ai/artifact/HifVyGfxGioc7cVnnyRFuF | Stappenplan toegang: app-registratie, groep, verbinding van het model, rol en test |
 | checklist.html | https://claude.ai/artifact/CHb1W7Rjyq3YARutfZDVsx | Checklist om alle pagina's en bladwijzers na te kijken (interactief) |
-| rapportvoorstel.html | https://claude.ai/artifact/8rV8kPov8voQjEU4WpLJZi | Schets van een overzichtelijker rapport: nieuwe indeling en vier voorbeeldpagina's |
+| rapportvoorstel.html | https://claude.ai/artifact/8rV8kPov8voQjEU4WpLJZi | Voorstel voor een overzichtelijker rapport op basis van het gebruik; stand van het gebouwde Dashboard (rapport Projectstatus voorstel) |
 | verschillen-dashboard.html | https://claude.ai/artifact/Xt3TY8848dfejjjb6avpYv | Vergelijking Dashboard huidig/nieuw met uitleg bij de bewuste verschillen |
+| definities-copilot.html | https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz | Invulpagina voor Copilot: omschrijvingen van velden en begrippen, vaste vragen, bedrijfscontext, reacties van Lytix (interactief) |
 
 Opmerkingen
-- De checklist is interactief: vinkjes en opmerkingen worden bij de online pagina bewaard (niet in dit bestand).
+- De checklist en de definities voor Copilot zijn interactief: wat ingevuld wordt, staat bij de online pagina (niet in dit bestand).
   Lokaal geopend toont ze een lege checklist. Bij de oplevering de antwoorden exporteren en hier bewaren.
 - Fabric synchroniseert deze map niet naar de werkruimte.
 - Lokaal openen kan in een browser; lettertypes komen van Google Fonts (zonder internet een standaardlettertype).
