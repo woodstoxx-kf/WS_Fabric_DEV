@@ -506,7 +506,7 @@
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "3L"
+                                        "Value": "'3'"
                                       }
                                     }
                                   ]
@@ -692,7 +692,7 @@
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "3L"
+                                        "Value": "'3'"
                                       }
                                     }
                                   ]
@@ -1327,14 +1327,14 @@
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "4L"
+                                        "Value": "'4'"
                                       }
                                     }
                                   ],
                                   [
                                     {
                                       "Literal": {
-                                        "Value": "3L"
+                                        "Value": "'3'"
                                       }
                                     }
                                   ]
@@ -3461,7 +3461,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "1L"
+                                    "Value": "true"
                                   }
                                 }
                               ]
@@ -4018,7 +4018,7 @@
                               [
                                 {
                                   "Literal": {
-                                    "Value": "0L"
+                                    "Value": "false"
                                   }
                                 }
                               ]

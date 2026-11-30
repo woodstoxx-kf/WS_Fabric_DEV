@@ -103,7 +103,7 @@
                 "Entity": "Bonusprojecten"
               }
             },
-            "Property": "Datum CA Hoofdproject"
+            "Property": "jaar_ca_hoofdproject"
           }
         },
         "type": "Advanced",
@@ -128,7 +128,7 @@
                           "Source": "b"
                         }
                       },
-                      "Property": "Datum CA Hoofdproject"
+                      "Property": "jaar_ca_hoofdproject"
                     }
                   },
                   "Right": {

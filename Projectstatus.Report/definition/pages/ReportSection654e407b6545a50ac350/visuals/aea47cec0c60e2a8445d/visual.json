@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "aea47cec0c60e2a8445d",
   "position": {
-    "x": 279.99073052951741,
-    "y": 344.42711005986331,
+    "x": 279.9907305295174,
+    "y": 344.4271100598633,
     "z": 34000,
-    "height": 71.409214092140914,
+    "height": 71.40921409214091,
     "width": 229.62962962962962,
     "tabOrder": 34000
   },
@@ -286,7 +286,7 @@
                         [
                           {
                             "Literal": {
-                              "Value": "3L"
+                              "Value": "'3'"
                             }
                           }
                         ]
