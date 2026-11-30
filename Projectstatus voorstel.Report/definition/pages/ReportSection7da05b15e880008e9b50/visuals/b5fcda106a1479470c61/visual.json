@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Kalender.MonthNameLong",
-              "active": true
+              "active": true,
+              "displayName": "Maand"
             }
           ],
           "showAll": true
@@ -45,7 +46,8 @@
                   "Property": "Year"
                 }
               },
-              "queryRef": "Kalender.Year"
+              "queryRef": "Kalender.Year",
+              "displayName": "Jaar"
             }
           ]
         },
@@ -156,21 +158,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
+                  "Value": "true"
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             },
@@ -178,9 +187,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#242320'"
                     }
                   }
                 }
@@ -189,14 +197,14 @@
             "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "showAll": {
+            "labelPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'OutsideEnd'"
                 }
               }
             }
@@ -205,13 +213,6 @@
         {
           "properties": {
             "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -237,7 +238,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "2020L"
+                        "Value": "2024L"
                       }
                     }
                   }
@@ -249,13 +250,6 @@
         {
           "properties": {
             "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -281,7 +275,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "2021L"
+                        "Value": "2025L"
                       }
                     }
                   }
@@ -298,40 +292,10 @@
                   "Value": "false"
                 }
               }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           },
           "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Kalender"
-                          }
-                        },
-                        "Property": "Year"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "2022L"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
+            "metadata": "Measures 1.Totaal kosten huidig jaar"
           }
         },
         {
@@ -342,61 +306,10 @@
                   "Value": "false"
                 }
               }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           },
           "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Kalender"
-                          }
-                        },
-                        "Property": "Year"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "2023L"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Measures 1.Projectie + omzet huidig jaar"
+            "metadata": "Measures 1.Projectie + omzet volgend jaar"
           }
         }
       ],
