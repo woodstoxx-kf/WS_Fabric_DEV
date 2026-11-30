@@ -24,3 +24,4 @@ Fijne afwerking (uitlijning, lettergroottes) gebeurt na een eerste blik in Fabri
 Kortere titels van de kerncijfers; keuzelijsten jaar en maand commercieel afgesloten met leesbare naam, als keuzelijst
 boven de twee tabellen (die elk de halve breedte krijgen, geen schuifbalk meer); labels van de inkooporderkaarten
 (Aantal orders, Openstaand bedrag); kortere uitleg in de kop; keuzelijst Jaar - Begindatum hoger.
+Gegevenslabels in 'Omzet per maand' en 'Projectie plaatsing' uitgezet (overlappende bedragen); waarden via tooltip.
