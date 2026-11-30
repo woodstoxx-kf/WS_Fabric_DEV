@@ -439,7 +439,7 @@ table 'Measures 1'
 
 	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +0.
 	measure 'Projectie + gepresteerd huidig jaar' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()))
-		formatString: 0.0
+		formatString: #,0.0
 		displayFolder: Per jaar (relatief)
 		lineageTag: 58c10cf2-27dc-5304-ae54-1e231fe6662f
 
@@ -457,7 +457,7 @@ table 'Measures 1'
 
 	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +1.
 	measure 'Projectie + gepresteerd volgend jaar' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()) + 1)
-		formatString: 0.0
+		formatString: #,0.0
 		displayFolder: Per jaar (relatief)
 		lineageTag: f0f427c0-acb6-5a85-91e0-0d04a38d69e5
 
