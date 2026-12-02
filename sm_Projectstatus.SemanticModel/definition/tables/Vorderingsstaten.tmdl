@@ -9,6 +9,7 @@ table Vorderingsstaten
 		lineageTag: 88091dac-40ef-5627-8f66-91d649b78b6b
 		sourceColumn: vorderingsstaat
 
+	/// Aantal dagen dat de vorderingsstaat openstaat; 'open vorderingsstaten > 8d' staan langer dan 8 dagen open.
 	column Leeftijd
 		dataType: int64
 		formatString: 0
@@ -118,6 +119,7 @@ table Vorderingsstaten
 		lineageTag: a6c486e0-e530-5e21-a435-5f6ea10d29af
 		sourceColumn: nummer
 
+	/// Status van de vorderingsstaat, o.a. Open en Send (opgemaakt, nog niet gefactureerd).
 	column Status
 		dataType: string
 		summarizeBy: none
@@ -132,6 +134,7 @@ table Vorderingsstaten
 		lineageTag: 458c5b24-09bb-5a10-b7d0-152cf80a7b46
 		sourceColumn: versie
 
+	/// Bedrag van de vorderingsstaat (tussentijdse afrekening van uitgevoerde werken), in euro.
 	column Bedrag
 		dataType: double
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00

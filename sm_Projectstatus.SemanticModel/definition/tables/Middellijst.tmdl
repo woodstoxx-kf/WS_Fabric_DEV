@@ -9,6 +9,7 @@ table Middellijst
 		lineageTag: 0de29ca2-9b78-570d-bfba-5e78765615de
 		sourceColumn: nog_te_verwerken
 
+	/// Waarde van materiaal op de middellijst (projectplanningsregels) van commercieel afgesloten projecten dat nog niet verwerkt is; dit materiaal is mogelijk onterecht niet verwerkt op het project. Ook genoemd: Materiaal CA.
 	column 'Nog te verwerken kost - CA'
 		dataType: double
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
