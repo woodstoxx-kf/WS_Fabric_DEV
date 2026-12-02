@@ -1,3 +1,4 @@
+/// Inkoopfacturen die op goedkeuring wachten in Business Central.
 /// Origineel: tabel 'Open goedkeuringsposten'
 /// Bron: lh_gold.projectstatus.fct_open_goedkeuring (Direct Lake)
 table 'Open goedkeuringsposten'

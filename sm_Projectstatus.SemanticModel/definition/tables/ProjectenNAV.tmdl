@@ -4,6 +4,7 @@
 table ProjectenNAV
 	lineageTag: ee616ca7-c46f-5469-baaf-ea634df67fd1
 
+	/// Fase van het project: 1. Prijsaanvraag, 2. Offerte, 3. Order, Afgesloten of 5. Verloren. Projecten met extra status 12-VERLOREN krijgen 5. Verloren.
 	column Status
 		dataType: string
 		summarizeBy: none
@@ -87,6 +88,7 @@ table ProjectenNAV
 		lineageTag: 78e0bf80-cdd2-5355-a28a-d43f91c7ef4b
 		sourceColumn: budget
 
+	/// Werk dat nog uitgevoerd moet worden volgens het budget, in uren.
 	column 'Resterende uren'
 		dataType: double
 		summarizeBy: sum
@@ -149,12 +151,14 @@ table ProjectenNAV
 		lineageTag: 027677db-4f5c-514b-9c94-31cc30380843
 		sourceColumn: status_hoofdproject
 
+	/// Extra status (deelstatus) van het hoofdproject, bv. 9-COMM. AFGESLOTEN = afgewerkt (CA).
 	column 'Extra Status Hoofdproject'
 		dataType: string
 		summarizeBy: none
 		lineageTag: defdefa5-d4af-508e-94b1-9c9ff935f6d8
 		sourceColumn: extra_status_hoofdproject
 
+	/// Datum waarop het hoofdproject commercieel afgesloten werd (CA): het project is afgewerkt en de laatste verkoopfactuur is opgemaakt; er komt geen extra omzet meer, wel kunnen er nog kosten geboekt worden. Basis voor 'Commercieel afgesloten projecten per jaar' en de bonus. Komt uit de afsluitdatum van het project in Business Central. Ook genoemd: Datum commercieel afgesloten, CA.
 	column 'Datum CA Hoofdproject'
 		dataType: dateTime
 		formatString: Short Date
@@ -162,6 +166,7 @@ table ProjectenNAV
 		lineageTag: bd643faf-b6e1-5d58-b7ef-fab358962664
 		sourceColumn: datum_ca_hoofdproject
 
+	/// Soort werk van het hoofdproject, bv. PARKET, GEVEL, TERRAS.
 	column 'Project type hoofdproject'
 		dataType: string
 		summarizeBy: none
@@ -182,12 +187,14 @@ table ProjectenNAV
 		lineageTag: ec70aa60-552f-5d18-a3af-13dc417e0ff6
 		sourceColumn: verkoper_key
 
+	/// Status van het hoofdproject: Prijsaanvraag, Offerte, Order, Afgesloten of Verloren. Gebruik dit veld om lopende projecten (niet afgesloten of verloren) te tonen. Ook genoemd: Status hoofdproject.
 	column 'Status H'
 		dataType: string
 		summarizeBy: none
 		lineageTag: eab6fd9f-bd8c-5655-b5cf-46d3ab4a63e3
 		sourceColumn: status_h
 
+	/// Geplande start van de werken van het hoofdproject. Zonder begin- of einddatum telt het project als niet ingepland. Deelprojecten zonder datum nemen die van het hoofdproject over. Ook genoemd: Startdatum.
 	column 'Begindatum Hoofdproject'
 		dataType: dateTime
 		formatString: Short Date
@@ -195,6 +202,7 @@ table ProjectenNAV
 		lineageTag: 723513d7-d120-59e4-963a-80f495d1e76a
 		sourceColumn: begindatum_hoofdproject
 
+	/// Gepland einde van de werken van het hoofdproject. Zonder begin- of einddatum telt het project als niet ingepland. Deelprojecten zonder datum nemen die van het hoofdproject over.
 	column 'Einddatum Hoofdproject'
 		dataType: dateTime
 		formatString: Short Date
@@ -243,7 +251,8 @@ table ProjectenNAV
 		lineageTag: e581c021-1283-554f-b467-bc96ce75ab63
 		sourceColumn: gepasseerde_dagen
 
-	/// 30/11: in het origineel een geheel getal (int64); gold levert een kommagetal, dus als geheel getal weergeven
+	/// Werk dat nog uitgevoerd moet worden volgens het budget, in dagen van 8 uur, per hoofdproject. Ook genoemd: Resterende dagen.
+	/// Technisch: 30/11: in het origineel een geheel getal (int64); gold levert een kommagetal, dus als geheel getal weergeven
 	column 'Resterende dagen2'
 		dataType: double
 		formatString: 0
@@ -271,6 +280,7 @@ table ProjectenNAV
 		lineageTag: 30556a4b-23c9-5703-b3ba-582e0c74903e
 		sourceColumn: afwerking_te_bepalen
 
+	/// Geeft aan of het project nagekeken moet worden. 'Prior' betekent dat het project tijdens de volledige looptijd extra opgevolgd moet worden omdat het een risico draagt (complex dossier, moeilijke klant, custom product).
 	column 'Te Controleren'
 		dataType: string
 		summarizeBy: none
@@ -430,12 +440,14 @@ table ProjectenNAV
 		lineageTag: 765251af-a3a2-5cab-8df9-0ef05b75962d
 		sourceColumn: commentaar_vp
 
+	/// Nummer van het project in Business Central. Een hoofdproject kan deelprojecten hebben; elk deelproject heeft een eigen nummer. Ook genoemd: Project.
 	column Projectnummer
 		dataType: string
 		summarizeBy: none
 		lineageTag: 4ee65b4c-042c-5ce4-a4a0-d08eb729105a
 		sourceColumn: projectnummer
 
+	/// Korte omschrijving van het project, meestal soort werk, gemeente en naam van de werf.
 	column Omschrijving
 		dataType: string
 		summarizeBy: none
@@ -476,18 +488,21 @@ table ProjectenNAV
 		lineageTag: e2e4f346-fa56-5d43-9f1f-bc2a65fd8a8e
 		sourceColumn: status_en
 
+	/// Interne projectleider: de projectleider die het project intern opvolgt (bestellingen, planning, facturatie). Ook genoemd: Interne projectleider.
 	column IPL
 		dataType: string
 		summarizeBy: none
 		lineageTag: 9825d4da-f13b-5f96-b05b-9d0382c6e5ab
 		sourceColumn: ipl
 
+	/// Indeling van de klant in een groep (bv. particulier, aannemer).
 	column Klantgroep
 		dataType: string
 		summarizeBy: none
 		lineageTag: 76752d25-e2be-5aa8-a2db-a1d860162675
 		sourceColumn: klantgroep
 
+	/// Type product dat in het project gebruikt wordt.
 	column Productgroep
 		dataType: string
 		summarizeBy: none
@@ -500,6 +515,7 @@ table ProjectenNAV
 		lineageTag: 4fdae32a-e4fe-58ba-8df1-13460bf7076d
 		sourceColumn: klantnummer
 
+	/// Naam van de klant (opdrachtgever) van het project.
 	column Klant
 		dataType: string
 		summarizeBy: none
@@ -538,6 +554,7 @@ table ProjectenNAV
 		lineageTag: 959f6ab3-3b0d-56ce-a1c9-cadb448fdf52
 		sourceColumn: werf_postcode
 
+	/// Land waar de werf ligt.
 	column 'Werf Land'
 		dataType: string
 		summarizeBy: none
@@ -558,6 +575,7 @@ table ProjectenNAV
 		lineageTag: d7bd0521-c471-5255-91f8-f60e88522758
 		sourceColumn: btw_bedrijfsboekingsgroep
 
+	/// Nummer van het hoofdproject waartoe dit project behoort. Uren en marges per hoofdproject staan alleen op de rij van het hoofdproject zelf, zodat ze niet dubbel geteld worden. Hoofdproject en deelprojecten worden meestal samen bekeken op vlak van omzet, kosten en marge.
 	column Hoofdproject
 		dataType: string
 		summarizeBy: none
@@ -579,6 +597,7 @@ table ProjectenNAV
 		lineageTag: 5e141b33-f5b4-55d3-97a7-901ca6c2897c
 		sourceColumn: niveau
 
+	/// Soort werk van het project, bv. PARKET, PARKET KL, GEVEL, TERRAS, MIX PT, TRAP. Ook genoemd: Projecttype.
 	column 'Project type'
 		dataType: string
 		summarizeBy: none
@@ -632,6 +651,7 @@ table ProjectenNAV
 		lineageTag: 7a0b8a2d-ca4e-58d6-9de9-43d9bd3b9614
 		sourceColumn: verrekening_meerwaarde
 
+	/// Detailfase (deelstatus) van het project volgens de opvolging, met een nummer: bv. 4-GETEKEND, 7-DEELS BESTELD, 8-VOLL BESTELD, 9-COMM. AFGESLOTEN, 12-VERLOREN. Projecten met 9-COMM. AFGESLOTEN zijn afgewerkt (CA). Ook genoemd: Deelstatus.
 	column 'Extra status'
 		dataType: string
 		summarizeBy: none
@@ -651,6 +671,7 @@ table ProjectenNAV
 		lineageTag: e510303e-7547-5399-8dfd-369d69813e30
 		sourceColumn: marge_projectleider
 
+	/// Externe projectleider: de projectleider die het project op de werf en bij de klant opvolgt. Gebruikers zien standaard de projecten waar zij EPL of IPL zijn. Ook genoemd: Projectleider, PL, Externe projectleider.
 	column EPL
 		dataType: string
 		summarizeBy: none
@@ -691,6 +712,7 @@ table ProjectenNAV
 		lineageTag: 1a6579fa-81b5-572f-b38e-9d1707c853b4
 		sourceColumn: marge_zonder_comissie
 
+	/// Verkoopwaarde van het project volgens de offerte.
 	column 'Omzet Sales'
 		dataType: double
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
@@ -953,6 +975,7 @@ table ProjectenNAV
 		lineageTag: 14ed7824-1634-5dbb-9008-a70e34f00c21
 		sourceColumn: nominale_marge_verkoper
 
+	/// Jaar van de datum commercieel afgesloten (CA) van het hoofdproject. Ook genoemd: Jaar CA.
 	column jaar_ca_hoofdproject
 		dataType: int64
 		displayFolder: Nieuw in Fabric
@@ -968,6 +991,7 @@ table ProjectenNAV
 		lineageTag: fe25b4df-8712-52eb-b71d-a62453cf5848
 		sourceColumn: maandnr_ca_hoofdproject
 
+	/// Maand van de datum commercieel afgesloten (CA) van het hoofdproject. Ook genoemd: Maand CA.
 	column maand_ca_hoofdproject
 		sortByColumn: maandnr_ca_hoofdproject
 		dataType: string
@@ -1006,6 +1030,7 @@ table ProjectenNAV
 		lineageTag: ecce133c-ae9f-5d85-ba02-cb313b614bb3
 		sourceColumn: maandnaam_opstart
 
+	/// Marge van de verkoper na ingeven OVO (offerte voor opmeting): de verwachte marge van de verkoper bij aanmaak van het project, in procent. Ook genoemd: Marge Sales, marge verkoper.
 	measure 'berekende marge verkoper' = DIVIDE(sum(ProjectenNAV[Nominale Marge sales]),sum(ProjectenNAV[Omzet Sales]))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: d6e067bf-6b8d-5323-909a-94061ffd5543

@@ -3,12 +3,14 @@
 table Klantenposten
 	lineageTag: a60a9708-76b3-5cdf-880d-4b87352d41c9
 
+	/// De vervaldatum van de factuur is voorbij.
 	column Vervallen
 		dataType: string
 		summarizeBy: none
 		lineageTag: aca87a9e-1693-5221-acc4-1cc4630bea3d
 		sourceColumn: vervallen
 
+	/// Hoe lang een factuur over de vervaldatum is, in vijf klassen van niet vervallen tot meer dan 90 dagen.
 	column Leeftijd
 		dataType: string
 		summarizeBy: none
@@ -50,6 +52,7 @@ table Klantenposten
 		lineageTag: 7a6167f2-47bd-5a37-9cfc-1217c2ecb610
 		sourceColumn: bedrijf
 
+	/// Bedrag van een factuur dat de klant nog moet betalen, in euro. Ook genoemd: Openstaand bedrag.
 	column 'Resterend bedrag'
 		dataType: double
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
@@ -152,6 +155,7 @@ table Klantenposten
 		lineageTag: 54babab0-ef6d-580f-87ec-4f2e78152879
 		sourceColumn: gebruiker
 
+	/// De factuur staat tijdelijk niet ter invordering; het veld 'afwachten' is ingevuld in Business Central.
 	column 'On Hold'
 		dataType: string
 		summarizeBy: none
@@ -187,6 +191,7 @@ table Klantenposten
 		lineageTag: 37cffad3-ef79-55d8-ab71-025e913d5cb9
 		sourceColumn: documentdatum
 
+	/// Hoeveel herinneringen al verstuurd zijn voor de factuur.
 	column Aanmaningsniveau
 		dataType: int64
 		formatString: 0

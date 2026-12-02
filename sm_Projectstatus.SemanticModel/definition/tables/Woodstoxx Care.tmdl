@@ -9,6 +9,7 @@ table 'Woodstoxx Care'
 		lineageTag: ace71284-5638-5971-a0b9-bc3db4b4416e
 		sourceColumn: c_nummer
 
+	/// Fase van een Care-ticket (klacht of serviceaanvraag bij de serviceafdeling Woodstoxx Care) van nieuw tot afgehandeld.
 	column Status
 		dataType: string
 		summarizeBy: none

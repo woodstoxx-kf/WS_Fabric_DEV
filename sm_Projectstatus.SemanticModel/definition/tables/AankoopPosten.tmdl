@@ -17,6 +17,7 @@ table AankoopPosten
 		lineageTag: 47b6e87c-e6ed-573e-931f-bcf8b6a28947
 		sourceColumn: budget_key
 
+	/// Bedrag van inkooporders dat nog niet ontvangen of gefactureerd is, in euro. Ook genoemd: Openstaande inkooporders.
 	column 'Openstaand Bedrag2'
 		dataType: double
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00

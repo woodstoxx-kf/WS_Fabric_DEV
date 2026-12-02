@@ -11,10 +11,12 @@ table 'Measures 1'
 		lineageTag: de4bdf47-a0ac-513e-b67b-2528724c9642
 		sourceColumn: measure_drager
 
+	/// Marge in euro: wat gefactureerd is of in een open vorderingsstaat staat, min de kosten. Ook genoemd: Winst.
 	measure 'Marge Nominaal' = [Gefactureerd + Open vorderingen]-[Totaal Kosten]
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 3e716edc-4b61-534a-9989-dc7de1e9a9ab
 
+	/// Het verschil tussen wat gefactureerd zou moeten zijn volgens de vordering der werken (WIP) en wat effectief gefactureerd is of openstaat in vorderingen. Ook genoemd: WIP.
 	measure 'Extra factuur' = CALCULATE(([Gefactureerd + Open vorderingen])-[Facturatie voor],FILTER(ProjectenNAV,LEFT(ProjectenNAV[Extra Status Hoofdproject],1)<>"9"))
 		formatString: #,0.00
 		lineageTag: c0fb06a0-45ab-597c-a3fd-50555bc43ddf
@@ -37,6 +39,7 @@ table 'Measures 1'
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 3c6cf979-cd34-5b35-8b0b-c1a7e4d0343b
 
+	/// Wat al gefactureerd is aan de klant, in euro. Ook genoemd: Gefactureerd.
 	measure 'Totaal gefactureerd' = CALCULATE(sum(ProjectPosten[Totale Omzet]),ProjectPosten[Boekingssoort]="Sale")
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 28963966-30e3-53c1-a800-707d80e001ec
@@ -45,6 +48,7 @@ table 'Measures 1'
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 419d9e15-46b7-5b18-9942-3e607437134e
 
+	/// Marge in procent op basis van wat tot nu toe gefactureerd of gevorderd is. Ook genoemd: Huidige marge.
 	measure 'huidige marge' = if([Gefactureerd + Open vorderingen]>0,([Marge Nominaal]/[Gefactureerd + Open vorderingen]),IF([Gefactureerd + Open vorderingen]<0,([Marge Nominaal]/[Gefactureerd + Open vorderingen])*-1,BLANK()))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 9c4253aa-a45b-5768-b14e-fa891057e875
@@ -53,6 +57,7 @@ table 'Measures 1'
 
 		lineageTag: b33d26fe-feba-550a-a3cb-083b71844022
 
+	/// Backorder: wat van de gebudgetteerde omzet van lopende projecten nog gefactureerd moet worden, in euro. Ook genoemd: Backorder.
 	measure 'Openstaande backorders' = [Totaal bestelbon]-[Totaal gefactureerd]
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: b5008a2e-6ee0-5c89-97be-d59d1e360d4b
@@ -77,10 +82,12 @@ table 'Measures 1'
 
 		lineageTag: 06868145-378d-501c-a61e-0fc4e946bf38
 
+	/// Alle geboekte kosten op het project in euro: materiaal, uren, materieel, commissie en onderaanneming. Ook genoemd: Kosten.
 	measure 'Totaal Kosten' = CALCULATE(sum(ProjectPosten[Totale Kosten]),ProjectPosten[Boekingssoort]="Usage")
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: f4902307-430a-595c-a90f-12b796e3be25
 
+	/// Gebudgetteerde omzet van het project in euro (budgetregels met bewakingscode 950), volgens de getekende verkoopofferte (bestelbon). Ook genoemd: Bestelbon, orderwaarde.
 	measure 'Totaal bestelbon' = CALCULATE(SUM(BudgetPosten[Gecorrigeerd Bedrag]),BudgetPosten[Bewakingscode]="950")
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 5719975e-a435-5687-8622-dc79dd5c705e
@@ -109,6 +116,7 @@ table 'Measures 1'
 
 		lineageTag: 2e7c84a2-c738-5c13-bd6e-95330bcc0251
 
+	/// Gebudgetteerde kosten van het project in euro. Ook genoemd: Budget.
 	measure 'Budget Kosten' = CALCULATE(sum(BudgetPosten[Gecorrigeerd Bedrag]),BudgetPosten[Bewakingscode]<>"950")
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 951e83ac-b7b4-5b44-b3ba-1f15a14a0f3f
@@ -121,6 +129,7 @@ table 'Measures 1'
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f89ed9ea-88a5-59d6-8f90-6a8eed9a1ce6
 
+	/// Marge volgens de calculatie in procent: gebudgetteerde winst gedeeld door de waarde van de bestelbon. Ook genoemd: Marge Calculatie.
 	measure 'Budget Marge PL Totaal' = DIVIDE([Budget Winst],[Totaal bestelbon])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 1b852c8d-0421-5e1d-bfae-1fd06bccaada
@@ -149,6 +158,7 @@ table 'Measures 1'
 
 		lineageTag: 7c198792-07dc-5bb9-ac52-8bdba294a02e
 
+	/// Bedrag van de vorderingsstaten die opgemaakt zijn maar nog niet gefactureerd of afgekeurd, in euro. Ook genoemd: Open vorderingen.
 	measure 'Totaal Open vorderingsstaten' = CALCULATE(SUM(Vorderingsstaten[Bedrag]),OR(Vorderingsstaten[Status]="Open",OR(Vorderingsstaten[Status]="Send",OR(Vorderingsstaten[Status]="Approved",Vorderingsstaten[Status]="Invoice"))))
 
 		lineageTag: e604b6c8-5d69-5262-9e38-48484361e979
@@ -217,12 +227,14 @@ table 'Measures 1'
 		formatString: 0
 		lineageTag: 0fad52eb-3c9f-5326-a1ff-b50b518d2e16
 
-	/// Origineel: ... + SUM('Facturen DBFACT'[R_TOTAAL]). Bron factuurdata 18-19.xlsx geschrapt (niet meer relevant volgens de klant).
+	/// Gefactureerde omzet in euro: alle verkoopposten op de projecten. Gelijk aan 'Totaal gefactureerd'. Ook genoemd: Verkoop, facturatie.
+	/// Technisch: Origineel: ... + SUM('Facturen DBFACT'[R_TOTAAL]). Bron factuurdata 18-19.xlsx geschrapt (niet meer relevant volgens de klant).
 	measure Omzet = (CALCULATE(sum(ProjectPosten[Totale Omzet]),ProjectPosten[Boekingssoort]="Sale"))
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: f083d5e7-7ad9-52a4-84eb-888407b6bad3
 
-	/// B15 (26/11/2026): één definitie van de voorziene uren in het hele model. Origineel: SUM(BudgetPosten[Budget Kosten]) / 40 (kost ZONDER budgetsleutel). Nu: SUM(BudgetPosten[Gecorrigeerd Bedrag]) / 40 = budgetsleutel x kost, zoals de gold-kolommen (Voorziene/Resterende uren, Optelling, projectie) en zoals Budget. De filter op bewakingscode 100/300 en trap/trede (tenzij plaatsing, hoofdletterongevoelig via CONTAINSSTRING) is ongewijzigd. Volgt ook in Voorziene dagen, Resterende uren/dagen, Voortgang.
+	/// Gebudgetteerde uren voor het project: eigen uitvoering (bewakingscode 100) en onderaanneming (bewakingscode 300, omgerekend als kost / 40). Regels voor trap en trede tellen niet mee, behalve plaatsing. Ook genoemd: Budget uren.
+	/// Technisch: B15 (26/11/2026): één definitie van de voorziene uren in het hele model. Origineel: SUM(BudgetPosten[Budget Kosten]) / 40 (kost ZONDER budgetsleutel). Nu: SUM(BudgetPosten[Gecorrigeerd Bedrag]) / 40 = budgetsleutel x kost, zoals de gold-kolommen (Voorziene/Resterende uren, Optelling, projectie) en zoals Budget. De filter op bewakingscode 100/300 en trap/trede (tenzij plaatsing, hoofdletterongevoelig via CONTAINSSTRING) is ongewijzigd. Volgt ook in Voorziene dagen, Resterende uren/dagen, Voortgang.
 	measure 'Voorziene Uren' = ```
 			CALCULATE (
 			    SUM ( BudgetPosten[Gecorrigeerd Bedrag] ) / 40,
@@ -240,6 +252,7 @@ table 'Measures 1'
 		formatString: #,0
 		lineageTag: 3079e181-c2e0-541c-94b4-250bd4043249
 
+	/// Uren die al op het project gewerkt zijn.
 	measure 'Gepresteerde uren' = ```
 			CALCULATE(SUM(ProjectPosten[Totale Kosten])/40,ProjectPosten[Bewakingscode]="300",ProjectPosten[Boekingssoort]="Usage", FILTER (
 			    ProjectPosten,
@@ -256,6 +269,7 @@ table 'Measures 1'
 
 		lineageTag: c184d1e4-01b3-54a1-86ca-abe225a43e92
 
+	/// Hoeveel procent van de voorziene uren al gepresteerd is.
 	measure Voortgang = DIVIDE([Gepresteerde uren],[Voorziene Uren])
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 0d7854cc-0e08-5981-8e4e-6c209a77ebbe
@@ -264,10 +278,12 @@ table 'Measures 1'
 
 		lineageTag: 4179480a-f5a5-5414-b70a-8434e95c33b6
 
+	/// Marge van de projectleider na ingeven ONO (offerte na opmeting): de verwachte marge van de projectleider, in procent. Ook genoemd: Marge PL.
 	measure 'Berekende marge PL' = DIVIDE(SUM(ProjectenNAV[Nominale Marge PL]),calculate(SUM(ProjectenNAV[Budget]),ProjectenNAV[Nominale Marge PL]<>0))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f6918000-5f74-5f9c-8829-b5e1cb536263
 
+	/// Werk dat nog uitgevoerd moet worden volgens het budget, in uren (nooit onder 0).
 	measure 'Resterende uren' = if([Voorziene Uren]-[Gepresteerde uren]<0,0,[Voorziene Uren]-[Gepresteerde uren])
 
 		lineageTag: 13441938-c2ca-5cf7-80bd-bff73e58a62d
@@ -280,11 +296,13 @@ table 'Measures 1'
 
 		lineageTag: 578b3ab3-2e64-5298-aa05-1bc71ba8c99b
 
+	/// Werk dat nog uitgevoerd moet worden volgens het budget, in dagen van 8 uur (nooit onder 0).
 	measure 'Resterende dagen' = if(('Measures 1'[Resterende uren]/8)<0,0,'Measures 1'[Resterende uren]/8)
 		formatString: #,0.00
 
 		lineageTag: fb316b54-7d3c-5a7e-aca5-35615dae2298
 
+	/// Hoeveel budget er nog over is in euro; negatief betekent over budget, rekening houdend met inkopen die nog gefactureerd moeten worden.
 	measure Budgetoverschrijding = [Budget Kosten]-[Totaal kosten + open inkoopbedrag]
 
 		lineageTag: fa970e55-91cc-5348-9027-1eb26f0a899d
@@ -297,11 +315,13 @@ table 'Measures 1'
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 5687faf3-86fe-51f9-957d-69d4c1f83ff7
 
+	/// Gebudgetteerde uren gedeeld door 8.
 	measure 'Voorziene dagen' = [Voorziene Uren]/8
 		formatString: #,0
 
 		lineageTag: ab7640f3-69a8-5723-8b6e-68652552caef
 
+	/// Gepresteerde uren in dagen van 8 uur.
 	measure 'Gepresteerde dagen' = [Gepresteerde uren]/8
 		formatString: #,0
 		lineageTag: 2a396136-8d96-54b9-845d-7fd784bcc41a
@@ -431,13 +451,15 @@ table 'Measures 1'
 		displayFolder: Per jaar (relatief)
 		lineageTag: 7f2588dc-0fce-5b54-88a6-a30d3e20d4c7
 
-	/// G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +0.
+	/// Verwachte omzet voor dit jaar: wat al gefactureerd is, plus wat lopende projecten volgens hun planning (begindatum - einddatum) nog opleveren. Ook genoemd: Projectie omzet.
+	/// Technisch: G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +0.
 	measure 'Projectie + omzet huidig jaar' = CALCULATE([Omzet + projectie omzet], Kalender[Year] = YEAR(TODAY()))
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		displayFolder: Per jaar (relatief)
 		lineageTag: 09a9a141-dfaa-50d1-9731-26fad871522e
 
-	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +0.
+	/// Verwachte werkdagen voor dit jaar: wat al gepresteerd is, plus wat lopende projecten volgens hun planning nog vragen. Ook genoemd: Projectie plaatsing.
+	/// Technisch: G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +0.
 	measure 'Projectie + gepresteerd huidig jaar' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()))
 		formatString: #,0.0
 		displayFolder: Per jaar (relatief)
@@ -449,13 +471,15 @@ table 'Measures 1'
 		displayFolder: Per jaar (relatief)
 		lineageTag: e5cb38f3-c2c6-5f9e-b83d-74d6667fc5f9
 
-	/// G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +1.
+	/// Verwachte omzet voor volgend jaar volgens de planning (begindatum - einddatum) van lopende projecten.
+	/// Technisch: G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +1.
 	measure 'Projectie + omzet volgend jaar' = CALCULATE([Omzet + projectie omzet], Kalender[Year] = YEAR(TODAY()) + 1)
 		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		displayFolder: Per jaar (relatief)
 		lineageTag: b4a13f08-656d-5258-9a9d-15a5cca63f7c
 
-	/// G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +1.
+	/// Verwachte werkdagen voor volgend jaar volgens de planning van lopende projecten.
+	/// Technisch: G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +1.
 	measure 'Projectie + gepresteerd volgend jaar' = CALCULATE([Projectie + Gepresteerde dagen], Kalender[Year] = YEAR(TODAY()) + 1)
 		formatString: #,0.0
 		displayFolder: Per jaar (relatief)
