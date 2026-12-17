@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overdracht Projectstatus</title>
+<meta name="claude:search" content="Gedeelde checklist om een Fabric-project over te dragen aan de klant: identiteiten, verbindingen, eigendom van de items, GitHub-repository, testen, opruimen en kennisoverdracht. Per stap kies je een stand en noteer je iets; de voortgang per fase staat bovenaan. Groene, sobere werkpagina met kaarten per stap, zoals een overdrachtsdossier of runbook.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f7f6;--surface:#fff;--fg:#1b2420;--muted:#5a6762;--line:#dde3df;
+  --accent:#1f6b57;--accent-soft:#e3efea;--ok:#2f7d4a;--ok-soft:#e4f2e8;--warn:#a5402d;--warn-soft:#f8e6e1;
+  --busy:#9a6a12;--busy-soft:#f7eed9;--info:#2d5f8a;--info-soft:#e4edf5;
+  --fd:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"Inter","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;
+  --ok:#7fcf98;--ok-soft:#1c3124;--warn:#f0937e;--warn-soft:#3a221d;--busy:#e2b45c;--busy-soft:#33291a;--info:#8ab8e0;--info-soft:#1c2a36;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;
+  --ok:#7fcf98;--ok-soft:#1c3124;--warn:#f0937e;--warn-soft:#3a221d;--busy:#e2b45c;--busy-soft:#33291a;--info:#8ab8e0;--info-soft:#1c2a36;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--fb);overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.05}
+h2{font-size:22px;font-weight:800}
+h3{font-size:16px;font-weight:800}
+p{margin:0;max-width:72ch}
+a{color:var(--accent)}
+.muted,.note{color:var(--muted)}
+.note{font-size:14px}
+.kop{font-size:14px;font-weight:600;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:14px}
+.lead{font-size:17px;max-width:70ch}
+.doen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.doen div{background:var(--accent-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.doen b{font-family:var(--fd);font-size:15px}
+.doen span{font-size:14px;color:var(--muted)}
+.fasen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.fasen a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px}
+.fasen a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fasen .nr{font-family:var(--fd);font-weight:800;font-size:13px;color:var(--accent)}
+.fasen .nm{font-weight:600;font-size:14px;line-height:1.3}
+.fasen .tl{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meter{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-bottom:1px solid var(--line)}
+.stat{font-size:14px;font-variant-numeric:tabular-nums}
+.stat b{font-family:var(--fd);font-size:19px}
+.bar .meter{flex:1 1 140px;max-width:240px}
+.sp{flex:1}
+.save{font-size:13px;padding:3px 10px;border-radius:99px;color:var(--busy);background:var(--busy-soft)}
+.save.ok{color:var(--ok);background:var(--ok-soft)}
+.save.warn{color:var(--warn);background:var(--warn-soft)}
+label.tg{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;min-height:44px}
+button{font:inherit;font-weight:600;font-size:14px;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+section{display:flex;flex-direction:column;gap:12px}
+.shead{display:flex;flex-direction:column;gap:6px}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px 22px}
+.card.s-klaar{border-left-color:var(--ok)}
+.card.s-bezig{border-left-color:var(--busy)}
+.card.s-nvt{border-left-color:var(--muted)}
+.card.s-klaar h3{color:var(--muted)}
+.info{display:flex;flex-direction:column;gap:6px}
+.tt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.wie{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap;color:var(--info);background:var(--info-soft)}
+.wie.it{color:var(--busy);background:var(--busy-soft)}
+.wie.kris{color:var(--warn);background:var(--warn-soft)}
+.wie.samen{color:var(--accent);background:var(--accent-soft)}
+.info p{font-size:15px}
+.info ul{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:2px}
+.let{font-size:14px;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:6px 9px}
+.flds{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.fld{display:flex;flex-direction:column;gap:3px}
+select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
+select{min-height:44px}
+textarea{resize:vertical;min-height:64px}
+select:focus,textarea:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.besl .card{border-left-color:var(--info)}
+.besl .card.s-klaar{border-left-color:var(--ok)}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.repo p{font-size:15px}
+footer{font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="kop">Projectstatus in Fabric · voorbereiding meeting met Arne · 17/12/2026</span>
+  <h1>Woodstoxx neemt Projectstatus nu over, en moet het daarna zelfstandig kunnen</h1>
+  <p class="lead">Vandaag draait bijna alles onder het account van Kris: de verbindingen met de bronnen, de planning, het eigendom van de items, de Teams-melding en de GitHub-repository. We zetten dat nu, in de werkruimte WS_Fabric_DEV, om naar identiteiten van Woodstoxx. Lytix blijft daarna niet betrokken, dus Arne moet ook de dagelijkse werking, fouten en wijzigingen zelf kunnen opvolgen.</p>
+  <div class="doen">
+    <div><b>IT zet identiteiten klaar</b><span>Service-account, licenties, nieuw client secret, Salesforce-gebruiker, eigenaars in Entra.</span></div>
+    <div><b>Samen omzetten en testen</b><span>Rollen, verbindingen, eigendom, planning, melding en GitHub op één rustig moment, daarna een volledige run.</span></div>
+    <div><b>Arne leert het zelf doen</b><span>Dagelijkse run, fouten oplossen, rechten wijzigen, Git, onderhoud. Elke handeling één keer zelf onder begeleiding.</span></div>
+  </div>
+  <ol class="fasen" id="fasen"></ol>
+</header>
+
+<div class="bar" aria-live="polite">
+  <span class="stat"><b id="nKlaar">0</b> / <span id="nTot">0</span> stappen klaar</span>
+  <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+  <label class="tg"><input type="checkbox" id="open"> Toon alleen wat nog open is</label>
+  <span class="sp"></span>
+  <span class="save" id="save">Verbinden…</span>
+  <button id="kopieer" type="button">Kopieer als tekst</button>
+</div>
+<p class="note" id="opslag">Wat jullie kiezen of noteren, wordt automatisch bewaard en is zichtbaar voor iedereen met toegang tot deze pagina. Kies per stap een stand: Open, Bezig, Klaar of Niet nodig.</p>
+
+<section class="besl" id="beslissingen">
+  <div class="shead">
+    <h2>Eerst beslissen in de meeting</h2>
+    <p class="muted">Deze keuzes bepalen hoe de rest van de checklist verloopt. Noteer het besluit en wie het uitvoert.</p>
+  </div>
+  <div class="list" id="l-besl"></div>
+</section>
+
+<div id="secties"></div>
+
+<section id="github-uitleg">
+  <div class="repo">
+    <h3>Kan de GitHub-repository van Kris verwijderd worden?</h3>
+    <p>Nee, niet verwijderen. In een repository van een persoonlijk account is een medewerker nooit volwaardig beheerder, en wie de repository verwijdert, verwijdert ze voor iedereen: de volledige historiek is dan weg en de Git-koppeling van de werkruimte breekt. Ook een privé-fork verdwijnt mee.</p>
+    <p>De juiste weg is <b>Transfer ownership</b> naar de GitHub-organisatie van Woodstoxx (weg B, stap 2.4). De repository verhuist dan in haar geheel, met historiek, branches en een doorverwijzing van het oude adres. Onder het account woodstoxx-kf blijft niets over. Is dat account alleen voor dit project gemaakt, dan kan het na de omzetting (stap 2.7) volledig verwijderd worden.</p>
+  </div>
+</section>
+
+<footer>Opgesteld met behulp van AI op basis van het project, nagelezen door Lytix. Kopie in de repository: docs/klant/overdracht.html. Stappenplannen in detail: <a href="https://claude.ai/artifact/1YiPLzuZEcdUDz2RkjajKg" target="_blank" rel="noopener">Verbindingen Projectstatus</a> en <a href="https://claude.ai/artifact/YVXmf3sjJWtguqmXwq566z" target="_blank" rel="noopener">GitHub voor Woodstoxx</a> (ook in docs/klant).</footer>
+</div>
+
+<script>
+{
+const WIE = { it: "IT van Woodstoxx", arne: "Arne", kris: "Kris", samen: "Arne en Kris", svc: "Service-account" };
+const FASEN = [
+  { id: "f1", nm: "Identiteiten klaarzetten", tekst: "Door IT, vóór de omzetting. Zonder deze accounts kan geen enkele verbinding omgezet worden." },
+  { id: "f2", nm: "GitHub overzetten (weg B)", tekst: "De repository verhuist naar een organisatie van Woodstoxx. Alles in Fabric vooraf committen; stap 2.4 tot 2.6 kort na elkaar." },
+  { id: "f3", nm: "Fabric omzetten", tekst: "Op een rustig moment na een geslaagde run, nooit tijdens een run. Een verbinding opnieuw aanmelden geldt meteen voor alle dataflows die ze gebruiken." },
+  { id: "f4", nm: "Testen", tekst: "Meteen na de omzetting: een fout aangemelde verbinding valt pas op bij de volgende run." },
+  { id: "f5", nm: "Opruimen en afsluiten", tekst: "Pas als de tests geslaagd zijn." },
+  { id: "f6", nm: "Kennisoverdracht", tekst: "Arne voert elke handeling minstens één keer zelf uit, met Kris erbij. Na de overdracht is er geen ondersteuning meer van Lytix." },
+  { id: "f7", nm: "Wat bij Woodstoxx blijft", tekst: "Open punten uit het project die na de overdracht bij Woodstoxx liggen. Hier alleen zorgen dat er een eigenaar is." }
+];
+const BESL = [
+  ["b-beheer", "Wie zijn de twee beheerders bij Woodstoxx?", "Arne en een tweede persoon (bv. van IT), zodat niets aan één persoon hangt. Zij worden beheerder van de werkruimte, eigenaar in GitHub, eigenaar van de app-registratie en de groep, en beheerder van elke verbinding."],
+  ["b-moment", "Wanneer zetten we om?", "Een tijdslot van ± een halve dag, na een geslaagde ochtendrun (na ± 8:45), met IT bereikbaar. Vooraf moet fase 1 klaar zijn. Niet tijdens een run."],
+  ["b-pauze", "Pauze van de capaciteit: behouden (A) of altijd aan (B)? En wie beheert ze?", "De F4 (wdsfabriccapacity) staat 's nachts en in het weekend op pauze; het rapport is dan niet bereikbaar en de pipeline kan pas na ± 8:15 lopen. A: pauze behouden en vroeger aanzetten. B: altijd aan met een reservering van een jaar. Na te gaan: wie pauzeert de capaciteit nu, met welk account of welke automatisering, en wie is beheerder van de capaciteit en van het Azure-abonnement?"],
+  ["b-rechten", "Hoe beheert Woodstoxx de rechten per gebruiker?", "Nu staan ze in de code (nb_statische_lijsten); elke wijziging vraagt een commit, een run en de test nb_test_rls. Zonder Lytix moet Arne dat zelf kunnen (stap 6.3), of kiest Woodstoxx een eenvoudiger oplossing (leesbare tabel, SharePoint-lijst of eenvoudiger regels; zie de statuspagina). Die laatste twee vragen ontwikkelwerk."],
+  ["b-gebruikers", "Toegang voor de 8 personen buiten de lijst met rechten", "Yves Comptdaer, Arne Casteleyn, Charlie Dharmadi, Matthijs Keersebilck, Stijn Gevaert, Robbert Desmet en Ward Loyson openden in november het huidige rapport, maar staan niet in de lijst; Anke Mertens is niet meer actief. Per persoon: lid van de werkruimte (ziet alles), opnemen in de lijst, of geen toegang."],
+  ["b-ingebruik", "Ingebruikname: hoe krijgen gebruikers het nieuwe rapport, en wanneer gaat het oude uit?", "Het nieuwe rapport staat in WS_Fabric_DEV. Kiezen: delen via een app of rechtstreeks, de datum waarop het oude rapport en de Excel-bronnen uitgeschakeld worden, en wie de gebruikers informeert. Kijkers hebben een Power BI Pro-licentie nodig, omdat de F4 kleiner is dan F64. Een aparte productiewerkruimte komt later en is dan een taak voor Woodstoxx."],
+  ["b-hulp", "Bij wie kan Arne terecht als er iets misgaat?", "Lytix is na de overdracht niet meer betrokken. Afspreken: een interne back-up voor Arne, en welke externe partij eventueel ingeschakeld wordt (Fabric-partner, de partner van Business Central voor de cmfrt-API's, de partner van Salesforce)."]
+];
+const ITEMS = [
+  // fase 1
+  ["svc", "f1", "it", "Service-account svc-fabric@woodstoxx.be aanmaken", "Een gewone gebruiker zonder persoon erachter, met een wachtwoord dat niet verloopt, in de wachtwoordkluis. Licenties: Power BI Pro en Business Central (lezen). Afspraak maken over MFA: het account meldt interactief aan bij het omzetten van de verbindingen."],
+  ["svc-rechten", "f1", "it", "Leesrechten voor het service-account", "Business Central: een gebruiker met leesrechten op de API's (astena/cmfrtWDS en cmfrtAPI) en de webservice PBI_Users. SharePoint: de site Projectleiding (bibliotheek Data, Excel met levertermijnen en feestdagen) en de Care-lijst."],
+  ["secret", "f1", "it", "Nieuw client secret voor app-fabric-projectstatus", "Het huidige secret is eerder gedeeld. Nieuw secret maken, het oude verwijderen, de vervaldatum noteren (stap 5.4). Arne en de tweede beheerder als eigenaar van de app-registratie in Entra; Kris eruit."],
+  ["groep", "f1", "it", "Eigenaars van de groep SG_projectstatus_gebruikers", "De groep bepaalt wie het rapport mag openen. Arne en IT als eigenaar in Entra, zodat Woodstoxx zelf leden toevoegt of verwijdert."],
+  ["sf", "f1", "it", "Salesforce: eigen integratiegebruiker", "De verbinding meldt nu vermoedelijk aan met woodstoxx@cloudinnovation.be, een account op het domein van de Salesforce-partner. Navragen wie dat account beheert, en een integratiegebruiker van Woodstoxx maken (licentie Integration User) met leesrechten op de 5 objecten van df_SF."],
+  ["tenant", "f1", "it", "Tenantinstellingen in Fabric nakijken", "Service principals mogen Fabric-API's gebruiken (voor app-fabric-projectstatus), en het aanmaken van een werkruimte-identiteit is toegelaten. Wie is Fabric-beheerder van de tenant?"],
+  ["vp", "f1", "it", "Visual Planning: wie beheert de exports?", "De notebooks nb_bronze_visual_planning en nb_bronze_planning_werk halen twee exports op via een link met een toegangscode, bewust in de code. Nagaan wie die exports in Visual Planning beheert; die persoon maakt na de overdracht nieuwe codes (stap 5.3)."],
+  // fase 2
+  ["gh-arne", "f2", "arne", "GitHub-account voor Arne, met tweestapsverificatie", "Met het werkadres; gebruikersnaam doorgeven aan Kris."],
+  ["gh-org", "f2", "arne", "Organisatie van Woodstoxx aanmaken", "Plan Free, contactadres van IT, tweede eigenaar uitnodigen, tweestapsverificatie verplichten."],
+  ["gh-commit", "f2", "samen", "Alles in Fabric committen", "In WS_Fabric_DEV via Source control: niets mag nog openstaan voor de verhuis."],
+  ["gh-transfer", "f2", "kris", "Repository overzetten met Transfer ownership", "github.com/woodstoxx-kf/WS_Fabric_DEV → Settings → Danger Zone → Transfer ownership → organisatie van Woodstoxx. Niet verwijderen: zie de uitleg onderaan."],
+  ["gh-account", "f2", "it", "Account voor de koppeling met Fabric en een token", "Bv. woodstoxx-fabric met een gedeeld mailadres; lid van de organisatie met Write op de repository. Fine-grained token, alleen voor WS_Fabric_DEV, Contents lezen en schrijven; vervaldatum noteren; token in de kluis."],
+  ["gh-fabric", "f2", "samen", "Git-koppeling van de werkruimte omzetten", "Nieuwe GitHub-verbinding in Fabric met het nieuwe adres en het token; in Workspace settings → Git integration overschakelen. Testen met een kleine commit."],
+  ["gh-kris", "f2", "kris", "Kris uit GitHub halen", "Token van woodstoxx-kf intrekken, de oude GitHub-verbinding in Fabric verwijderen. Lokale kopieën: git remote set-url origin naar het nieuwe adres. Is woodstoxx-kf alleen voor dit project, dan het account verwijderen."],
+  // fase 3
+  ["rollen", "f3", "samen", "Rollen in de werkruimte WS_Fabric_DEV", "Arne en de tweede beheerder: Admin. Service-account: Admin of Member. App-registratie: Contributor (nu Viewer). Werkruimte-identiteit aanmaken (Workspace settings → Workspace identity) en Contributor maken."],
+  ["verb", "f3", "samen", "Verbindingen omzetten", "Per verbinding Settings → verificatiemethode → aanmelden → Save, en bij Manage users de twee beheerders toevoegen. Volgorde: Lakehouse (app-registratie), FabricDataPipelines (werkruimte-identiteit), Business Central API en OData (service-account), SharePoint en Excel (service-account), Salesforce (integratiegebruiker). De verbinding van het model (lh_gold_projectstatus_model2) blijft op de app-registratie: alleen de beheerders toevoegen."],
+  ["eigendom", "f3", "svc", "Eigendom van de items overnemen", "Aangemeld als service-account, per item Settings → Take over: 4 pipelines, 5 dataflows, 42 notebooks, 3 lakehouses, het model sm_Projectstatus, 2 rapporten, de Activator en de Data Agent. Eerst de items die automatisch lopen (pipelines, dataflows, notebooks, model)."],
+  ["planning", "f3", "svc", "Planning van pl_MASTER opnieuw opslaan", "Elke werkdag 8:05 (Brussel), opnieuw opslaan onder het service-account. Nakijken dat de dataflows geen eigen planning meer hebben."],
+  ["melding", "f3", "svc", "Teams-melding bij een fout opnieuw instellen", "Activator act_projectstatus_alerts stuurt nu vanuit het account van Kris, naar kris.franckx@woodstoxx.be en arne.casteleyn@woodstoxx.be. Opnieuw instellen onder het service-account; Kris eruit, een tweede ontvanger of een Teams-kanaal erbij."],
+  ["metrics", "f3", "samen", "Capacity Metrics-app en gebruiksrapporten", "De verbindingen CapacityMetricsCES en UsageMetricsDataConnector staan op naam van Kris. Overzetten naar een beheerder van Woodstoxx, of opnieuw installeren."],
+  // fase 4
+  ["t-run", "f4", "samen", "Volledige run van pl_MASTER onder het service-account", "Alle stappen geslaagd (bronze, silver, gold, vernieuwen van het model) en de gegevens van vandaag in het rapport. Een run duurt ± 35 minuten."],
+  ["t-rls", "f4", "samen", "nb_test_rls draaien", "Geeft In orde voor alle personen: iedereen ziet precies zijn projecten, bonusprojecten, Care-tickets en BUM-pagina's."],
+  ["t-tests", "f4", "samen", "nb_tests en nb_validatie_model draaien", "Controles op de gegevens en het model."],
+  ["t-melding", "f4", "samen", "Teams-melding testen", "Een testbericht komt binnen bij de nieuwe ontvangers."],
+  ["t-verb", "f4", "samen", "Geen enkele gebruikte verbinding nog op naam van Kris", "Controle in Verbindingen en gateways beheren: elke verbinding heeft minstens twee beheerders van Woodstoxx."],
+  ["t-git", "f4", "arne", "Een commit vanuit Fabric lukt naar de nieuwe repository", "Source control toont geen fout."],
+  // fase 5
+  ["o-verb", "f5", "arne", "Zes oude verbindingen verwijderen", "Visual Planning-export (web), PBI_Users 'Belgiqa Sales' (OData), SharePoint met slash, Projectleiding (2), levertermijnen_Afwerkingen_Parket_Versie4, lh_gold_projectstatus_model. Eerst in de instellingen van elke dataflow nakijken dat ze er niet meer aan gekoppeld zijn."],
+  ["o-kris", "f5", "arne", "Toegang van Kris weghalen", "Rol in de werkruimte, eigenaar van de app-registratie en de groep, de verbindingen. Het account kris.franckx@woodstoxx.be laat IT daarna uitschakelen, op een afgesproken datum."],
+  ["o-vp", "f5", "arne", "Nieuwe exportcodes in Visual Planning", "De huidige codes staan in de code en in de Git-historiek. Na de overdracht nieuwe exports of codes maken en de link aanpassen in nb_bronze_visual_planning en nb_bronze_planning_werk. Houd de repository privé: ze bevat ook de e-mailadressen van de gebruikers (nb_statische_lijsten)."],
+  ["o-kalender", "f5", "arne", "Vervaldatums in een gedeelde agenda", "Client secret van app-fabric-projectstatus, GitHub-token, eventueel het wachtwoord van het service-account. Vervalt er een, dan stopt de verversing of de Git-koppeling. Herinnering een maand vooraf, naar twee personen."],
+  ["o-scripts", "f5", "kris", "Hulpscripts van Kris in de repository", "Scripts voor de controles en het rapport (bv. pas_bladwijzers_aan.py, het bouwen van het rapportvoorstel) staan nog lokaal. In een map tools zetten met een korte uitleg, of bewust laten vallen."],
+  ["o-docs", "f5", "kris", "Documentatie afronden", "README van de repository aanvullen: opbouw, dagelijkse run, wat te doen bij een fout (stap 6.2). De pagina's voor de klant staan op een account van Lytix en verdwijnen mogelijk: de kopieën in docs/klant en de export van de antwoorden in docs/klant/antwoorden zijn de referentie."],
+  // fase 6
+  ["k-run", "f6", "samen", "De dagelijkse run begrijpen", "pl_MASTER start pl_load_data_bronze (5 dataflows en 2 notebooks), dan pl_bronze_to_silver (nb_run_silver, één Spark-sessie) en pl_silver_to_gold (nb_run_gold, vernieuwt ook het model). Samen een run volgen in de Monitor-hub."],
+  ["k-fout", "f6", "samen", "Een fout oplossen", "Van Teams-melding naar Monitor-hub, de mislukte stap vinden, de oorzaak lezen, de deelpipeline of het notebook opnieuw starten. Veelvoorkomend: verbinding verlopen, capaciteit gepauzeerd, time-out bij Visual Planning of Business Central. Kris schrijft dit uit als stappenplan in docs."],
+  ["k-rechten", "f6", "arne", "Zelf rechten van een gebruiker wijzigen", "Stappenplan op de statuspagina (Wie mag wat zien): nb_statische_lijsten aanpassen, committen, nb_statische_lijsten, nb_gold_security en nb_refresh_model draaien, nb_test_rls. Eén echte wijziging zelf doen, met Kris erbij. Daarnaast: leden van de groep beheren."],
+  ["k-git", "f6", "arne", "Werken met Git", "Wijziging in Fabric, committen via Source control, Update all na een wijziging in de repository. Een branch maken en samenvoegen in GitHub. Eén kleine wijziging zelf van begin tot eind."],
+  ["k-wijzig", "f6", "samen", "Een veld toevoegen van bron tot rapport", "Eén keer samen doorlopen: dataflow of bronnotebook (bronze), het silver-notebook, gold, het model (Direct Lake, TMDL) en het rapport (PBIP of in Fabric). Zo weet Arne waar elke berekening staat."],
+  ["k-onderhoud", "f6", "samen", "Onderhoud en capaciteit opvolgen", "Capacity Metrics-app lezen (verbruik ± 31% van de F4). Wekelijks tabelonderhoud (OPTIMIZE en VACUUM, 7 dagen historiek) is nog niet ingepland: samen instellen vóór de overdracht, als notebook in de pipeline of via het onderhoud van de lakehouse."],
+  ["k-copilot", "f6", "samen", "Copilot en de Data Agent", "Het concept van de Projectstatus Agent publiceren. Na het aanzetten van Copilot: AI-instructies, AI-schema en geverifieerde antwoorden instellen (tekst klaar in docs/copilot-definities.md). Zonder Lytix doet Arne dit zelf; samen één keer doorlopen."],
+  ["k-contact", "f6", "arne", "Lijst met contactpersonen", "Wie te bellen voor Business Central (partner, cmfrt-API's), Salesforce (partner), Visual Planning, Microsoft-licenties en de capaciteit in Azure. Bewaren bij de documentatie."],
+  // fase 7
+  ["w-check", "f7", "arne", "Open punten uit de checklist", "Inkooporders en Workload samen naast het origineel nakijken; akkoord voor het eindtotaal van Planning trappen; wat de bladwijzer Bankwaarborgen moet tonen. Uitleg in docs/checklist-opvolging.md. Zonder Lytix voert Woodstoxx de aanpassingen zelf uit."],
+  ["w-copilot", "f7", "it", "Copilot aanzetten in de tenant", "Voor de organisatie of voor de groep; bewust kiezen of gegevens buiten de regio verwerkt mogen worden."],
+  ["w-vragen", "f7", "arne", "Open vragen over definities en gedrag", "Afsluitdatum bij 9-COMM. AFGESLOTEN, betekenis bestelbon, '(voorstel)' bij vorderingsstaat; factor Extra EPL, startdag in de planning (B21), achterstallige projecten op het dashboard."],
+  ["w-data", "f7", "arne", "Datakwaliteit in Business Central en Excel", "7 projecten vallen uit de projectie, resources zonder naam en dubbel, 69 projecten met een dubbele rol, datum CA in 1899, klantenposten zonder afsluitdatum, paasmaandag 2027 ontbreekt in de feestdagen, open goedkeuringsposten (B22)."],
+  ["w-later", "f7", "arne", "Later te beslissen", "Productiewerkruimte en deployment pipeline, bc2adls in plaats van de API's (± 8 – 12 werkdagen), het vernieuwde rapport (rapport Projectstatus voorstel)."]
+];
+const STAND = [["", "Open"], ["bezig", "Bezig"], ["klaar", "Klaar"], ["nvt", "Niet nodig"]];
+const BSTAND = [["", "Nog te beslissen"], ["klaar", "Beslist"], ["bezig", "Later beslissen"]];
+
+const state = {}, timers = {}, wacht = {};
+let db = null, kanSchrijven = true;
+const $ = (i) => document.getElementById(i);
+const v = (p) => state[p] || {};
+function el(t, a = {}, ...k) {
+  const e = document.createElement(t);
+  for (const [n, w] of Object.entries(a)) { if (n === "text") e.textContent = w; else e.setAttribute(n, w); }
+  for (const c of k) e.append(c);
+  return e;
+}
+function opslag(t, c) { const s = $("save"); s.textContent = t; s.className = "save" + (c ? " " + c : ""); }
+
+const nummer = {};
+FASEN.forEach((f, i) => { let n = 0; for (const it of ITEMS) if (it[1] === f.id) nummer[it[0]] = (i + 1) + "." + (++n); });
+
+function velden(pad, id, opties, ph) {
+  const w = v(pad);
+  const st = el("select", { id: id + "-st" });
+  for (const [k, t] of opties) st.append(el("option", { value: k, text: t }));
+  st.value = w.status || "";
+  const nt = el("textarea", { id: id + "-nt", rows: "2", placeholder: ph });
+  nt.value = w.notitie || "";
+  const zet = (veld, e, ev) => e.addEventListener(ev, () => { state[pad] = { ...v(pad), [veld]: e.value }; tel(); plan(pad); });
+  zet("status", st, "change"); zet("notitie", nt, "input");
+  return el("div", { class: "flds" },
+    el("label", { class: "fld", for: id + "-st" }, el("span", { class: "lbl", text: "Stand" }), st),
+    el("label", { class: "fld", for: id + "-nt" }, el("span", { class: "lbl", text: "Notitie" }), nt));
+}
+function kaart(it) {
+  const [id, , wie, titel, tekst] = it;
+  const tt = el("div", { class: "tt" }, el("h3", { text: nummer[id] + "  " + titel }), el("span", { class: "wie " + wie, text: WIE[wie] }));
+  return el("div", { class: "card", id: "k-" + id }, el("div", { class: "info" }, tt, el("p", { text: tekst })),
+    velden("stappen/" + id, "s-" + id, STAND, "Wie, wanneer, wat nog nodig is"));
+}
+function beslKaart([id, titel, tekst]) {
+  return el("div", { class: "card", id: "k-" + id }, el("div", { class: "info" }, el("h3", { text: titel }), el("p", { text: tekst })),
+    velden("beslissingen/" + id, "b-" + id, BSTAND, "Besluit en wie het uitvoert"));
+}
+
+const lb = $("l-besl");
+for (const b of BESL) lb.append(beslKaart(b));
+const secties = $("secties"), fl = $("fasen");
+FASEN.forEach((f, i) => {
+  const lijst = el("div", { class: "list" });
+  for (const it of ITEMS) if (it[1] === f.id) lijst.append(kaart(it));
+  secties.append(el("section", { id: f.id, "data-fase": f.id },
+    el("div", { class: "shead" }, el("h2", { text: (i + 1) + ". " + f.nm }), el("p", { class: "muted", text: f.tekst })), lijst));
+  const a = el("a", { href: "#" + f.id }, el("span", { class: "nr", text: "Fase " + (i + 1) }), el("span", { class: "nm", text: f.nm }),
+    el("span", { class: "meter", "aria-hidden": "true" }, el("i", { id: "m-" + f.id })), el("span", { class: "tl", id: "t-" + f.id }));
+  fl.append(el("li", {}, a));
+});
+$("nTot").textContent = ITEMS.length;
+
+function tel() {
+  const filter = $("open").checked;
+  let klaar = 0;
+  const pf = {};
+  for (const [id, f] of ITEMS) {
+    const s = v("stappen/" + id).status || "";
+    const af = s === "klaar" || s === "nvt";
+    if (af) klaar++;
+    pf[f] = pf[f] || [0, 0]; pf[f][1]++; if (af) pf[f][0]++;
+    const k = $("k-" + id); k.className = "card" + (s ? " s-" + s : ""); k.hidden = filter && af;
+  }
+  for (const [id] of BESL) {
+    const s = v("beslissingen/" + id).status || "";
+    const k = $("k-" + id); k.className = "card" + (s ? " s-" + s : ""); k.hidden = filter && s === "klaar";
+  }
+  for (const f of FASEN) {
+    const [a, n] = pf[f.id];
+    $("m-" + f.id).style.width = (100 * a / n) + "%";
+    $("t-" + f.id).textContent = a + " / " + n + " klaar";
+    document.querySelector('[data-fase="' + f.id + '"]').hidden = filter && a === n;
+  }
+  $("nKlaar").textContent = klaar;
+  $("meter").style.width = (100 * klaar / ITEMS.length) + "%";
+}
+$("open").addEventListener("change", tel);
+
+function bewaar(pad) {
+  delete timers[pad];
+  if (!db || !kanSchrijven) { lokaalBewaren(); return; }
+  const w = v(pad), data = { status: w.status || "", notitie: w.notitie || "", bijgewerkt: new Date().toISOString() };
+  opslag("Bewaren…", "");
+  wacht[pad] = (wacht[pad] || Promise.resolve()).then(() => db.doc(pad).set(data)).then(
+    () => opslag("Alles bewaard", "ok"),
+    (e) => { if (e && /invalid_argument|permission_denied|not_granted/.test(e.code || "")) { kanSchrijven = false; geenOpslag(); } else opslag("Niet bewaard: probeer opnieuw", "warn"); });
+}
+function plan(pad) { clearTimeout(timers[pad]); timers[pad] = setTimeout(() => bewaar(pad), 700); }
+
+const LOK = "overdracht-projectstatus-v1";
+function lokaalBewaren() { try { localStorage.setItem(LOK, JSON.stringify(state)); opslag("Alleen in deze browser bewaard", "warn"); } catch (e) { opslag("Niet bewaard: gebruik Kopieer als tekst", "warn"); } }
+function lokaal() { try { return JSON.parse(localStorage.getItem(LOK) || "null") || {}; } catch (e) { return {}; } }
+function geenOpslag() { const u = $("opslag"); u.textContent = "Let op: hier kan deze pagina niet gedeeld bewaren. Wat je invult, blijft alleen in deze browser. Gebruik Kopieer als tekst om het door te sturen."; u.style.color = "var(--warn)"; lokaalBewaren(); }
+function vul(pad, id) {
+  const w = v(pad);
+  for (const [s, k] of [["-st", "status"], ["-nt", "notitie"]]) { const e = $(id + s); if (e && document.activeElement !== e) e.value = w[k] || ""; }
+}
+function vulAlles() { for (const [id] of ITEMS) vul("stappen/" + id, "s-" + id); for (const [id] of BESL) vul("beslissingen/" + id, "b-" + id); tel(); }
+
+const LBL = (l, w) => (l.find(([k]) => k === (w || "")) || ["", ""])[1];
+$("kopieer").addEventListener("click", () => {
+  const r = ["Beslissing\tStand\tNotitie"];
+  for (const [id, t] of BESL) { const w = v("beslissingen/" + id); r.push([t, LBL(BSTAND, w.status), (w.notitie || "").replace(/\s+/g, " ")].join("\t")); }
+  r.push("", "Stap\tWie\tStand\tNotitie");
+  for (const [id, , wie, t] of ITEMS) { const w = v("stappen/" + id); r.push([nummer[id] + " " + t, WIE[wie], LBL(STAND, w.status), (w.notitie || "").replace(/\s+/g, " ")].join("\t")); }
+  const tekst = r.join("\n"), k = $("kopieer");
+  navigator.clipboard.writeText(tekst).then(() => { k.textContent = "Gekopieerd"; setTimeout(() => (k.textContent = "Kopieer als tekst"), 2000); },
+    () => { const t = el("textarea", { rows: "8", readonly: "" }); t.value = tekst; k.after(t); t.select(); k.textContent = "Selecteer en kopieer de tekst"; });
+});
+
+tel();
+const hot = window.claude && window.claude.hot;
+if (hot) { hot.snapshot(() => state); hot.ready((d) => { if (d) { Object.assign(state, d); vulAlles(); } }); }
+
+(async () => {
+  try { db = await (window.claude && window.claude.use ? window.claude.use("db") : null); } catch (e) { db = null; }
+  if (!db) { Object.assign(state, lokaal()); vulAlles(); geenOpslag(); return; }
+  try { const u = await window.claude.use("user"); const w = u ? await u.can("data.write") : null; if (w === false) kanSchrijven = false; } catch (e) {}
+  const eigen = kanSchrijven ? {} : lokaal();
+  const tm = setTimeout(() => opslag("Gegevens nog niet bereikbaar", "warn"), 10000);
+  const luister = (col) => db.collection(col).onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) clearTimeout(tm);
+    for (const d of snap.docs) {
+      const pad = col + "/" + d.id, x = d.data() || {};
+      if (timers[pad]) continue;
+      const uit = { status: x.status || "", notitie: x.notitie || "" };
+      state[pad] = eigen[pad] ? { ...uit, ...eigen[pad] } : uit;
+    }
+    vulAlles();
+    if (!snap.metadata.fromCache) opslag(kanSchrijven ? "Alles bewaard" : "Alleen lezen", kanSchrijven ? "ok" : "warn");
+  }, () => { clearTimeout(tm); opslag("Verbinding verbroken: herlaad de pagina", "warn"); });
+  luister("stappen");
+  luister("beslissingen");
+  if (!kanSchrijven) geenOpslag();
+})();
+}
+</script>
+</body>
+</html>
