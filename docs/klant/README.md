@@ -15,6 +15,7 @@ archief met versiebeheer (laatst bijgewerkt 17/12/2026, statuspagina versie 58).
 | verbindingen.html | https://claude.ai/artifact/1YiPLzuZEcdUDz2RkjajKg | Verbindingen van Projectstatus in Fabric: wie ze gebruikt, wat er moet gebeuren bij de overdracht |
 | github-voor-woodstoxx.html | https://claude.ai/artifact/YVXmf3sjJWtguqmXwq566z | Stappenplan: GitHub-organisatie en -account voor Woodstoxx (overdracht van de repository) |
 | toegang-projectstatus.html | https://claude.ai/artifact/7ZZQDPfDbmSddg2wv9rAMZ | Formulier om de e-mailadressen en rechten per persoon na te kijken (interactief; ingevuld op 26/11) |
+| overdracht.html | https://claude.ai/artifact/4VzA5vcaQMh8ErbexuRsYW | Checklist voor de overdracht aan Woodstoxx (Arne): beslissingen, identiteiten, GitHub, verbindingen, eigendom, testen, opruimen, kennisoverdracht (interactief; opgesteld 17/12) |
 
 Opmerkingen
 - De checklist en de definities voor Copilot zijn interactief: wat ingevuld wordt, staat bij de online pagina (niet in dit bestand).
