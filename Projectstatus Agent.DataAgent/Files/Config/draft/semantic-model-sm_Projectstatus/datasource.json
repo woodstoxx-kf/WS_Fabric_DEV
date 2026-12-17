@@ -53,7 +53,7 @@
         },
         {
           "id": "9b07189b-1ec3-5aaa-b9ad-a8e760bb7246",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Gestart",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -62,7 +62,7 @@
         },
         {
           "id": "e351e29f-66b0-5538-8a2b-610c11edcdf9",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Bonus EPL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -71,7 +71,7 @@
         },
         {
           "id": "db454f99-b981-5f99-bcc2-815b04d5318a",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Bonus IPL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -188,7 +188,7 @@
         },
         {
           "id": "e581c021-1283-554f-b467-bc96ce75ab63",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Gepasseerde dagen",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -206,7 +206,7 @@
         },
         {
           "id": "7dc7d742-d15e-5a5f-8e3d-62da33e26219",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Niet ingeplande dagen",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -242,7 +242,7 @@
         },
         {
           "id": "07d769fc-6b87-5d5f-a11e-61fbad411963",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Combinatie",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -314,7 +314,7 @@
         },
         {
           "id": "a4b2cabe-3781-55c4-9ef9-3d175e5e8749",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Herstelling Hoofdproject",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -883,14 +883,14 @@
     },
     {
       "id": "f67c207a-4c18-5a29-a3e1-342a32dc163f",
-      "is_selected": true,
+      "is_selected": false,
       "display_name": "Bonusprojecten",
       "type": "semantic_model.table",
       "description": "Origineel: tabel 'Bonusprojecten'\nBron: lh_gold.projectstatus.dim_bonusproject (Direct Lake)\nNiet overgenomen kolommen: Potentiële Bonus EPL, Potentiële Bonus IPL, Te gebruiken marge, Marge gecorrigeerd, Staffel, Variabel loon Robbe Calculator, Wanneer te contacteren, cmfrtJOSubjob. Reden: Staffel, Marge gecorrigeerd, Te gebruiken marge, Variabel loon Robbe Calculator, Potentiële bonus (niet gebruikt; Staffel was kapot)",
       "children": [
         {
           "id": "20c70d1e-9307-5c04-9c9a-94efa01cba9c",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Status",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -899,7 +899,7 @@
         },
         {
           "id": "ae8f07d6-f237-5147-975e-009f2ebc1c27",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Bonus EPL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -908,7 +908,7 @@
         },
         {
           "id": "e21398cd-f6ea-5f71-8d4d-e3fcd7413cb4",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Bonus IPL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -917,7 +917,7 @@
         },
         {
           "id": "98d40485-5fca-5195-90a0-830adce47c8b",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Budget",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -926,7 +926,7 @@
         },
         {
           "id": "dd436e0e-65c1-51b1-977d-c3b271fe2ba7",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Extra EPL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -935,7 +935,7 @@
         },
         {
           "id": "bf5abf76-0018-5932-8f3a-1e8b3dcc6bde",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Extra IPL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -944,7 +944,7 @@
         },
         {
           "id": "0b71032f-4882-566b-9337-76bfea8c77df",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Nominale Marge PL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -953,7 +953,7 @@
         },
         {
           "id": "fbc6374e-4367-53cb-be1f-f7bc3b93f9e6",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Bedrijf",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -962,7 +962,7 @@
         },
         {
           "id": "7dbfc1a5-499d-5d2b-9be3-64c6a35cf5ee",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Status Hoofdproject",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -971,7 +971,7 @@
         },
         {
           "id": "f50e280e-2f65-5326-bc97-edaefc085db6",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Extra Status Hoofdproject",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -980,7 +980,7 @@
         },
         {
           "id": "af01a2b7-5df8-5ac7-8867-0ca872988f5b",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Datum CA Hoofdproject",
           "type": "semantic_model.column",
           "data_type": "DateTime",
@@ -989,7 +989,7 @@
         },
         {
           "id": "e4ded1b1-c854-5080-8515-6670180cf767",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Project type hoofdproject",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -998,7 +998,7 @@
         },
         {
           "id": "8ca6c90e-3c2e-5de8-9c1c-acb18f283662",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Variabel loon Robbe Calculator - Deel EPL",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1007,7 +1007,7 @@
         },
         {
           "id": "eaf9022f-239b-5259-b6b7-9ed0d63a4af9",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Nominale Marge Verkoper",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1016,7 +1016,7 @@
         },
         {
           "id": "5331f4b9-0c41-5fa0-877e-2094f221acba",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "BUM",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1025,7 +1025,7 @@
         },
         {
           "id": "d72369f7-0e7f-5ef9-a7e9-d53f689a6b11",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Bonus BUM",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1034,7 +1034,7 @@
         },
         {
           "id": "d7e01ee4-f6d3-557a-84d4-732596db8301",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Projectnummer",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1043,7 +1043,7 @@
         },
         {
           "id": "15f4ffbd-5123-5743-a9bf-4146a34b5496",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Omschrijving",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1052,7 +1052,7 @@
         },
         {
           "id": "6e42848f-6ba6-5551-9ecb-c3f631424330",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "IPL",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1061,7 +1061,7 @@
         },
         {
           "id": "0aa7c718-2078-54d0-8ac7-5a38bdc47bc8",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Klant",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1070,7 +1070,7 @@
         },
         {
           "id": "e879a1a8-21d2-54eb-840f-35d2704c3a3f",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Project type",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1079,7 +1079,7 @@
         },
         {
           "id": "00c7133f-c546-5923-88d6-1628b2bf305c",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Calculator",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1088,7 +1088,7 @@
         },
         {
           "id": "93f9b9a5-2fa2-5b3b-b558-463384311db6",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Marge Verkoper",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1097,7 +1097,7 @@
         },
         {
           "id": "53994031-ee1a-5079-9157-d5dfaaaed705",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Herstelling",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1106,7 +1106,7 @@
         },
         {
           "id": "796f377c-a5bb-5564-9101-c25c70ba44e0",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Marge Projectleider",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1115,7 +1115,7 @@
         },
         {
           "id": "1950f5ef-1898-57a4-b845-dc6c1eee205f",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "EPL",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1124,7 +1124,7 @@
         },
         {
           "id": "55919541-f2d4-546c-a2b1-f504ce44cf5e",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Omzet Sales",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1133,7 +1133,7 @@
         },
         {
           "id": "141558eb-e8d7-5a9b-8f7a-4503c5473e55",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "jaar_ca_hoofdproject",
           "type": "semantic_model.column",
           "data_type": "Int64",
@@ -1142,7 +1142,7 @@
         },
         {
           "id": "8f4d37ca-3065-53e5-b1a4-3c63032b077f",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "maand_ca_hoofdproject",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1151,7 +1151,7 @@
         },
         {
           "id": "78627f80-686f-53ab-b8a1-fa5e127ff710",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Berekende marge PL2",
           "type": "semantic_model.measure",
           "data_type": "Double",
@@ -1160,7 +1160,7 @@
         },
         {
           "id": "99ac27aa-09ee-53ee-a6ce-4a765969cfd7",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Berekende marge Verkoper2",
           "type": "semantic_model.measure",
           "data_type": "Double",
@@ -1169,7 +1169,7 @@
         },
         {
           "id": "8040c994-eb44-5d31-b6eb-21691a4ad76f",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Totaal gefactureerd 2",
           "type": "semantic_model.measure",
           "data_type": "Double",
@@ -1178,7 +1178,7 @@
         },
         {
           "id": "fa3ba43b-bbf5-5b00-9e14-0dbbd40e38a9",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Totaal Kosten 2",
           "type": "semantic_model.measure",
           "data_type": "Double",
@@ -1187,7 +1187,7 @@
         },
         {
           "id": "8bd30b73-fdbc-5424-b3b0-e66a412eb947",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "huidige marge 2",
           "type": "semantic_model.measure",
           "data_type": "Double",
@@ -1196,7 +1196,7 @@
         },
         {
           "id": "ae61c86c-f98c-5052-8bf1-2debf5105b53",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Marge Nominaal 2",
           "type": "semantic_model.measure",
           "data_type": "Double",
@@ -1405,14 +1405,14 @@
     },
     {
       "id": "662f0389-5ce3-5799-95b6-33158737025f",
-      "is_selected": true,
+      "is_selected": false,
       "display_name": "ProjectPosten (2)",
       "type": "semantic_model.table",
       "description": "Origineel: tabel 'ProjectPosten (2)'\nBron: lh_gold.projectstatus.fct_projectpost (Direct Lake)\nNiet overgenomen kolommen: Key. Reden: Key (relatie met Resources, die tabel vervalt)",
       "children": [
         {
           "id": "bce46341-911b-5a0c-b1fb-9fc8e60f127d",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Projectnummer",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -1421,7 +1421,7 @@
         },
         {
           "id": "11a26e23-05e4-523c-a7fc-55e38e6890c5",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Boekingsdatum",
           "type": "semantic_model.column",
           "data_type": "DateTime",
@@ -1430,7 +1430,7 @@
         },
         {
           "id": "2c5ef541-c0b9-5e36-9277-d6be16eeb8cf",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Totale Kosten",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1439,7 +1439,7 @@
         },
         {
           "id": "ab92ad2b-14db-5925-acd6-f8df22461c30",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Totale Omzet",
           "type": "semantic_model.column",
           "data_type": "Double",
@@ -1448,7 +1448,7 @@
         },
         {
           "id": "ea27da9d-68be-596a-bf34-33fd5554d963",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Boekingssoort",
           "type": "semantic_model.column",
           "data_type": "String",
@@ -2429,7 +2429,7 @@
         },
         {
           "id": "131576db-9f7b-5311-8a2a-398182a1a6f7",
-          "is_selected": true,
+          "is_selected": false,
           "display_name": "Productietermijn in werkdagen",
           "type": "semantic_model.column",
           "data_type": "Int64",

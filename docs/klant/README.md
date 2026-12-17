@@ -14,6 +14,8 @@ archief met versiebeheer (laatst bijgewerkt 30/11/2026, statuspagina versie 41).
 
 Opmerkingen
 - De checklist en de definities voor Copilot zijn interactief: wat ingevuld wordt, staat bij de online pagina (niet in dit bestand).
-  Lokaal geopend toont ze een lege checklist. Bij de oplevering de antwoorden exporteren en hier bewaren.
+  Lokaal geopend toont ze een lege checklist. De antwoorden zijn geëxporteerd naar `antwoorden/` (stand 17/12/2026:
+  `checklist.json`, `definities-copilot.json`). Na nieuwe invoer opnieuw exporteren.
+  Verwerking: `docs/checklist-opvolging.md` (nok-punten) en `docs/copilot-definities.md` (Copilot en Data Agent).
 - Fabric synchroniseert deze map niet naar de werkruimte.
 - Lokaal openen kan in een browser; lettertypes komen van Google Fonts (zonder internet een standaardlettertype).

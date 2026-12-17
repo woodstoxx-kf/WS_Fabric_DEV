@@ -1,15 +1,49 @@
-# Definities voor Copilot (stand 02/12/2026)
+# Definities voor Copilot (stand 17/12/2026)
 
-Bron: invulpagina "Definities voor Copilot" (https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz), ingevuld door Arne
-Casteleyn op 30/11/2026, nagekeken door Lytix. De omschrijvingen van de velden staan als beschrijving (///) in het model
-sm_Projectstatus. Dit document bevat daarnaast de begrippen (basis voor de AI-instructies), de vaste vragen (basis voor de
-geverifieerde antwoorden) en de keuze welke velden Copilot niet mag gebruiken (AI-schema).
+Bron: invulpagina "Definities voor Copilot" (https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz). Arne Casteleyn vulde
+de velden, begrippen en vragen in op 30/11/2026 en de bedrijfscontext op 07/12/2026. Lytix heeft alles nagekeken.
+De export van alle antwoorden staat in `docs/klant/antwoorden/definities-copilot.json`.
+De omschrijvingen van de velden staan als beschrijving (///) in het model sm_Projectstatus. Dit document bevat daarnaast
+de bedrijfscontext en de begrippen (basis voor de AI-instructies), de vaste vragen (basis voor de geverifieerde
+antwoorden) en de keuze welke velden Copilot niet mag gebruiken (AI-schema).
+
+Verwerkt in de Data Agent "Projectstatus Agent" (17/12, in het concept, nog te publiceren in Fabric):
+- AI-instructies (`Files/Config/draft/stage_config.json`): bedrijfscontext, begrippen, regels en vaste vragen.
+- Bron sm_Projectstatus (`draft/semantic-model-sm_Projectstatus/datasource.json`): de tabellen en velden uit het
+  AI-schema hieronder staan niet meer aangevinkt.
+Voor Copilot in Power BI (Prep data for AI op het model) dezelfde tekst gebruiken als AI-instructies.
 
 ## Nog open
-- Bedrijfscontext (algemene uitleg over Woodstoxx en het verloop van een project): nog niet ingevuld.
 - Vraag bij Extra status / Datum CA: wordt de afsluitdatum in Business Central ingevuld bij 9-COMM. AFGESLOTEN?
 - Vraag bij Bestelbon: is de bestelbon de getekende verkoopofferte, met als bedrag de gebudgetteerde omzet? Voorlopig zo
   opgenomen in de beschrijving van Totaal bestelbon.
+- Begrip Vorderingsstaat: de tekst van de klant bevat "(voorstel)". Dat is weggelaten; nog te bevestigen dat er niets
+  meer bij hoort.
+Op deze drie vragen is tot 17/12 niet geantwoord op de invulpagina.
+
+## Bedrijfscontext (ingevuld door de klant op 07/12, licht geredigeerd)
+Woodstoxx levert en plaatst houten bekleding, opgedeeld in twee grote groepen: binnenwerken en buitenwerken. Binnen die
+groepen wordt alles ook opgedeeld in klantgroepen en productgroepen.
+
+1. **Verkoop.** Een project start in de verkoopfase met een opportuniteit in Salesforce, waarop één of meer offertes
+   gemaakt worden. Wordt de opportuniteit gewonnen, dan wordt één van die offertes omgezet in een project. Het project
+   krijgt een interne en een externe projectleider; ook de verkoper en de calculator worden bijgehouden. Bij de verkoop
+   worden de orderentry sales en de marge sales vastgelegd, zodat de nacalculatie kan tonen hoe de uiteindelijke marge
+   zich verhoudt tot de verkochte.
+2. **Opmeting.** Na de toewijzing gebeurt een opmeting ter plaatse. Op basis van het verslag maakt de interne
+   projectleider een offerte na opmeting (ONO). De klant keurt die opnieuw goed en daarna wordt het budget van het
+   project overschreven met deze offerte.
+3. **Uitvoering.** Goederen, onderaanneming en materieel worden ingekocht vanop de projectplanningsregels (middellijst)
+   van het project. Voorraadgoederen worden vanuit de projectplanningsregels op een logistiek order geplaatst en naar de
+   werf geleverd. Eigen plaatsers registreren hun uren via Geodynamics; die worden ingelezen in Business Central en
+   rechtstreeks op het project geboekt.
+4. **Facturatie.** Facturen worden opgemaakt via vorderingsstaten, die de klant eerst goedkeurt. Na de laatste
+   verkoopfactuur wordt het project gemarkeerd als commercieel afgesloten (CA), met de datum van afsluiten.
+5. **Nacalculatie.** Elk trimester worden de afgesloten projecten van de vorige periode overlopen: voor- en nacalculatie
+   worden vergeleken om fouten in de toekomst te vermijden.
+
+Belangrijk: een project kan bestaan uit een hoofdproject met meerdere deelprojecten. Alle berekeningen gebeuren altijd
+voor de volledige projectboom, dus voor alle projecten met hetzelfde hoofdproject.
 
 ## AI-schema: niet gebruiken door Copilot
 Combinatie, Herstelling (hoofdproject), Gestart, Gepasseerde dagen, Niet ingeplande dagen, Productietermijn in werkdagen,
