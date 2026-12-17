@@ -1,7 +1,7 @@
 # Documenten voor de klant (Projectstatus naar Fabric)
 
 Kopieën van de pagina's die met Woodstoxx gedeeld worden. **De link is altijd de actuele versie**; deze map is een
-archief met versiebeheer (laatst bijgewerkt 30/11/2026, statuspagina versie 41). Na een wijziging aan een pagina de kopie hier bijwerken.
+archief met versiebeheer (laatst bijgewerkt 17/12/2026, statuspagina versie 57). Na een wijziging aan een pagina de kopie hier bijwerken.
 
 | Bestand | Link (actuele versie) | Inhoud |
 |---|---|---|
@@ -11,6 +11,10 @@ archief met versiebeheer (laatst bijgewerkt 30/11/2026, statuspagina versie 41).
 | rapportvoorstel.html | https://claude.ai/artifact/8rV8kPov8voQjEU4WpLJZi | Voorstel voor een overzichtelijker rapport op basis van het gebruik; stand van het gebouwde Dashboard (rapport Projectstatus voorstel) |
 | verschillen-dashboard.html | https://claude.ai/artifact/Xt3TY8848dfejjjb6avpYv | Vergelijking Dashboard huidig/nieuw met uitleg bij de bewuste verschillen |
 | definities-copilot.html | https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz | Invulpagina voor Copilot: omschrijvingen van velden en begrippen, vaste vragen, bedrijfscontext, reacties van Lytix (interactief) |
+| historiek.html | https://claude.ai/artifact/C19dybwSHzpF7xLKPttask | Historiek van het project per werkdag (beknopt visueel overzicht) |
+| verbindingen.html | https://claude.ai/artifact/1YiPLzuZEcdUDz2RkjajKg | Verbindingen van Projectstatus in Fabric: wie ze gebruikt, wat er moet gebeuren bij de overdracht |
+| github-voor-woodstoxx.html | https://claude.ai/artifact/YVXmf3sjJWtguqmXwq566z | Stappenplan: GitHub-organisatie en -account voor Woodstoxx (overdracht van de repository) |
+| toegang-projectstatus.html | https://claude.ai/artifact/7ZZQDPfDbmSddg2wv9rAMZ | Formulier om de e-mailadressen en rechten per persoon na te kijken (interactief; ingevuld op 26/11) |
 
 Opmerkingen
 - De checklist en de definities voor Copilot zijn interactief: wat ingevuld wordt, staat bij de online pagina (niet in dit bestand).
