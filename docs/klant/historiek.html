@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Historiek Projectstatus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: projectverloop voor de klant, visueel en kort, zelfde familie als de statuspagina
+   IDEA een bouwplanning (Gantt) achteraf: per werkdag wat er per spoor gebeurde, met de mijlpalen als vlaggen
+   PICTURE het rooster dagen x sporen met korte blokjes en een rij mijlpalen erboven
+   COLOUR lichtgrijze grond, inkt, één tint per spoor (groen, blauw, oranje, paars, antraciet), mijlpalen in Woodstoxx-oranje
+   TYPE Manrope (titels, cijfers) + Inter (tekst)
+   LAYOUT titel en vier kerncijfers, dan het rooster over de volle breedte; op telefoon per dag onder elkaar */
+:root{--bg:#f6f7f6;--surface:#fff;--fg:#1b2420;--muted:#5a6762;--line:#dde3df;--accent:#1f6b57;--accent-soft:#e3efea;--mile:#ff6300;
+--l1:#1f6b57;--l1s:#e3efea;--l2:#2b5c9e;--l2s:#e5edf8;--l3:#9a6a12;--l3s:#f7eed9;--l4:#5b4a9b;--l4s:#ece8f6;--l5:#c2410c;--l5s:#fde9dd;--l6:#45504c;--l6s:#e9ecea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;
+--l1:#6cc3a5;--l1s:#1d3029;--l2:#8bb4ec;--l2s:#1b2636;--l3:#e2b45c;--l3s:#33291a;--l4:#b9a8ec;--l4s:#262236;--l5:#ff9b66;--l5s:#3a2418;--l6:#b5c0bb;--l6s:#262c29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;
+--l1:#6cc3a5;--l1s:#1d3029;--l2:#8bb4ec;--l2s:#1b2636;--l3:#e2b45c;--l3s:#33291a;--l4:#b9a8ec;--l4s:#262236;--l5:#ff9b66;--l5s:#3a2418;--l6:#b5c0bb;--l6s:#262c29;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Inter","Segoe UI",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));padding-block:36px 64px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:"Manrope","Segoe UI",system-ui,sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+h2{font-size:20px;font-weight:800}
+p{margin:0}
+.lead{font-size:16px;color:var(--muted);margin-top:10px;max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fig b{display:block;font-family:"Manrope",sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.fig span{font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:150px repeat(var(--n),minmax(118px,1fr));gap:6px;min-width:1060px}
+.dh{font-family:"Manrope",sans-serif;font-weight:800;font-size:14px;text-align:center;padding:4px 0 6px;border-bottom:2px solid var(--line)}
+.dh small{display:block;font-family:"Inter",sans-serif;font-weight:500;font-size:11.5px;color:var(--muted)}
+.dh.gap{color:var(--muted)}
+.lane{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;padding-right:6px}
+.lane i{width:10px;height:28px;border-radius:3px;flex:none}
+.cell{min-height:44px;display:flex;flex-direction:column;gap:4px}
+.blk{border-radius:7px;padding:6px 8px;font-size:12.5px;line-height:1.3;border-left:4px solid}
+.ms{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:58px;text-align:center}
+.ms .d{width:14px;height:14px;background:var(--mile);transform:rotate(45deg);border-radius:2px}
+.ms span{font-size:12px;font-weight:600;line-height:1.25}
+.mlab{font-size:13px;font-weight:600;color:var(--mile);display:flex;align-items:flex-end;padding-bottom:4px}
+.note{font-size:13px;color:var(--muted)}
+.rest{border:2px dashed var(--mile);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--surface)}
+.rest b{font-family:"Manrope",sans-serif;font-size:22px;color:var(--mile);white-space:nowrap}
+.rest span{font-size:14px;color:var(--muted)}
+.days{display:none;flex-direction:column;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.day h3{margin:0;font-family:"Manrope",sans-serif;font-size:16px}
+.day .m{color:var(--mile);font-weight:700;font-size:13px}
+@media (max-width:700px){.board{display:none}.days{display:flex}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Historiek van het project</h1>
+  <p class="lead">Van analyse tot een volledig werkend rapport in Fabric, per werkdag en per spoor. Een beknopt overzicht, gegenereerd met behulp van AI.</p>
+</header>
+
+<div class="figs">
+  <div class="fig"><b>7,5 / 10</b><span>voorziene dagen besteed (19/11 – 02/12); nog 2,5 over</span></div>
+  <div class="fig"><b>83</b><span>wijzigingen in Git, elk gecontroleerd</span></div>
+  <div class="fig"><b>50 → 34 min</b><span>duur van een volledige run</span></div>
+  <div class="fig"><b>25 / 25</b><span>personen met juiste rechten getest</span></div>
+</div>
+
+<div class="board"><div class="grid" id="grid"></div></div>
+<div class="days" id="days"></div>
+
+<div class="rest"><b>Na 02/12: nog 2,5 dagen</b><span>van de 10 voorziene dagen beschikbaar, bv. voor de overdracht, het aanzetten van Copilot en de bespreking van het eventuele verdere verloop.</span></div>
+
+<p class="note">Beknopt overzicht, gegenereerd met behulp van AI op basis van de wijzigingen in Git en de statuspagina · louter informatief, niet volledig.</p>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYS=[["19/11","do"],["20/11","vr"],["23/11","ma"],["24/11","di"],["25/11","wo"],["26/11","do"],["27/11","vr"],["30/11","ma"],["02/12","wo"]];
+const LANES=[
+ ["l6","Overleg en overdracht"],["l1","Gegevens en lagen"],["l2","Model en rapport"],["l3","Beveiliging en toegang"],["l4","Run en beheer"],["l5","AI en voorstel"]];
+const B={
+ "19/11":{l6:["Ter plaatse bij Woodstoxx: opstart project"],l1:["Analyse rapport en bronnen"],l4:["Eerste verbindingen BC, Salesforce"]},
+ "20/11":{l1:["Bronnen en lagen uitgetekend"],l4:["Verbinding BC-gebruikers"]},
+ "23/11":{l1:["Git-repository","Bronze: alle bronnen","Silver-notebooks","Excel levertermijnen"]},
+ "24/11":{l1:["Silver in één sessie","Visual Planning"]},
+ "25/11":{l1:["Projecten, bonus, projectie in gold"],l2:["Beslissingen over fouten in het origineel"]},
+ "26/11":{l2:["Semantisch model","Rapport gekoppeld"],l3:["Rechten per persoon","Bevestigd door Woodstoxx"],l4:["Pipeline met vernieuwen"]},
+ "27/11":{l2:["99 bladwijzers omgezet","Checklist voor de klant"],l3:["App-registratie en groep","Test 20 / 21"],l4:["Eerste volledige run","Gold in één sessie: 37 min","Teams-melding bij fout"]},
+ "30/11":{l2:["Filters hersteld","Verschillen Dashboard verklaard"],l3:["Test 25 / 25"],l4:["Run 34 min","Planning werkdagen 8:05","Capaciteit en opslag gemeten"],l5:["Model opgekuist voor Copilot","Nieuw Dashboard in huisstijl"]},
+ "02/12":{l5:["60 omschrijvingen van Woodstoxx in het model"],l6:["Verbindingen en accounts","GitHub-stappenplan","Plan verdere uitbouw"]}
+};
+const M={"19/11":"Opstart bij Woodstoxx","23/11":"Start bouw","26/11":"Model en rapport klaar","27/11":"Eerste volledige run","30/11":"Beveiliging 25/25","02/12":"Klaar voor Copilot"};
+const lane=k=>LANES.find(l=>l[0]===k)[1];
+const g=document.getElementById("grid");g.style.setProperty("--n",DAYS.length);
+let h=`<div></div>`+DAYS.map(([d,w])=>`<div class="dh">${d}<small>${w}</small></div>`).join("");
+h+=`<div class="mlab">Mijlpalen</div>`+DAYS.map(([d])=>`<div class="ms">${M[d]?`<div class="d"></div><span>${esc(M[d])}</span>`:""}</div>`).join("");
+for(const [k,n] of LANES){
+  h+=`<div class="lane"><i style="background:var(--${k})"></i>${esc(n)}</div>`;
+  h+=DAYS.map(([d])=>`<div class="cell">${((B[d]||{})[k]||[]).map(t=>`<div class="blk" style="background:var(--${k}s);border-color:var(--${k})">${esc(t)}</div>`).join("")}</div>`).join("");
+}
+g.innerHTML=h;
+document.getElementById("days").innerHTML=DAYS.map(([d,w])=>`<div class="day"><h3>${w} ${d}</h3>${M[d]?`<span class="m">◆ ${esc(M[d])}</span>`:""}${LANES.filter(([k])=>(B[d]||{})[k]).map(([k])=>B[d][k].map(t=>`<div class="blk" style="background:var(--${k}s);border-color:var(--${k})">${esc(t)}</div>`).join("")).join("")}</div>`).join("");
+}
+</script>
+
+</body></html>

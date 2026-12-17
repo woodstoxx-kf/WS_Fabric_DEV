@@ -1,0 +1,395 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Toegang Projectstatus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: één kolom met per persoon een invulkaart (rol, e-mail, controle van de rechten); voortgang bovenaan. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1b2420; --muted: #5a6762; --line: #dde3df;
+  --accent: #1f6b57; --accent-soft: #e3efea;
+  --ok: #2f7d4a; --ok-soft: #e4f2e8; --warn: #a5402d; --warn-soft: #f8e6e1; --busy: #9a6a12; --busy-soft: #f7eed9;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+    --accent: #6cc3a5; --accent-soft: #1d3029; --ok: #7fcf98; --ok-soft: #1c3124; --warn: #f0937e; --warn-soft: #3a221d;
+    --busy: #e2b45c; --busy-soft: #33291a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a211e; --fg: #e4ebe7; --muted: #9aa8a2; --line: #2c3632;
+  --accent: #6cc3a5; --accent-soft: #1d3029; --ok: #7fcf98; --ok-soft: #1c3124; --warn: #f0937e; --warn-soft: #3a221d;
+  --busy: #e2b45c; --busy-soft: #33291a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; }
+h2 { font-size: 20px; font-weight: 800; }
+p { margin: 0; max-width: 70ch; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+header, section { display: flex; flex-direction: column; gap: 12px; }
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.how ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.stat { font-variant-numeric: tabular-nums; font-size: 14px; }
+.stat b { font-family: var(--font-display); font-size: 18px; }
+.spacer { flex: 1; }
+.save { font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+.save.ok { color: var(--ok); background: var(--ok-soft); }
+.save.busy { color: var(--busy); background: var(--busy-soft); }
+.save.warn { color: var(--warn); background: var(--warn-soft); }
+label.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; cursor: pointer; }
+button { font: inherit; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 7px 14px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+button.ghost { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  display: grid; grid-template-columns: minmax(160px, 1fr) minmax(240px, 1.6fr); gap: 12px 20px; }
+.card.done { border-left: 4px solid var(--ok); }
+.card .who { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.card .who h3 { font-size: 16px; }
+.card .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field span { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+input, select, textarea { font: inherit; font-size: 14px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 7px; padding: 7px 9px; width: 100%; min-width: 0; }
+textarea { resize: vertical; min-height: 38px; }
+input:invalid { border-color: var(--warn); }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+details.rights { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 8px; }
+details.rights summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 0; font-size: 13px; }
+dt { color: var(--muted); font-weight: 600; }
+dd { margin: 0; min-width: 0; }
+.flag { font-size: 12px; font-weight: 600; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 6px 8px; }
+.extra-row { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  display: grid; grid-template-columns: 1fr 1.3fr 1fr auto; gap: 10px; align-items: end; }
+.empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
+.voorstel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--busy);
+  background: var(--busy-soft); border-radius: 6px; padding: 4px 6px 4px 8px; }
+.voorstel button { font-size: 12px; padding: 2px 10px; }
+.note { font-size: 13px; color: var(--muted); }
+@media (max-width: 720px) {
+  .card { grid-template-columns: 1fr; }
+  .card .fields { grid-template-columns: 1fr; }
+  .extra-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .2s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Rapport Projectstatus · beveiliging per gebruiker</span>
+    <h1>Wie mag wat zien in Projectstatus?</h1>
+    <p class="muted">In het nieuwe rapport bepaalt het e-mailadres waarmee iemand zich aanmeldt (Microsoft 365) welke projecten die persoon ziet. Hieronder staan de 25 personen met een eigen rol in het huidige rapport en de rechten die we uit die rollen hebben overgenomen.</p>
+  </header>
+
+  <div class="how">
+    <ol>
+      <li>Kijk per persoon het <b>e-mailadres</b> na waarmee die zich aanmeldt bij Microsoft 365. Waar we de naam kenden, hebben we voorlopig een adres ingevuld volgens het patroon voornaam.achternaam@woodstoxx.be. <b>Dat is een gok en moet nagekeken worden</b>: klik op "Adres klopt" of pas het adres aan. Ontbreekt het adres of de volledige naam, vul die dan aan.</li>
+      <li>Open <b>Bekijk de rechten</b> en geef aan of die <b>kloppen</b>. Bij een rode opmerking vragen we expliciet om een bevestiging.</li>
+      <li>Moet er iemand bij die nog niet in de lijst staat, of iemand die alles mag zien (bv. de directie)? Voeg die toe onderaan.</li>
+    </ol>
+    <p class="note" id="opslagUitleg">Wat je invult, wordt automatisch bewaard.</p>
+  </div>
+
+  <div class="bar" aria-live="polite">
+    <span class="stat"><b id="nMail">0</b> / 25 e-mailadressen nagekeken</span>
+    <span class="stat"><b id="nOk">0</b> / 25 rechten bevestigd</span>
+    <label class="toggle"><input type="checkbox" id="alleenOpen"> Toon alleen nog niet afgewerkt</label>
+    <span class="spacer"></span>
+    <span class="save busy" id="saveState">Verbinden…</span>
+    <button class="ghost" id="kopieer" type="button">Kopieer als tekst</button>
+  </div>
+
+  <section>
+    <div class="list" id="lijst"></div>
+  </section>
+
+  <section>
+    <h2>Extra personen</h2>
+    <p class="muted">Personen die nog geen rol hebben, of die alles mogen zien. Beschrijf bij "Toegang" wat ze moeten zien, bv. "alles", "zoals Robbe" of "eigen projecten als EPL".</p>
+    <div class="list" id="extraLijst"><p class="empty">Nog geen extra personen.</p></div>
+    <div><button type="button" id="extraToevoegen">Persoon toevoegen</button></div>
+  </section>
+
+  <p class="note">Begrippen: <b>EPL</b> = projectleider, <b>IPL</b> = interne projectleider (code), <b>Rapport</b> = alle pagina's behalve de bonuspagina's, <b>Care</b> = Woodstoxx Care-tickets, <b>BUM-pagina's</b> = "Totaal Projectleider" en "Overzicht Bonus BUM". Wie geen Care-filter heeft, ziet alle tickets. Wie lid is van de Fabric-werkruimte, ziet altijd alles.</p>
+</div>
+
+<script>
+const BUITENWERK = "projecttypes buitenwerk: FLOORZ T, GEVEL, GT RH, MIX GT, WAND, PLAFOND, TERRAS, TERRAS KL, MIX";
+const PERSONEN = [
+  { id: "alexander", rol: "Alexander", naam: "Alexander Reynaert", rapport: BUITENWERK, bonus: "EPL Alexander Reynaert, Alex en Broos", care: "eigen tickets", bum: false },
+  { id: "anke", rol: "Anke", naam: "Anke Mertens", rapport: "EPL Anke Mertens", bonus: "EPL Anke Mertens", care: "alle tickets", bum: false },
+  { id: "anthony", rol: "Anthony", naam: "Anthony Verhamme", rapport: "IPL AV, GH, MM, CD, DV, TT, CR, VL, RSE, JV", bonus: "IPL AV, GH, MM, CD, TT, CR, VL, JV", care: "alle tickets", bum: true,
+    let: "Ziet in het rapport ook IPL DV en RSE, op de bonuspagina's niet. Is dat bedoeld?" },
+  { id: "broos", rol: "Broos", naam: "Broos Verlinde", rapport: BUITENWERK, bonus: "EPL Broos Verlinde, Alex en Broos", care: "eigen tickets", bum: false },
+  { id: "camille", rol: "Camille", naam: "", rapport: "IPL AV, GH, MM, CD, TT, CR, RSE, JV", bonus: "IPL CR", care: "alle tickets", bum: false },
+  { id: "celine", rol: "Celine", naam: "", rapport: "IPL AV, GH, MM, CD, CR, RSE", bonus: "IPL CD", care: "alle tickets", bum: false },
+  { id: "dirk", rol: "Dirk", naam: "Dirk Notebaert", rapport: "EPL Dirk Notebaert, Dirk en Samie", bonus: "EPL Dirk Notebaert", care: "alle tickets", bum: false,
+    let: "Ziet in het rapport ook de projecten van \"Dirk en Samie\", op de bonuspagina's niet. Is dat bedoeld?" },
+  { id: "doran", rol: "Doran", naam: "Doran Vancoillie", rapport: BUITENWERK, bonus: "IPL SS, DV en EPL Alexander Reynaert, Frederic Van Asten, Robbe Naudts, Pieter Winne", care: "alle tickets", bum: false,
+    let: "Aangepast: in de huidige rol stonden de EPL's als codes (AR, FVA, RN, PW), waardoor die projecten niet zichtbaar waren op de bonuspagina's. Wij hebben ze vertaald naar de namen. Klopt dat?" },
+  { id: "elya", rol: "Elya", naam: "Elya Delanote", rapport: "EPL Elya Delanote", bonus: "EPL Elya Delanote", care: "alle tickets", bum: false },
+  { id: "frederic", rol: "Frederic", naam: "Frederic Van Asten", rapport: "EPL Frederic Van Asten", bonus: "EPL Frederic Van Asten", care: "eigen tickets", bum: false },
+  { id: "guilian", rol: "Guilian", naam: "Guilian Herst", rapport: "IPL AV, GH, MM, CD, RSE, VL", bonus: "IPL GH en EPL Guilian Herst", care: "eigen tickets", bum: false },
+  { id: "jef", rol: "Jef", naam: "Jef Driesen", rapport: "EPL Jef Driesen", bonus: "EPL Jef Driesen", care: "eigen tickets", bum: false },
+  { id: "jens", rol: "Jens", naam: "Jens Van Loon", rapport: "EPL Jens Van Loon", bonus: "EPL Jens Van Loon", care: "eigen tickets", bum: false },
+  { id: "josefien", rol: "Josefien", naam: "", rapport: "IPL AV, GH, MM, CD, TT, CR, RSE, JV, VL", bonus: "IPL JV", care: "alle tickets", bum: false },
+  { id: "jurgen", rol: "Jurgen", naam: "Jurgen Lagrange", rapport: BUITENWERK, bonus: "EPL Jurgen Lagrange", care: "eigen tickets", bum: false },
+  { id: "ludovic", rol: "Ludovic", naam: "Ludovic Baekeland", rapport: "projecttypes FLOORZ T, GEVEL, MIX GT, TERRAS, TERRAS KL, MIX", bonus: "EPL Ludovic Baekeland", care: "eigen tickets", bum: false,
+    let: "Ziet een kortere lijst projecttypes dan de andere buitenwerk-rollen (zonder GT RH, WAND en PLAFOND). Is dat bedoeld?" },
+  { id: "megane", rol: "Mégane", naam: "", rapport: "IPL AV, GH, MM, CD, CR, RSE", bonus: "IPL MM", care: "alle tickets", bum: false },
+  { id: "patrik", rol: "Patrik", naam: "Patrik Perremans", rapport: "EPL Patrik Perremans", bonus: "EPL Patrik Perremans", care: "eigen tickets", bum: false },
+  { id: "pieter", rol: "Pieter", naam: "Pieter Winne", rapport: "EPL Pieter Winne en projecttypes FLOORZ P, FLOORZ T, FLOORZ TEG", bonus: "EPL Pieter Winne", care: "eigen tickets", bum: false },
+  { id: "rafael", rol: "Rafael", naam: "", rapport: "IPL AV, GH, MM, CD, CR, RSE, JV", bonus: "IPL RSE", care: "alle tickets", bum: false },
+  { id: "robbe", rol: "Robbe", naam: "Robbe Naudts", rapport: "EPL Alexander Reynaert, Frederic Van Asten, Jurgen Lagrange, Robbe Naudts, Pieter Winne, Broos Verlinde, Ludovic Baekeland, Alex en Broos", bonus: "EPL Alexander Reynaert, Frederic Van Asten, Robbe Naudts, Broos Verlinde, Ludovic Baekeland, Alex en Broos, Jef Driesen", care: "alle tickets", bum: true,
+    let: "Aangepast: in de huidige rol stond \"Alexander Reaynaert\" (typfout), waardoor Robbe die projecten niet zag in het rapport. Daarnaast: op de bonuspagina's ook Jef Driesen, in het rapport niet; in het rapport ook Jurgen Lagrange en Pieter Winne, op de bonuspagina's niet. Is dat bedoeld?" },
+  { id: "samie", rol: "Samie", naam: "Samie Boudry", rapport: "EPL Samie Boudry, Dirk Notebaert", bonus: "EPL Samie Boudry", care: "eigen tickets", bum: false,
+    let: "Ziet in het rapport ook de projecten van Dirk Notebaert (maar niet die van \"Dirk en Samie\"). Is dat bedoeld?" },
+  { id: "stijn", rol: "Stijn", naam: "Stijn Vanfleteren", rapport: "EPL Stijn Vanfleteren", bonus: "EPL Stijn Vanfleteren", care: "eigen tickets", bum: false },
+  { id: "timon", rol: "Timon", naam: "Timon Rieberghs", rapport: "EPL Timon Rieberghs", bonus: "EPL Timon Rieberghs", care: "eigen tickets", bum: false },
+  { id: "vincent-l", rol: "Vincent L", naam: "Vincent Lanssens", rapport: "alle projecten (geen filter)", bonus: "IPL SS, TT, VL", care: "alle tickets", bum: true,
+    let: "De volledige naam is een aanname (de rol noemt alleen \"Vincent L\"). Deze rol heeft in het huidige rapport geen projectfilter en ziet dus alle projecten. Is dat bedoeld?" },
+];
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const state = {};       // id -> {email, naam, klopt, opmerking}
+const extra = new Map(); // docId -> {naam, email, toegang, opmerking}
+let db = null, kanSchrijven = true;
+const wachtrij = {};    // per document één schrijfactie tegelijk
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+
+function opslagStatus(tekst, soort) { const s = document.getElementById("saveState"); s.textContent = tekst; s.className = "save " + soort; }
+
+function waarde(id) { return state[id] || {}; }
+
+function mailNagekeken(v) { return EMAIL_RE.test(v.email || "") && v.voorstel !== true; }
+function afgewerkt(p) { const v = waarde(p.id); return mailNagekeken(v) && v.klopt === "ja"; }
+
+function toonVoorstel(id) {
+  const vak = document.getElementById("vs-" + id);
+  if (vak) vak.hidden = !(waarde(id).voorstel === true && (waarde(id).email || "") !== "");
+}
+
+function telling() {
+  let m = 0, k = 0;
+  for (const p of PERSONEN) { const v = waarde(p.id); if (mailNagekeken(v)) m++; if (v.klopt === "ja") k++; toonVoorstel(p.id); }
+  document.getElementById("nMail").textContent = m;
+  document.getElementById("nOk").textContent = k;
+  const filter = document.getElementById("alleenOpen").checked;
+  for (const p of PERSONEN) {
+    const kaart = document.getElementById("kaart-" + p.id);
+    kaart.classList.toggle("done", afgewerkt(p));
+    kaart.hidden = filter && afgewerkt(p);
+  }
+}
+
+function bewaar(pad, data) {
+  if (!db || !kanSchrijven) { lokaalBewaren(); return; }
+  const vorige = wachtrij[pad] || Promise.resolve();
+  opslagStatus("Bewaren…", "busy");
+  wachtrij[pad] = vorige.then(() => db.doc(pad).set(data)).then(
+    () => opslagStatus("Alles bewaard", "ok"),
+    (e) => {
+      if (e && e.code === "invalid_argument") { kanSchrijven = false; geenOpslag(); }
+      else opslagStatus("Niet bewaard: probeer opnieuw", "warn");
+    });
+}
+
+const timers = {};
+function plan(pad, maakData) { clearTimeout(timers[pad]); timers[pad] = setTimeout(() => bewaar(pad, maakData()), 700); }
+
+function persoonData(id) {
+  const v = waarde(id);
+  return { email: (v.email || "").trim(), voorstel: v.voorstel === true, naam: (v.naam || "").trim(), klopt: v.klopt || "", opmerking: v.opmerking || "", bijgewerkt: new Date().toISOString() };
+}
+
+function kaart(p) {
+  const v = waarde(p.id);
+  const mail = el("input", { type: "email", id: "mail-" + p.id, placeholder: "voornaam.achternaam@woodstoxx.be", autocomplete: "off" });
+  const naam = el("input", { type: "text", id: "naam-" + p.id, placeholder: p.naam ? "" : "volledige naam" });
+  const klopt = el("select", { id: "klopt-" + p.id });
+  [["", "Nog niet bekeken"], ["ja", "Ja, klopt"], ["nee", "Nee, zie opmerking"]].forEach(([w, t]) => klopt.append(el("option", { value: w, text: t })));
+  const opm = el("textarea", { id: "opm-" + p.id, rows: "1", placeholder: "Wat moet er anders?" });
+  mail.value = v.email || ""; naam.value = v.naam || p.naam || ""; klopt.value = v.klopt || ""; opm.value = v.opmerking || "";
+  const wijzig = (veld, waardeVan) => () => {
+    state[p.id] = { ...waarde(p.id), [veld]: waardeVan() };
+    if (veld !== "naam" || true) telling();
+    plan("antwoorden/" + p.id, () => persoonData(p.id));
+  };
+  mail.addEventListener("input", () => { state[p.id] = { ...waarde(p.id), voorstel: false }; wijzig("email", () => mail.value)(); });
+  const bevestig = el("button", { type: "button", text: "Adres klopt" });
+  bevestig.addEventListener("click", () => {
+    state[p.id] = { ...waarde(p.id), voorstel: false };
+    telling();
+    plan("antwoorden/" + p.id, () => persoonData(p.id));
+  });
+  const voorstel = el("span", { class: "voorstel", id: "vs-" + p.id }, el("span", { text: "Voorstel van ons, nog na te kijken" }), bevestig);
+  voorstel.hidden = true;
+  naam.addEventListener("input", wijzig("naam", () => naam.value));
+  klopt.addEventListener("change", wijzig("klopt", () => klopt.value));
+  opm.addEventListener("input", wijzig("opmerking", () => opm.value));
+  if (!(v.naam || p.naam)) state[p.id] = { ...waarde(p.id) };
+
+  const rechten = el("details", { class: "rights" },
+    el("summary", { text: "Bekijk de rechten" }),
+    el("dl", {},
+      el("dt", { text: "Rapport" }), el("dd", { text: p.rapport }),
+      el("dt", { text: "Bonuspagina's" }), el("dd", { text: p.bonus }),
+      el("dt", { text: "Care" }), el("dd", { text: p.care }),
+      el("dt", { text: "BUM-pagina's" }), el("dd", { text: p.bum ? "ja" : "nee" })));
+  if (p.let) rechten.open = true;
+
+  return el("div", { class: "card", id: "kaart-" + p.id },
+    el("div", { class: "who" },
+      el("span", { class: "eyebrow", text: "Rol " + p.rol }),
+      el("h3", { text: p.naam || "Naam onbekend" }),
+      p.let ? el("p", { class: "flag", text: p.let }) : null),
+    el("div", { class: "fields" },
+      el("label", { class: "field wide", for: "mail-" + p.id }, el("span", { text: "E-mailadres (Microsoft 365)" }), mail, voorstel),
+      el("label", { class: "field", for: "naam-" + p.id }, el("span", { text: "Volledige naam" }), naam),
+      el("label", { class: "field", for: "klopt-" + p.id }, el("span", { text: "Rechten kloppen?" }), klopt),
+      el("label", { class: "field wide", for: "opm-" + p.id }, el("span", { text: "Opmerking" }), opm)),
+    rechten);
+}
+
+function vulKaart(id) {
+  const v = waarde(id);
+  const zet = (sel, w) => { const e = document.getElementById(sel); if (e && document.activeElement !== e && w !== undefined) e.value = w; };
+  zet("mail-" + id, v.email || "");
+  if (v.naam) zet("naam-" + id, v.naam);
+  zet("klopt-" + id, v.klopt || "");
+  zet("opm-" + id, v.opmerking || "");
+}
+
+// --- extra personen
+function extraRij(docId) {
+  const v = extra.get(docId) || {};
+  const id = "x-" + docId;
+  const naam = el("input", { type: "text", id: id + "-naam", placeholder: "Naam" });
+  const mail = el("input", { type: "email", id: id + "-mail", placeholder: "e-mailadres" });
+  const toeg = el("input", { type: "text", id: id + "-toeg", placeholder: "Toegang, bv. alles" });
+  const weg = el("button", { type: "button", class: "ghost", text: "Verwijderen" });
+  naam.value = v.naam || ""; mail.value = v.email || ""; toeg.value = v.toegang || "";
+  const wijzig = () => {
+    extra.set(docId, { naam: naam.value.trim(), email: mail.value.trim(), toegang: toeg.value.trim(), bijgewerkt: new Date().toISOString() });
+    plan("extra/" + docId, () => extra.get(docId));
+  };
+  [naam, mail, toeg].forEach((e) => e.addEventListener("input", wijzig));
+  weg.addEventListener("click", async () => {
+    extra.delete(docId); tekenExtra();
+    if (db && kanSchrijven) { try { await db.doc("extra/" + docId).delete(); } catch (e) { opslagStatus("Niet verwijderd: probeer opnieuw", "warn"); } }
+    else lokaalBewaren();
+  });
+  return el("div", { class: "extra-row", id: id },
+    el("label", { class: "field", for: id + "-naam" }, el("span", { text: "Naam" }), naam),
+    el("label", { class: "field", for: id + "-mail" }, el("span", { text: "E-mailadres" }), mail),
+    el("label", { class: "field", for: id + "-toeg" }, el("span", { text: "Toegang" }), toeg),
+    weg);
+}
+
+function tekenExtra() {
+  const lijst = document.getElementById("extraLijst");
+  const actief = document.activeElement && lijst.contains(document.activeElement) ? document.activeElement.id : null;
+  lijst.replaceChildren();
+  if (extra.size === 0) { lijst.append(el("p", { class: "empty", text: "Nog geen extra personen." })); return; }
+  for (const docId of extra.keys()) lijst.append(extraRij(docId));
+  if (actief) { const e = document.getElementById(actief); if (e) e.focus(); }
+}
+
+document.getElementById("extraToevoegen").addEventListener("click", () => {
+  const docId = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  extra.set(docId, { naam: "", email: "", toegang: "" });
+  tekenExtra();
+  const e = document.getElementById("x-" + docId + "-naam"); if (e) e.focus();
+});
+
+// --- kopiëren als tekst (werkt ook zonder opslag)
+document.getElementById("kopieer").addEventListener("click", () => {
+  const regels = ["Rol\tVolledige naam\tE-mailadres\tAdres nagekeken\tRechten kloppen\tOpmerking"];
+  for (const p of PERSONEN) {
+    const v = waarde(p.id);
+    regels.push([p.rol, v.naam || p.naam, v.email || "", mailNagekeken(v) ? "ja" : "nee", v.klopt || "", (v.opmerking || "").replace(/\s+/g, " ")].join("\t"));
+  }
+  if (extra.size) { regels.push("", "Extra personen", "Naam\tE-mailadres\tToegang"); for (const v of extra.values()) regels.push([v.naam, v.email, v.toegang].join("\t")); }
+  const tekst = regels.join("\n");
+  const knop = document.getElementById("kopieer");
+  navigator.clipboard.writeText(tekst).then(() => { knop.textContent = "Gekopieerd"; setTimeout(() => (knop.textContent = "Kopieer als tekst"), 2000); },
+    () => { const t = el("textarea", { rows: "8", readonly: "" }); t.value = tekst; knop.after(t); t.select(); knop.textContent = "Selecteer en kopieer de tekst"; });
+});
+
+// --- lokale kopie als er geen gedeelde opslag is
+const LOKAAL = "toegang-projectstatus-v1";
+function lokaalBewaren() {
+  try { localStorage.setItem(LOKAAL, JSON.stringify({ state, extra: [...extra.entries()] })); opslagStatus("Alleen in deze browser bewaard", "warn"); } catch (e) { opslagStatus("Niet bewaard: gebruik Kopieer als tekst", "warn"); }
+}
+function lokaalLaden() {
+  try { const d = JSON.parse(localStorage.getItem(LOKAAL) || "null"); if (!d) return;
+    Object.assign(state, d.state || {}); for (const [k, v] of d.extra || []) extra.set(k, v);
+  } catch (e) {}
+}
+function geenOpslag() {
+  document.getElementById("opslagUitleg").textContent = "Let op: met jouw toegang kan deze pagina niet gedeeld bewaren. Wat je invult, blijft alleen in deze browser staan en komt niet bij ons aan. Klik als je klaar bent op \"Kopieer als tekst\" en stuur de tekst per mail door, of vraag ons om bewerkrechten.";
+  document.getElementById("opslagUitleg").style.color = "var(--warn)";
+  lokaalBewaren();
+}
+
+// --- opbouw
+const lijst = document.getElementById("lijst");
+for (const p of PERSONEN) lijst.append(kaart(p));
+document.getElementById("alleenOpen").addEventListener("change", telling);
+telling();
+
+(async () => {
+  try { db = await (window.claude && window.claude.use ? window.claude.use("db") : null); } catch (e) { db = null; }
+  if (!db) { lokaalLaden(); PERSONEN.forEach((p) => vulKaart(p.id)); tekenExtra(); telling(); geenOpslag(); return; }
+  try { const user = await window.claude.use("user"); const w = user ? await user.can("data.write") : null; if (w === false) kanSchrijven = false; } catch (e) {}
+  // Wie niet gedeeld kan bewaren, ziet zijn eigen (in deze browser bewaarde) invoer bovenop de gedeelde gegevens.
+  const lokaal = {};
+  try { const d = JSON.parse(localStorage.getItem(LOKAAL) || "null"); if (d && d.state) Object.assign(lokaal, d.state);
+        if (d && d.extra) for (const [k, v] of d.extra) extra.set(k, v); } catch (e) {}
+  const timer = setTimeout(() => opslagStatus("Gegevens nog niet bereikbaar", "warn"), 10000);
+  db.collection("antwoorden").onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    for (const d of snap.docs) {
+      const v = d.data() || {};
+      const uitDb = { email: v.email || "", voorstel: v.voorstel === true, naam: v.naam || "", klopt: v.klopt || "", opmerking: v.opmerking || "" };
+      state[d.id] = (!kanSchrijven && lokaal[d.id]) ? { ...uitDb, ...lokaal[d.id] } : uitDb;
+      vulKaart(d.id);
+    }
+    if (!kanSchrijven) for (const id of Object.keys(lokaal)) { if (!snap.docs.some((d) => d.id === id)) { state[id] = lokaal[id]; vulKaart(id); } }
+    telling();
+    if (!snap.metadata.fromCache) opslagStatus(kanSchrijven ? "Alles bewaard" : "Alleen lezen", kanSchrijven ? "ok" : "warn");
+  }, () => { clearTimeout(timer); opslagStatus("Verbinding verbroken: herlaad de pagina", "warn"); });
+  db.collection("extra").onSnapshot((snap) => {
+    const lijstEl = document.getElementById("extraLijst");
+    if (lijstEl.contains(document.activeElement)) return; // niet overschrijven tijdens het typen
+    extra.clear();
+    for (const d of snap.docs) extra.set(d.id, d.data() || {});
+    tekenExtra();
+  }, () => {});
+  if (!kanSchrijven) geenOpslag();
+})();
+</script>
+
+</body></html>

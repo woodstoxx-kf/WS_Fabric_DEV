@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Projectstatus naar Fabric</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -133,6 +134,14 @@ th { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: 
 tr:last-child td { border-bottom: none; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td code { font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .cols2 { grid-template-columns: minmax(0, 1fr); } }
+h3.sub { font-size: 19px; padding-top: 12px; border-top: 1px solid var(--line); }
+.codeblock { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; margin: 6px 0 0; }
+.proc { display: flex; flex-direction: column; gap: 14px; }
+.proc .case { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.proc .case ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.proc .case p, .proc .case li { font-size: 14.5px; }
 .code { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 .t-dec { min-width: 760px; }
 .t-dec td:nth-child(3), .t-dec td:nth-child(4) { min-width: 200px; }
@@ -160,10 +169,11 @@ a { color: var(--accent); }
   <h1>Van Power BI-bestand naar Microsoft Fabric</h1>
   <p class="lead">Stand van zaken van de overstap van het rapport Projectstatus naar een medallion-architectuur in Microsoft Fabric: wat er gebouwd en gecontroleerd is, wat anders werkt dan in het oorspronkelijke rapport, welke aannames we deden en wat nog bekeken moet worden.</p>
   <div class="meta">
-    <span>Stand op <b>30 november 2026</b></span>
+    <span>Stand op <b>17 december 2026</b></span>
     <span>Werkruimte <b>WS_Fabric_DEV</b> (ontwikkeling)</span>
     <span>Referentie voor de controles: het originele rapport, gegevens van <b>20/11/2026</b></span>
   </div>
+  <p class="note" style="margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)">Deze pagina is opgesteld met behulp van AI, op basis van het werk in het project en nagelezen door Lytix. De inhoud is louter informatief en niet bindend: inschattingen, voorstellen en aanbevelingen zijn geen offerte of verbintenis. Afspraken over planning, kosten en uitvoering worden apart gemaakt.</p>
 </header>
 
 <section>
@@ -180,15 +190,70 @@ a { color: var(--accent); }
         <tr><td>De ingestion naar de Bronze-laag</td><td><span class="chip ok">Klaar</span></td><td>Eén lakehouse lh_bronze voor alle bronnen, in plaats van een lakehouse per bronsysteem.</td></tr>
         <tr><td>De transformaties in Silver en Gold</td><td><span class="chip ok">Klaar</span></td><td>De logica uit het rapport is nagebouwd en de cijfers zijn vergeleken met het origineel; verschillen zijn verklaard of bewust gekozen.</td></tr>
         <tr><td>Een eerste semantisch model</td><td><span class="chip ok">Klaar</span></td><td>Direct Lake op de gold-laag, met de beveiliging per gebruiker (25 van 25 personen getest).</td></tr>
-        <tr><td>Het rapport koppelen aan het nieuwe model</td><td><span class="chip busy">Gekoppeld, controle bij jullie</span></td><td>Alle 39 pagina's werken op het nieuwe model; jullie lopen ze na met de checklist.</td></tr>
+        <tr><td>Het rapport koppelen aan het nieuwe model</td><td><span class="chip busy">Nagekeken, 5 punten open</span></td><td>Alle 39 pagina's werken op het nieuwe model. Checklist ingevuld op 7/12: 31 van 38 pagina's in orde, 2 niet van toepassing, 4 met een verschil, en bij Bankwaarborgen kloppen de bladwijzers niet. Zie "Open punten", Uit de checklist.</td></tr>
       </tbody>
     </table>
   </div>
+  <p class="note" style="margin-top:8px">Hoe het project verliep, per werkdag: zie de <a href="https://claude.ai/artifact/C19dybwSHzpF7xLKPttask" target="_blank" rel="noopener">Historiek van het project</a> (beknopt visueel overzicht).</p>
   <ul class="list cols" style="margin-top:12px">
     <li><strong>Afgesproken keuzes</strong><p>De huidige werkruimte dient als ontwikkelomgeving (DEV); een aparte productieomgeving komt later. Medallion-structuur met één centraal lakehouse per laag. Geen volledige uitrol van het Lytix-framework, om binnen de beperkte tijd te blijven.</p></li>
     <li><strong>Incrementeel laden: eerst meten</strong><p>Eerst bekijken welke winst het werken op Fabric-data al oplevert, en daarna beslissen of en waar incrementeel laden nodig is. Een volledige run duurt nu ± 35 minuten, waarvan ± 16 voor Business Central; daarvoor ligt een voorstel klaar (bc2adls, verderop).</p></li>
+    <li><strong>AI als doel</strong><p>Woodstoxx wil de gegevens ook met AI (Copilot) kunnen bevragen. Het model is daarvoor voorbereid; zie "AI op de gegevens".</p></li>
     <li><strong>Te beslissen na deze fase</strong><p>Hoe de verdere migratie aanpakken (welke rapporten volgen), de productieomgeving, incrementeel laden, en de voorstellen voor een vernieuwd rapport en Copilot.</p></li>
   </ul>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Belangrijk doel</span>
+    <h2>AI op de gegevens: Copilot vragen laten beantwoorden</h2>
+    <p class="lead">Voor Woodstoxx is het gebruik van AI een van de belangrijkste doelen van dit project: medewerkers moeten vragen kunnen stellen in gewone taal ("welke van mijn projecten liggen over budget?") en een betrouwbaar antwoord krijgen. Het model is daar intussen grotendeels op voorbereid. <strong>Een aantal instellingen kan pas gebeuren nadat Copilot door Woodstoxx is aangezet</strong>; dat is nu de belangrijkste volgende stap.</p>
+  </div>
+  <ul class="list cols">
+    <li><strong>Hoe Copilot werkt</strong><p>Copilot leest het semantisch model zoals een nieuwe collega: via de namen en omschrijvingen van tabellen, velden en berekeningen. Het kiest bij een vraag het veld waarvan de omschrijving het best past, en rekent met de bestaande berekeningen. Hoe duidelijker het model, hoe betere antwoorden.</p></li>
+    <li><strong>Wat Copilot stuurt</strong><p>Drie instellingen in Fabric ("Prep data for AI"): het <em>AI-schema</em> (welke velden het mag gebruiken), de <em>AI-instructies</em> (bedrijfscontext en begrippen) en <em>geverifieerde antwoorden</em> (vaste vragen met een vast, juist antwoord).</p></li>
+    <li><strong>Veilig en binnen de rechten</strong><p>Copilot gebruikt dezelfde beveiliging als het rapport: wie alleen de eigen projecten mag zien, krijgt ook alleen daarover antwoorden. Antwoorden kunnen fout zijn; belangrijke cijfers blijven best via het rapport gecontroleerd.</p></li>
+  </ul>
+  <div class="sec-head" style="margin-top:12px"><h3>Wat al in Fabric staat</h3></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Onderdeel</th><th>Wat</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><td>Gecentraliseerd model op de gold-laag</td><td>Eén semantisch model (Direct Lake) met alle cijfers van Projectstatus; Copilot werkt op dat model.</td><td><span class="chip ok">In Fabric</span></td></tr>
+        <tr><td>Beveiliging per gebruiker</td><td>Copilot respecteert de rechten: iedereen krijgt alleen antwoorden over de eigen projecten (25 van 25 getest).</td><td><span class="chip ok">In Fabric</span></td></tr>
+        <tr><td>Opkuis van het model</td><td>575 technische en ongebruikte kolommen verborgen, codes en jaartallen worden niet meer opgeteld, delingen door nul geven geen NaN meer.</td><td><span class="chip ok">In Fabric</span></td></tr>
+        <tr><td>Omschrijvingen</td><td>De omschrijvingen van Arne staan bij 60 velden en berekeningen, met de woorden die gebruikers gebruiken (bv. EPL = projectleider, PL).</td><td><span class="chip ok">In Fabric</span></td></tr>
+        <tr><td>Begrippen en vaste vragen</td><td>22 begrippen (EPL, CA, ONO, OVO, WIP, Prior, …), 3 vaste vragen en de bedrijfscontext (ingevuld 7/12) zijn verzameld en uitgeschreven. Ze staan ook als instructies in het concept van de Data Agent "Projectstatus Agent" (17/12).</td><td><span class="chip busy">Klaar, nog niet in Fabric</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sec-head" style="margin-top:12px"><h3>Wat nog niet in Fabric staat: kan pas na het aanzetten van Copilot</h3><p class="note">Deze instellingen verschijnen in Fabric pas wanneer Copilot aanstaat. De inhoud ligt klaar (docs/copilot-definities.md in de repository).</p></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Onderdeel</th><th>Wat</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><td>AI-schema</td><td>Welke tabellen en velden Copilot mag gebruiken. Uitsluiten: Gestart, Gepasseerde en Niet ingeplande dagen, Combinatie, Herstelling, Productietermijn, bonus, en de dubbele en technische tabellen.</td><td><span class="chip warn">Wacht op Copilot</span></td></tr>
+        <tr><td>AI-instructies</td><td>Tekst met de bedrijfscontext en de 22 begrippen, zodat Copilot de vragen in de taal van Woodstoxx begrijpt.</td><td><span class="chip warn">Wacht op Copilot</span></td></tr>
+        <tr><td>Geverifieerde antwoorden</td><td>De 3 vaste vragen gekoppeld aan de juiste visual, zodat Copilot daar altijd hetzelfde, juiste antwoord geeft.</td><td><span class="chip warn">Wacht op Copilot</span></td></tr>
+        <tr><td>Model goedkeuren voor Copilot</td><td>Het model markeren als goedgekeurd, zodat Copilot het zonder waarschuwing gebruikt.</td><td><span class="chip warn">Wacht op Copilot</span></td></tr>
+        <tr><td>Testen met echte vragen</td><td>Een tiental vragen van gebruikers stellen, de antwoorden controleren en bijsturen.</td><td><span class="chip warn">Wacht op Copilot</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sec-head" style="margin-top:12px"><h3>Wat Woodstoxx nog moet doen</h3></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Stap</th><th>Wie</th><th>Wat</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><td>1. Copilot aanzetten</td><td>IT (Fabric-beheerder)</td><td>Beheerportal → Tenantinstellingen → Copilot: aanzetten voor de organisatie of voor een groep (bv. SG_projectstatus_gebruikers). Bewust kiezen of gegevens buiten de regio verwerkt mogen worden. Kan tot een uur duren voor het werkt.</td><td><span class="chip todo">Te doen</span></td></tr>
+        <tr><td>2. Bedrijfscontext invullen</td><td>Arne</td><td>Tabblad Algemeen op de invulpagina: wat Woodstoxx doet, hoe een project verloopt van prijsaanvraag tot afsluiting, welke cijfers het belangrijkst zijn.</td><td><span class="chip ok">Klaar 7/12</span></td></tr>
+        <tr><td>3. Twee korte vragen</td><td>Arne</td><td>Wordt de afsluitdatum ingevuld bij 9-COMM. AFGESLOTEN? Is de bestelbon de getekende verkoopofferte? Hoort er bij het begrip Vorderingsstaat nog iets bij "(voorstel)"? Antwoorden kan op de invulpagina, bij "Vraag of opmerking".</td><td><span class="chip todo">Nog geen antwoord</span></td></tr>
+        <tr><td>4. Testgebruikers en testvragen</td><td>Woodstoxx</td><td>Twee à drie gebruikers die Copilot een week uitproberen en de vragen noteren die ze stellen.</td><td><span class="chip todo">Na stap 1</span></td></tr>
+        <tr><td>5. Gebruik opvolgen</td><td>IT</td><td>Copilot verbruikt rekenkracht van de F4 en werkt niet wanneer de capaciteit gepauzeerd is: na de start het verbruik nakijken in de Capacity Metrics-app.</td><td><span class="chip todo">Na stap 1</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Kort.</strong> De voorbereiding van het model is klaar; zonder stap 1 (Copilot aanzetten) kan niemand AI op deze gegevens gebruiken. Zodra Copilot aanstaat, volgen het AI-schema, de instructies en de vaste antwoorden, en kan het testen beginnen. Details en inschatting: zie "Het model klaarmaken voor Copilot" verderop.</p>
 </section>
 
 <section>
@@ -201,13 +266,16 @@ a { color: var(--accent); }
     <table>
       <thead><tr><th>Pagina</th><th>Waarvoor</th><th>Stand</th><th>Wat jullie doen</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://claude.ai/artifact/2Rn9voqzaXBxpYPpgBzFTF" target="_blank" rel="noopener">Projectstatus naar Fabric</a> (deze pagina)</td><td>Stand van zaken: wat gebouwd en gecontroleerd is, wat anders is dan vroeger, open punten, voorstellen en volgende stappen.</td><td><span class="chip ok">Actueel</span></td><td>Lezen; open punten en beslissingen opvolgen.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/2Rn9voqzaXBxpYPpgBzFTF" target="_blank" rel="noopener">Projectstatus naar Fabric</a> (deze pagina)</td><td>Stand van zaken: wat gebouwd en gecontroleerd is, wat anders is dan vroeger, open punten, voorstellen en volgende stappen.</td><td><span class="chip ok">Actueel</span></td><td>Ter info; geen reactie nodig.</td></tr>
         <tr><td><a href="https://claude.ai/artifact/7ZZQDPfDbmSddg2wv9rAMZ" target="_blank" rel="noopener">Toegang Projectstatus</a></td><td>Formulier om per persoon e-mailadres, naam en rechten te bevestigen.</td><td><span class="chip ok">Afgerond 26/11</span></td><td>Niets meer; de bevestigde rechten zitten in het model.</td></tr>
         <tr><td><a href="https://claude.ai/artifact/HifVyGfxGioc7cVnnyRFuF" target="_blank" rel="noopener">Toegang instellen</a></td><td>Stappenplan voor de app-registratie, de groep, de verbinding van het model en de test van de rechten.</td><td><span class="chip ok">Uitgevoerd 27/11</span></td><td>Vervaldatum van het client secret opvolgen.</td></tr>
-        <tr><td><a href="https://claude.ai/artifact/CHb1W7Rjyq3YARutfZDVsx" target="_blank" rel="noopener">Checklist Projectstatus</a></td><td>Per pagina van het rapport nakijken of de cijfers en bladwijzers kloppen, naast het huidige rapport.</td><td><span class="chip busy">Klaar om in te vullen</span></td><td>Per pagina aanduiden: klopt, klopt niet, of vraag.</td></tr>
-        <tr><td><a href="https://claude.ai/artifact/Xt3TY8848dfejjjb6avpYv" target="_blank" rel="noopener">Verschillen Dashboard verklaard</a></td><td>Vergelijking van het Dashboard huidig en nieuw op dezelfde dag, met uitleg bij de bewuste verschillen.</td><td><span class="chip ok">Gedeeld 30/11</span></td><td>De twee bewuste verschillen bevestigen.</td></tr>
-        <tr><td><a href="https://claude.ai/artifact/8rV8kPov8voQjEU4WpLJZi" target="_blank" rel="noopener">Rapportvoorstel Projectstatus</a></td><td>Voorstel voor een overzichtelijker rapport op basis van het gebruik; de eerste pagina (Dashboard) is gebouwd in het rapport &quot;Projectstatus voorstel&quot;.</td><td><span class="chip busy">Dashboard klaar, rest schets</span></td><td>Reageren op de indeling en het nieuwe Dashboard.</td></tr>
-        <tr><td><a href="https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz" target="_blank" rel="noopener">Definities voor Copilot</a></td><td>Omschrijvingen van velden en begrippen, vaste vragen en bedrijfscontext, voor Copilot op het model.</td><td><span class="chip busy">In invulling</span></td><td>Velden en begrippen aanvullen; reacties van Lytix lezen.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/CHb1W7Rjyq3YARutfZDVsx" target="_blank" rel="noopener">Checklist Projectstatus</a></td><td>Per pagina van het rapport nakijken of de cijfers en bladwijzers kloppen, naast het huidige rapport.</td><td><span class="chip busy">10 van 38 pagina's nagekeken</span></td><td>Per pagina aanduiden: klopt, klopt niet, of vraag. Dashboard staat op "klopt niet" voor de twee bewuste verschillen; die zijn intussen bevestigd en mogen op "klopt".</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/Xt3TY8848dfejjjb6avpYv" target="_blank" rel="noopener">Verschillen Dashboard verklaard</a></td><td>Vergelijking van het Dashboard huidig en nieuw op dezelfde dag, met uitleg bij de bewuste verschillen.</td><td><span class="chip ok">Bevestigd door jullie</span></td><td>Niets meer.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/8rV8kPov8voQjEU4WpLJZi" target="_blank" rel="noopener">Rapportvoorstel Projectstatus</a></td><td>Voorstel voor een overzichtelijker rapport op basis van het gebruik; de eerste pagina (Dashboard) is gebouwd in het rapport &quot;Projectstatus voorstel&quot;.</td><td><span class="chip busy">Dashboard klaar, rest schets</span></td><td>Ter info; geen reactie nodig.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz" target="_blank" rel="noopener">Definities voor Copilot</a></td><td>Omschrijvingen van velden en begrippen, vaste vragen en bedrijfscontext, voor Copilot op het model.</td><td><span class="chip ok">Ingevuld 30/11, verwerkt</span></td><td>Nog in te vullen: bedrijfscontext (tab Algemeen). Reacties van Lytix bij Extra status en Bestelbon beantwoorden.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/YVXmf3sjJWtguqmXwq566z" target="_blank" rel="noopener">GitHub voor Woodstoxx</a></td><td>Stappenplan om een GitHub-account aan te maken, medewerker te worden van de repository, of de repository over te nemen naar een eigen organisatie van Woodstoxx.</td><td><span class="chip todo">Uit te voeren</span></td><td>Arne: account aanmaken en gebruikersnaam bezorgen (weg A); daarna de organisatie (weg B).</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/1YiPLzuZEcdUDz2RkjajKg" target="_blank" rel="noopener">Verbindingen van Projectstatus</a></td><td>Overzicht van alle 17 verbindingen in Fabric: hoe ze nu aanmelden, waarmee ze voortaan moeten aanmelden, en de werkwijze om ze om te zetten naar identiteiten van Woodstoxx.</td><td><span class="chip todo">Uit te voeren bij de overdracht</span></td><td>IT: identiteiten klaarzetten (service-account, nieuw secret, rechten). Daarna samen omzetten.</td></tr>
+        <tr><td><a href="https://claude.ai/artifact/C19dybwSHzpF7xLKPttask" target="_blank" rel="noopener">Historiek van het project</a></td><td>Beknopt visueel overzicht van het verloop: per werkdag en per spoor, met de mijlpalen.</td><td><span class="chip ok">Actueel</span></td><td>Ter info; geen reactie nodig.</td></tr>
       </tbody>
     </table>
   </div>
@@ -226,6 +294,7 @@ a { color: var(--accent); }
     <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Gold: overige tabellen</h3><p>Klantenposten, vorderingsstaten, productietermijn, Care en de kopieën van de overige tabellen, met de kolommen die dagelijks herberekend worden.</p></div>
     <div class="tile"><span class="chip ok">Bevestigd</span><h3>Beveiliging per gebruiker</h3><p>De rechten van de 25 rollen zijn overgenomen in één lijst, per persoon gecontroleerd tegen het huidige rapport en door jullie bevestigd (26/11), met de e-mailadressen.</p></div>
     <div class="tile"><span class="chip ok">Klaar en gecontroleerd</span><h3>Semantisch model</h3><p>Nieuw model rechtstreeks op de gold-laag (Direct Lake), met de originele tabel- en kolomnamen, de measures en de beveiliging per gebruiker. Gefactureerd, kosten en uren 2019–2025 identiek aan het huidige rapport; alle verschillen verklaard.</p></div>
+    <div class="tile"><span class="chip busy">Voorbereid, wacht op Copilot</span><h3>AI / Copilot</h3><p>Model opgekuist en voorzien van omschrijvingen. Copilot moet nog aangezet worden door Woodstoxx; daarna volgen AI-schema, instructies en vaste antwoorden.</p></div>
     <div class="tile"><span class="chip busy">Gekoppeld, controle volgt</span><h3>Rapport</h3><p>Het rapport is gekoppeld aan het nieuwe model en aangepast waar dat nodig was. Nu de 39 pagina's nalopen naast het huidige rapport.</p></div>
   </div>
 </section>
@@ -295,7 +364,7 @@ a { color: var(--accent); }
   </div>
   <div class="sec-head" style="margin-top:12px">
     <h3>Datastroom in detail</h3>
-    <p class="note">Van elke bron naar het rapport: welke dataflow of welk notebook de data verplaatst, en waar ze terechtkomt.</p>
+    <p class="note">Van elke bron naar het rapport: welke dataflow of welk notebook de data verplaatst, en waar ze terechtkomt. In stippellijn het <b>voorstel</b> voor een vernieuwd rapport ("Projectstatus voorstel"): het gebruikt hetzelfde model en dezelfde beveiliging; het huidige rapport blijft het rapport dat gebruikt wordt.</p>
   </div>
   <div class="diagram">
 <pre class="mermaid">
@@ -332,6 +401,7 @@ flowchart LR
   end
   M["Semantisch model sm_Projectstatus<br/>Direct Lake, vernieuwd door nb_refresh_model"]
   R["Rapport Projectstatus"]
+  RV["Rapport Projectstatus voorstel<br/><i>voorstel, eerste pagina: Dashboard</i>"]
   BC --> D1
   OD --> D2
   SF --> D3
@@ -344,6 +414,9 @@ flowchart LR
   ST --> G1 --> G2 --> G3 --> G4 --> G5
   G1 & G2 & G3 & G4 & G5 --> GT
   GT --> M --> R
+  M -.-> RV
+  classDef voorstel fill:#f4f5f4,stroke:#a3aca8,stroke-dasharray:5 4,color:#7a8681
+  class RV voorstel
 </pre>
   </div>
   <div class="sec-head" style="margin-top:12px">
@@ -437,6 +510,17 @@ flowchart LR
     <li><strong>En OPTIMIZE</strong><p>Door veel kleine wijzigingen bestaat een tabel na verloop van tijd uit veel kleine bestanden. OPTIMIZE voegt die samen tot enkele grote bestanden, zodat het rapport en de notebooks sneller lezen. OPTIMIZE en VACUUM samen noemen we tabelonderhoud.</p></li>
     <li><strong>Voorstel</strong><p>Een notebook voor tabelonderhoud dat één keer per week OPTIMIZE en VACUUM (7 dagen bewaren) uitvoert op alle tabellen van bronze, silver en gold, als laatste stap van de pipeline op een vaste werkdag. Dat kost enkele minuten rekentijd. De opslag blijft dan ongeveer op het huidige niveau. De kost van opslag is laag (enkele cent per GB per maand); het gaat vooral om orde en snelheid. Voor de andere werkruimte (26 GB) raden we dezelfde aanpak aan.</p></li>
   </ul>
+  <div class="panel" style="background:var(--warn-soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;margin-top:12px">
+    <h3>Voor Arne: waarom de werkruimte WSFabricData zoveel opslag gebruikt (vaststelling 02/12)</h3>
+    <p>We bekeken de historiek van de tabel <code>BusinessCentralData.dbo.JobLedgerEntry169</code> (DESCRIBE HISTORY). Drie vaststellingen:</p>
+    <ul>
+      <li><b>Elke verversing is een volledige kopie.</b> Een notebook (onder het account van Arne) vervangt de hele tabel telkens (CREATE OR REPLACE). De vorige versie blijft als bestanden bewaard.</li>
+      <li><b>Dat gebeurt ongeveer elk uur</b> tijdens de werkdag: 34 versies, dus 34 volledige kopieën van de projectposten in enkele dagen.</li>
+      <li><b>Er wordt niets opgeruimd</b>: geen VACUUM in de historiek. Alle oude kopieën tellen mee in de opslag.</li>
+    </ul>
+    <p>Als de andere tabellen op dezelfde manier ververst worden, verklaart dat waarom WSFabricData 26 GB gebruikt tegenover 3,4 GB voor deze werkruimte (die één keer per dag ververst).</p>
+    <p><b>Aanbeveling.</b> (1) Meten: <code>DESCRIBE DETAIL</code> geeft de grootte van alleen de huidige versie; het verschil met de opslag in de Capacity Metrics-app zijn de oude versies. (2) Opruimen: <code>VACUUM … RETAIN 168 HOURS</code> per tabel (of tabelonderhoud in de lakehouse) bewaart 7 dagen historiek en verwijdert de rest. (3) Op termijn: alleen wijzigingen samenvoegen (MERGE) of minder vaak verversen; dat spaart ook rekenkracht. OneLake bewaart verwijderde bestanden nog 7 dagen, dus de opslag zakt pas een week na het opruimen.</p>
+  </div>
   <p class="note"><strong>Gevolgen van de pauze.</strong> (1) Het rapport is niet bereikbaar zolang de capaciteit gepauzeerd is. (2) De pipeline kan alleen lopen als de capaciteit aan staat; met de huidige uren en de planning om 8:05 zijn de gegevens rond 8:45 klaar. (3) Bij elke pauze wordt het nog gespreide verbruik van die dag in één keer aangerekend. In de week van 24/11 kwam dat neer op 8 à 14 uur F4 per dag, waardoor het pauzeren 's nachts bijna niets opleverde. In productie valt het testwerk weg en ligt dat lager; het weekend levert wel volledige besparing op.</p>
   <div class="table-scroll">
     <table>
@@ -535,14 +619,16 @@ flowchart LR
       </ul>
     </div>
     <div>
-      <h3>Beheer van de lijst</h3>
+      <h3>Waar de rechten staan</h3>
       <ul>
-        <li>De lijst met personen en rechten staat voorlopig in de code van het project: elke wijziging is gecontroleerd en terug te vinden.</li>
-        <li><b>Verbeterpunt</b>: een wijziging vraagt vandaag een ontwikkelaar en de regels zijn moeilijk leesbaar. Zie "Verbeterpunt: rechten eenvoudiger beheren" hieronder.</li>
-        <li>Iemand zonder e-mailadres in de lijst ziet niets.</li>
+        <li><b>Lijst</b>: notebook nb_statische_lijsten, met de personen (e-mailadres, actief, BUM-pagina's) en hun regels. Elke wijziging is gecontroleerd en terug te vinden in Git.</li>
+        <li><b>Omzetting</b>: nb_gold_security zet de regels elke run om naar de tabellen security_user, security_project en security_care in gold.</li>
+        <li><b>Model</b>: één rol "Gebruiker" zoekt de aangemelde persoon op en filtert; de groep SG_projectstatus_gebruikers hangt aan die rol.</li>
+        <li>Iemand zonder e-mailadres in de lijst, of niet in de groep, ziet niets.</li>
       </ul>
     </div>
   </div>
+  <div class="sec-head" style="margin-top:16px"><h3 class="sub">1. Nagekeken en getest</h3></div>
   <div class="sec-head" style="gap:10px">
     <h3>Controle per persoon</h3>
     <p class="note">Aantal zichtbare projecten en Care-tickets per persoon: in het huidige rapport (rollen, gegevens van 20/11) en in Fabric (26/11). Kleine verschillen komen door projecten en tickets die sindsdien bijgekomen zijn; de twee verbeteringen zijn gemarkeerd. "Alle" = geen Care-filter (689 tickets in het huidige rapport, 698 nu).</p>
@@ -587,18 +673,35 @@ flowchart LR
       <li><div class="row"><span class="chip ok">Verwerkt</span><strong>Aangepaste rechten</strong></div><p>Dirk en Samie zien op de bonuspagina's ook de projecten van "Dirk en Samie". Doran ziet op de bonuspagina's enkel IPL DV (de vertaling van B24 vervalt daarmee). Vincent L ziet de BUM-pagina's niet meer. Alle andere rechten, ook de verbetering B23 bij Robbe, zijn bevestigd zoals ze waren.</p></li>
     </ul>
   </div>
+  <div class="sec-head" style="margin-top:16px"><h3 class="sub">2. Een persoon toevoegen, verwijderen of aanpassen</h3><p class="note">Zolang de rechten in de code staan, gebeurt elke wijziging in het notebook nb_statische_lijsten in de werkruimte WS_Fabric_DEV. Zo verloopt dat stap voor stap.</p></div>
+  <ul class="list cols">
+    <li><strong>Wie beslist</strong><p>Woodstoxx (directie of de verantwoordelijke van projectleiding) beslist wie wat mag zien en geeft dat schriftelijk door, bv. per mail of ticket.</p></li>
+    <li><strong>Wie voert uit</strong><p>Iemand met bewerkrechten op de werkruimte en een beetje ervaring met Fabric: de beheerder bij Woodstoxx of Lytix. De IT regelt de groep SG_projectstatus_gebruikers.</p></li>
+    <li><strong>Waar</strong><p>Notebook nb_statische_lijsten, de cel met <code>ref_security_persoon</code> (de personen) en de blokken <code>R += regels(...)</code> (de rechten). Bovenaan die cel staat de uitleg van de bereiken en regeltypes.</p></li>
+  </ul>
+  <div class="proc">
+    <div class="case"><h3>A. Een persoon toevoegen</h3><ol><li>Bepaal wat de persoon moet zien: de projecten waar hij of zij EPL is, een lijst IPL-codes, bepaalde projecttypes, of alles. Kijk of iemand met dezelfde functie al in de lijst staat: dan kopieer je diens regels.</li><li>Voeg in <code>ref_security_persoon</code> een regel toe: naam van de rol (korte naam), volledige naam, e-mailadres (Microsoft 365), BUM-pagina's (True/False), actief (True).<pre class="codeblock">(&quot;Nieuw&quot;, &quot;Voornaam Achternaam&quot;, &quot;voornaam.achternaam@woodstoxx.be&quot;, False, True),</pre></li><li>Voeg onder de bestaande blokken de rechten toe, één regel per bereik (project, bonus en eventueel care):<pre class="codeblock"># --- Nieuw
+R += regels(&quot;Nieuw&quot;, &quot;project&quot;, &quot;epl&quot;, [&quot;Voornaam Achternaam&quot;], &quot;toegevoegd 02/12/2026 door …&quot;)
+R += regels(&quot;Nieuw&quot;, &quot;bonus&quot;, &quot;epl&quot;, [&quot;Voornaam Achternaam&quot;], &quot;toegevoegd 02/12/2026 door …&quot;)
+R += regels(&quot;Nieuw&quot;, &quot;care&quot;, &quot;toegewezen&quot;, [&quot;Voornaam Achternaam&quot;], &quot;toegevoegd 02/12/2026 door …&quot;)</pre>De naam bij <code>epl</code> en <code>toegewezen</code> moet geschreven zijn zoals in Business Central of de Care-lijst (hoofdletters en spaties vooraan of achteraan maken niet uit). Zonder care-regel ziet de persoon alle Care-tickets.</li><li>Laat de IT de persoon toevoegen aan de groep <b>SG_projectstatus_gebruikers</b>. Zonder die groep krijgt de persoon geen toegang tot het rapport, ook al staat hij of zij in de lijst.</li></ol></div>
+    <div class="case"><h3>B. Een persoon verwijderen (geen toegang meer)</h3><ol><li>Zet in <code>ref_security_persoon</code> de laatste waarde (actief) op <code>False</code>. Laat de regel en de rechten staan: zo blijft zichtbaar wie vroeger welke rechten had.<pre class="codeblock">(&quot;Jef&quot;, &quot;Jef Driesen&quot;, &quot;jef.driesen@woodstoxx.be&quot;, False, False),   # niet meer actief sinds …</pre></li><li>Laat de IT de persoon uit de groep <b>SG_projectstatus_gebruikers</b> halen.</li><li>Was de persoon EPL of IPL van lopende projecten, kijk dan na of iemand anders die projecten moet overnemen (in Business Central) en of de rechten van die collega daarop afgestemd zijn.</li></ol></div>
+    <div class="case"><h3>C. Rechten of gegevens aanpassen</h3><ol><li><b>Andere projecten</b>: pas de waarden aan in de regel <code>R += regels(...)</code> van die persoon, of voeg een regel toe of haal er een weg. Meerdere regels binnen hetzelfde bereik tellen op.<pre class="codeblock">R += regels(&quot;Anthony&quot;, &quot;project&quot;, &quot;ipl&quot;, [&quot;AV&quot;, &quot;GH&quot;, &quot;MM&quot;, &quot;CD&quot;], &quot;aangepast 02/12/2026: …&quot;)</pre></li><li><b>Alles laten zien</b>: één regel met regeltype <code>alles</code> in het bereik project.<pre class="codeblock">R += regels(&quot;Naam&quot;, &quot;project&quot;, &quot;alles&quot;, [None], &quot;ziet alle projecten, beslist door …&quot;)</pre></li><li><b>BUM-pagina's</b> (Totaal Projectleider, Overzicht Bonus BUM): de vierde waarde in <code>ref_security_persoon</code> op True of False.</li><li><b>Ander e-mailadres</b> of naam: aanpassen in <code>ref_security_persoon</code>; het adres moet het aanmeldadres in Microsoft 365 zijn.</li></ol></div>
+    <div class="case"><h3>Na elke wijziging</h3><ol><li>Notebook bewaren en de wijziging <b>committen</b> via Source control, met een korte omschrijving (wie, wat, waarom). Zo blijft elke wijziging terug te vinden.</li><li>Wachten op de volgende run (werkdagen 8:05): de wijziging gaat dan vanzelf mee. Moet het meteen: na elkaar <code>nb_statische_lijsten</code>, <code>nb_gold_security</code> en <code>nb_refresh_model</code> draaien.</li><li><code>nb_test_rls</code> draaien: het controleert per persoon of die precies ziet wat de regels zeggen, en faalt bij een verschil.</li><li>Eventueel nakijken in lh_gold, tabellen security_user, security_project en security_care, wat de persoon ziet.</li></ol></div>
+  </div>
+  <p class="note"><b>Bereiken</b>: project (het rapport), bonus (de bonuspagina's), care (de Care-tickets). <b>Regeltypes</b>: epl (projectleider), ipl (IPL-code), projecttype, alles (alle projecten), toegewezen (Care-tickets op naam). <b>Wie lid is van de werkruimte, ziet altijd alles</b>, ongeacht deze lijst.</p>
+
+  <div class="sec-head" style="margin-top:16px"><h3 class="sub">3. Nog open</h3></div>
   <div class="sec-head" style="gap:10px">
-    <h3>Nog na te kijken</h3>
     <ul class="list">
       <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Tabellen zonder filter</strong></div><p>Tabellen zonder koppeling met de projecten (o.a. Calculatie, Visual Planning en planning) worden voor niemand gefilterd, zoals nu. Personen zonder Care-filter zien alle Care-tickets.</p></li>
       <li><div class="row"><span class="chip busy">Aanvullen</span><strong>Wie ziet alles en wie ontbreekt</strong></div><p>Wie van de directie of het BI-team moet alles zien? Zijn er projectleiders die nog geen rol hebben, of personen die niet meer in de lijst horen?</p></li>
     </ul>
   </div>
   <div class="sec-head" style="gap:10px;margin-top:12px">
-    <h3>Verbeterpunt: rechten eenvoudiger beheren</h3>
+    <h3 class="sub">4. Verbeterpunt: rechten eenvoudiger beheren</h3>
     <p class="note">Een nieuwe medewerker toevoegen of iemands rechten wijzigen is vandaag omslachtig: het vraagt een ontwikkelaar, een aanpassing in de code, een controle en een nieuwe run. De regels zelf zijn ook moeilijk te lezen.</p>
   </div>
-  <ul class="list cols">
+  <ul class="list cols2">
     <li><strong>Waarom het nu zo is</strong><p>Het huidige rapport heeft 25 rollen, elk met een eigen filter vol namen en uitzonderingen (twee personen samen als EPL, een vaste lijst projecttypes voor het team buitenwerk, iemand zonder filter, aparte regels voor bonus en Care). Om binnen de 10 dagen exact hetzelfde resultaat te garanderen, zijn die rollen letterlijk overgenomen: per persoon, met alle uitzonderingen, als lijsten in een notebook dat ook andere vaste lijsten bevat. Het resultaat is correct en getest (25 van 25), maar het is een vertaling van een rommelige regelset, geen ontwerp.</p></li>
     <li><strong>Oplossing 1: aparte, leesbare tabel</strong><p>De rechten uit het notebook halen naar één eigen tabel: één rij per persoon en per regel (wie, wat: projecten/bonus/Care, hoe: als EPL, als IPL, projecttype of alles, waarde). Blijft in de code met dezelfde controle, maar is in één oogopslag te lezen en te wijzigen.<br><b>Inschatting</b>: Lytix 0,5 – 1 dag.</p></li>
     <li><strong>Oplossing 2: SharePoint-lijst die jullie zelf bijhouden</strong><p>Twee lijsten: Personen (e-mail, naam, actief, BUM-pagina's) en Rechten (persoon, wat, hoe, waarde), met keuzelijsten zodat er geen tikfouten insluipen. Een notebook leest ze in bij elke run. SharePoint bewaart de versiegeschiedenis, dus wijzigingen blijven terug te vinden. Wie de lijst mag bewerken, bepaalt wie wat ziet: de toegang moet beperkt blijven.<br><b>Inschatting</b>: Lytix 1,5 – 2,5 dagen (lijsten, inlezen, controles, test); Woodstoxx 0,5 – 1 dag (beheerder aanduiden, lijst nakijken).</p></li>
@@ -625,7 +728,7 @@ flowchart LR
     <ul class="list">
       <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Goed te keuren Facturen</strong></div><p>De tabel op deze pagina gebruikt velden die niet bestaan in de goedkeuringsposten (bedrag, project, leverancier, vervaldatum factuur/contantkorting). Welke gegevens horen hier? Wellicht moet de bron uitgebreid worden met de facturen zelf (B22).</p></li>
       <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Verwijderde filters</strong></div><p>O.a. op "Verwachte kosten", "Terugkerende klanten", "Inkoopstatus" en "Klantnaam": deze filters verwezen naar velden die niet bestonden en filterden dus niets. Moet er op die pagina's toch iets gefilterd worden?</p></li>
-      <li><div class="row"><span class="chip busy">Wordt getest</span><strong>Bladwijzers</strong></div><p>De 99 bladwijzers zijn omgezet naar het nieuwe model (27/11) en filters met een verkeerd type zijn hersteld (30/11). Dashboard werkt zoals het origineel. De Floorz-bladwijzers tonen geen gegevens, maar zijn ook in het huidige rapport stuk (pagina Dashboard Floorz, 1 weergave in november): voorstel om ze te schrappen. Nog te testen: een persoonlijk dashboard en Workload.</p></li>
+      <li><div class="row"><span class="chip busy">Nagekeken 7/12</span><strong>Bladwijzers</strong></div><p>Volgens de checklist van 7/12 werken de bladwijzers op alle nagekeken pagina's, behalve bij Bankwaarborgen: die filters waren ook in het origineel fout (zie "Open punten"). De 99 bladwijzers zijn omgezet naar het nieuwe model (27/11) en filters met een verkeerd type zijn hersteld (30/11). Dashboard werkt zoals het origineel. De Floorz-bladwijzers tonen geen gegevens, maar zijn ook in het huidige rapport stuk (pagina Dashboard Floorz, 1 weergave in november): voorstel om ze te schrappen. Nog te testen: een persoonlijk dashboard en Workload.</p></li>
     </ul>
   </div>
 </section>
@@ -670,7 +773,7 @@ flowchart LR
     <li><strong>Open-source</strong><p>Geen officiële ondersteuning van Microsoft; de extensie wordt door de community onderhouden. Na grote updates van Business Central moet de werking nagekeken worden.</p></li>
     <li><strong>Rechten en beheer</strong><p>Business Central krijgt schrijfrechten op de werkruimte (via een app-registratie). De extensie wordt per bedrijf ingesteld en vraagt beheerrechten op Business Central (klant of partner).</p></li>
     <li><strong>Pauze van de capaciteit</strong><p>Een gepauzeerde capaciteit aanvaardt geen bestanden. De export moet dus lopen wanneer de capaciteit aan staat (zie Verbruik van de capaciteit).</p></li>
-    <li><strong>Dubbel werk vermijden</strong><p>De andere werkruimte haalt ook gegevens uit Business Central. Als daar al een export bestaat (bv. bc2adls), kunnen beide werkruimtes die delen in plaats van twee keer op te halen.</p></li>
+    <li><strong>Dubbel werk vermijden</strong><p>De andere werkruimte (WSFabricData) haalt ook gegevens uit Business Central. De tabelnamen lijken op die van bc2adls, maar de historiek toont een notebook dat elke tabel volledig vervangt, niet de stapsgewijze export van bc2adls. Na te gaan hoe die gegevens binnenkomen: als er al een bruikbare export bestaat, kunnen beide werkruimtes die delen.</p></li>
   </ul>
   <div class="sec-head" style="margin-top:12px"><h3>Inschatting van de migratietijd</h3><p class="note">Ruwe inschatting voor ± 25 tabellen; hangt vooral af van hoeveel logica in de eigen API's zit.</p></div>
   <div class="table-scroll">
@@ -695,6 +798,8 @@ flowchart LR
     <h2>Het model klaarmaken voor Copilot</h2>
     <p class="lead">Met Copilot kunnen gebruikers vragen stellen in gewone taal ("welke van mijn projecten liggen over budget?"). Copilot staat vandaag nog niet aan: de knop in het rapport is grijs. Aanzetten is een keuze van Woodstoxx. Daarnaast heeft het model een opkuis nodig om bruikbare antwoorden te geven: het is gebouwd om het bestaande rapport te laten werken, niet om vragen te beantwoorden.</p>
     <p><strong>Stand op 30/11.</strong> De technische opkuis (stap 2) is klaar: 560 ongebruikte of technische kolommen en de hulptabel Pagina Beveiliging verborgen, 24 codes en jaartallen worden niet meer opgeteld, 17 berekeningen gebruiken DIVIDE (geen "NaN" meer). Voor stap 3 en 4b staat een <a href="https://claude.ai/artifact/HfxMvTtVTNvmFMkCaMsssz" target="_blank" rel="noopener">invulpagina</a> klaar met 51 velden, 22 begrippen, vaste vragen en bedrijfscontext; per veld staat al een voorstel. Wat daar ingevuld wordt, zetten wij in het model en in de instellingen voor Copilot.</p>
+    <p><strong>Stand op 02/12.</strong> Arne vulde alle 51 velden en 22 begrippen in en gaf 3 vaste vragen. De omschrijvingen staan nu als beschrijving bij 60 velden en berekeningen in het model (met de andere woorden die gebruikers gebruiken). Zeven velden zijn op "niet gebruiken door Copilot" gezet (o.a. Gestart, Gepasseerde en Niet ingeplande dagen, bonus); die worden uitgesloten in het AI-schema. Nog open: de bedrijfscontext, twee korte vragen (afsluitdatum bij 9-COMM. AFGESLOTEN, betekenis bestelbon) en het aanzetten van Copilot.</p>
+    <p><strong>Stand op 17/12.</strong> Arne vulde de bedrijfscontext in op 7/12: binnen- en buitenwerk, het verloop van een project (opportuniteit in Salesforce, offerte na opmeting, uitvoering met uren via Geodynamics, vorderingsstaten, commercieel afsluiten) en de nacalculatie per trimester, plus de regel dat altijd voor de volledige projectboom gerekend wordt. Samen met de begrippen en de vaste vragen staat die tekst nu als instructies in het concept van de Data Agent "Projectstatus Agent". De velden uit het AI-schema zijn daar uitgevinkt. Nog open: de korte vragen (afsluitdatum, bestelbon, vorderingsstaat) en het aanzetten van Copilot.</p>
   </div>
   <div class="table-scroll">
     <table>
@@ -715,9 +820,9 @@ flowchart LR
       <tbody>
         <tr><td>1. Copilot aanzetten</td><td>Woodstoxx (IT)</td><td>± 0,5 dag</td><td>Tenantinstellingen → Copilot: aanzetten voor de hele organisatie of een groep (bv. SG_projectstatus_gebruikers); bewust kiezen of gegevens buiten de regio verwerkt mogen worden.</td></tr>
         <tr><td>2. Model opkuisen <span class="chip ok">Klaar 30/11</span></td><td>Lytix</td><td>1,5 – 2 dagen</td><td>Technische en ongebruikte kolommen en de hulptabel Pagina Beveiliging verbergen, ID's en jaartallen niet laten optellen, verouderde berekeningen opruimen. Ook: delingen veilig maken (DIVIDE), zodat bv. Marge PL geen "NaN" meer toont bij projecten zonder marge.</td></tr>
-        <tr><td>3. Beschrijvingen <span class="chip busy">Invulpagina klaar</span></td><td>Woodstoxx</td><td>1 – 2 dagen</td><td>Voor de ± 30 belangrijkste berekeningen en kolommen: wat betekent het, in welke eenheid, wanneer gebruik je het. Lytix levert de lijst met de huidige formules en zet de teksten in het model.</td></tr>
+        <tr><td>3. Beschrijvingen <span class="chip ok">Klaar 02/12</span></td><td>Woodstoxx</td><td>1 – 2 dagen</td><td>Voor de ± 30 belangrijkste berekeningen en kolommen: wat betekent het, in welke eenheid, wanneer gebruik je het. Lytix levert de lijst met de huidige formules en zet de teksten in het model.</td></tr>
         <tr><td>4a. Prep data for AI instellen</td><td>Lytix</td><td>0,5 – 1 dag</td><td>AI-schema (welke tabellen en velden Copilot mag gebruiken) en de instellingen op het model.</td></tr>
-        <tr><td>4b. Bedrijfscontext en vaste vragen <span class="chip busy">Invulpagina klaar</span></td><td>Woodstoxx</td><td>± 1 dag</td><td>AI-instructies (wat zijn EPL, IPL, CA, ONO, hoofd- en deelprojecten, hoe lees je de statussen) en de meest gestelde vragen met het juiste antwoord (geverifieerde antwoorden).</td></tr>
+        <tr><td>4b. Bedrijfscontext en vaste vragen <span class="chip ok">Ingevuld 7/12</span></td><td>Woodstoxx</td><td>± 1 dag</td><td>AI-instructies (wat zijn EPL, IPL, CA, ONO, hoofd- en deelprojecten, hoe lees je de statussen) en de meest gestelde vragen met het juiste antwoord (geverifieerde antwoorden).</td></tr>
         <tr><td>5. Testen met echte vragen</td><td>Woodstoxx, bijsturen door Lytix</td><td>1 – 1,5 dag</td><td>Gebruikers stellen een tiental echte vragen en controleren de antwoorden; Lytix stuurt het model en de instellingen bij.</td></tr>
         <tr><td><strong>Totaal</strong></td><td></td><td><strong>± 5,5 – 8 dagen</strong></td><td>Waarvan Lytix ± 2,5 – 3,5 dagen en Woodstoxx ± 3 – 4,5 dagen.</td></tr>
       </tbody>
@@ -736,7 +841,7 @@ flowchart LR
     <table>
       <thead><tr><th>Onderdeel</th><th>Vandaag</th><th>Wat er moet gebeuren</th><th>Stand</th></tr></thead>
       <tbody>
-        <tr><td>Git-repository</td><td>GitHub-repository WS_Fabric_DEV onder het GitHub-account woodstoxx-kf (van Kris). De koppeling van de werkruimte met Git gebruikt zijn GitHub-aanmelding.</td><td>Repository overzetten naar een GitHub-organisatie van Woodstoxx met minstens twee beheerders; in de werkruimte (Source control) de Git-verbinding opnieuw instellen met een account of token van Woodstoxx.</td><td><span class="chip todo">Te doen</span></td></tr>
+        <tr><td>Git-repository</td><td>GitHub-repository WS_Fabric_DEV onder het GitHub-account woodstoxx-kf (van Kris). De koppeling van de werkruimte met Git gebruikt zijn GitHub-aanmelding.</td><td>Woodstoxx maakt een GitHub-organisatie en een apart account voor de koppeling aan (taak voor Arne, stappenplan: <a href="https://claude.ai/artifact/YVXmf3sjJWtguqmXwq566z" target="_blank" rel="noopener">GitHub voor Woodstoxx</a>). Daarna de repository overzetten naar die organisatie met minstens twee beheerders; in de werkruimte (Source control) de Git-verbinding opnieuw instellen met een account of token van Woodstoxx.</td><td><span class="chip todo">Te doen</span></td></tr>
         <tr><td>Rollen in de werkruimte</td><td>Kris is beheerder van WS_Fabric_DEV.</td><td>Minstens twee beheerders bij Woodstoxx; daarna Kris verwijderen of een lagere rol geven.</td><td><span class="chip todo">Na te kijken</span></td></tr>
         <tr><td>Eigenaar van de items</td><td>Notebooks, pipelines, dataflows, lakehouses, model en rapporten zijn aangemaakt door Kris en staan op zijn naam.</td><td>Per item &quot;Overnemen&quot; (Take over) door een account van Woodstoxx, vooral voor de items die automatisch lopen.</td><td><span class="chip todo">Te doen</span></td></tr>
         <tr><td>Planning van pl_MASTER</td><td>De geplande run (werkdagen 8:05) loopt onder het account dat de planning instelde (Kris); de notebooks draaien met die identiteit.</td><td>Planning opnieuw opslaan onder het account van Woodstoxx dat de pipeline overneemt, en een run testen.</td><td><span class="chip todo">Te doen</span></td></tr>
@@ -744,7 +849,7 @@ flowchart LR
         <tr><td>Verbinding van het model</td><td>Het model leest met de app-registratie app-fabric-projectstatus (geen persoonlijk account). De verbinding zelf is wel door Kris aangemaakt.</td><td>Beheerders van Woodstoxx als eigenaar van de verbinding toevoegen; vervaldatum van het client secret noteren en opvolgen.</td><td><span class="chip busy">Grotendeels in orde</span></td></tr>
         <tr><td>Teams-melding bij een fout</td><td>De Activator-regel is ingesteld onder het account van Kris en stuurt de melding vanuit dat account.</td><td>Regel opnieuw aanmaken of overnemen onder een account van Woodstoxx.</td><td><span class="chip todo">Te doen</span></td></tr>
         <tr><td>Rechten en lijst met personen</td><td>Staan in de code (nb_statische_lijsten); wijzigen vraagt een ontwikkelaar.</td><td>Zie het verbeterpunt &quot;Rechten eenvoudiger beheren&quot;: een lijst die Woodstoxx zelf bijhoudt.</td><td><span class="chip todo">Te beslissen</span></td></tr>
-        <tr><td>Documenten en antwoorden</td><td>De pagina's voor jullie staan op een account van Lytix; de antwoorden van de checklist en de definities voor Copilot staan bij die pagina's.</td><td>Antwoorden exporteren en in de repository bewaren; de kopieën in docs/klant bijwerken.</td><td><span class="chip todo">Bij de oplevering</span></td></tr>
+        <tr><td>Documenten en antwoorden</td><td>De pagina's voor jullie staan op een account van Lytix; de antwoorden van de checklist en de definities voor Copilot staan bij die pagina's.</td><td>Antwoorden exporteren en in de repository bewaren; de kopieën in docs/klant bijwerken. Eerste export op 17/12 (docs/klant/antwoorden); bij de oplevering opnieuw.</td><td><span class="chip busy">Geëxporteerd 17/12</span></td></tr>
         <tr><td>Hulpscripts en kennis</td><td>Enkele hulpscripts voor de controles en het bouwen van het rapportvoorstel staan nog lokaal bij de ontwikkelaar.</td><td>Scripts in de repository zetten (map tools) en een README schrijven: opbouw, dagelijkse run, wat te doen bij een fout.</td><td><span class="chip todo">Te doen</span></td></tr>
       </tbody>
     </table>
@@ -752,6 +857,7 @@ flowchart LR
   <p class="note"><strong>Aanpak.</strong> Best samen met de overgang naar productie: dan worden de werkruimte, de verbindingen en de planning toch opnieuw ingericht. Na elke wijziging een volledige run en de test van de rechten (nb_test_rls). Een service-account (zonder persoonlijke mailbox, met een wachtwoord dat niet verloopt) of een app-registratie voorkomt dat het probleem terugkomt bij een volgende personeelswissel.</p>
   <div class="sec-head" style="margin-top:16px">
     <h3>Bijlage: verbindingen in Fabric (stand 30/11/2026)</h3>
+    <p class="note"><b>Volledig overzicht met werkwijze:</b> <a href="https://claude.ai/artifact/1YiPLzuZEcdUDz2RkjajKg" target="_blank" rel="noopener">Verbindingen van Projectstatus</a> (aparte pagina, stand 02/12).</p>
     <p class="note">Uit &quot;Verbindingen en gateways beheren&quot;. Alle 17 verbindingen staan vandaag op naam van Kris. Negen worden door dit project gebruikt en moeten omgezet worden; zes zijn niet meer in gebruik en kunnen weg na een laatste controle; twee horen bij opvolgingsapps, niet bij het project.</p>
   </div>
   <div class="table-scroll">
@@ -763,13 +869,14 @@ flowchart LR
         <tr><td><code>login.salesforce.com</code></td><td>Salesforce</td><td>df_SF (5 objecten)</td><td>Aangemaakt 19/11/2026. Aangemeld met vermoedelijk <code>woodstoxx@cloudinnovation.be</code>: een account op het domein van de Salesforce-partner, niet persoonlijk (aanwijzing uit het aanmeldvenster; zekerheid via Salesforce, Setup → Users → Login History). Na te vragen: wie beheert dat account en blijft het bestaan? Op termijn beter een eigen integratiegebruiker van Woodstoxx (licentie Integration User) met leesrechten.</td><td><span class="chip todo">Omzetten</span></td></tr>
         <tr><td><code>woodstoxx.sharepoint.com</code></td><td>SharePoint</td><td>df_sharepnt_woodstock_care (Care-lijst)</td><td>Service-account met leesrechten op de site, of een app-registratie met rechten op die site.</td><td><span class="chip todo">Omzetten</span></td></tr>
         <tr><td><code>woodstoxx.sharepoint.com/sites/Projectleiding/Data/Projectl…</code></td><td>Web</td><td>df_excel (levertermijnen, feestdagen)</td><td>Service-account met leesrechten op de bibliotheek Projectleiding.</td><td><span class="chip todo">Omzetten</span></td></tr>
-        <tr><td><code>Lakehouse</code></td><td>Lakehouse</td><td>alle dataflows (schrijven naar lh_bronze)</td><td>Service-account met rechten op de werkruimte.</td><td><span class="chip todo">Omzetten</span></td></tr>
-        <tr><td><code>FabricDataPipelines</code></td><td>Fabric-pipelines</td><td>pl_MASTER en de deelpipelines (starten van dataflows en notebooks)</td><td>Service-account dat ook eigenaar wordt van de pipelines en de planning.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>Lakehouse</code></td><td>Lakehouse</td><td>alle dataflows (schrijven naar lh_bronze)</td><td>Kan met de <b>app-registratie</b> (Service Principal staat in de keuzelijst, nagekeken 02/12). De app moet dan bijdrager zijn in de werkruimte. Na het omzetten een volledige run testen.</td><td><span class="chip todo">Omzetten</span></td></tr>
+        <tr><td><code>FabricDataPipelines</code></td><td>Fabric-pipelines</td><td>pl_MASTER en de deelpipelines (starten van dataflows en notebooks)</td><td>Kan met de <b>app-registratie</b> of met de <b>werkruimte-identiteit</b> (beide staan in de keuzelijst, nagekeken 02/12). Werkruimte-identiteit heeft geen secret dat vervalt en is daarom de voorkeur. De eigenaar van de pipelines en de planning blijft wel een service-account.</td><td><span class="chip todo">Omzetten</span></td></tr>
         <tr><td><code>lh_gold_projectstatus_model2</code></td><td>Azure Data Lake Storage Gen2</td><td>sm_Projectstatus (Direct Lake)</td><td>Meldt al aan met de app-registratie; beheerders van Woodstoxx als eigenaar of gebruiker toevoegen, vervaldatum secret opvolgen.</td><td><span class="chip busy">Eigenaar toevoegen</span></td></tr>
         <tr><td><code>woodstoxx-kf</code></td><td>GitHub</td><td>Git-koppeling van de werkruimte</td><td>Meldt aan met een token (personal access token) van het GitHub-account woodstoxx-kf. <strong>Aandachtspunt: vervaldatum van het token nog te noteren</strong> (GitHub, Settings → Developer settings → Personal access tokens); vervalt het, dan stopt de synchronisatie met Git (rapport en pipeline blijven werken). Bij de overdracht: repository naar een GitHub-organisatie van Woodstoxx (Transfer ownership), nieuw token van een apart account voor automatisering met alleen toegang tot deze repository, verbinding aanpassen en de Git-koppeling van de werkruimte omzetten (eerst alles committen).</td><td><span class="chip todo">Omzetten</span></td></tr>
       </tbody>
     </table>
   </div>
+  <p class="note"><strong>Wat kan met de app-registratie (nagekeken 02/12)?</strong> Model (gebeurt al), Lakehouse en FabricDataPipelines (daar kan ook de werkruimte-identiteit). Business Central (API en OData), SharePoint en Excel bieden alleen een organisatieaccount: daarvoor is een service-account van Woodstoxx nodig. Salesforce en GitHub hebben een eigen technisch account nodig. Vóór de app ruimer gebruikt wordt: eerst een nieuw client secret maken en de vervaldatum noteren.</p>
   <p class="note" style="margin-top:12px"><strong>Niet meer in gebruik</strong> (verwijderen na controle dat geen dataflow ze nog gebruikt; in de instellingen van elke dataflow staat welke verbinding gekoppeld is):</p>
   <div class="table-scroll">
     <table>
@@ -792,6 +899,17 @@ flowchart LR
   <div class="sec-head">
     <span class="eyebrow">Na te kijken</span>
     <h2>Open punten</h2>
+  </div>
+  <div class="sec-head" style="gap:10px">
+    <h3>Uit de checklist (ingevuld 7/12)</h3>
+    <p class="note">31 van de 38 pagina's zijn in orde, 2 zijn niet van toepassing (Dashboard Floorz, Goed te keuren). Bij de 4 pagina's met een verschil en bij de bladwijzers van Bankwaarborgen hebben we de oorzaak opgezocht.</p>
+    <ul class="list">
+      <li><div class="row"><span class="chip busy">Bevestigen</span><strong>Dashboard: niet ingeplande en gepasseerde dagen</strong></div><p>Dit verschil is bewust. Niet ingeplande dagen bleef in het huidige rapport altijd leeg, door een fout in de formule. Nu toont het de dagen van projecten zonder begin- of einddatum. Bij gepasseerde dagen tellen regels voor trap en trede niet meer mee, behalve plaatsing. Uitleg met cijfers: <a href="https://claude.ai/artifact/Xt3TY8848dfejjjb6avpYv" target="_blank" rel="noopener">Verschillen Dashboard</a> (uitleg 1 en 2). Graag bevestigen dat dit zo goed is.</p></li>
+      <li><div class="row"><span class="chip todo">Samen nakijken</span><strong>Openstaande inkooporders: klein verschil</strong></div><p>De berekening van "nog te factureren" is dezelfde als in het origineel. Wordt een bestaand order na de verversing verder ontvangen of gefactureerd, dan verandert de lijst openstaande orders, terwijl het totaal van alle orders gelijk blijft. Dat past bij wat jullie zagen. Een tweede mogelijke oorzaak is afronding: een rest van een kommagetal telt als open. Voorstel: beide rapporten op hetzelfde moment verversen en de openstaande regels per order vergelijken. Ligt het aan de afronding, dan ronden we af op 2 decimalen.</p></li>
+      <li><div class="row"><span class="chip warn">Beslissing</span><strong>Planning trappen: eindtotaal zonder betekenis</strong></div><p>De tabel zet de taken uit Visual Planning naast de regels van de middellijst. Het eindtotaal telt aantallen op in verschillende eenheden (stuks, m², m) en is niet de som van de rijen, ook niet in het origineel. Voorstel: het eindtotaal van deze tabel uitzetten. Akkoord?</p></li>
+      <li><div class="row"><span class="chip todo">Samen nakijken</span><strong>Workload ziet er anders uit</strong></div><p>Door de migratie veranderden vier dingen. (1) Welke projecten meetellen hangt af van de resterende uren, die nu overal dezelfde definitie volgen (trap en trede uitgesloten, budgetsleutel). (2) 69 projecten tellen de uren van een ander hoofdproject niet meer dubbel. (3) De keuze in de slicer Productgroep filtert nu ook de gepresteerde dagen en de planning van alle projecten van die productgroep; vroeger niet. (4) De grafiek met ingeplande plaatsers gebruikt nu de kalender als as. Voorstel: de pagina samen overlopen naast het origineel, met en zonder keuze in de slicer, en per grafiek beslissen. Moet de slicer werken zoals vroeger, dan stellen we dat zo in.</p></li>
+      <li><div class="row"><span class="chip warn">Aanvullen</span><strong>Bladwijzer Bankwaarborgen</strong></div><p>De filters van deze bladwijzer stonden ook in het huidige rapport op velden die niet bestaan, en filterden dus niets. Wat moet de bladwijzer tonen, bv. alleen projecten met een bankwaarborg, en met welke status? Dan zetten we de filters op de juiste velden.</p></li>
+    </ul>
   </div>
   <div class="cols">
     <div class="sec-head" style="gap:10px">
@@ -844,13 +962,14 @@ flowchart LR
         <tr><td>Volledige run van begin tot eind</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>27/11: 50 min 21 s, alles geslaagd (zie Doorlooptijd).</td></tr>
         <tr><td>Gold in één sessie (nb_run_gold)</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Gold van 25 naar 8,5 min; hele run 37 min 27 s (27/11) en 34 min 7 s (30/11).</td></tr>
         <tr><td>Teams-melding bij een fout</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>Ingesteld en getest op 27/11 (testbericht ontvangen). Bij de overgang naar productie de regel onder een account van Woodstoxx zetten.</td></tr>
-        <tr><td>Cijfers per pagina vergelijken</td><td><span class="chip todo">Gepland</span></td><td>Lytix + jullie</td><td>Checklist per pagina naast het huidige rapport, inclusief de bladwijzers.</td></tr>
+        <tr><td>Cijfers per pagina vergelijken</td><td><span class="chip busy">Bezig</span></td><td>Lytix + jullie</td><td>Checklist ingevuld op 7/12: 31 pagina's in orde, 2 niet van toepassing. De 4 verschillen en de bladwijzers van Bankwaarborgen zijn uitgezocht (17/12) en staan bij Open punten; Workload en de inkooporders kijken we samen na.</td></tr>
         <tr><td>Open vragen beantwoorden</td><td><span class="chip todo">Gepland</span></td><td>Jullie</td><td>Zie "Na te kijken" en "Rapport": o.a. Goed te keuren Facturen, factor Extra EPL, feestdagen 2027, datakwaliteit in BC.</td></tr>
         <tr><td>Verbruik van CU en opslag per werkruimte</td><td><span class="chip ok">Klaar</span></td><td>—</td><td>30/11: ± 31% van F4, opslag 29,6 GB, geen vertraging. De capaciteit wordt 's nachts en in het weekend gepauzeerd.</td></tr>
         <tr><td>Toegang voor gebruikers buiten de lijst met rechten</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx</td><td>8 personen uit het gebruiksrapport: werkruimte, lijst met rechten of geen toegang. Vóór de overstap.</td></tr>
+        <tr><td>GitHub-account en -organisatie voor Woodstoxx aanmaken</td><td><span class="chip todo">Te doen</span></td><td>Woodstoxx (Arne)</td><td>Een GitHub-organisatie van Woodstoxx met minstens twee beheerders, en een apart account voor de koppeling met Fabric (geen persoonlijk account). Nodig om de repository over te zetten; zie Overdracht, Git-repository. Stappenplan: <a href="https://claude.ai/artifact/YVXmf3sjJWtguqmXwq566z" target="_blank" rel="noopener">GitHub voor Woodstoxx</a>.</td></tr>
         <tr><td>Overdracht voorbereiden</td><td><span class="chip todo">Te doen</span></td><td>Woodstoxx, Lytix</td><td>Alles wat onder het account van de ontwikkelaar draait, onder accounts van Woodstoxx zetten: Git, werkruimte, items, planning, verbindingen, Teams-melding. Zie &quot;Overdracht&quot;.</td></tr>
         <tr><td>Rechten eenvoudiger beheren (verbeterpunt)</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx, Lytix</td><td>Advies: regels vereenvoudigen en een SharePoint-lijst voor de uitzonderingen, bij de overgang naar productie. Lytix ± 3,5 – 5,5 dagen, Woodstoxx ± 1,5 – 3 dagen.</td></tr>
-        <tr><td>Model klaarmaken voor Copilot</td><td><span class="chip busy">Bezig</span></td><td>Woodstoxx, Lytix</td><td>30/11: opkuis klaar, invulpagina voor de definities gedeeld. Nog: Copilot aanzetten (Woodstoxx); daarna ± 2,5 – 3,5 dagen Lytix (opkuis, instellingen) en ± 3 – 4,5 dagen Woodstoxx (beschrijvingen, bedrijfscontext, testen); samen te plannen met het nieuwe rapport.</td></tr>
+        <tr><td>Model klaarmaken voor Copilot</td><td><span class="chip busy">Bezig</span></td><td>Woodstoxx, Lytix</td><td>30/11: opkuis klaar, invulpagina voor de definities gedeeld. 7/12: bedrijfscontext ingevuld; 17/12: instructies in het concept van de Data Agent. Nog: Copilot aanzetten (Woodstoxx); daarna ± 2,5 – 3,5 dagen Lytix (opkuis, instellingen) en ± 3 – 4,5 dagen Woodstoxx (beschrijvingen, bedrijfscontext, testen); samen te plannen met het nieuwe rapport.</td></tr>
         <tr><td>Business Central via bc2adls (voorstel)</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx, Lytix</td><td>Na de ingebruikname; ± 8 – 12 werkdagen. Zie Business Central via bc2adls.</td></tr>
         <tr><td>Wekelijks tabelonderhoud (OPTIMIZE en VACUUM)</td><td><span class="chip todo">Gepland</span></td><td>Lytix</td><td>Houdt de opslag op peil en de tabellen snel; zie Opslag: historiek van tabellen.</td></tr>
         <tr><td>Keuze: pauze behouden of altijd aan</td><td><span class="chip todo">Te beslissen</span></td><td>Woodstoxx</td><td>Bepaalt het uur van de pipeline en of het rapport buiten de kantooruren bereikbaar is.</td></tr>
@@ -862,4 +981,145 @@ flowchart LR
   </div>
 </section>
 
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Na dit project</span>
+    <h2>Verder uitbouwen: van één rapport naar een platform voor alle rapportering</h2>
+    <p class="lead">Dit project bracht bewust één rapport snel en volledig naar Fabric, met een eenvoudige opzet. Dat werkt goed voor Projectstatus, maar wie op dezelfde manier rapport na rapport toevoegt, krijgt dubbel werk, dubbel ophalen en een groeiende lijst uitzonderingen. Voor de volgende rapporten zijn structuur en schaalbaarheid belangrijker dan snelheid.</p>
+  </div>
+  <div class="sec-head" style="margin-top:12px"><h3>Wat we uit dit project leren</h3></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Onderdeel</th><th>Nu (goed voor één rapport)</th><th>Nodig bij meer rapporten</th></tr></thead>
+      <tbody>
+        <tr><td>Bronnen</td><td>Per rapport een eigen set dataflows; de andere werkruimte haalt grotendeels dezelfde gegevens nog eens op.</td><td>Eén keer ophalen per bron in een gedeelde bronze-laag, die alle rapporten gebruiken.</td></tr>
+        <tr><td>Laden</td><td>Elke run haalt alles volledig opnieuw op en vervangt de tabellen.</td><td>Stapsgewijs laden waar het loont (alleen wijzigingen), met tabelonderhoud.</td></tr>
+        <tr><td>Ophalen instellen</td><td>Per bron een aparte dataflow of notebook, met de logica in de code.</td><td>Ophalen op basis van een configuratie (welke bron, welke tabel, hoe vaak), zodat een nieuwe tabel geen nieuwe code vraagt.</td></tr>
+        <tr><td>Gegevens hergebruiken</td><td>Projecten, kalender en klanten zijn opgebouwd voor dit ene rapport.</td><td>Gedeelde dimensies (project, klant, kalender, medewerker) die alle rapporten gebruiken, met één definitie.</td></tr>
+        <tr><td>Semantische modellen</td><td>Eén model per rapport, met de originele namen en vorm van het oude rapport.</td><td>Eén model per domein (bv. projecten, financieel, verkoop) waarop meerdere rapporten draaien; klaar voor AI.</td></tr>
+        <tr><td>Rechten</td><td>Lijst in de code, letterlijk overgenomen uit 25 oude rollen.</td><td>Eén centraal rechtenmodel voor alle rapporten, beheerd door Woodstoxx (bv. SharePoint-lijst en groepen).</td></tr>
+        <tr><td>Omgevingen</td><td>Eén werkruimte (DEV), die ook gebruikt wordt.</td><td>Aparte omgevingen voor ontwikkeling, test en productie, met een deployment pipeline.</td></tr>
+        <tr><td>Beheer</td><td>Planning, verbindingen en eigendom onder een persoonlijk account; controles als losse notebooks.</td><td>Vaste identiteiten, standaardmeldingen bij fouten, en automatische controles op de gegevens na elke run.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sec-head" style="margin-top:12px"><h3>Waarom het framework van Lytix hier een meerwaarde biedt</h3><p class="note">Bij de start van dit project kozen we bewust om het framework van Lytix niet volledig uit te rollen: voor één rapport in tien dagen was dat te veel. Bij verdere uitbouw keert die afweging om: het framework geeft een vaste structuur die met elk nieuw rapport meer oplevert.</p></div>
+  <ul class="list cols">
+    <li><strong>Standaarden</strong><p>Vaste naamgeving, mappenstructuur en opbouw per laag, zodat elk nieuw rapport er hetzelfde uitziet en iedereen de weg vindt.</p></li>
+    <li><strong>Configuratie i.p.v. code</strong><p>Bronnen en tabellen toevoegen via instellingen in plaats van telkens nieuwe dataflows of notebooks.</p></li>
+    <li><strong>Schaalbaarheid</strong><p>Gedeelde lagen en modellen: het tweede, derde en tiende rapport kosten veel minder werk en rekenkracht dan het eerste.</p></li>
+    <li><strong>Beheer en opvolging</strong><p>Logging, foutmeldingen en controles zijn ingebouwd, niet per rapport opnieuw te maken.</p></li>
+    <li><strong>Omgevingen en uitrol</strong><p>Ontwikkeling, test en productie met een vaste manier van uitrollen via Git en deployment pipelines.</p></li>
+    <li><strong>Overdraagbaarheid</strong><p>Een beproefde, gedocumenteerde opzet die ook andere ontwikkelaars kennen, in plaats van een eenmalige oplossing.</p></li>
+  </ul>
+  <div class="sec-head" style="margin-top:12px"><h3>Mogelijk stappenplan</h3></div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Fase</th><th>Inhoud</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><td>0. Afronden</td><td>Checklist en overdracht afwerken, Copilot aanzetten, productieomgeving voor Projectstatus.</td><td>Lopend</td></tr>
+        <tr><td>1. Inventaris</td><td>Alle rapporten (vandaag 21 in de organisatie), hun bronnen, gebruik en prioriteit; dubbel ophalen met WSFabricData in kaart brengen.</td><td>Na de afronding</td></tr>
+        <tr><td>2. Fundament</td><td>Framework van Lytix opzetten: omgevingen, gedeelde bronze-laag met configuratie, standaarden, opvolging, centraal rechtenmodel. Projectstatus inpassen in die structuur.</td><td>Voorstel</td></tr>
+        <tr><td>3. Uitbouw per domein</td><td>Rapporten per domein migreren op volgorde van belang, op gedeelde dimensies en modellen; stapsgewijs laden waar het loont.</td><td>Voorstel</td></tr>
+        <tr><td>4. AI en selfservice</td><td>Copilot op de domeinmodellen, geverifieerde antwoorden per domein; gebruikers die zelf rapporten maken op de gedeelde modellen.</td><td>Voorstel</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Wat er van dit project bruikbaar blijft.</strong> De lagen, de nagebouwde logica, de controles tegen het origineel, de beveiliging per gebruiker en de voorbereiding voor Copilot gaan niet verloren: ze worden ingepast in de structuur van het framework. De inhoud en inschatting van fase 2 tot 4 werken we uit in een apart voorstel, op basis van de inventaris (fase 1).</p>
+</section>
+
+<p class="note" style="text-align:center;margin-top:8px">Opgesteld met behulp van AI · louter informatief, niet bindend · Lytix voor Woodstoxx</p>
+
+
 </div>
+
+<!--claude-mermaid-runtime-begin:3847-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>

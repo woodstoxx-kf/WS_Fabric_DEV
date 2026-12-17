@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Verbindingen Projectstatus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: overdrachtsdocument voor de klant en de IT, zakelijk en precies, zelfde familie als de statuspagina
+   IDEA een schakelbord: elke verbinding van een persoonlijk account naar een vaste identiteit van Woodstoxx omzetten
+   PICTURE bovenaan de verdeling van de 17 verbindingen (9 omzetten, 6 opruimen, 2 los van het project) en de doelidentiteiten
+   COLOUR lichtgrijze grond, inkt, Woodstoxx-groen voor in orde, amber voor om te zetten, grijs voor op te ruimen
+   TYPE Manrope (titels) + Inter (tekst)
+   LAYOUT titel en kerncijfers, dan de vier doelidentiteiten, de tabel per verbinding, het stappenplan en de controlelijst */
+:root{--bg:#f6f7f6;--surface:#fff;--fg:#1b2420;--muted:#5a6762;--line:#dde3df;--accent:#1f6b57;--accent-soft:#e3efea;--amber:#9a6a12;--amber-soft:#f7eed9;--warn:#a5402d;--warn-soft:#f8e6e1;--grey:#7d8883;--grey-soft:#eceeed;--mono:"JetBrains Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;--amber:#e2b45c;--amber-soft:#33291a;--warn:#f0937e;--warn-soft:#3a221d;--grey:#9aa8a2;--grey-soft:#232a27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1a211e;--fg:#e4ebe7;--muted:#9aa8a2;--line:#2c3632;--accent:#6cc3a5;--accent-soft:#1d3029;--amber:#e2b45c;--amber-soft:#33291a;--warn:#f0937e;--warn-soft:#3a221d;--grey:#9aa8a2;--grey-soft:#232a27;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 "Inter","Segoe UI",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:40px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:"Manrope","Segoe UI",system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,40px);font-weight:800}
+h2{font-size:clamp(21px,2.6vw,26px);font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:72ch}
+.lead{font-size:17px;color:var(--muted);margin-top:12px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--line)}
+.fig b{display:block;font-family:"Manrope",sans-serif;font-size:32px;font-weight:800;line-height:1.1}
+.fig span{font-size:14px;color:var(--muted)}
+.fig.a{border-top-color:var(--amber)}.fig.a b{color:var(--amber)}
+.fig.g{border-top-color:var(--accent)}.fig.g b{color:var(--accent)}
+.fig.x{border-top-color:var(--grey)}.fig.x b{color:var(--grey)}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec>p{color:var(--muted)}
+.ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.id{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.id .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+.id p{font-size:14.5px;color:var(--muted)}
+.id code,td code{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:900px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.n{font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-ok{color:var(--accent);background:var(--accent-soft)}.c-am{color:var(--amber);background:var(--amber-soft)}.c-gr{color:var(--grey);background:var(--grey-soft)}.c-wa{color:var(--warn);background:var(--warn-soft)}
+.m{font-size:13px;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps>li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative;display:flex;flex-direction:column;gap:4px}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:"Manrope",sans-serif;font-weight:800;display:grid;place-items:center;font-size:13px}
+.steps p{font-size:15px}
+.who{font-size:12.5px;font-weight:600;color:var(--accent)}
+.ui{font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.panel ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>li{padding-left:48px}.steps>li::before{left:12px}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="tag">Overdracht · stand 02/12/2026</span>
+  <h1>Verbindingen van Projectstatus: van een persoonlijk account naar Woodstoxx</h1>
+  <p class="lead">Alle 17 verbindingen in Fabric staan vandaag op naam van de ontwikkelaar (Kris Franckx). Valt dat account weg, dan stopt het ophalen van de gegevens. Deze pagina toont per verbinding hoe ze nu aanmeldt, waarmee ze voortaan moet aanmelden, en in welke volgorde we dat omzetten.</p>
+  <div class="figs">
+    <div class="fig a"><b>8</b><span>verbindingen om te zetten naar een identiteit van Woodstoxx</span></div>
+    <div class="fig g"><b>1</b><span>al zonder persoonlijk account (het model, via de app-registratie)</span></div>
+    <div class="fig x"><b>6</b><span>niet meer in gebruik: opruimen</span></div>
+    <div class="fig x"><b>2</b><span>niet van dit project (opvolgingsapps)</span></div>
+  </div>
+</header>
+
+<section class="sec">
+  <h2>De vier identiteiten die Woodstoxx nodig heeft</h2>
+  <p>Een verbinding kan alleen aanmelden met een methode die de bron ondersteunt. Daarom zijn er vier soorten identiteiten nodig, geen enkele gekoppeld aan een persoon.</p>
+  <div class="ids">
+    <div class="id"><span class="k">Bestaat al</span><h3>App-registratie <code>app-fabric-projectstatus</code></h3><p>Een identiteit voor toepassingen (service principal), zonder mailbox. Voor de verbindingen die "Service Principal" aanbieden: model en Lakehouse. Vooraf: nieuw client secret (het huidige is eerder gedeeld), vervaldatum noteren, rol Bijdrager in de werkruimte.</p></div>
+    <div class="id"><span class="k">Aan te maken in Fabric</span><h3>Werkruimte-identiteit</h3><p>Een identiteit die bij de werkruimte WS_Fabric_DEV hoort, zonder secret dat vervalt. Voor de verbinding van de pipelines. Aanmaken via <span class="ui">Workspace settings</span> → <span class="ui">Workspace identity</span>, rol Bijdrager.</p></div>
+    <div class="id"><span class="k">Aan te maken door IT</span><h3>Service-account <code>svc-fabric@woodstoxx.be</code></h3><p>Een gewone gebruiker zonder persoon erachter. Voor Business Central, SharePoint en Excel (die alleen een organisatieaccount aanvaarden), voor het eigendom van de items, de planning van de pipeline en de Teams-melding. Licenties: Business Central (lezen) en Power BI Pro.</p></div>
+    <div class="id"><span class="k">Bij de bron aan te maken</span><h3>Technische accounts buiten Microsoft</h3><p><b>Salesforce</b>: integratiegebruiker van Woodstoxx (licentie Integration User). <b>GitHub</b>: account <code>woodstoxx-fabric</code> met een token voor alleen deze repository (zie de pagina "GitHub voor Woodstoxx").</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Per verbinding</h2>
+  <p>Huidige aanmelding nagekeken in "Verbindingen en gateways beheren" op 02/12/2026, tenzij anders vermeld. "Mogelijk" toont de methodes die Fabric voor die verbinding aanbiedt.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Verbinding</th><th>Soort</th><th>Gebruikt door</th><th>Nu</th><th>Mogelijk</th><th>Voortaan</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Dynamics365BusinessCentral</td><td>Business Central</td><td>df_BC_API (± 24 tabellen)</td><td>OAuth 2.0, Kris</td><td>Alleen organisatieaccount</td><td>Service-account (met Business Central-licentie)</td><td><span class="chip c-am">Omzetten</span></td></tr>
+        <tr><td class="n">api.businesscentral…/ODataV4/</td><td>OData</td><td>df_BC_OData (PBI_Users)</td><td>OAuth 2.0, Kris</td><td>Alleen organisatieaccount</td><td>Service-account; op termijn API-pagina of bc2adls</td><td><span class="chip c-am">Omzetten</span></td></tr>
+        <tr><td class="n">login.salesforce.com</td><td>Salesforce</td><td>df_SF (5 objecten)</td><td>OAuth 2.0, vermoedelijk woodstoxx@cloudinnovation.be (account op het domein van de Salesforce-partner)</td><td>Salesforce-aanmelding</td><td>Integratiegebruiker van Woodstoxx</td><td><span class="chip c-am">Nagaan en omzetten</span></td></tr>
+        <tr><td class="n">woodstoxx.sharepoint.com</td><td>SharePoint</td><td>df_sharepnt_woodstock_care (Care-lijst)</td><td>OAuth 2.0, Kris</td><td>Organisatieaccount (app-registratie alleen met certificaat en siterechten)</td><td>Service-account met leesrechten op de site</td><td><span class="chip c-am">Omzetten</span></td></tr>
+        <tr><td class="n">…/sites/Projectleiding/Data/Projectl…</td><td>Web</td><td>df_excel (levertermijnen, feestdagen)</td><td>OAuth 2.0, Kris (vermoedelijk)</td><td>Organisatieaccount</td><td>Service-account met leesrechten op de bibliotheek</td><td><span class="chip c-am">Omzetten</span></td></tr>
+        <tr><td class="n">Lakehouse</td><td>Lakehouse</td><td>alle dataflows (schrijven naar lh_bronze)</td><td>OAuth 2.0, Kris</td><td>OAuth 2.0, Service Principal</td><td>App-registratie (rol Bijdrager)</td><td><span class="chip c-am">Omzetten</span></td></tr>
+        <tr><td class="n">FabricDataPipelines</td><td>Fabric-pipelines</td><td>pl_MASTER en de deelpipelines</td><td>OAuth 2.0, Kris</td><td>OAuth 2.0, Service Principal, Workspace identity</td><td>Werkruimte-identiteit (rol Bijdrager)</td><td><span class="chip c-am">Omzetten</span></td></tr>
+        <tr><td class="n">woodstoxx-kf</td><td>GitHub</td><td>Git-koppeling van de werkruimte</td><td>Token van het GitHub-account woodstoxx-kf; vervaldatum nog te noteren</td><td>Token (Key)</td><td>Account woodstoxx-fabric in de GitHub-organisatie van Woodstoxx</td><td><span class="chip c-am">Omzetten</span></td></tr>
+        <tr><td class="n">lh_gold_projectstatus_model2</td><td>Azure Data Lake Storage Gen2</td><td>sm_Projectstatus (Direct Lake)</td><td>Service Principal (app-fabric-projectstatus)</td><td>OAuth 2.0, Service Principal</td><td>Zo laten; beheerders van Woodstoxx als gebruiker van de verbinding toevoegen</td><td><span class="chip c-ok">In orde</span></td></tr>
+        <tr><td class="n m">https://fr02.visual-planning.com/…/eventexport.do</td><td class="m">Web</td><td class="m">niemand meer (was df_visual_planning, verwijderd)</td><td class="m">Kris, laatst 27/11</td><td class="m">—</td><td class="m">Verwijderen</td><td><span class="chip c-gr">Opruimen</span></td></tr>
+        <tr><td class="n m">ODataV4/Company('Belgiqa Sales')/PBI_Users</td><td class="m">OData</td><td class="m">niemand meer (vervangen door de algemene OData-verbinding)</td><td class="m">Kris, laatst 20/11</td><td class="m">—</td><td class="m">Verwijderen</td><td><span class="chip c-gr">Opruimen</span></td></tr>
+        <tr><td class="n m">woodstoxx.sharepoint.com/ (met slash)</td><td class="m">SharePoint</td><td class="m">dubbel</td><td class="m">Kris, laatst 23/11</td><td class="m">—</td><td class="m">Verwijderen</td><td><span class="chip c-gr">Opruimen</span></td></tr>
+        <tr><td class="n m">…/sites/Projectleiding/Data/Proj… (2)</td><td class="m">Web</td><td class="m">dubbel</td><td class="m">OAuth 2.0, Kris, laatst 23/11</td><td class="m">—</td><td class="m">Verwijderen</td><td><span class="chip c-gr">Opruimen</span></td></tr>
+        <tr><td class="n m">///levertermijnen_Afwerkingen_Parket_Versie4…</td><td class="m">Web</td><td class="m">vermoedelijk een eerdere koppeling naar het Excel-bestand</td><td class="m">Kris, laatst 23/11</td><td class="m">—</td><td class="m">Verwijderen</td><td><span class="chip c-gr">Opruimen</span></td></tr>
+        <tr><td class="n m">lh_gold_projectstatus_model</td><td class="m">ADLS Gen2</td><td class="m">niemand meer (eerste versie van de verbinding van het model)</td><td class="m">OAuth 2.0, Kris, laatst 27/11</td><td class="m">—</td><td class="m">Verwijderen</td><td><span class="chip c-gr">Opruimen</span></td></tr>
+        <tr><td class="n m">CapacityMetricsCES</td><td class="m">Capacity Metrics-app</td><td class="m">opvolging van de capaciteit</td><td class="m">Kris</td><td class="m">—</td><td class="m">Naar een beheerder van Woodstoxx, of laten</td><td><span class="chip c-gr">Niet van het project</span></td></tr>
+        <tr><td class="n m">UsageMetricsDataConnector</td><td class="m">Gebruiksrapporten</td><td class="m">gebruiksrapport van Power BI</td><td class="m">Kris</td><td class="m">—</td><td class="m">Naar een beheerder van Woodstoxx, of laten</td><td><span class="chip c-gr">Niet van het project</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Daarnaast, zonder verbinding in Fabric: de exportlinks van Visual Planning in de notebooks (nagaan wie ze in Visual Planning beheert), de Teams-melding bij een fout (Activator, onder het account van Kris), het eigendom van de items en de planning van pl_MASTER. Die gaan naar het service-account.</p>
+</section>
+
+<section class="sec">
+  <h2>Werkwijze</h2>
+  <ol class="steps">
+    <li><span class="who">IT van Woodstoxx</span><p><b>Identiteiten klaarzetten.</b> Service-account <code>svc-fabric@woodstoxx.be</code> met licenties (Business Central lezen, Power BI Pro) en een afspraak over MFA; leesrechten op de SharePoint-site Projectleiding en de Care-lijst. Nieuw client secret voor app-fabric-projectstatus, oude secret verwijderen, vervaldatum noteren. Salesforce-integratiegebruiker en GitHub-account (zie "GitHub voor Woodstoxx").</p></li>
+    <li><span class="who">Beheerder werkruimte</span><p><b>Rechten in Fabric.</b> In WS_Fabric_DEV: service-account en app-registratie de rol <span class="ui">Contributor</span> (de app is nu Viewer); werkruimte-identiteit aanmaken en ook Contributor maken. Nakijken dat de tenantinstelling voor service principals deze app toelaat.</p></li>
+    <li><span class="who">Samen met Lytix</span><p><b>Verbindingen omzetten</b>, op een rustig moment en na een geslaagde run: per verbinding <span class="ui">Settings</span> → verificatiemethode kiezen → aanmelden met de nieuwe identiteit → <span class="ui">Save</span>. Volgorde: Lakehouse en FabricDataPipelines, dan Business Central (2), SharePoint, Excel, Salesforce. Bij elke verbinding ook <span class="ui">Manage users</span>: minstens twee beheerders van Woodstoxx toevoegen.</p></li>
+    <li><span class="who">Service-account</span><p><b>Eigendom en planning overnemen.</b> Aangemeld als service-account: de pipelines, dataflows en notebooks overnemen (<span class="ui">Take over</span>), de planning van pl_MASTER opnieuw opslaan, en de Teams-melding opnieuw instellen.</p></li>
+    <li><span class="who">Samen met Lytix</span><p><b>Testen.</b> pl_MASTER volledig laten lopen, controleren dat alle stappen slagen en de gegevens van vandaag zijn, en <code>nb_test_rls</code> draaien.</p></li>
+    <li><span class="who">Beheerder werkruimte</span><p><b>Opruimen.</b> De zes oude verbindingen verwijderen (eerst in de instellingen van elke dataflow nakijken dat ze er niet meer aan gekoppeld zijn), en daarna de rechten van Kris in de werkruimte verlagen of weghalen.</p></li>
+  </ol>
+  <div class="warn"><b>Let op.</b> Een verbinding opnieuw aanmelden ("Edit credentials") gaat meteen in voor alle dataflows die ze gebruiken. Doe het dus niet tijdens een run, en zet alle verbindingen van één bron in één keer om. Een fout aangemelde verbinding valt pas op bij de volgende run: test daarom meteen.</div>
+</section>
+
+<section class="sec">
+  <div class="panel">
+    <h2>Controle na de omzetting</h2>
+    <ul>
+      <li>In "Verbindingen en gateways beheren" eindigt geen enkele gebruikte verbinding nog op "kris.franckx", en elke verbinding heeft minstens twee beheerders van Woodstoxx.</li>
+      <li>pl_MASTER is geslaagd onder het service-account, met de gegevens van vandaag in het rapport.</li>
+      <li>nb_test_rls geeft "In orde" voor alle personen.</li>
+      <li>De vervaldatums van het client secret en het GitHub-token staan genoteerd, met een herinnering.</li>
+      <li>De Teams-melding komt binnen bij een test.</li>
+    </ul>
+    <p class="note">De namen van menu's en methodes kunnen licht verschillen naargelang de versie van Fabric. De keuzemogelijkheden per verbinding zijn op 02/12 nagekeken voor Lakehouse en FabricDataPipelines; voor de andere verbindingen volgen ze uit de soort bron en worden ze bij het omzetten bevestigd.</p>
+  </div>
+</section>
+
+</div>
+
+</body></html>
