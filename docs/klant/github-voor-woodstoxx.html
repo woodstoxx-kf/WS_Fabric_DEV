@@ -74,7 +74,7 @@ code{font-family:var(--mono);font-size:13.5px;background:var(--bg);border:1px so
       <span class="badge">Aanbevolen</span>
       <h3>B. Eigen organisatie van Woodstoxx en de repository overnemen</h3>
       <ul>
-        <li>Woodstoxx krijgt een eigen GitHub-organisatie met minstens twee beheerders.</li>
+        <li>Woodstoxx krijgt een eigen GitHub-organisatie met minstens twee beheerders. Arne maakt ze aan; Kris wordt tijdelijk lid om de repository over te zetten.</li>
         <li>De repository verhuist naar die organisatie; Woodstoxx is eigenaar.</li>
         <li>Een apart account voor de koppeling met Fabric, los van personen.</li>
       </ul>
@@ -106,32 +106,43 @@ code{font-family:var(--mono);font-size:13.5px;background:var(--bg);border:1px so
 
 <section class="sec">
   <h2>Weg B: eigen organisatie en de repository overnemen</h2>
+  <p>Arne maakt de organisatie aan met zijn eigen account en is er beheerder (Owner) van, samen met een collega van IT. Kris wordt tijdelijk lid (Member), zodat hij de repository kan overzetten; daarna gaat hij er weer uit. Een organisatie heeft zelf geen aanmelding: iedereen gebruikt zijn eigen GitHub-account.</p>
+  <h3>Deel 1: kan nu al, de werkruimte merkt er niets van</h3>
   <ol class="steps b">
-    <li><span class="who">Arne</span><p><b>Organisatie aanmaken</b>: rechtsboven je profielfoto → <span class="ui">Your organizations</span> → <span class="ui">New organization</span> → plan <span class="ui">Free</span>.</p>
+    <li><span class="who">Arne</span><p><b>Organisatie aanmaken</b>, aangemeld met je eigen account: rechtsboven je profielfoto → <span class="ui">Your organizations</span> → <span class="ui">New organization</span> → plan <span class="ui">Free</span>.</p>
       <ul><li>Naam: bv. <code>woodstoxx</code> (als die bezet is: <code>woodstoxx-bv</code> of <code>woodstoxx-data</code>).</li>
           <li>Contactadres: een algemeen adres van Woodstoxx (bv. IT), geen persoonlijk adres.</li>
           <li>"This organization belongs to": <span class="ui">A business or institution</span>, naam Woodstoxx.</li></ul></li>
     <li><span class="who">Arne</span><p><b>Tweede beheerder</b>: in de organisatie <span class="ui">People</span> → <span class="ui">Invite member</span> → een collega (bv. van IT) met rol <span class="ui">Owner</span>. Zo hangt de organisatie nooit aan één persoon.</p></li>
-    <li><span class="who">Arne</span><p><b>Tweestapsverificatie verplichten</b> (aanbevolen): organisatie → <span class="ui">Settings</span> → <span class="ui">Authentication security</span> → <span class="ui">Require two-factor authentication</span>.</p></li>
-    <li><span class="who">Kris</span><p><b>Repository overzetten</b>: repository → <span class="ui">Settings</span> → onderaan <span class="ui">Danger Zone</span> → <span class="ui">Transfer ownership</span> → kies de organisatie van Woodstoxx. Arne moet eerst eigenaar zijn van de organisatie (stap B1). Het nieuwe adres wordt <code>github.com/&lt;organisatie&gt;/WS_Fabric_DEV</code>; het oude adres stuurt een tijd automatisch door.</p></li>
-    <li><span class="who">IT van Woodstoxx</span><p><b>Account voor de koppeling met Fabric</b>: een apart GitHub-account dat niet aan een persoon hangt, bv. <code>woodstoxx-fabric</code>, met een gedeeld mailadres (bv. <code>it-fabric@woodstoxx.be</code>) en tweestapsverificatie. Nodig het uit in de organisatie als lid en geef het rechten <span class="ui">Write</span> op de repository (repository → <span class="ui">Settings</span> → <span class="ui">Collaborators and teams</span>).</p></li>
+    <li><span class="who">Arne</span><p><b>Kris toevoegen</b>: <span class="ui">People</span> → <span class="ui">Invite member</span> → <code>woodstoxx-kf</code> met rol <span class="ui">Member</span>. Kris aanvaardt de uitnodiging en laat weten dat het gelukt is.</p>
+      <ul><li>Wie een repository overzet, moet in de organisatie repositories mogen aanmaken. Leden mogen dat standaard: laat in <span class="ui">Settings</span> → <span class="ui">Member privileges</span> → <span class="ui">Repository creation</span> het vakje <span class="ui">Private</span> aangevinkt.</li>
+          <li>Kris blijft alleen lid tot de overdracht klaar is (stap B11).</li></ul></li>
+    <li><span class="who">IT van Woodstoxx</span><p><b>Account voor de koppeling met Fabric</b>: een apart GitHub-account dat niet aan een persoon hangt, bv. <code>woodstoxx-fabric</code>, met een gedeeld mailadres (bv. <code>it-fabric@woodstoxx.be</code>) en tweestapsverificatie. Laat het uitnodigen in de organisatie als lid (<span class="ui">Member</span>).</p></li>
+    <li><span class="who">Arne</span><p><b>Tweestapsverificatie verplichten</b> (aanbevolen): organisatie → <span class="ui">Settings</span> → <span class="ui">Authentication security</span> → <span class="ui">Require two-factor authentication</span>. Doe dit pas als alle leden ze aan hebben, ook Kris: wie ze niet aan heeft, wordt uit de organisatie gehaald.</p></li>
+  </ol>
+  <h3>Deel 2: op een afgesproken moment, kort na elkaar</h3>
+  <p>Een rustig moment, niet tijdens de run van 8:05 en wanneer niemand in Fabric aan het werk is. Arne en Kris spreken het af.</p>
+  <ol class="steps b" style="counter-reset:s 5">
+    <li><span class="who">Samen met Lytix</span><p><b>Alles committen</b>: in WS_Fabric_DEV via <span class="ui">Source control</span>; niets mag nog openstaan voor de verhuis.</p></li>
+    <li><span class="who">Kris</span><p><b>Repository overzetten</b>: repository → <span class="ui">Settings</span> → onderaan <span class="ui">Danger Zone</span> → <span class="ui">Transfer ownership</span> → kies de organisatie van Woodstoxx. Dat kan zodra Kris lid is van de organisatie (stap B3). Het nieuwe adres wordt <code>github.com/&lt;organisatie&gt;/WS_Fabric_DEV</code>; het oude adres stuurt een tijd automatisch door.</p></li>
+    <li><span class="who">Arne of IT</span><p><b>Rechten voor de koppeling</b>: repository → <span class="ui">Settings</span> → <span class="ui">Collaborators and teams</span> → <code>woodstoxx-fabric</code> met rechten <span class="ui">Write</span>.</p></li>
     <li><span class="who">IT van Woodstoxx</span><p><b>Token voor Fabric</b>: aangemeld als dat account → <span class="ui">Settings</span> → <span class="ui">Developer settings</span> → <span class="ui">Personal access tokens</span> → <span class="ui">Fine-grained tokens</span> → <span class="ui">Generate new token</span>.</p>
       <ul><li>Resource owner: de organisatie van Woodstoxx; repository access: <span class="ui">Only select repositories</span> → WS_Fabric_DEV.</li>
           <li>Permissions: <span class="ui">Contents</span> → <span class="ui">Read and write</span> (Metadata komt er vanzelf bij).</li>
           <li>Vervaldatum: zo lang als de organisatie toelaat; <b>noteer de datum</b> en zet een herinnering. Vervalt het token, dan stopt de synchronisatie met Git.</li>
           <li>Als de organisatie tokens moet goedkeuren: organisatie → <span class="ui">Settings</span> → <span class="ui">Personal access tokens</span> → aanvraag goedkeuren.</li>
           <li>Bewaar het token in de wachtwoordkluis; GitHub toont het maar één keer.</li></ul></li>
-    <li><span class="who">Samen met Lytix</span><p><b>Fabric omzetten</b>: in Fabric een nieuwe GitHub-verbinding maken met het nieuwe adres en het token, en in de werkruimte (<span class="ui">Workspace settings</span> → <span class="ui">Git integration</span>) naar die verbinding overschakelen. Vooraf alles committen; we doen dit samen op een rustig moment.</p></li>
-    <li><span class="who">Kris</span><p><b>Afronden</b>: als alles werkt, Kris (woodstoxx-kf) uit de organisatie of de repository halen, of zijn rechten verlagen, en de oude GitHub-verbinding in Fabric verwijderen.</p></li>
+    <li><span class="who">Samen met Lytix</span><p><b>Fabric omzetten</b>: in Fabric een nieuwe GitHub-verbinding maken met het nieuwe adres en het token van woodstoxx-fabric (niet dat van Kris: dat verdwijnt met zijn account), en in de werkruimte (<span class="ui">Workspace settings</span> → <span class="ui">Git integration</span>) naar die verbinding overschakelen. Testen met een kleine commit.</p></li>
+    <li><span class="who">Arne en Kris</span><p><b>Afronden</b>: als alles werkt, haalt Arne woodstoxx-kf uit de organisatie (<span class="ui">People</span> → <span class="ui">Remove from organization</span>). Kris trekt zijn token in en verwijdert de oude GitHub-verbinding in Fabric; daarna kan het account woodstoxx-kf weg.</p></li>
   </ol>
-  <div class="warn"><b>Let op bij het overzetten.</b> Fabric blijft tot stap B7 gekoppeld aan het oude adres. Plan B4 tot en met B7 dus kort na elkaar, en commit vooraf alles in Fabric. De pipeline en het rapport blijven intussen gewoon werken; alleen "Update all" en commits kunnen even fouten geven.</div>
+  <div class="warn"><b>Let op bij het overzetten.</b> Fabric blijft tot stap B10 gekoppeld aan het oude adres. Doe B6 tot en met B10 dus kort na elkaar, op het afgesproken moment. De pipeline en het rapport blijven intussen gewoon werken; alleen "Update all" en commits kunnen even fouten geven.</div>
 </section>
 
 <section class="sec">
   <div class="panel">
     <h2>Controle na afloop</h2>
     <ul>
-      <li>De repository staat onder de organisatie van Woodstoxx, met minstens twee eigenaars.</li>
+      <li>De repository staat onder de organisatie van Woodstoxx, met minstens twee eigenaars van Woodstoxx; woodstoxx-kf is geen lid meer.</li>
       <li>In Fabric toont <span class="ui">Source control</span> geen fout; een kleine wijziging committen lukt.</li>
       <li>De vervaldatum van het token staat genoteerd, met een herinnering.</li>
       <li>De GitHub-verbinding in Fabric hangt aan het account voor de koppeling, niet aan een persoon.</li>
