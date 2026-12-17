@@ -13,7 +13,8 @@ Al verklaard als bewust verschil (pagina Verschillen Dashboard, https://claude.a
 - Gepasseerde dagen: lager dan in het origineel (637 tegenover 730), omdat regels voor trap en trede niet meer meetellen,
   behalve plaatsing, en omdat er nu overal één definitie van de voorziene uren geldt (B8/B15).
 
-Actie: de klant laten bevestigen dat de verklaring klopt. Geen aanpassing nodig.
+Al bevestigd door de klant (vermeld op de statuspagina, overzicht van de pagina's). Geen aanpassing nodig; in de
+checklist mag Dashboard op "klopt".
 
 ## Inkooporders (nok): klein verschil bij de openstaande orders, alle orders gelijk
 - Bladwijzer "Openstaande inkooporders" = bladwijzer "Alle orders" + visualfilter `Sum(AankoopPosten[Nog te factureren]) <> 0`
