@@ -1,0 +1,4 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/publishInfo/1.0.0/schema.json",
+  "description": "Copilot Agent gekoppeld aan het Power BI rapport 'Projectstatus'. Kan gebruikt worden om vragen te stellen aan het rapport en de onderliggende data in plaats van zaken op te zoeken in het rapport."
+}

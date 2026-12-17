@@ -1,0 +1,4044 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "5fdfc242-7ca3-a38c-4bf4-274e6de03d43",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "sm_Projectstatus",
+  "type": "semantic_model",
+  "userDescription": null,
+  "metadata": null,
+  "elements": [
+    {
+      "id": "ee616ca7-c46f-5469-baaf-ea634df67fd1",
+      "is_selected": true,
+      "display_name": "ProjectenNAV",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'ProjectenNAV'\nBron: lh_gold.projectstatus.dim_rapportproject (Direct Lake)\nNiet overgenomen kolommen: ranking, Potentiële Bonus EPL, Potentiële Bonus IPL, Plaatsing 2023, Plaatsing 2024, Plaatsing 08/2023, Plaatsing 09/2023, Plaatsing 10/2023, Plaatsing 11/2023, Plaatsing 12/2023, Contacten.Customer_No, Aantal dagen, Plaatsing 01/2024, Plaatsing 02/2024, Plaatsing 03/2024, Plaatsing 04/2024, Plaatsing 05/2024, Plaatsing 06/2024, Plaatsing 07/2024, Plaatsing 08/2024, Plaatsing 09/2024, Plaatsing 10/2024, Plaatsing 11/2024, Plaatsing 12/2024, Plaatsing 01/2025, Plaatsing 02/2025, Plaatsing 03/2025, Plaatsing 04/2025, Plaatsing 05/2025, Plaatsing 06/2025, Plaatsing 07/2025, Plaatsing 08/2025, Plaatsing 09/2025, Plaatsing 10/2025, Plaatsing 11/2025, Plaatsing 12/2025, Plaatsing 2025, Gepasseerde omzet, Gepaseerde omzet, Verschil geplande - behaalde winst, cmfrtJOSubjob, Aantal te verwerken. Reden: Plaatsing MM/JJJJ-kolommen (vervangen door Projectie Projecten, D1), ranking (niet gebruikt), Potentiële bonus, Gepasseerde/Gepaseerde omzet, Aantal dagen, Aantal te verwerken, Verschil geplande - behaalde winst (niet gebruikt)",
+      "children": [
+        {
+          "id": "fe4818d4-9c0c-5bce-9f01-f546be4cd73c",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Fase van het project: 1. Prijsaanvraag, 2. Offerte, 3. Order, Afgesloten of 5. Verloren. Projecten met extra status 12-VERLOREN krijgen 5. Verloren.",
+          "children": []
+        },
+        {
+          "id": "7d49099e-7b57-5768-b7d2-dc62b4b9a239",
+          "is_selected": true,
+          "display_name": "Marge",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "69907cc4-2ea9-59ee-8b34-e28b9558c7f1",
+          "is_selected": true,
+          "display_name": "Marge Sales",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "648a3c79-b8d2-5421-9e73-e6f8a2948e71",
+          "is_selected": true,
+          "display_name": "Marge PL hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9b07189b-1ec3-5aaa-b9ad-a8e760bb7246",
+          "is_selected": true,
+          "display_name": "Gestart",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e351e29f-66b0-5538-8a2b-610c11edcdf9",
+          "is_selected": true,
+          "display_name": "Bonus EPL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "db454f99-b981-5f99-bcc2-815b04d5318a",
+          "is_selected": true,
+          "display_name": "Bonus IPL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4fa28009-d8a0-5db2-9e87-f807a5503b0f",
+          "is_selected": true,
+          "display_name": "Nominale Marge PL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "78e0bf80-cdd2-5355-a28a-d43f91c7ef4b",
+          "is_selected": true,
+          "display_name": "Budget",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "45523838-f2e8-5d7b-91b8-dae0d6e041ad",
+          "is_selected": true,
+          "display_name": "Resterende uren",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": "Werk dat nog uitgevoerd moet worden volgens het budget, in uren.",
+          "children": []
+        },
+        {
+          "id": "32cd48b9-380b-58cf-87b8-a2a9fed54caa",
+          "is_selected": true,
+          "display_name": "Nominale Marge sales",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dbf06cf8-853a-5c11-b0c8-6273c5c2ab54",
+          "is_selected": true,
+          "display_name": "Bedrijf",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "027677db-4f5c-514b-9c94-31cc30380843",
+          "is_selected": true,
+          "display_name": "Status Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "defdefa5-d4af-508e-94b1-9c9ff935f6d8",
+          "is_selected": true,
+          "display_name": "Extra Status Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Extra status (deelstatus) van het hoofdproject, bv. 9-COMM. AFGESLOTEN = afgewerkt (CA).",
+          "children": []
+        },
+        {
+          "id": "bd643faf-b6e1-5d58-b7ef-fab358962664",
+          "is_selected": true,
+          "display_name": "Datum CA Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": "Datum waarop het hoofdproject commercieel afgesloten werd (CA): het project is afgewerkt en de laatste verkoopfactuur is opgemaakt; er komt geen extra omzet meer, wel kunnen er nog kosten geboekt worden. Basis voor 'Commercieel afgesloten projecten per jaar' en de bonus. Komt uit de afsluitdatum van het project in Business Central. Ook genoemd: Datum commercieel afgesloten, CA.",
+          "children": []
+        },
+        {
+          "id": "a121c8ac-5686-5726-b77d-b058018000e9",
+          "is_selected": true,
+          "display_name": "Project type hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Soort werk van het hoofdproject, bv. PARKET, GEVEL, TERRAS.",
+          "children": []
+        },
+        {
+          "id": "eab6fd9f-bd8c-5655-b5cf-46d3ab4a63e3",
+          "is_selected": true,
+          "display_name": "Status H",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Status van het hoofdproject: Prijsaanvraag, Offerte, Order, Afgesloten of Verloren. Gebruik dit veld om lopende projecten (niet afgesloten of verloren) te tonen. Ook genoemd: Status hoofdproject.",
+          "children": []
+        },
+        {
+          "id": "723513d7-d120-59e4-963a-80f495d1e76a",
+          "is_selected": true,
+          "display_name": "Begindatum Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": "Geplande start van de werken van het hoofdproject. Zonder begin- of einddatum telt het project als niet ingepland. Deelprojecten zonder datum nemen die van het hoofdproject over. Ook genoemd: Startdatum.",
+          "children": []
+        },
+        {
+          "id": "11822562-1bfb-541c-8d42-52ded5b57f83",
+          "is_selected": true,
+          "display_name": "Einddatum Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": "Gepland einde van de werken van het hoofdproject. Zonder begin- of einddatum telt het project als niet ingepland. Deelprojecten zonder datum nemen die van het hoofdproject over.",
+          "children": []
+        },
+        {
+          "id": "e581c021-1283-554f-b467-bc96ce75ab63",
+          "is_selected": true,
+          "display_name": "Gepasseerde dagen",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "317da15f-c3a8-53ca-a099-808a5abd3450",
+          "is_selected": true,
+          "display_name": "Resterende dagen2",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": "Werk dat nog uitgevoerd moet worden volgens het budget, in dagen van 8 uur, per hoofdproject. Ook genoemd: Resterende dagen.\nTechnisch: 30/11: in het origineel een geheel getal (int64); gold levert een kommagetal, dus als geheel getal weergeven",
+          "children": []
+        },
+        {
+          "id": "7dc7d742-d15e-5a5f-8e3d-62da33e26219",
+          "is_selected": true,
+          "display_name": "Niet ingeplande dagen",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "30556a4b-23c9-5703-b3ba-582e0c74903e",
+          "is_selected": true,
+          "display_name": "Nummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3bf084f9-a55f-54c2-b904-064237a1f559",
+          "is_selected": true,
+          "display_name": "Te Controleren",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Geeft aan of het project nagekeken moet worden. 'Prior' betekent dat het project tijdens de volledige looptijd extra opgevolgd moet worden omdat het een risico draagt (complex dossier, moeilijke klant, custom product).",
+          "children": []
+        },
+        {
+          "id": "60406ba3-d3ef-5bfa-aca1-3c9f592d527b",
+          "is_selected": true,
+          "display_name": "Werf Provincie",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "07d769fc-6b87-5d5f-a11e-61fbad411963",
+          "is_selected": true,
+          "display_name": "Combinatie",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4b23aaa5-0e4b-53d0-a1e3-2c6b44d1ab06",
+          "is_selected": true,
+          "display_name": "Aantal middellijsten",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a0497b86-c31b-5af4-acbe-4ca619a134fe",
+          "is_selected": true,
+          "display_name": "Omschrijving Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6dd75cff-1f61-5013-b06b-8ad62e544a27",
+          "is_selected": true,
+          "display_name": "Klant Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "29005110-02cb-51ff-9b5e-48d5791c450f",
+          "is_selected": true,
+          "display_name": "Resterende aantal dagen",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "98438eb9-954f-57f3-8b2b-f646252ec78d",
+          "is_selected": true,
+          "display_name": "Nominale Marge uitvoering",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "71207171-5457-56eb-bc4a-a73cb0e17aea",
+          "is_selected": true,
+          "display_name": "Te factureren",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "98cfb98e-0a83-531d-ab1f-e4d7d48fc2c6",
+          "is_selected": true,
+          "display_name": "Gepresteerde uren",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a4b2cabe-3781-55c4-9ef9-3d175e5e8749",
+          "is_selected": true,
+          "display_name": "Herstelling Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "765251af-a3a2-5cab-8df9-0ef05b75962d",
+          "is_selected": true,
+          "display_name": "Commentaar VP",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4ee65b4c-042c-5ce4-a4a0-d08eb729105a",
+          "is_selected": true,
+          "display_name": "Projectnummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Nummer van het project in Business Central. Een hoofdproject kan deelprojecten hebben; elk deelproject heeft een eigen nummer. Ook genoemd: Project.",
+          "children": []
+        },
+        {
+          "id": "6f278e0e-c487-5248-a6c4-e3fe52e6853c",
+          "is_selected": true,
+          "display_name": "Omschrijving",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Korte omschrijving van het project, meestal soort werk, gemeente en naam van de werf.",
+          "children": []
+        },
+        {
+          "id": "ef60e4e1-fc3a-58fa-a8d1-0b95caba315d",
+          "is_selected": true,
+          "display_name": "Omschrijving 2",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e28aa73f-049e-5bed-9985-b82cd0d85483",
+          "is_selected": true,
+          "display_name": "Creatiedatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "71f059ee-2725-5a33-85d1-93f1a89fcea2",
+          "is_selected": true,
+          "display_name": "Begindatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4925300a-ecfa-5297-ad26-04ab663d6e76",
+          "is_selected": true,
+          "display_name": "Einddatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9825d4da-f13b-5f96-b05b-9d0382c6e5ab",
+          "is_selected": true,
+          "display_name": "IPL",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Interne projectleider: de projectleider die het project intern opvolgt (bestellingen, planning, facturatie). Ook genoemd: Interne projectleider.",
+          "children": []
+        },
+        {
+          "id": "76752d25-e2be-5aa8-a2db-a1d860162675",
+          "is_selected": true,
+          "display_name": "Klantgroep",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Indeling van de klant in een groep (bv. particulier, aannemer).",
+          "children": []
+        },
+        {
+          "id": "adffa654-abe8-5a57-8a8b-ab937fcd0d97",
+          "is_selected": true,
+          "display_name": "Productgroep",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Type product dat in het project gebruikt wordt.",
+          "children": []
+        },
+        {
+          "id": "4fdae32a-e4fe-58ba-8df1-13460bf7076d",
+          "is_selected": true,
+          "display_name": "Klantnummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6f611acf-1e25-5726-92dc-56c773c3c9f6",
+          "is_selected": true,
+          "display_name": "Klant",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Naam van de klant (opdrachtgever) van het project.",
+          "children": []
+        },
+        {
+          "id": "9b4b76db-8c6d-5a14-a499-98775d3aa79e",
+          "is_selected": true,
+          "display_name": "Werf Adres",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a4e2c281-ea2e-59f2-b3a9-76f6af3ead21",
+          "is_selected": true,
+          "display_name": "Werf Stad",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "959f6ab3-3b0d-56ce-a1c9-cadb448fdf52",
+          "is_selected": true,
+          "display_name": "Werf Postcode",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "15890cab-938d-554e-abf0-4aef777609c6",
+          "is_selected": true,
+          "display_name": "Werf Land",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Land waar de werf ligt.",
+          "children": []
+        },
+        {
+          "id": "e6a77d18-b198-5a28-b39b-45d8e848853d",
+          "is_selected": true,
+          "display_name": "Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Nummer van het hoofdproject waartoe dit project behoort. Uren en marges per hoofdproject staan alleen op de rij van het hoofdproject zelf, zodat ze niet dubbel geteld worden. Hoofdproject en deelprojecten worden meestal samen bekeken op vlak van omzet, kosten en marge.",
+          "children": []
+        },
+        {
+          "id": "01bd9021-c406-59c3-8e2e-78676986441a",
+          "is_selected": true,
+          "display_name": "Deelproject",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0b5a3104-71c7-5f88-87ff-320208ce25c4",
+          "is_selected": true,
+          "display_name": "Project type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Soort werk van het project, bv. PARKET, PARKET KL, GEVEL, TERRAS, MIX PT, TRAP. Ook genoemd: Projecttype.",
+          "children": []
+        },
+        {
+          "id": "7a800bf0-b3f4-55ac-9bd3-53a601abf3cf",
+          "is_selected": true,
+          "display_name": "Overdracht",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7abca60f-5257-5959-bf20-1ca6e7781e6b",
+          "is_selected": true,
+          "display_name": "Werfbezoek nodig vanaf",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "26abfe7f-3dce-56ae-ac2c-7dcac364c7f1",
+          "is_selected": true,
+          "display_name": "Marge Verkoper",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "25fb4893-cea3-5eac-aed7-de8ee979c646",
+          "is_selected": true,
+          "display_name": "Extra status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Detailfase (deelstatus) van het project volgens de opvolging, met een nummer: bv. 4-GETEKEND, 7-DEELS BESTELD, 8-VOLL BESTELD, 9-COMM. AFGESLOTEN, 12-VERLOREN. Projecten met 9-COMM. AFGESLOTEN zijn afgewerkt (CA). Ook genoemd: Deelstatus.",
+          "children": []
+        },
+        {
+          "id": "7531db23-415e-5753-938b-b8ce4cf948a5",
+          "is_selected": true,
+          "display_name": "Herstelling",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e510303e-7547-5399-8dfd-369d69813e30",
+          "is_selected": true,
+          "display_name": "Marge Projectleider",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "eb66bc3e-6a9a-569b-9dde-8eed11226ebc",
+          "is_selected": true,
+          "display_name": "EPL",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Externe projectleider: de projectleider die het project op de werf en bij de klant opvolgt. Gebruikers zien standaard de projecten waar zij EPL of IPL zijn. Ook genoemd: Projectleider, PL, Externe projectleider.",
+          "children": []
+        },
+        {
+          "id": "93301b76-dd28-5ef6-95f4-28732fa8a79c",
+          "is_selected": true,
+          "display_name": "Datum Commercieel Afgesloten",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5119d777-cdcd-5d8b-bfd4-446c074fd8b9",
+          "is_selected": true,
+          "display_name": "Bankwaarborg",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0972b7c2-c3e0-5e9d-97c9-7e2c38c57386",
+          "is_selected": true,
+          "display_name": "Aangepaste Marge",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "87758fa0-1cd7-52ed-af70-8c801dbf2140",
+          "is_selected": true,
+          "display_name": "Omzet Sales",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": "Verkoopwaarde van het project volgens de offerte.",
+          "children": []
+        },
+        {
+          "id": "e10ed5e7-a4dd-53ee-80a0-2a6ccdc19981",
+          "is_selected": true,
+          "display_name": "Verkoper",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bacda937-1a5e-55ad-9dd5-fd51e529db31",
+          "is_selected": true,
+          "display_name": "Klantenbegeleider",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "96b6b291-9783-578c-924f-0b94c5fb77b0",
+          "is_selected": true,
+          "display_name": "Opmerkingen Marge",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "43928126-0cbe-5aac-aa26-de4232762509",
+          "is_selected": true,
+          "display_name": "Opmerkingen Marge PL",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f5d9c786-1e93-50b6-8222-cc413d726bf0",
+          "is_selected": true,
+          "display_name": "SPURL",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6c117df5-142d-5fbb-b958-3c915a908c8c",
+          "is_selected": true,
+          "display_name": "Aantal Subprojecten",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e7142210-1254-59ac-95d7-63b4f6517935",
+          "is_selected": true,
+          "display_name": "Nacalculatie OK",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "09017d92-3bd6-5a31-bc34-b12bffea3e3a",
+          "is_selected": true,
+          "display_name": "Openstaand saldo klant",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "db8b6e2b-643a-5e53-a952-5e926f37bafc",
+          "is_selected": true,
+          "display_name": "Delta orderentry/budget",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f21e9322-e63b-5caf-b777-3d85ffac3912",
+          "is_selected": true,
+          "display_name": "Leidraad KBG",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c1076043-3e9e-59c2-a53a-4c91df863f12",
+          "is_selected": true,
+          "display_name": "Projectencategorie",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ac9efa4b-3f5b-5aa2-949b-936ed7990cae",
+          "is_selected": true,
+          "display_name": "Aandeel Eigen plaatsing",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5719cca3-df28-5468-90f3-427c4c87ee8d",
+          "is_selected": true,
+          "display_name": "Aangepaste Marge Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "107b8c9d-4420-520a-9b93-6c2b563e2561",
+          "is_selected": true,
+          "display_name": "is_workload_project",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "efe53708-2070-5903-8798-aa5b7c2c11c2",
+          "is_selected": true,
+          "display_name": "maand_opstart",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "17f95389-161c-5cef-84c2-abc2cdf0f367",
+          "is_selected": true,
+          "display_name": "maand_einde",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "75da798a-18ca-51ac-811d-2a831a0f6215",
+          "is_selected": true,
+          "display_name": "jaar_ca_hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": "Jaar van de datum commercieel afgesloten (CA) van het hoofdproject. Ook genoemd: Jaar CA.",
+          "children": []
+        },
+        {
+          "id": "dfafefbe-7a36-57dd-87ca-e048838c9425",
+          "is_selected": true,
+          "display_name": "maand_ca_hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Maand van de datum commercieel afgesloten (CA) van het hoofdproject. Ook genoemd: Maand CA.",
+          "children": []
+        },
+        {
+          "id": "113ec55d-a32e-5820-8332-d2146d30418c",
+          "is_selected": true,
+          "display_name": "jaar_begindatum_hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f0a8f1e2-af2b-5204-9627-f42c622b2bba",
+          "is_selected": true,
+          "display_name": "jaar_opstart",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ecce133c-ae9f-5d85-ba02-cb313b614bb3",
+          "is_selected": true,
+          "display_name": "maandnaam_opstart",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d6e067bf-6b8d-5323-909a-94061ffd5543",
+          "is_selected": true,
+          "display_name": "berekende marge verkoper",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Marge van de verkoper na ingeven OVO (offerte voor opmeting): de verwachte marge van de verkoper bij aanmaak van het project, in procent. Ook genoemd: Marge Sales, marge verkoper.",
+          "children": []
+        },
+        {
+          "id": "9b240d11-37da-5134-93fc-31de7dae170d",
+          "is_selected": true,
+          "display_name": "Berekende aangepaste marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "53b7dd1c-7b8a-5997-984e-c1a8bce4e93c",
+          "is_selected": true,
+          "display_name": "Nominaal verschil aangepaste marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0c45e733-1a61-51f3-9941-000b07eec122",
+          "is_selected": true,
+          "display_name": "Aangepaste marge v2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "02b5e892-d6fa-5ef9-9684-80dc71ba546e",
+          "is_selected": true,
+          "display_name": "Verschil marge sales en behaalde marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a43163ec-8022-588f-a378-acd3079f6dde",
+          "is_selected": true,
+          "display_name": "verschil marge sales en nacalculatie €",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c605a753-f3cb-5221-bb26-3990efefedc2",
+          "is_selected": true,
+          "display_name": "verschil marge PL en nacalculatie €",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9441f1b0-3b94-5401-a0a8-5fcb18ea6481",
+          "is_selected": true,
+          "display_name": "Verschil marge PL en behaalde marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d766bf0f-7671-5430-9f73-8ad561a27766",
+          "is_selected": true,
+          "display_name": "Gemiddelde Staffel",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "722f0624-d92a-5e83-8b36-d86bd37d3443",
+          "is_selected": true,
+          "display_name": "Delta omzet sales",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "35491756-4d48-527e-8e64-7cbec262bac4",
+          "is_selected": true,
+          "display_name": "Delta omzet sales %",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "f67c207a-4c18-5a29-a3e1-342a32dc163f",
+      "is_selected": true,
+      "display_name": "Bonusprojecten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Bonusprojecten'\nBron: lh_gold.projectstatus.dim_bonusproject (Direct Lake)\nNiet overgenomen kolommen: Potentiële Bonus EPL, Potentiële Bonus IPL, Te gebruiken marge, Marge gecorrigeerd, Staffel, Variabel loon Robbe Calculator, Wanneer te contacteren, cmfrtJOSubjob. Reden: Staffel, Marge gecorrigeerd, Te gebruiken marge, Variabel loon Robbe Calculator, Potentiële bonus (niet gebruikt; Staffel was kapot)",
+      "children": [
+        {
+          "id": "20c70d1e-9307-5c04-9c9a-94efa01cba9c",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ae8f07d6-f237-5147-975e-009f2ebc1c27",
+          "is_selected": true,
+          "display_name": "Bonus EPL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e21398cd-f6ea-5f71-8d4d-e3fcd7413cb4",
+          "is_selected": true,
+          "display_name": "Bonus IPL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "98d40485-5fca-5195-90a0-830adce47c8b",
+          "is_selected": true,
+          "display_name": "Budget",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dd436e0e-65c1-51b1-977d-c3b271fe2ba7",
+          "is_selected": true,
+          "display_name": "Extra EPL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bf5abf76-0018-5932-8f3a-1e8b3dcc6bde",
+          "is_selected": true,
+          "display_name": "Extra IPL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0b71032f-4882-566b-9337-76bfea8c77df",
+          "is_selected": true,
+          "display_name": "Nominale Marge PL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "fbc6374e-4367-53cb-be1f-f7bc3b93f9e6",
+          "is_selected": true,
+          "display_name": "Bedrijf",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7dbfc1a5-499d-5d2b-9be3-64c6a35cf5ee",
+          "is_selected": true,
+          "display_name": "Status Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f50e280e-2f65-5326-bc97-edaefc085db6",
+          "is_selected": true,
+          "display_name": "Extra Status Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "af01a2b7-5df8-5ac7-8867-0ca872988f5b",
+          "is_selected": true,
+          "display_name": "Datum CA Hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e4ded1b1-c854-5080-8515-6670180cf767",
+          "is_selected": true,
+          "display_name": "Project type hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8ca6c90e-3c2e-5de8-9c1c-acb18f283662",
+          "is_selected": true,
+          "display_name": "Variabel loon Robbe Calculator - Deel EPL",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "eaf9022f-239b-5259-b6b7-9ed0d63a4af9",
+          "is_selected": true,
+          "display_name": "Nominale Marge Verkoper",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5331f4b9-0c41-5fa0-877e-2094f221acba",
+          "is_selected": true,
+          "display_name": "BUM",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d72369f7-0e7f-5ef9-a7e9-d53f689a6b11",
+          "is_selected": true,
+          "display_name": "Bonus BUM",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d7e01ee4-f6d3-557a-84d4-732596db8301",
+          "is_selected": true,
+          "display_name": "Projectnummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "15f4ffbd-5123-5743-a9bf-4146a34b5496",
+          "is_selected": true,
+          "display_name": "Omschrijving",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6e42848f-6ba6-5551-9ecb-c3f631424330",
+          "is_selected": true,
+          "display_name": "IPL",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0aa7c718-2078-54d0-8ac7-5a38bdc47bc8",
+          "is_selected": true,
+          "display_name": "Klant",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e879a1a8-21d2-54eb-840f-35d2704c3a3f",
+          "is_selected": true,
+          "display_name": "Project type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "00c7133f-c546-5923-88d6-1628b2bf305c",
+          "is_selected": true,
+          "display_name": "Calculator",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "93f9b9a5-2fa2-5b3b-b558-463384311db6",
+          "is_selected": true,
+          "display_name": "Marge Verkoper",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "53994031-ee1a-5079-9157-d5dfaaaed705",
+          "is_selected": true,
+          "display_name": "Herstelling",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "796f377c-a5bb-5564-9101-c25c70ba44e0",
+          "is_selected": true,
+          "display_name": "Marge Projectleider",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1950f5ef-1898-57a4-b845-dc6c1eee205f",
+          "is_selected": true,
+          "display_name": "EPL",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "55919541-f2d4-546c-a2b1-f504ce44cf5e",
+          "is_selected": true,
+          "display_name": "Omzet Sales",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "141558eb-e8d7-5a9b-8f7a-4503c5473e55",
+          "is_selected": true,
+          "display_name": "jaar_ca_hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8f4d37ca-3065-53e5-b1a4-3c63032b077f",
+          "is_selected": true,
+          "display_name": "maand_ca_hoofdproject",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "78627f80-686f-53ab-b8a1-fa5e127ff710",
+          "is_selected": true,
+          "display_name": "Berekende marge PL2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "99ac27aa-09ee-53ee-a6ce-4a765969cfd7",
+          "is_selected": true,
+          "display_name": "Berekende marge Verkoper2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8040c994-eb44-5d31-b6eb-21691a4ad76f",
+          "is_selected": true,
+          "display_name": "Totaal gefactureerd 2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "fa3ba43b-bbf5-5b00-9e14-0dbbd40e38a9",
+          "is_selected": true,
+          "display_name": "Totaal Kosten 2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8bd30b73-fdbc-5424-b3b0-e66a412eb947",
+          "is_selected": true,
+          "display_name": "huidige marge 2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ae61c86c-f98c-5052-8bf1-2debf5105b53",
+          "is_selected": true,
+          "display_name": "Marge Nominaal 2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "6c23d9ad-131b-53d4-8d45-57641c1d540e",
+      "is_selected": true,
+      "display_name": "ProjectPosten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'ProjectPosten'\nBron: lh_gold.projectstatus.fct_projectpost (Direct Lake)\nNiet overgenomen kolommen: absoluut Aantal. Reden: absoluut Aantal (niet gebruikt)",
+      "children": [
+        {
+          "id": "2f653d41-d160-552e-be61-591d553dba78",
+          "is_selected": true,
+          "display_name": "Omschrijving",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a4ade9ad-af97-5d83-bcd0-20eb0bb1e7e3",
+          "is_selected": true,
+          "display_name": "Plaatser",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6dc4b7bf-a6d5-555f-9604-77c0e96ea332",
+          "is_selected": true,
+          "display_name": "Boekingsdatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "904e9aef-f5fe-57d1-a8f3-606dca886394",
+          "is_selected": true,
+          "display_name": "Document Nr",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e72916be-a4b9-5997-8c97-f7472fab31a6",
+          "is_selected": true,
+          "display_name": "Type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0e6f7fe7-0113-5344-820c-a6ff80ecde2a",
+          "is_selected": true,
+          "display_name": "Nummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e067bbf5-b1dd-53ff-8685-048f18672c1b",
+          "is_selected": true,
+          "display_name": "Aantal",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d5e91970-0ac0-5599-892d-a315a2a41250",
+          "is_selected": true,
+          "display_name": "Totale Kosten",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "36ffbf54-6c01-544b-94a1-74dd762136e2",
+          "is_selected": true,
+          "display_name": "Totale Omzet",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0c6d4123-015a-578d-b052-4f21175c7335",
+          "is_selected": true,
+          "display_name": "Eenheid",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "708a2e81-906f-550f-8cac-2c373a752300",
+          "is_selected": true,
+          "display_name": "Boekingssoort",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "81434172-e2b9-5d98-872a-78e1aa09936d",
+          "is_selected": true,
+          "display_name": "Bewakingscode",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0dec29bf-5b5a-5c2d-bcf3-d9e04fb58f9a",
+          "is_selected": true,
+          "display_name": "Mobiliteitkost Ochtend",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3ca40beb-6670-579d-be7c-af43a68d042f",
+          "is_selected": true,
+          "display_name": "Mobiliteitkost Avond",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4bdc9b11-d3db-5fab-a366-03376ffb01f1",
+          "is_selected": true,
+          "display_name": "Mobiliteit Avond",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e091de47-f40a-5944-8e2e-5925c5ebbaf3",
+          "is_selected": true,
+          "display_name": "Mobiliteit Ochtend",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "84628d66-3616-5109-8d49-bd1141dc051a",
+          "is_selected": true,
+          "display_name": "Totaal mobiliteit",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "97675f4c-ae67-571d-a886-8ebcfe04a88b",
+          "is_selected": true,
+          "display_name": "Totaal Mobiliteitskost",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e44e6231-fd24-503d-a280-e92be924649d",
+          "is_selected": true,
+          "display_name": "Werkuren",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dbfb42fa-3f8c-59fd-ae8b-c8449a7b3d12",
+          "is_selected": true,
+          "display_name": "Totale kost Werkuren",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a50b73b6-8aea-5595-a3a1-cfa15d44404d",
+          "is_selected": true,
+          "display_name": "Mobiliteit vs werkuren",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "662f0389-5ce3-5799-95b6-33158737025f",
+      "is_selected": true,
+      "display_name": "ProjectPosten (2)",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'ProjectPosten (2)'\nBron: lh_gold.projectstatus.fct_projectpost (Direct Lake)\nNiet overgenomen kolommen: Key. Reden: Key (relatie met Resources, die tabel vervalt)",
+      "children": [
+        {
+          "id": "bce46341-911b-5a0c-b1fb-9fc8e60f127d",
+          "is_selected": true,
+          "display_name": "Projectnummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "11a26e23-05e4-523c-a7fc-55e38e6890c5",
+          "is_selected": true,
+          "display_name": "Boekingsdatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2c5ef541-c0b9-5e36-9277-d6be16eeb8cf",
+          "is_selected": true,
+          "display_name": "Totale Kosten",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ab92ad2b-14db-5925-acd6-f8df22461c30",
+          "is_selected": true,
+          "display_name": "Totale Omzet",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ea27da9d-68be-596a-bf34-33fd5554d963",
+          "is_selected": true,
+          "display_name": "Boekingssoort",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "66a281f0-25d3-5be7-85bc-5383db8608c7",
+      "is_selected": true,
+      "display_name": "BudgetPosten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'BudgetPosten'\nBron: lh_gold.projectstatus.fct_budgetpost (Direct Lake)",
+      "children": [
+        {
+          "id": "9a0bf11a-e309-5021-9487-97f0fbe656e2",
+          "is_selected": true,
+          "display_name": "Creatiedatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "afe41134-5760-525c-9478-25df048008e7",
+          "is_selected": true,
+          "display_name": "Gecorrigeerd Bedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "65c0354e-d528-50e2-b7df-615256259155",
+          "is_selected": true,
+          "display_name": "Bewakingscode",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e9793a58-113d-51a0-9034-f001bdb7c337",
+          "is_selected": true,
+          "display_name": "Bronsoort",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "65c4a011-a6e2-56e8-8b0d-4f4d0851f8e9",
+          "is_selected": true,
+          "display_name": "Omschrijving",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9a2788b1-87cd-5785-af50-b7b26a8ab99e",
+          "is_selected": true,
+          "display_name": "Aantal",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ca500ae8-caba-5902-8bb5-ddfbb0c0e7f3",
+          "is_selected": true,
+          "display_name": "Budget Kosten",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "daf616b5-3666-5030-982b-96dfdf712e03",
+          "is_selected": true,
+          "display_name": "Budget Omzet",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b9572564-276e-5243-9415-b43498d0300a",
+          "is_selected": true,
+          "display_name": "Bedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0a8fa243-836b-56c4-b98d-fd01d607fcc6",
+          "is_selected": true,
+          "display_name": "Middellijst",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "24bd2e0e-53e5-5bf4-934b-7c48cfeee1f2",
+      "is_selected": true,
+      "display_name": "AankoopPosten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'AankoopPosten'\nBron: lh_gold.projectstatus.fct_aankoop (Direct Lake)",
+      "children": [
+        {
+          "id": "09c7f370-e448-54bd-b376-ab8728b675cd",
+          "is_selected": true,
+          "display_name": "Openstaand Bedrag2",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": "Bedrag van inkooporders dat nog niet ontvangen of gefactureerd is, in euro. Ook genoemd: Openstaande inkooporders.",
+          "children": []
+        },
+        {
+          "id": "b4548c2d-5a65-55ae-90b0-bcae433168eb",
+          "is_selected": true,
+          "display_name": "Nog te factureren",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d79d5e33-b609-5063-9318-e09f46934ba8",
+          "is_selected": true,
+          "display_name": "Document Type",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bd5dc740-a123-5765-b3fd-2e31870e8e35",
+          "is_selected": true,
+          "display_name": "Project",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4d229dd4-13bf-525c-88bd-e4f9fd60c720",
+          "is_selected": true,
+          "display_name": "Bewakingscode",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "647529e7-5f88-56d8-8e7b-286c16530582",
+          "is_selected": true,
+          "display_name": "Nummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f2a10939-82b0-5d53-a352-46724a800329",
+          "is_selected": true,
+          "display_name": "Aantal",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1d1239e1-7b82-54f9-98d4-3fd84388dbc7",
+          "is_selected": true,
+          "display_name": "Eenheid",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "195dc72a-326d-5662-bac6-6458333b5e1a",
+          "is_selected": true,
+          "display_name": "Kostprijs",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "51107b59-2794-5b40-8d2a-8d86d50e2964",
+          "is_selected": true,
+          "display_name": "Bedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6389f9d6-fde3-5553-95c2-a2b6fd347217",
+          "is_selected": true,
+          "display_name": "Aantal Ontvangen",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9f2696b3-e986-595d-a4bb-e2982a8d5561",
+          "is_selected": true,
+          "display_name": "Volledig ontvangen",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "af5be8a3-d1b4-5854-bb6b-ba954f2ec00f",
+          "is_selected": true,
+          "display_name": "DocNr",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6c6afcfc-f9e7-5399-a3a6-4bcf3828c1bf",
+          "is_selected": true,
+          "display_name": "Boekingsdatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d599eea7-537c-5d22-b062-5a92ef0b7c40",
+          "is_selected": true,
+          "display_name": "Leverancier",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2507832e-80ff-5d50-9136-dbdb661bef40",
+          "is_selected": true,
+          "display_name": "Creatie door",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "41634052-e1cc-5366-a307-ff83b22e28aa",
+          "is_selected": true,
+          "display_name": "Omschrijving 1",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ad5c4445-7f25-5bb2-b2e6-3e944e098cfc",
+          "is_selected": true,
+          "display_name": "Omschrijving 2",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1d5a7dea-2206-550f-a1e6-fb5deb08234b",
+          "is_selected": true,
+          "display_name": "Document NR",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "322d6b92-1da4-5785-9592-95d406e136af",
+      "is_selected": true,
+      "display_name": "Middellijst",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Middellijst'\nBron: lh_gold.projectstatus.fct_middellijst (Direct Lake)",
+      "children": [
+        {
+          "id": "0de29ca2-9b78-570d-bfba-5e78765615de",
+          "is_selected": true,
+          "display_name": "Nog te verwerken",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "86baeea5-a2c6-580e-b0d5-b642cabe1f80",
+          "is_selected": true,
+          "display_name": "Nog te verwerken kost - CA",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": "Waarde van materiaal op de middellijst (projectplanningsregels) van commercieel afgesloten projecten dat nog niet verwerkt is; dit materiaal is mogelijk onterecht niet verwerkt op het project. Ook genoemd: Materiaal CA.",
+          "children": []
+        },
+        {
+          "id": "5d88467e-75ee-5595-aead-00cdb24f8178",
+          "is_selected": true,
+          "display_name": "Regel",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3410a3bd-7900-5f85-a4de-6037cdcb95c2",
+          "is_selected": true,
+          "display_name": "Project",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e015d08f-a0d3-53d2-b8cd-9e248e6ecff7",
+          "is_selected": true,
+          "display_name": "Mijlpaaldatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "fdb99c2f-9961-5911-911f-9b6448bc5d6c",
+          "is_selected": true,
+          "display_name": "Document Nr",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9a29e1cd-0d8d-5a03-bb1d-3dfeb6fd8517",
+          "is_selected": true,
+          "display_name": "Nummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "077ca0a9-b608-5df6-b54a-6ec117a106b8",
+          "is_selected": true,
+          "display_name": "Omschrijving",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "af541160-a4dc-55be-b15f-2650f6657dda",
+          "is_selected": true,
+          "display_name": "Aantal",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "233296ee-f2e1-5fd8-86af-437c966351ba",
+          "is_selected": true,
+          "display_name": "Kostprijs",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e2e909df-8554-5d45-af1e-0f9ca397cf88",
+          "is_selected": true,
+          "display_name": "Totale Kost",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "543913da-9664-5d46-90dc-6308cb9b1c1e",
+          "is_selected": true,
+          "display_name": "Eenheid",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6c8737b9-077e-51f4-9582-dd091e15606f",
+          "is_selected": true,
+          "display_name": "Bewakingscode",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "64141249-a75a-5d19-b91a-d3a6868fe574",
+          "is_selected": true,
+          "display_name": "Omschrijving 2",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3e809720-651a-56e1-8cde-b60f3f71cd81",
+          "is_selected": true,
+          "display_name": "Aantal Verwerkt",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "be924833-9f06-5c19-84fc-a10bfe408d01",
+          "is_selected": true,
+          "display_name": "Identifier 1",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6409d877-d095-5a18-8c3e-11fa831b64f8",
+          "is_selected": true,
+          "display_name": "Identifier 2",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c8b899f8-b60e-54a6-b542-a4d34e655c9f",
+          "is_selected": true,
+          "display_name": "Type Verwerking",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4173b122-dde0-5ec7-bac6-d7ef7c1374f1",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "69f43f00-a5f7-570d-b0f7-4b500c1dfe90",
+          "is_selected": true,
+          "display_name": "Uitvoerder",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "29f8725f-c9ce-52c1-80d7-b580bf5995c0",
+          "is_selected": true,
+          "display_name": "Productgroep",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "458766ba-e9da-5dad-bb00-c75490ab8f09",
+          "is_selected": true,
+          "display_name": "Artikelcategorie",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "98973d2b-f017-5cc8-8d33-5d3f9e218072",
+          "is_selected": true,
+          "display_name": "Datum Goedgekeurd",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "cd8cf4f3-66e4-54e9-ba23-5ac26809ad14",
+          "is_selected": true,
+          "display_name": "Creatie",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "a60a9708-76b3-5cdf-880d-4b87352d41c9",
+      "is_selected": true,
+      "display_name": "Klantenposten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Klantenposten'\nBron: lh_gold.projectstatus.fct_klantenpost (Direct Lake)",
+      "children": [
+        {
+          "id": "aca87a9e-1693-5221-acc4-1cc4630bea3d",
+          "is_selected": true,
+          "display_name": "Vervallen",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "De vervaldatum van de factuur is voorbij.",
+          "children": []
+        },
+        {
+          "id": "a57d3904-b43d-571e-86a6-c06de3ae4a1d",
+          "is_selected": true,
+          "display_name": "Leeftijd",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Hoe lang een factuur over de vervaldatum is, in vijf klassen van niet vervallen tot meer dan 90 dagen.",
+          "children": []
+        },
+        {
+          "id": "38ffb851-2b44-5d7d-98bd-1b9bc4a780de",
+          "is_selected": true,
+          "display_name": "Penaliteit Facturatie",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9fbceee9-879f-5e7a-9715-e1ebe210e58c",
+          "is_selected": true,
+          "display_name": "Resterend bedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": "Bedrag van een factuur dat de klant nog moet betalen, in euro. Ook genoemd: Openstaand bedrag.",
+          "children": []
+        },
+        {
+          "id": "f4c47c38-d6a7-56f3-be58-d4545b3d724b",
+          "is_selected": true,
+          "display_name": "Project",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c4c7eb55-3e91-5d56-a7db-ed4964d6ae8e",
+          "is_selected": true,
+          "display_name": "Boekingsdatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "70f79c7d-3b82-59d3-a42b-c9a8e8f28fb9",
+          "is_selected": true,
+          "display_name": "Document Nummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3550f8b7-ca4e-5cba-a9c5-cf30644f8f0c",
+          "is_selected": true,
+          "display_name": "Klant",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "54babab0-ef6d-580f-87ec-4f2e78152879",
+          "is_selected": true,
+          "display_name": "Gebruiker",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bdb50883-5525-57fd-8d9c-58b43b80422f",
+          "is_selected": true,
+          "display_name": "On Hold",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "De factuur staat tijdelijk niet ter invordering; het veld 'afwachten' is ingevuld in Business Central.",
+          "children": []
+        },
+        {
+          "id": "54aa4d35-07d7-59a9-b048-c790f63bee70",
+          "is_selected": true,
+          "display_name": "Open",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0859cf61-0e47-5131-a645-d844ae4b29e6",
+          "is_selected": true,
+          "display_name": "Vervaldatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "35eef606-a98b-5ed0-a190-ccaec42d7e57",
+          "is_selected": true,
+          "display_name": "Datum Afgesloten",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "27534bed-7f3f-59d1-89c4-b1df6dfa378b",
+          "is_selected": true,
+          "display_name": "Aanmaningsniveau",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": "Hoeveel herinneringen al verstuurd zijn voor de factuur.",
+          "children": []
+        },
+        {
+          "id": "53b89eae-071b-59b6-b886-74aaabd3f8d4",
+          "is_selected": true,
+          "display_name": "Bericht aan ontvanger",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ad66ccb8-9d1a-529b-9eb9-2e9635475af1",
+          "is_selected": true,
+          "display_name": "Oorspronkelijk bedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "87da1d6e-d3fb-5cb6-b008-aa7c00ace773",
+          "is_selected": true,
+          "display_name": "Open Facturen",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "3e4c50bc-4003-51d2-8c68-35d06187e425",
+      "is_selected": true,
+      "display_name": "Vorderingsstaten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Vorderingsstaten'\nBron: lh_gold.projectstatus.fct_vorderingsstaat (Direct Lake)",
+      "children": [
+        {
+          "id": "88091dac-40ef-5627-8f66-91d649b78b6b",
+          "is_selected": true,
+          "display_name": "Vorderingsstaat",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c2aa904d-2c3d-53a8-9e88-fabefb712d4d",
+          "is_selected": true,
+          "display_name": "Leeftijd",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": "Aantal dagen dat de vorderingsstaat openstaat; 'open vorderingsstaten > 8d' staan langer dan 8 dagen open.",
+          "children": []
+        },
+        {
+          "id": "55db5529-ec3a-5d2c-ba09-8186cf564408",
+          "is_selected": true,
+          "display_name": "Doorlooptijd",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "01d31a1e-0c08-5721-9845-f3b976da6b54",
+          "is_selected": true,
+          "display_name": "Penaliteit VS",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c146e2da-10ad-562b-890f-400a6dea5f06",
+          "is_selected": true,
+          "display_name": "Klantnaam",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c1146bb5-4eb4-5b3b-b0d6-4d86b177d2cf",
+          "is_selected": true,
+          "display_name": "EPL",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4b9d3e13-9ffd-5994-8d1e-dc01bd7685e9",
+          "is_selected": true,
+          "display_name": "Bewakingscode",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5cef7408-92bf-5f60-ac63-10d9f09c86eb",
+          "is_selected": true,
+          "display_name": "Creatie datum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c495fe37-2da8-596f-9a26-e5186014ef6c",
+          "is_selected": true,
+          "display_name": "Project",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "576d44be-532d-548f-bf49-6d7dc2fb3b51",
+          "is_selected": true,
+          "display_name": "Einde Periode",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "803de887-8bc9-5f47-baad-8dd86b31a416",
+          "is_selected": true,
+          "display_name": "Start Periode",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d9b4a5c6-92b8-5ede-b130-28ef5fe0b117",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Status van de vorderingsstaat, o.a. Open en Send (opgemaakt, nog niet gefactureerd).",
+          "children": []
+        },
+        {
+          "id": "e9728b4b-cae8-5f5d-a7eb-fcc2fb249d6b",
+          "is_selected": true,
+          "display_name": "Bedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": "Bedrag van de vorderingsstaat (tussentijdse afrekening van uitgevoerde werken), in euro.",
+          "children": []
+        },
+        {
+          "id": "a2b0f68b-737a-54be-aafc-02e6b65547ee",
+          "is_selected": true,
+          "display_name": "Opmerkingen",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ea7ba7c6-cae8-5080-8951-40bf9d674dc3",
+          "is_selected": true,
+          "display_name": "Open Vorderingsstaten",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fefe1b7c-9b72-578b-811a-d6fdc5f61f31",
+      "is_selected": true,
+      "display_name": "Open goedkeuringsposten",
+      "type": "semantic_model.table",
+      "description": "Inkoopfacturen die op goedkeuring wachten in Business Central.\nOrigineel: tabel 'Open goedkeuringsposten'\nBron: lh_gold.projectstatus.fct_open_goedkeuring (Direct Lake)",
+      "children": [
+        {
+          "id": "be90a838-7f67-5a3f-9bcf-17bb0bbb7301",
+          "is_selected": true,
+          "display_name": "Vervallen",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e9098f06-156f-5601-ad11-ec0febe85b21",
+          "is_selected": true,
+          "display_name": "approverID",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1b8cbf7e-1668-5245-a46f-8b9715b8549d",
+          "is_selected": true,
+          "display_name": "documentNo",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ea5e0e79-c3a0-5098-90ff-84e4e1eec3a1",
+      "is_selected": true,
+      "display_name": "Woodstoxx Care",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Woodstoxx Care'\nBron: lh_gold.projectstatus.fct_care_ticket (Direct Lake)",
+      "children": [
+        {
+          "id": "ace71284-5638-5971-a0b9-bc3db4b4416e",
+          "is_selected": true,
+          "display_name": "C-nummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9c273343-f8e1-5099-ae72-348668f194fd",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": "Fase van een Care-ticket (klacht of serviceaanvraag bij de serviceafdeling Woodstoxx Care) van nieuw tot afgehandeld.",
+          "children": []
+        },
+        {
+          "id": "4ea53349-0d1f-5085-aef5-5120fe2b79c1",
+          "is_selected": true,
+          "display_name": "Probleem",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0f412fc0-94f9-5e48-ba63-eda09e1b7c80",
+          "is_selected": true,
+          "display_name": "stad/gemeente",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "20f6fb35-dc76-5650-b518-38bc9a73e4b2",
+          "is_selected": true,
+          "display_name": "Naam klant",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "79973117-bc01-54a8-9284-cc3cefae33be",
+          "is_selected": true,
+          "display_name": "Type aanvraag",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "09449b80-aa82-572f-bb22-d7277f1bc836",
+          "is_selected": true,
+          "display_name": "Toegewezen aan",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2224ccce-18e8-5d97-aba9-29bc9f3df64f",
+          "is_selected": true,
+          "display_name": "Datum interventie",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "75fd9884-c4d8-5d66-b977-5609a7695451",
+          "is_selected": true,
+          "display_name": "Gemaakt",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9898a955-f889-511d-ab75-6f42f58e7c6d",
+          "is_selected": true,
+          "display_name": "Documenten",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "63430bf3-a212-5187-9abf-d5ec10fe11c5",
+          "is_selected": true,
+          "display_name": "Link",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "f161ab3a-bd5c-5257-967d-6d2968193ee8",
+      "is_selected": true,
+      "display_name": "Productietermijn",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Productietermijn'\nBron: lh_gold.projectstatus.dim_productietermijn (Direct Lake)",
+      "children": [
+        {
+          "id": "1cb29b24-432c-5094-bf88-7d6613c0e2ed",
+          "is_selected": true,
+          "display_name": "Afwerking",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "131576db-9f7b-5311-8a2a-398182a1a6f7",
+          "is_selected": true,
+          "display_name": "Productietermijn in werkdagen",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ce7e9dfa-4bbe-5d77-9e4b-242fee936b05",
+          "is_selected": true,
+          "display_name": "Leverdatum WXX",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "7c432663-979f-527f-93eb-1c88e8c4dee7",
+      "is_selected": true,
+      "display_name": "Calculatie",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Calculatie'\nBron: lh_gold.projectstatus.fct_calculatie (Direct Lake)",
+      "children": [
+        {
+          "id": "7b52b592-c3a2-53f0-8466-72229edaa0f6",
+          "is_selected": true,
+          "display_name": "Regelbedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ca0c0b54-bf85-5032-8b45-52080909dc51",
+      "is_selected": true,
+      "display_name": "Offertecalculatie",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Offertecalculatie'\nBron: lh_gold.projectstatus.fct_offertecalculatie (Direct Lake)",
+      "children": [
+        {
+          "id": "7b4d6a89-2c14-56d2-a3b8-f99bcccf40dc",
+          "is_selected": true,
+          "display_name": "Document",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f584943f-aab9-5bd4-84f9-09a744edede3",
+          "is_selected": true,
+          "display_name": "Regelbedrag",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "76b6752a-579f-5a75-9830-53451c1f1e69",
+          "is_selected": true,
+          "display_name": "Totale Kostprijs",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "776da167-8870-57da-a623-beaae72e97a1",
+      "is_selected": true,
+      "display_name": "Offertes",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Offertes'\nBron: lh_gold.projectstatus.dim_offerte (Direct Lake)\nNiet overgenomen kolommen: Samengevoegd",
+      "children": [
+        {
+          "id": "d75ee694-505d-541d-b5d4-0f38e0e56df8",
+          "is_selected": true,
+          "display_name": "Document",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "491a4ac9-2bdf-5fb7-a225-eae05f30d1ce",
+          "is_selected": true,
+          "display_name": "Klant",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "11c5898e-71c9-50ec-9277-937f1365a634",
+          "is_selected": true,
+          "display_name": "productgroep",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "cdff7e65-9269-54b1-aaa4-27758f0f3e50",
+          "is_selected": true,
+          "display_name": "Verkoper",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4859ba52-c541-5c94-b801-bcd7650ce9c0",
+          "is_selected": true,
+          "display_name": "Documentdatum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "85393b5a-f1f4-5057-bfad-3b681bb1f42c",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "470d5e71-a641-526b-86d2-cd99a21d653d",
+          "is_selected": true,
+          "display_name": "Project",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "068a45e9-9623-5563-91b6-3e546ca749f5",
+          "is_selected": true,
+          "display_name": "Creatie op",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "996eab77-5f1f-531a-9711-2424a8011235",
+          "is_selected": true,
+          "display_name": "Omschrijving",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b27cf4e3-8067-541c-8a20-a382e7e005d8",
+          "is_selected": true,
+          "display_name": "Creatie door",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2c84c48f-24b9-5bbf-b751-e4c4c90f70ed",
+          "is_selected": true,
+          "display_name": "Offertebedrag",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "baf34ed4-0ed2-5815-9d9a-14b8614dce7b",
+          "is_selected": true,
+          "display_name": "Totaalkost offerte",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f57312ad-1d99-5f57-95d2-b26c7664a809",
+          "is_selected": true,
+          "display_name": "Marge Offerte",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6f304c98-b0b7-5ec4-8020-dd794af061c9",
+          "is_selected": true,
+          "display_name": "Slaagkans Care",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "317e206f-bef8-593f-93f7-bb415676fb70",
+      "is_selected": true,
+      "display_name": "Artikelen",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Artikelen'\nBron: lh_gold.projectstatus.dim_artikel (Direct Lake)",
+      "children": [
+        {
+          "id": "93646a4f-a979-500a-be2c-ffa96e876ec2",
+          "is_selected": true,
+          "display_name": "Voorraad",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e5d15b0d-e63e-57ef-9c2f-c85d4e5e60c6",
+          "is_selected": true,
+          "display_name": "Nummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "19923476-47ae-5de1-9801-544f2f20e388",
+          "is_selected": true,
+          "display_name": "Omschrijving 1",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8851d2b1-19b1-5906-a28c-d7b4de604474",
+          "is_selected": true,
+          "display_name": "Omschrijving 2",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "87867149-ca88-51c5-9167-d9fa79951cff",
+          "is_selected": true,
+          "display_name": "Eenheid",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e29daea5-9d2f-541a-9e33-4e8b51e305c3",
+          "is_selected": true,
+          "display_name": "Eenheidsprijs",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "85fc4adc-43c1-587a-b2db-09987845000e",
+          "is_selected": true,
+          "display_name": "Productgroep",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0ce2505e-66c9-5965-8fca-36d4fd6ec551",
+          "is_selected": true,
+          "display_name": "Type verwerking",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "45eb96fa-acc1-56d9-b077-41680b37974f",
+          "is_selected": true,
+          "display_name": "calculatieprijs",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d14fb6cd-aa53-5ee5-8998-16a6406f3c3d",
+          "is_selected": true,
+          "display_name": "Artikelcategorie",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "259c0d8a-4bee-5a43-aeed-1802d59b2c90",
+      "is_selected": true,
+      "display_name": "Bewakingscodes",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Bewakingscodes'\nBron: lh_gold.projectstatus.dim_bewakingscode (Direct Lake)",
+      "children": [
+        {
+          "id": "643943ff-5b25-5959-aec4-ba2e3f277c75",
+          "is_selected": true,
+          "display_name": "Code",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "751a8010-49c3-5ee6-9242-9db028bec8ec",
+          "is_selected": true,
+          "display_name": "Name.1",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "791f41ff-b1e8-538b-abdd-72f621a6f7db",
+          "is_selected": true,
+          "display_name": "Budgetpost",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "492e79d0-8818-5780-a295-94f216d7a514",
+      "is_selected": true,
+      "display_name": "Klanten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Klanten'\nBron: lh_gold.projectstatus.dim_klant (Direct Lake)",
+      "children": [
+        {
+          "id": "b90f3156-928e-557f-a73a-81fbce3a66be",
+          "is_selected": true,
+          "display_name": "Hoofdklant",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1e54ea3f-a297-5788-95da-43d457fafb42",
+          "is_selected": true,
+          "display_name": "Klantnaam",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "913f1814-9157-5d29-be4c-1baad4a41300",
+          "is_selected": true,
+          "display_name": "Nr",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5b9a87a3-0c50-5771-aad9-6375aaba5783",
+          "is_selected": true,
+          "display_name": "Klant met bankwaarborg",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "c303bedb-ae05-5c39-8e51-17400ab0ec18",
+      "is_selected": true,
+      "display_name": "Opportunities SF KBG",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Opportunities SF KBG'\nBron: lh_gold.projectstatus.sf_opportunity_kbg (Direct Lake)",
+      "children": [
+        {
+          "id": "ad1a0d83-002e-5983-8f4a-e3705c0854f9",
+          "is_selected": true,
+          "display_name": "Name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d27db7f1-09c7-5998-9d38-08de7e069c9c",
+          "is_selected": true,
+          "display_name": "StageName",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "92c5d33d-4a48-543f-9328-9acb3cf7f506",
+          "is_selected": true,
+          "display_name": "IsClosed",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d1b8475e-2cde-5612-b23a-66891168c1ed",
+          "is_selected": true,
+          "display_name": "Meerwaarde SF",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "627cea71-1e41-53b7-8c8b-68157524387a",
+          "is_selected": true,
+          "display_name": "Date Closed",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c1dbb4eb-5026-5cdb-827b-82ab71d6dcbf",
+          "is_selected": true,
+          "display_name": "url",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6983504f-99ea-5245-8f56-b3223054f442",
+          "is_selected": true,
+          "display_name": "Url BC",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5b29294f-c87e-51b9-87e4-a34d41ef68c3",
+          "is_selected": true,
+          "display_name": "Offerte Status",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "86b26804-4bd5-512b-b7cd-66ef07da1873",
+          "is_selected": true,
+          "display_name": "Aantal gecontacteerd",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "60c12aee-11bc-5baf-968d-5c04eefb3f99",
+          "is_selected": true,
+          "display_name": "Aantal Gewonnen",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2c44f2d0-d1a4-576b-bc20-ea80c7ef1bda",
+          "is_selected": true,
+          "display_name": "Aantal offerte opgemaakt",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "af62b1ca-334a-5ae0-a2e6-2f4f10063401",
+          "is_selected": true,
+          "display_name": "Voortgang KBG",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "951ac851-20c7-5603-96dd-1834d2cf63fc",
+          "is_selected": true,
+          "display_name": "Aantal niet ingepland",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "636678a2-da57-5c89-8848-7e73ceaf0b3e",
+          "is_selected": true,
+          "display_name": "Aantal Verloren",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1ebb98c9-74ba-53f7-9e59-d00b7d2ee589",
+          "is_selected": true,
+          "display_name": "Aantal Onverkocht",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "32ff8cc6-13e7-5061-9630-63c31d6e03b3",
+          "is_selected": true,
+          "display_name": "Aantal open offertes",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "aff182a3-03eb-588e-a67b-34a7768f8fdb",
+      "is_selected": true,
+      "display_name": "Visual Planning",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Visual Planning'\nBron: lh_gold.projectstatus.visual_planning (Direct Lake)",
+      "children": [
+        {
+          "id": "20aa9eb5-8b58-5ce8-8e48-4cac532335ae",
+          "is_selected": true,
+          "display_name": "Start date",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "91a08e57-cb76-5f2c-80aa-8714f6938b24",
+          "is_selected": true,
+          "display_name": "End date",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "fd03ed28-0723-5ddb-87c6-00b565a032ff",
+          "is_selected": true,
+          "display_name": "Taaknaam",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "cd81af76-e834-5cd0-b3ab-868fdac8c688",
+          "is_selected": true,
+          "display_name": "Projectnr",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "94a9666b-53e9-56fd-a8a0-7fe5d402401b",
+          "is_selected": true,
+          "display_name": "Ref",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "232d37b2-8244-5346-8c44-71866d195340",
+          "is_selected": true,
+          "display_name": "Resource Naam",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6d71e4ca-19bb-5b3f-8438-0917234c064e",
+          "is_selected": true,
+          "display_name": "Note",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "437ef976-efdf-5ac1-9a10-d064ad428810",
+      "is_selected": true,
+      "display_name": "Kalender",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Kalender'\nBron: lh_gold.common.dim_calendar (Direct Lake)\nNiet overgenomen kolommen: projectie",
+      "children": [
+        {
+          "id": "7a44e28b-6a5d-52f8-bed6-bf7718105cda",
+          "is_selected": true,
+          "display_name": "Date",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "27ac723d-cbe6-5bf8-a8b5-775c1e103718",
+          "is_selected": true,
+          "display_name": "Year",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b7a58d91-6779-53f2-b03f-b5285a11cba4",
+          "is_selected": true,
+          "display_name": "YearMonthnumber",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d40086cb-d254-5c55-96e7-a66e3f25b591",
+          "is_selected": true,
+          "display_name": "MonthNameLong",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "43afd675-0729-524a-935f-8f91e71ee703",
+          "is_selected": true,
+          "display_name": "YearWeek",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0b264bfe-6034-586d-96e6-f09aaad782b3",
+          "is_selected": true,
+          "display_name": "FirstDayOfMonth",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "10fae373-444e-5718-a39d-34be5a23562e",
+      "is_selected": true,
+      "display_name": "Marge",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Marge'\nBron: lh_gold.projectstatus.ref_marge (Direct Lake)",
+      "children": [
+        {
+          "id": "96d1ca2a-ab58-5d71-8c05-98f0e411a80f",
+          "is_selected": true,
+          "display_name": "Marge",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "01ac8753-ef64-5992-b773-c7a3d87b9441",
+          "is_selected": true,
+          "display_name": "Waarde van Marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "c6ed627c-78f8-539c-a1b0-57963810bbfb",
+      "is_selected": true,
+      "display_name": "Projectie Projecten",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Projectie Projecten'\nBron: lh_gold.projectstatus.fct_projectie_dag (Direct Lake)\nNiet overgenomen kolommen: Verkoper, IPL, EPL, Project Type, Klantgroep",
+      "children": [
+        {
+          "id": "ac591af5-9f25-51f0-9acd-3cb14a95d576",
+          "is_selected": true,
+          "display_name": "Projectnummer",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e41cbc29-31f4-5383-83a1-bc8b9322cdab",
+          "is_selected": true,
+          "display_name": "Datum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "50bde5e4-47fd-528e-9a5c-50c8b503e408",
+          "is_selected": true,
+          "display_name": "Omzet",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dfd3eb0a-1b80-52c4-b410-73cb9a5c5f7f",
+          "is_selected": true,
+          "display_name": "Resterende dagen",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "f7d782f8-9eb7-538d-9f28-1813b7f9187d",
+      "is_selected": true,
+      "display_name": "Projectie Planning",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Projectie Planning'\nBron: lh_gold.projectstatus.fct_planning_dag (Direct Lake)",
+      "children": [
+        {
+          "id": "775ff045-bf3e-5fb8-8563-2fe19fcf64d5",
+          "is_selected": true,
+          "display_name": "Taak",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "88759e03-b5e7-5db9-95b8-10b81af4193c",
+          "is_selected": true,
+          "display_name": "Datum",
+          "type": "semantic_model.column",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "42d9e353-305f-527e-ae4d-22379d5f2ebb",
+          "is_selected": true,
+          "display_name": "Project",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "486e460b-5a1b-5e58-b41d-8867da5d37db",
+      "is_selected": true,
+      "display_name": "Measures 1",
+      "type": "semantic_model.table",
+      "description": "Origineel: tabel 'Measures 1'\nBron: lh_gold.projectstatus.measure_tabel (Direct Lake)",
+      "children": [
+        {
+          "id": "3e716edc-4b61-534a-9989-dc7de1e9a9ab",
+          "is_selected": true,
+          "display_name": "Marge Nominaal",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Marge in euro: wat gefactureerd is of in een open vorderingsstaat staat, min de kosten. Ook genoemd: Winst.",
+          "children": []
+        },
+        {
+          "id": "c0fb06a0-45ab-597c-a3fd-50555bc43ddf",
+          "is_selected": true,
+          "display_name": "Extra factuur",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Het verschil tussen wat gefactureerd zou moeten zijn volgens de vordering der werken (WIP) en wat effectief gefactureerd is of openstaat in vorderingen. Ook genoemd: WIP.",
+          "children": []
+        },
+        {
+          "id": "15352ce7-670f-5397-8b76-3ecdc888d724",
+          "is_selected": true,
+          "display_name": "Facturatie voor",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c882f9e6-4c25-5875-a20a-8f242fedfac2",
+          "is_selected": true,
+          "display_name": "cut of date",
+          "type": "semantic_model.measure",
+          "data_type": "DateTime",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f9b3a50f-88a3-53fe-999d-ded40d350614",
+          "is_selected": true,
+          "display_name": "marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3c6cf979-cd34-5b35-8b0b-c1a7e4d0343b",
+          "is_selected": true,
+          "display_name": "Winstmarge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "28963966-30e3-53c1-a800-707d80e001ec",
+          "is_selected": true,
+          "display_name": "Totaal gefactureerd",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Wat al gefactureerd is aan de klant, in euro. Ook genoemd: Gefactureerd.",
+          "children": []
+        },
+        {
+          "id": "419d9e15-46b7-5b18-9942-3e607437134e",
+          "is_selected": true,
+          "display_name": "NC",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9c4253aa-a45b-5768-b14e-fa891057e875",
+          "is_selected": true,
+          "display_name": "huidige marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Marge in procent op basis van wat tot nu toe gefactureerd of gevorderd is. Ook genoemd: Huidige marge.",
+          "children": []
+        },
+        {
+          "id": "b33d26fe-feba-550a-a3cb-083b71844022",
+          "is_selected": true,
+          "display_name": "Totaal gefactureerd (zonder voorschotten)",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b5008a2e-6ee0-5c89-97be-d59d1e360d4b",
+          "is_selected": true,
+          "display_name": "Openstaande backorders",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Backorder: wat van de gebudgetteerde omzet van lopende projecten nog gefactureerd moet worden, in euro. Ook genoemd: Backorder.",
+          "children": []
+        },
+        {
+          "id": "da04bd11-2709-5c89-bff3-f734311378e2",
+          "is_selected": true,
+          "display_name": "mfactYTD2019",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "be08413d-d3a0-586f-8b1e-a49193b9b79b",
+          "is_selected": true,
+          "display_name": "mfactYTD2019 (met VS )",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "964ed6e4-17f0-5090-8821-6bfad23ecc5c",
+          "is_selected": true,
+          "display_name": "mfactYTD2018",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "043e0a0e-40a7-5301-9128-beb2760b44f0",
+          "is_selected": true,
+          "display_name": "mfactYTD2017",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "06868145-378d-501c-a61e-0fc4e946bf38",
+          "is_selected": true,
+          "display_name": "mfactYTD2016",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f4902307-430a-595c-a90f-12b796e3be25",
+          "is_selected": true,
+          "display_name": "Totaal Kosten",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Alle geboekte kosten op het project in euro: materiaal, uren, materieel, commissie en onderaanneming. Ook genoemd: Kosten.",
+          "children": []
+        },
+        {
+          "id": "5719975e-a435-5687-8622-dc79dd5c705e",
+          "is_selected": true,
+          "display_name": "Totaal bestelbon",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Gebudgetteerde omzet van het project in euro (budgetregels met bewakingscode 950), volgens de getekende verkoopofferte (bestelbon). Ook genoemd: Bestelbon, orderwaarde.",
+          "children": []
+        },
+        {
+          "id": "8c546d8b-70e1-5bf4-8ecb-b52bf9e5817c",
+          "is_selected": true,
+          "display_name": "Totaal Uren",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "89804abc-73d0-5d93-af31-bfe5abf74372",
+          "is_selected": true,
+          "display_name": "Totaal Materiaal",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a02aa1fa-0185-5dbc-b2f8-c96df0a4259d",
+          "is_selected": true,
+          "display_name": "Totaal Onderaanneming",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c0ac68cc-14d4-5569-85a3-91fe215d448c",
+          "is_selected": true,
+          "display_name": "Totaal Materieel",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f1683f87-bc50-5d4e-ba25-1f5e3495060a",
+          "is_selected": true,
+          "display_name": "Totaal Vertikaal transport",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2e7c84a2-c738-5c13-bd6e-95330bcc0251",
+          "is_selected": true,
+          "display_name": "Totaal horizontaal transport",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "951e83ac-b7b4-5b44-b3ba-1f15a14a0f3f",
+          "is_selected": true,
+          "display_name": "Budget Kosten",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Gebudgetteerde kosten van het project in euro. Ook genoemd: Budget.",
+          "children": []
+        },
+        {
+          "id": "8fafa37b-2078-56e7-98c2-be697eb2c678",
+          "is_selected": true,
+          "display_name": "Budget Winst",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f89ed9ea-88a5-59d6-8f90-6a8eed9a1ce6",
+          "is_selected": true,
+          "display_name": "Budget Marge PL Initieel",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1b852c8d-0421-5e1d-bfae-1fd06bccaada",
+          "is_selected": true,
+          "display_name": "Budget Marge PL Totaal",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Marge volgens de calculatie in procent: gebudgetteerde winst gedeeld door de waarde van de bestelbon. Ook genoemd: Marge Calculatie.",
+          "children": []
+        },
+        {
+          "id": "16ea5916-815a-54df-a181-1a3360a08f68",
+          "is_selected": true,
+          "display_name": "Verschil VC",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7f0adb14-8682-5275-9622-ea5149a8529c",
+          "is_selected": true,
+          "display_name": "mVerschil VC nom",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b1c21b86-c058-52fb-8910-3029a87e6a8e",
+          "is_selected": true,
+          "display_name": "mMarge te kort",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3ed00413-5521-501a-aa01-f00e9f579739",
+          "is_selected": true,
+          "display_name": "Fict Winst",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0da821d0-662b-5396-b299-edbb64458750",
+          "is_selected": true,
+          "display_name": "mFict%NC tot",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7c198792-07dc-5bb9-ac52-8bdba294a02e",
+          "is_selected": true,
+          "display_name": "Totaal Commissie - Erelonen",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e604b6c8-5d69-5262-9e38-48484361e979",
+          "is_selected": true,
+          "display_name": "Totaal Open vorderingsstaten",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Bedrag van de vorderingsstaten die opgemaakt zijn maar nog niet gefactureerd of afgekeurd, in euro. Ook genoemd: Open vorderingen.",
+          "children": []
+        },
+        {
+          "id": "256a83fa-f169-58d6-b305-19be41654529",
+          "is_selected": true,
+          "display_name": "Gefactureerd + Open vorderingen",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "627e5ebb-1b68-5276-be68-ced7b14b82d4",
+          "is_selected": true,
+          "display_name": "Voortgang kosten",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6f8bb2cc-e31a-568f-9a88-6b3f9f841231",
+          "is_selected": true,
+          "display_name": "Totaal ZB",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "86adfb67-9684-5e89-bd2a-1779f7c9e2f6",
+          "is_selected": true,
+          "display_name": "Voortgang Kosten %",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3200b361-8ef0-5053-bbff-c63ba0a2728e",
+          "is_selected": true,
+          "display_name": "Voortgang % - Plaatsing",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "13fc0075-6be8-5ed6-a92c-42709fd8f6d1",
+          "is_selected": true,
+          "display_name": "Voortgang % - Materiaal",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "cb6e3bf4-0cbc-54d2-9d7a-8cba28dc7d93",
+          "is_selected": true,
+          "display_name": "Voortgang % - Materieel",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3b36a752-3942-5280-bef6-fee1b6bd569c",
+          "is_selected": true,
+          "display_name": "Voortgang % - Hor. Transport",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8b5bf6e8-e4b3-5229-bbaa-e6d70d853a37",
+          "is_selected": true,
+          "display_name": "Voortgang % - Vert. Transport",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "258f7cd3-e2c8-51db-b200-fbf20f801034",
+          "is_selected": true,
+          "display_name": "Voortgang % - Commissie",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2e6be134-ac15-59d4-adcd-5de0ce5611f3",
+          "is_selected": true,
+          "display_name": "Voortgang barometer",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "36aa7d01-3afe-5037-9cbb-8f3de90f782d",
+          "is_selected": true,
+          "display_name": "Budget",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0d00dcb0-c7a9-5519-8b1d-aaff577142e7",
+          "is_selected": true,
+          "display_name": "Gerealiseerd",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f29636b6-b697-5e03-b078-28d70f605dcd",
+          "is_selected": true,
+          "display_name": "Voortgang %",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "85fa1653-d742-5bc7-8ce4-a548738eebc7",
+          "is_selected": true,
+          "display_name": "Nominaal verschil",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0fad52eb-3c9f-5326-a1ff-b50b518d2e16",
+          "is_selected": true,
+          "display_name": "nul",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f083d5e7-7ad9-52a4-84eb-888407b6bad3",
+          "is_selected": true,
+          "display_name": "Omzet",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Gefactureerde omzet in euro: alle verkoopposten op de projecten. Gelijk aan 'Totaal gefactureerd'. Ook genoemd: Verkoop, facturatie.\nTechnisch: Origineel: ... + SUM('Facturen DBFACT'[R_TOTAAL]). Bron factuurdata 18-19.xlsx geschrapt (niet meer relevant volgens de klant).",
+          "children": []
+        },
+        {
+          "id": "3079e181-c2e0-541c-94b4-250bd4043249",
+          "is_selected": true,
+          "display_name": "Voorziene Uren",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Gebudgetteerde uren voor het project: eigen uitvoering (bewakingscode 100) en onderaanneming (bewakingscode 300, omgerekend als kost / 40). Regels voor trap en trede tellen niet mee, behalve plaatsing. Ook genoemd: Budget uren.\nTechnisch: B15 (26/11/2026): één definitie van de voorziene uren in het hele model. Origineel: SUM(BudgetPosten[Budget Kosten]) / 40 (kost ZONDER budgetsleutel). Nu: SUM(BudgetPosten[Gecorrigeerd Bedrag]) / 40 = budgetsleutel x kost, zoals de gold-kolommen (Voorziene/Resterende uren, Optelling, projectie) en zoals Budget. De filter op bewakingscode 100/300 en trap/trede (tenzij plaatsing, hoofdletterongevoelig via CONTAINSSTRING) is ongewijzigd. Volgt ook in Voorziene dagen, Resterende uren/dagen, Voortgang.",
+          "children": []
+        },
+        {
+          "id": "c184d1e4-01b3-54a1-86ca-abe225a43e92",
+          "is_selected": true,
+          "display_name": "Gepresteerde uren",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Uren die al op het project gewerkt zijn.",
+          "children": []
+        },
+        {
+          "id": "0d7854cc-0e08-5981-8e4e-6c209a77ebbe",
+          "is_selected": true,
+          "display_name": "Voortgang",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Hoeveel procent van de voorziene uren al gepresteerd is.",
+          "children": []
+        },
+        {
+          "id": "4179480a-f5a5-5414-b70a-8434e95c33b6",
+          "is_selected": true,
+          "display_name": "Totaal kosten + open inkoopbedrag",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f6918000-5f74-5f9c-8829-b5e1cb536263",
+          "is_selected": true,
+          "display_name": "Berekende marge PL",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Marge van de projectleider na ingeven ONO (offerte na opmeting): de verwachte marge van de projectleider, in procent. Ook genoemd: Marge PL.",
+          "children": []
+        },
+        {
+          "id": "13441938-c2ca-5cf7-80bd-bff73e58a62d",
+          "is_selected": true,
+          "display_name": "Resterende uren",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Werk dat nog uitgevoerd moet worden volgens het budget, in uren (nooit onder 0).",
+          "children": []
+        },
+        {
+          "id": "30754947-453e-523a-b58c-2b9a37db312b",
+          "is_selected": true,
+          "display_name": "Penaliteit EPL",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "578b3ab3-2e64-5298-aa05-1bc71ba8c99b",
+          "is_selected": true,
+          "display_name": "Penaliteit IPL",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "fb316b54-7d3c-5a7e-aca5-35615dae2298",
+          "is_selected": true,
+          "display_name": "Resterende dagen",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Werk dat nog uitgevoerd moet worden volgens het budget, in dagen van 8 uur (nooit onder 0).",
+          "children": []
+        },
+        {
+          "id": "fa970e55-91cc-5348-9027-1eb26f0a899d",
+          "is_selected": true,
+          "display_name": "Budgetoverschrijding",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Hoeveel budget er nog over is in euro; negatief betekent over budget, rekening houdend met inkopen die nog gefactureerd moeten worden.",
+          "children": []
+        },
+        {
+          "id": "6ba84cbb-f5d4-59bc-aff0-471cf52da09d",
+          "is_selected": true,
+          "display_name": "Budgetoverschrijding Plaatsing",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5687faf3-86fe-51f9-957d-69d4c1f83ff7",
+          "is_selected": true,
+          "display_name": "Budgetoverschrijding Materiaal",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ab7640f3-69a8-5723-8b6e-68652552caef",
+          "is_selected": true,
+          "display_name": "Voorziene dagen",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Gebudgetteerde uren gedeeld door 8.",
+          "children": []
+        },
+        {
+          "id": "2a396136-8d96-54b9-845d-7fd784bcc41a",
+          "is_selected": true,
+          "display_name": "Gepresteerde dagen",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Gepresteerde uren in dagen van 8 uur.",
+          "children": []
+        },
+        {
+          "id": "60ca0228-ea8f-558a-bfb0-c852fb2d2b3b",
+          "is_selected": true,
+          "display_name": "Projectie + Gepresteerde dagen",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6a0f9ce6-acd9-5fd5-adcb-8adaf4a81573",
+          "is_selected": true,
+          "display_name": "Omzet + projectie omzet",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "109a8159-2524-583a-afd3-4064e1230644",
+          "is_selected": true,
+          "display_name": "Verschil verloren budget",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "df7a1cc9-b3a5-558b-8831-a96fe42904c0",
+          "is_selected": true,
+          "display_name": "Verschil PL - Nacal",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "171ea0be-a69c-5241-bc72-0891051dc1fe",
+          "is_selected": true,
+          "display_name": "Aandeel Eigen plaatsing %",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "d5481ce4-4a2f-50e7-afd1-ee37ffacb1a0",
+          "is_selected": true,
+          "display_name": "Verwachte Marge %",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5ca065f7-7310-5087-bfb1-0559248d2c14",
+          "is_selected": true,
+          "display_name": "Totaal plaatsing",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "52c12966-0f21-5f48-8045-a7a3ea5603a8",
+          "is_selected": true,
+          "display_name": "Verwachte Marge",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e6a41e3e-4848-508f-8c85-7e1532282b34",
+          "is_selected": true,
+          "display_name": "Aantal projecten in uitvoering",
+          "type": "semantic_model.measure",
+          "data_type": "Int64",
+          "description": "Origineel op Kalender, met de tabel Projecten (Workload). Projecten vervalt: dezelfde projecten zijn ProjectenNAV met is_workload_project.",
+          "children": []
+        },
+        {
+          "id": "b42a3d51-5121-50ae-8c79-b0ac2673b508",
+          "is_selected": true,
+          "display_name": "Gepresteerd v2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Vervangt Projectie v2[Gepresteerd v2] (B2: stopte na 2024). Gepresteerde dagen per periode via Kalender.",
+          "children": []
+        },
+        {
+          "id": "9472ac0c-0c5d-5df7-94e3-1097e4dc31af",
+          "is_selected": true,
+          "display_name": "Projectie v2",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Vervangt Projectie v2[Projectie v2] (B1/B3/B4/B5/B19: Plaatsing-kolommen per maand). Projectie per dag uit fct_projectie_dag (D1).",
+          "children": []
+        },
+        {
+          "id": "5c91d8e2-df4c-5f87-a233-deef00a3dc67",
+          "is_selected": true,
+          "display_name": "Totaal",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Vervangt Projectie v2[Totaal] = gepresteerd + projectie, per periode via Kalender.",
+          "children": []
+        },
+        {
+          "id": "7831443a-5713-5f6e-a2c1-79c80d3142e1",
+          "is_selected": true,
+          "display_name": "Projectie + omzet 2 jaar terug",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar -2.",
+          "children": []
+        },
+        {
+          "id": "52535bf4-6d04-5c3a-8654-6b867851bb1f",
+          "is_selected": true,
+          "display_name": "Projectie + gepresteerd 2 jaar terug",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar -2.",
+          "children": []
+        },
+        {
+          "id": "6dea08d0-7496-5a5f-9c05-e451893cad60",
+          "is_selected": true,
+          "display_name": "Totaal kosten 2 jaar terug",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Totaal kosten JJJJ' (vast jaartal). Jaar = huidig jaar -2.",
+          "children": []
+        },
+        {
+          "id": "2baf2c39-f8a3-5b9c-9997-f9b0a7e65e79",
+          "is_selected": true,
+          "display_name": "Projectie + omzet vorig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar -1.",
+          "children": []
+        },
+        {
+          "id": "aff23fb0-0961-540f-982b-846f3b4ff6af",
+          "is_selected": true,
+          "display_name": "Projectie + gepresteerd vorig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar -1.",
+          "children": []
+        },
+        {
+          "id": "7f2588dc-0fce-5b54-88a6-a30d3e20d4c7",
+          "is_selected": true,
+          "display_name": "Totaal kosten vorig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Totaal kosten JJJJ' (vast jaartal). Jaar = huidig jaar -1.",
+          "children": []
+        },
+        {
+          "id": "09a9a141-dfaa-50d1-9731-26fad871522e",
+          "is_selected": true,
+          "display_name": "Projectie + omzet huidig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Verwachte omzet voor dit jaar: wat al gefactureerd is, plus wat lopende projecten volgens hun planning (begindatum - einddatum) nog opleveren. Ook genoemd: Projectie omzet.\nTechnisch: G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +0.",
+          "children": []
+        },
+        {
+          "id": "58c10cf2-27dc-5304-ae54-1e231fe6662f",
+          "is_selected": true,
+          "display_name": "Projectie + gepresteerd huidig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Verwachte werkdagen voor dit jaar: wat al gepresteerd is, plus wat lopende projecten volgens hun planning nog vragen. Ook genoemd: Projectie plaatsing.\nTechnisch: G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +0.",
+          "children": []
+        },
+        {
+          "id": "e5cb38f3-c2c6-5f9e-b83d-74d6667fc5f9",
+          "is_selected": true,
+          "display_name": "Totaal kosten huidig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Totaal kosten JJJJ' (vast jaartal). Jaar = huidig jaar +0.",
+          "children": []
+        },
+        {
+          "id": "b4a13f08-656d-5258-9a9d-15a5cca63f7c",
+          "is_selected": true,
+          "display_name": "Projectie + omzet volgend jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Verwachte omzet voor volgend jaar volgens de planning (begindatum - einddatum) van lopende projecten.\nTechnisch: G3: vervangt 'Projectie + omzet JJJJ' (vast jaartal). Jaar = huidig jaar +1.",
+          "children": []
+        },
+        {
+          "id": "f0f427c0-acb6-5a85-91e0-0d04a38d69e5",
+          "is_selected": true,
+          "display_name": "Projectie + gepresteerd volgend jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "Verwachte werkdagen voor volgend jaar volgens de planning van lopende projecten.\nTechnisch: G3: vervangt 'Projectie + gepresteerd JJJJ' (vast jaartal). Jaar = huidig jaar +1.",
+          "children": []
+        },
+        {
+          "id": "b98251e4-88c6-541e-aa0d-9011c90696d6",
+          "is_selected": true,
+          "display_name": "Gemiddelde vorig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Gemiddelde vorig Jaar' (vast 2025): gepresteerde dagen van vorig jaar / 12.",
+          "children": []
+        },
+        {
+          "id": "c748662f-db71-5886-97a1-f0db313a358e",
+          "is_selected": true,
+          "display_name": "Gemiddelde huidig jaar",
+          "type": "semantic_model.measure",
+          "data_type": "Double",
+          "description": "G3: vervangt 'Gemiddelde huidig Jaar' (vast 2026): gepresteerde dagen van de afgelopen maanden van dit jaar / aantal maanden. DIVIDE i.p.v. / (in januari gaf het origineel een deling door 0).",
+          "children": []
+        }
+      ]
+    }
+  ]
+}
