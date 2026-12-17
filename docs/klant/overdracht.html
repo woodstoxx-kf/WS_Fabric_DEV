@@ -127,7 +127,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   <div class="repo">
     <h3>Kan de GitHub-repository van Kris verwijderd worden?</h3>
     <p>Nee, niet verwijderen. In een repository van een persoonlijk account is een medewerker nooit volwaardig beheerder, en wie de repository verwijdert, verwijdert ze voor iedereen: de volledige historiek is dan weg en de Git-koppeling van de werkruimte breekt. Ook een privé-fork verdwijnt mee.</p>
-    <p>De juiste weg is <b>Transfer ownership</b> naar de GitHub-organisatie van Woodstoxx (weg B, stap 2.4). De repository verhuist dan in haar geheel, met historiek, branches en een doorverwijzing van het oude adres. Onder het account woodstoxx-kf blijft niets over. Is dat account alleen voor dit project gemaakt, dan kan het na de omzetting (stap 2.7) volledig verwijderd worden.</p>
+    <p>De juiste weg is <b>Transfer ownership</b> naar de GitHub-organisatie van Woodstoxx (weg B, stap 2.5). De repository verhuist dan in haar geheel, met historiek, branches en een doorverwijzing van het oude adres. Onder het account woodstoxx-kf blijft niets over. Is dat account alleen voor dit project gemaakt, dan kan het na de omzetting (stap 2.8) volledig verwijderd worden.</p>
   </div>
 </section>
 
@@ -139,7 +139,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 const WIE = { it: "IT van Woodstoxx", arne: "Arne", kris: "Kris", samen: "Arne en Kris", svc: "Service-account" };
 const FASEN = [
   { id: "f1", nm: "Identiteiten klaarzetten", tekst: "Door IT, vóór de omzetting. Zonder deze accounts kan geen enkele verbinding omgezet worden." },
-  { id: "f2", nm: "GitHub overzetten (weg B)", tekst: "De repository verhuist naar een organisatie van Woodstoxx. Alles in Fabric vooraf committen; stap 2.4 tot 2.6 kort na elkaar." },
+  { id: "f2", nm: "GitHub overzetten (weg B)", tekst: "De repository verhuist naar een organisatie van Woodstoxx. Stap 2.1 en 2.2 kunnen nu al. Stap 2.4 tot 2.7 kort na elkaar, op een afgesproken moment." },
   { id: "f3", nm: "Fabric omzetten", tekst: "Op een rustig moment na een geslaagde run, nooit tijdens een run. Een verbinding opnieuw aanmelden geldt meteen voor alle dataflows die ze gebruiken." },
   { id: "f4", nm: "Testen", tekst: "Meteen na de omzetting: een fout aangemelde verbinding valt pas op bij de volgende run." },
   { id: "f5", nm: "Opruimen en afsluiten", tekst: "Pas als de tests geslaagd zijn." },
@@ -162,12 +162,21 @@ const ITEMS = [
   ["vp", "f1", "it", "Visual Planning: wie beheert de exports?", "De notebooks nb_bronze_visual_planning en nb_bronze_planning_werk halen twee exports op via een link met een toegangscode, bewust in de code. Nagaan wie die exports in Visual Planning beheert; die persoon maakt na de overdracht nieuwe codes (stap 5.3)."],
   // fase 2
   ["gh-arne", "f2", "arne", "GitHub-account voor Arne, met tweestapsverificatie", "Met het werkadres; gebruikersnaam doorgeven aan Kris."],
-  ["gh-org", "f2", "arne", "Organisatie van Woodstoxx aanmaken", "Plan Free, contactadres van IT, tweede eigenaar uitnodigen, tweestapsverificatie verplichten."],
+  ["gh-org", "f2", "arne", "Organisatie van Woodstoxx aanmaken en Kris toevoegen", "Kan nu al: de werkruimte merkt er niets van. Arne maakt de organisatie aan met zijn eigen account, nodigt een collega van IT uit als Owner en Kris (woodstoxx-kf) als Member. Daarna kan Kris de repository overzetten (stap 2.5). Zo doe je het:", [
+    "Aanmaken: aangemeld met je eigen GitHub-account → profielfoto rechtsboven → Your organizations → New organization → plan Free. De naam wordt het adres, bv. github.com/woodstoxx (bezet: woodstoxx-bv). Contactadres: een algemeen adres van IT, geen persoonlijk adres. Bij 'This organization belongs to' kies je A business or institution, Woodstoxx.",
+    "Tweede beheerder: in de organisatie People → Invite member → een collega van IT, rol Owner. Zo hangt de organisatie nooit aan één persoon.",
+    "Kris toevoegen: People → Invite member → woodstoxx-kf, rol Member. Kris aanvaardt de uitnodiging en laat weten dat het gelukt is. Wie een repository overzet, moet in de organisatie repositories mogen aanmaken. Leden mogen dat standaard: laat in Settings → Member privileges → Repository creation het vakje Private aangevinkt.",
+    "Wat een organisatie is: een gedeelde ruimte in GitHub die van Woodstoxx is, niet van een persoon. De repository komt daarin te staan. Een organisatie heeft zelf geen aanmelding: mensen melden zich aan met hun eigen GitHub-account en worden lid.",
+    "Twee rollen. Een Owner beheert alles: leden, instellingen en repositories, ook verwijderen. Een Member heeft alleen de rechten die je per repository geeft (Read, Write of Admin).",
+    "Wie krijgt wat: Arne en een collega van IT worden Owner. Het account woodstoxx-fabric (stap 2.6) wordt Member met Write op WS_Fabric_DEV, voor de koppeling met Fabric. Kris is tijdelijk Member en gaat er bij stap 2.8 weer uit.",
+    "Free volstaat: onbeperkt privé-repositories en leden. Een betalend plan (Team) is pas nodig voor extra's, zoals afgedwongen regels op de main-branch van een privé-repository.",
+    "Tweestapsverificatie verplichten (Settings → Authentication security) pas als alle leden ze aan hebben, ook Kris: wie ze niet aan heeft, wordt uit de organisatie gehaald."]],
+  ["gh-moment", "f2", "samen", "Moment afspreken voor de omzetting", "Stap 2.4 tot 2.7 gebeuren kort na elkaar, op een rustig moment: niet tijdens de run van 8:05 en wanneer niemand in Fabric aan het werk is. Tussen de overzetting en de nieuwe koppeling werken Update all en commits niet; het rapport en de pipeline blijven gewoon draaien."],
   ["gh-commit", "f2", "samen", "Alles in Fabric committen", "In WS_Fabric_DEV via Source control: niets mag nog openstaan voor de verhuis."],
-  ["gh-transfer", "f2", "kris", "Repository overzetten met Transfer ownership", "github.com/woodstoxx-kf/WS_Fabric_DEV → Settings → Danger Zone → Transfer ownership → organisatie van Woodstoxx. Niet verwijderen: zie de uitleg onderaan."],
-  ["gh-account", "f2", "it", "Account voor de koppeling met Fabric en een token", "Bv. woodstoxx-fabric met een gedeeld mailadres; lid van de organisatie met Write op de repository. Fine-grained token, alleen voor WS_Fabric_DEV, Contents lezen en schrijven; vervaldatum noteren; token in de kluis."],
-  ["gh-fabric", "f2", "samen", "Git-koppeling van de werkruimte omzetten", "Nieuwe GitHub-verbinding in Fabric met het nieuwe adres en het token; in Workspace settings → Git integration overschakelen. Testen met een kleine commit."],
-  ["gh-kris", "f2", "kris", "Kris uit GitHub halen", "Token van woodstoxx-kf intrekken, de oude GitHub-verbinding in Fabric verwijderen. Lokale kopieën: git remote set-url origin naar het nieuwe adres. Is woodstoxx-kf alleen voor dit project, dan het account verwijderen."],
+  ["gh-transfer", "f2", "kris", "Repository overzetten met Transfer ownership", "Kan zodra Kris lid is van de organisatie (stap 2.2). github.com/woodstoxx-kf/WS_Fabric_DEV → Settings → Danger Zone → Transfer ownership → organisatie van Woodstoxx. Niet verwijderen: zie de uitleg onderaan."],
+  ["gh-account", "f2", "it", "Account voor de koppeling met Fabric en een token", "Het account woodstoxx-fabric (gedeeld mailadres) kan vooraf al gemaakt en als Member uitgenodigd worden. Na de overzetting: Write op de repository en een fine-grained token, alleen voor WS_Fabric_DEV, Contents lezen en schrijven; vervaldatum noteren; token in de kluis. Niet het token van Kris gebruiken: dat verdwijnt met zijn account."],
+  ["gh-fabric", "f2", "samen", "Git-koppeling van de werkruimte omzetten", "Nieuwe GitHub-verbinding in Fabric met het nieuwe adres en het token van woodstoxx-fabric; in Workspace settings → Git integration overschakelen. Testen met een kleine commit."],
+  ["gh-kris", "f2", "kris", "Kris uit GitHub halen", "Arne haalt woodstoxx-kf uit de organisatie (People → Remove from organization). Kris trekt zijn token in en verwijdert de oude GitHub-verbinding in Fabric; daarna kan het account woodstoxx-kf weg. Lokale kopieën: git remote set-url origin naar het nieuwe adres."],
   // fase 3
   ["rollen", "f3", "samen", "Rollen in de werkruimte WS_Fabric_DEV", "Arne en de tweede beheerder: Admin. Service-account: Admin of Member. App-registratie: Contributor (nu Viewer). Werkruimte-identiteit aanmaken (Workspace settings → Workspace identity) en Contributor maken."],
   ["verb", "f3", "samen", "Verbindingen omzetten", "Per verbinding Settings → verificatiemethode → aanmelden → Save, en bij Manage users de twee beheerders toevoegen. Volgorde: Lakehouse (app-registratie), FabricDataPipelines (werkruimte-identiteit), Business Central API en OData (service-account), SharePoint en Excel (service-account), Salesforce (integratiegebruiker). De verbinding van het model (lh_gold_projectstatus_model2) blijft op de app-registratie: alleen de beheerders toevoegen."],
@@ -238,9 +247,11 @@ function velden(pad, id, opties, ph) {
     el("label", { class: "fld", for: id + "-nt" }, el("span", { class: "lbl", text: "Notitie" }), nt));
 }
 function kaart(it) {
-  const [id, , wie, titel, tekst] = it;
+  const [id, , wie, titel, tekst, uitleg] = it;
   const tt = el("div", { class: "tt" }, el("h3", { text: nummer[id] + "  " + titel }), el("span", { class: "wie " + wie, text: WIE[wie] }));
-  return el("div", { class: "card", id: "k-" + id }, el("div", { class: "info" }, tt, el("p", { text: tekst })),
+  const info = el("div", { class: "info" }, tt, el("p", { text: tekst }));
+  if (uitleg) info.append(el("ul", {}, ...uitleg.map((t) => el("li", { text: t }))));
+  return el("div", { class: "card", id: "k-" + id }, info,
     velden("stappen/" + id, "s-" + id, STAND, "Wie, wanneer, wat nog nodig is"));
 }
 function beslKaart([id, titel, tekst]) {

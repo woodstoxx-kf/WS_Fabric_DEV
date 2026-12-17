@@ -1,7 +1,7 @@
 # Documenten voor de klant (Projectstatus naar Fabric)
 
 Kopieën van de pagina's die met Woodstoxx gedeeld worden. **De link is altijd de actuele versie**; deze map is een
-archief met versiebeheer (laatst bijgewerkt 17/12/2026, statuspagina versie 58). Na een wijziging aan een pagina de kopie hier bijwerken.
+archief met versiebeheer (laatst bijgewerkt 17/12/2026, statuspagina versie 60). Na een wijziging aan een pagina de kopie hier bijwerken.
 
 | Bestand | Link (actuele versie) | Inhoud |
 |---|---|---|
